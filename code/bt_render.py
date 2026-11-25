@@ -1,0 +1,133 @@
+# bt_render.py - render a Blocky Town story.json with Blender (bpy).
+# usage: python3 -I bt_render.py <story.json> [--shots 0,3] [--still]
+#   frames -> <work>/fr/sNN_FFFF.png (resumes: existing frames are skipped)
+#   --still -> one frame per shot (60%) in <work>/stills/ + sheet.jpg
+# Needs durs.json next to the story (list of shot durations in s); falls back to 2.5 s per shot.
+import sys, os, json, math, time, subprocess, random
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bt_lib import *
+from bt_lib import _cube
+
+argv = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
+SP = os.path.abspath(argv[0]); WORK = os.path.dirname(SP); JS = json.load(open(SP))
+STILL = '--still' in argv or os.environ.get('MID')
+ONLY = [int(x) for x in argv[argv.index('--shots')+1].split(',')] if '--shots' in argv else None
+FPS = JS.get('fps', 12); OUT = os.environ.get('OUT') or os.path.join(WORK, 'stills' if STILL else 'fr'); os.makedirs(OUT, exist_ok=True)
+DP = os.path.join(WORK, 'durs.json'); DURS = json.load(open(DP)) if os.path.exists(DP) else [2.5]*len(JS['shots'])
+CLOSE = 1.15; WIDE = 1.8
+
+def envelope(idx):
+    p = os.path.join(WORK, 'audio', f's{idx:02d}.wav')
+    if not os.path.exists(p): return None
+    import soundfile as sf, numpy as np
+    x, sr = sf.read(p); x = x.mean(1) if x.ndim > 1 else x; hop = int(sr/FPS/2); e = np.array([np.sqrt(np.mean(x[i:i+hop]**2)) for i in range(0, len(x), hop)])
+    return (e/(e.max()+1e-9), FPS*2)
+def mouth_open(env, t):
+    if not env: return False
+    e, r = env; i = int((t-0.05)*r)
+    return 0 <= i < len(e) and e[i] > 0.28 and (i % 3 != 2 or e[i] > 0.6)
+
+def lerp(a, b, u): return Vector(a).lerp(Vector(b), max(0, min(1, u)))
+
+def crowd_list(cr):
+    n = cr.get('n', 8); mode = cr.get('mode', 'grid'); out = []
+    for k in range(n):
+        if mode == 'ring':
+            a = k/n*2*math.pi; r = cr.get('r', 4.2); out.append(dict(x=math.cos(a)*r, y=math.sin(a)*r, rz=math.degrees(a)-90))
+        elif mode == 'line':
+            out.append(dict(x=cr.get('x0', -6)+(cr.get('x1', 6)-cr.get('x0', -6))*k/max(1, n-1), y=cr.get('y0', 6), rz=cr.get('rz', 0)))
+        else:
+            cols = cr.get('cols', 4); r, c = divmod(k, cols); x0, x1 = cr.get('x0', -5), cr.get('x1', 5); y0, y1 = cr.get('y0', 6), cr.get('y1', 14)
+            rows = max(1, math.ceil(n/cols)); out.append(dict(x=x0+(x1-x0)*c/max(1, cols-1)+(r % 2)*0.8, y=y0+(y1-y0)*r/max(1, rows-1), rz=cr.get('rz', 0)))
+        o = out[-1]; o.update(pose=cr.get('pose', 'zstand'), cast=cr.get('cast', 'z'), anim=cr.get('anim'))
+        if 'to_dy' in cr or 'to_dx' in cr: o['to'] = [o['x']+cr.get('to_dx', 0), o['y']+cr.get('to_dy', 0)]
+        if 'face' in cr: o['face'] = cr['face']
+    return out
+
+def shot(idx):
+    sh = JS['shots'][idx]; base = setup(); s = bpy.context.scene; random.seed(idx)
+    look = sh.get('look', JS.get('look', 'day'))
+    world(sh.get('hdr'), sh.get('hdrRot', 0), sh.get('hdrStrength', {'horror': 0.65, 'night': 0.4}.get(look, 1.0)))
+    SET = sh.get('set', JS.get('set'))
+    if SET: city(look, SET, sh.get('fog')); 
+    else: ground(sh.get('ground', 'asphalt' if look in ('horror', 'night') else 'sand'))
+    lights(look)
+    for p in sh.get('props', []):
+        if p.get('type') == 'speakers': speakers(p.get('y', 3), p.get('x', 4.5))
+        elif p.get('type') == 'rule_board': rule_board(p.get('text', 'NEW RULE'), p.get('num', 'RULE #01'), (p.get('x', 3), p.get('y', 2), 0), p.get('rz', -20), p.get('s', 1))
+        elif p.get('type') == 'cap':
+            m = mat('capp', p.get('c', '#2a6ad8'), 0.6); _cube((1.3, 1.25, 0.35), (p['x'], p['y'], 0.18), m); _cube((1.0, 0.6, 0.08), (p['x']-0.1, p['y']-0.85, 0.05), m)
+        elif p.get('glb'): glb(p['glb'], (p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('s', 1), p.get('rz', 0), p.get('recolor'))
+    cast = dict(JS.get('cast', {})); cast.setdefault('watcher', WATCHER); actors = []
+    entries = [dict(c) for c in sh.get('chars', [])]
+    if sh.get('crowd'): entries += crowd_list(sh['crowd'])
+    many = len(entries) > 6
+    for k, e in enumerate(entries):
+        cid = e.get('cast', e.get('id', 'max')); spec = dict(cast.get(cid, {}))
+        if spec.get('variants') and k:  # vary zombie colours a little
+            rnd = random.Random(k); f = lambda h, d: '#%02x%02x%02x' % tuple(max(0, min(255, int(h[i:i+2], 16)+rnd.randint(-d, d))) for i in (1, 3, 5))
+            spec['skin'] = f(spec.get('skin', '#9aa88a'), 14); spec['shirt'] = f(spec.get('shirt', '#5a5048'), 30)
+            if spec.get('faces'): spec['face'] = spec['faces'][k % len(spec['faces'])]
+        ch = make_char(base, f'{cid}{k}', spec, e.get('face'), light=many and k > 1); ch['e'] = e; ch['ph'] = k*0.7; actors.append(ch)
+        if spec.get('variants') and k:
+            sc = random.Random(k*7).uniform(0.9, 1.08); ch['arm'].scale = (sc, sc, sc)
+            if e.get('pose') == 'zstand' and k % 3 == 1: e['pose'] = 'zstand2'
+        if e.get('talk'):
+            mo = e.get('mouth', spec.get('mouth', ['Cheerful Grin', 'Happy D Face'])); ch['mouth'] = mo; ch['env'] = envelope(idx)
+    if sh.get('watcher'):
+        w = sh['watcher']; ch = make_char(base, 'watcher', cast['watcher'], light=True); ch['e'] = dict(x=w[0], y=w[1], rz=w[2] if len(w) > 2 else 0, pose='idle'); ch['ph'] = 0; actors.append(ch)
+    cam = sh['cam']; C = render_setup(JS)
+    if SET: C.data.dof.aperture_fstop = cam.get('fstop', 5.6); C.data.clip_end = 1500
+    C.data.lens = cam.get('lens', 30)
+    K = cam.get('dist', CLOSE if cam.get('lens', 30) >= 34 else WIDE)
+    P = []
+    for j in (0, 1):
+        L = Vector(cam['l%d' % j]); p = L+(Vector(cam['p%d' % j])-L)*K; p.z = max(0.7, p.z); P.append(p)
+    D = DURS[idx]; n = max(1, round(D*FPS))
+    frames = [int(n*0.6)] if STILL else range(n); T0 = time.time(); done = 0
+    for f in frames:
+        fn = f'{OUT}/s{idx:02d}_{f:04d}.png'
+        if os.path.exists(fn) and not STILL: continue
+        tr = f/FPS; t = tr*sh.get('slow', 1.0); u = f/max(1, n-1); e_ = u*u*(3-2*u); clear_fx()
+        for ch in actors:
+            e = ch['e']; x, y = e.get('x', 0), e.get('y', 0)
+            if e.get('to'): k = min(1, t/max(0.5, e.get('toDur', D))); x, y = x+(e['to'][0]-x)*k, y+(e['to'][1]-y)*k
+            rz = e.get('rz', 0)
+            if e.get('turn'): rz = rz+180-180*min(1, max(0, (t-e.get('turnAt', 0.6))/0.5))
+            face = None
+            for at, fc in e.get('faceAt', []):
+                if t >= at: face = fc
+            if ch.get('mouth'): face = ch['mouth'][1] if mouth_open(ch['env'], tr) else (face or ch['mouth'][0])
+            if face: set_face(ch, face)
+            a = e.get('anim')
+            if a:
+                ta = t-e.get('animStart', 0)+ch['ph']*0.3*bool(e.get('loop', True))
+                drive(ch, sample(a, max(0, ta), loop=e.get('loop', True)), (x, y, 0), rz, root=not e.get('loop', True))
+            else:
+                if 'em' in ch: mute(ch, True)
+                pz = e.get('pose', 'idle'); ch['arm'].location = (x, y, bounce(pz, t, ch['ph'])); ch['arm'].rotation_euler = (0, 0, math.radians(rz)); apply_pose(ch, pz, t, ch['ph'])
+        for fx in sh.get('fx', []):
+            if fx['type'] == 'sparks': sparks(fx['t'], fx['pos'], t)
+            if fx['type'] == 'flicker': lamp_state(1, tr, fx.get('t0', 0) <= tr <= fx.get('t1', 99))
+            if fx['type'] == 'lightsout': lamp_state(1-max(0, min(1, (tr-fx.get('t', 0))/fx.get('dur', 1.0))))
+            if fx['type'] == 'dark': lamp_state(0)
+        p = lerp(P[0], P[1], e_); l = lerp(cam['l0'], cam['l1'], e_)
+        if cam.get('orbit'):
+            a = math.radians(cam['orbit'][0]+(cam['orbit'][1]-cam['orbit'][0])*e_); r = cam.get('r', 10); L0 = Vector(l)
+            p = L0+Vector((math.sin(a)*r, -math.cos(a)*r, cam.get('h', 2)))
+        hh = cam.get('hand', 0.07 if look in ('horror', 'night') else 0.03)
+        if hh: p = p+Vector((math.sin(tr*1.3+idx)*1.0+math.sin(tr*3.1)*0.4, 0, math.sin(tr*1.7+idx*2)*0.8+math.sin(tr*2.9)*0.3))*hh; l = Vector(l)+Vector((math.sin(tr*1.1)*0.5, 0, math.sin(tr*1.5)*0.4))*hh
+        for ts in cam.get('shake', []):
+            k = t-ts
+            if 0 < k < 0.3: p = p+Vector((math.sin(k*80)*0.15, 0, math.cos(k*90)*0.12))*(1-k/0.3)
+        aim(C, p, l)
+        if sh.get('dust', JS.get('dust')): dust(p, tr)
+        if actors: C.data.dof.focus_distance = max(1, (actors[0]['arm'].location+Vector((0, 0, 3))-p).length)
+        bpy.context.view_layer.update(); s.render.filepath = fn; bpy.ops.render.render(write_still=True); done += 1
+    if done: print(f'shot {idx}: {done} frames, {(time.time()-T0)/done:.1f}s/frame', flush=True)
+
+for i in (ONLY if ONLY is not None else range(len(JS['shots']))): shot(i)
+if STILL:
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-pattern_type', 'glob', '-i', f'{OUT}/s*.png', '-vf',
+                    f"scale=216:-1,drawtext=text='%{{n}}':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=5x{-(-len(JS['shots'])//5)}", f'{OUT}/sheet.jpg'])
+    print('sheet', f'{OUT}/sheet.jpg')

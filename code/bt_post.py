@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""bt_post.py - audio + post for In This Town blocky (Blender) videos. story.json driven.
+  python3 bt_post.py story.json --split el.mp3     # split one ElevenLabs take into audio/sNN.wav, tighten, write durs.json
+  python3 bt_post.py story.json --final            # frames fr/sNN_FFFF.png -> graded, captioned, mixed <slug>.mp4 + chk.jpg
+  python3 bt_post.py story.json --music-only       # mix.wav preview only
+Options: --frames DIR (default fr), --pattern 's%02d_%04d.png'
+"""
+import sys,os,json,subprocess,numpy as np,soundfile as sf
+from scipy.signal import resample_poly,butter,lfilter
+A=sys.argv[1:];SP=os.path.abspath(A[0]);W=os.path.dirname(SP);S=json.load(open(SP));SH=S['shots']
+AUD=os.path.join(W,'audio');os.makedirs(AUD,exist_ok=True)
+def opt(k,d=None):return A[A.index(k)+1] if k in A else d
+def run(c,**k):subprocess.run(c,check=True,**k)
+
+# ---------------- split ----------------
+def split(mp3):
+    wav=f'{AUD}/_full.wav';run(['ffmpeg','-v','error','-y','-i',mp3,'-ar','24000','-ac','1',wav])
+    x,sr=sf.read(wav);w=int(0.01*sr)
+    e=np.array([np.sqrt(np.mean(x[i:i+w]**2)) for i in range(0,len(x)-w,w)]);sil=e<0.008
+    idx=[i for i,s in enumerate(SH) if s.get('line')]
+    first=int(np.argmax(~sil));last=len(sil)-1-int(np.argmax(~sil[::-1]))
+    gaps=[];i=0
+    while i<len(sil):
+        if sil[i]:
+            j=i
+            while j<len(sil) and sil[j]:j+=1
+            if j-i>=12 and i>first and j<last:gaps.append((i,j))
+            i=j
+        else:i+=1
+    exp=np.array([max(3,len(SH[k]['line'])) for k in idx],float);exp=exp/exp.sum()*(last-first)/100*0.85
+    N,G=len(idx),len(gaps);assert G>=N-1,f'only {G} pauses for {N} lines'
+    INF=1e18;L=lambda a,b:(b-a)/100
+    if N==1:ch=[]
+    else:
+        dp=[[INF]*G for _ in range(N-1)];bp=[[-1]*G for _ in range(N-1)]
+        for k in range(G):dp[0][k]=(L(first,gaps[k][0])-exp[0])**2-0.002*(gaps[k][1]-gaps[k][0])
+        for n in range(1,N-1):
+            for k in range(G):
+                for p in range(k):
+                    if dp[n-1][p]>=INF:continue
+                    c=dp[n-1][p]+(L(gaps[p][1],gaps[k][0])-exp[n])**2-0.002*(gaps[k][1]-gaps[k][0])
+                    if c<dp[n][k]:dp[n][k]=c;bp[n][k]=p
+        k=min(range(G),key=lambda k:dp[N-2][k]+(L(gaps[k][1],last)-exp[N-1])**2);ch=[k]
+        for n in range(N-2,0,-1):ch.append(bp[n][ch[-1]])
+        ch=ch[::-1]
+    st=[first]+[gaps[k][1] for k in ch];en=[gaps[k][0] for k in ch]+[last+1]
+    tempo=S.get('tempo',1.06)
+    for n,(a,b) in enumerate(zip(st,en)):
+        seg=x[max(0,a*w-int(0.03*sr)):min(len(x),b*w+int(0.08*sr))];raw=f'{AUD}/_r{idx[n]:02d}.wav';sf.write(raw,seg,sr)
+        af='silenceremove=stop_periods=-1:stop_duration=0.22:stop_threshold=-38dB'+(f',atempo={tempo}' if tempo and tempo!=1 else '')
+        run(['ffmpeg','-v','error','-y','-i',raw,'-af',af,f'{AUD}/s{idx[n]:02d}.wav']);os.remove(raw)
+        print(f'{idx[n]:2d} {L(a,b):5.2f}s exp {exp[n]:5.2f}  {SH[idx[n]]["line"]}')
+    os.remove(wav);durs()
+def clip(i):
+    p=f'{AUD}/s{i:02d}.wav'
+    if not os.path.exists(p):return 0
+    f=sf.info(p);return f.frames/f.samplerate
+def durs():
+    d=[]
+    for i,s in enumerate(SH):
+        v=s.get('dur') or (clip(i)+s.get('pad',S.get('pad',0.4)) if s.get('line') else 1.5)
+        d.append(round(v,3))
+    d[-1]=round(d[-1]+0.8,3);json.dump(d,open(f'{W}/durs.json','w'));print('durs',d,'total',round(sum(d),2));return d
+
+# ---------------- audio ----------------
+SR=48000;rng=np.random.default_rng(7)
+def lp(x,f):b,a=butter(2,f/(SR/2));return lfilter(b,a,x)
+def hp(x,f):b,a=butter(2,f/(SR/2),'high');return lfilter(b,a,x)
+def env(n,a=0.01,r=0.2):
+    e=np.ones(n);na=max(1,int(a*SR));nr=max(1,min(n-na,int(r*SR)));e[:na]=np.linspace(0,1,na);e[-nr:]=np.linspace(1,0,nr);return e
+mid=lambda n:440*2**((n-69)/12)
+def put(buf,x,t,g=1):
+    i=int(t*SR)
+    if i<0 or i>=len(buf):return
+    x=x[:len(buf)-i];buf[i:i+len(x)]+=x*g
+def tone(f,d,dec=6):n=int(d*SR);tt=np.arange(n)/SR;return np.sin(2*np.pi*f*tt)*np.exp(-tt*dec)*env(n,0.004,0.03)
+# music beds
+def m_horror(b,t0,t1):
+    n=int((t1-t0)*SR);t=np.arange(n)/SR
+    w=sum(np.sin(2*np.pi*f*t*(1+0.004*np.sin(2*np.pi*0.13*t))) for f in(mid(33),mid(40),mid(45.3)))
+    put(b,lp(w+0.3*rng.standard_normal(n),300)*env(n,0.6,0.4),t0,0.35)
+    for k in np.arange(t0,t1-0.5,0.85):
+        m=int(0.14*SR);tt=np.arange(m)/SR;hb=np.sin(2*np.pi*np.linspace(70,40,m)*tt)*np.exp(-tt*25);put(b,hb,k,0.9);put(b,hb,k+0.22,0.6)
+    for k in np.arange(t0+0.4,t1,1.7):
+        m=int(1.4*SR);tt=np.arange(m)/SR;f=mid([81,80,76,77][int(k)%4])*0.995
+        put(b,(np.sin(2*np.pi*f*tt)+0.4*np.sin(2*np.pi*f*2.76*tt)*np.exp(-tt*6))*np.exp(-tt*2.5),k,0.12)
+def m_beat(b,t0,t1,bpm=118):
+    bt=60/bpm;k=0;t=t0
+    while t<t1:
+        m=int(0.25*SR);tt=np.arange(m)/SR;put(b,np.sin(2*np.pi*np.linspace(120,45,m)*tt)*np.exp(-tt*14),t,1.0)
+        if k%2:put(b,hp(rng.standard_normal(int(0.12*SR)),1500)*np.exp(-np.arange(int(0.12*SR))/SR*30),t,0.35)
+        put(b,hp(rng.standard_normal(int(0.03*SR)),6000)*0.5,t+bt/2,0.3)
+        ch=[45,41,48,43][(k//4)%4];m2=int(bt*0.9*SR);tt=np.arange(m2)/SR
+        put(b,lp(np.sign(np.sin(2*np.pi*mid(ch)*tt)),900)*np.exp(-tt*4),t,0.22)
+        if k%2==0:put(b,np.sin(2*np.pi*mid(ch+36)*tt)*np.exp(-tt*5),t+bt/2,0.08)
+        t+=bt;k+=1
+def drum(b,t,f=55,g=1,d=0.6):m=int(d*SR);tt=np.arange(m)/SR;put(b,np.sin(2*np.pi*np.linspace(f*1.7,f,m)*tt)*np.exp(-tt*6)+lp(rng.standard_normal(m),300)*np.exp(-tt*14)*0.5,t,g)
+def m_epic(b,t0,t1):
+    bt=60/90;HJ=[62,63,66,67,69,70,72,74];k=0;t=t0
+    while t<t1:
+        drum(b,t,48,0.7 if k%4==0 else 0.35)
+        if k%4==3:drum(b,t+bt/2,70,0.3)
+        if k%2==0:m=int(0.9*SR);tt=np.arange(m)/SR;f=mid(HJ[(k*3)%8]);put(b,(np.sign(np.sin(2*np.pi*f*tt))*0.4+np.sin(2*np.pi*f*tt))*np.exp(-tt*5),t,0.12)
+        if k%4==0:m=int(bt*4*SR);tt=np.arange(m)/SR;put(b,lp(np.sin(2*np.pi*mid(38)*tt)+0.5*np.sin(2*np.pi*mid(45)*tt),400)*np.minimum(1,tt*2)*np.exp(-tt*0.4)*0.25,t)
+        t+=bt;k+=1
+def m_musicbox(b,t0,t1):
+    bt=60/117/2;ch=[57,53,52,57];mel=[69,0,72,71,0,68,0,64,69,0,72,74,0,75,74,0];t=t0;i=0
+    while t<t1-0.02:
+        c=ch[(i//8)%4]
+        if i%8==0:n=int(min(bt*8.2,t1-t+0.3)*SR);tt=np.arange(n)/SR;put(b,lp(np.sin(2*np.pi*mid(c-24)*tt)+np.sin(2*np.pi*mid(c-12)*tt),700)/2*env(n,0.3,0.4),t,0.5)
+        if mel[i%16]:m=int(1.2*SR);tt=np.arange(m)/SR;f=mid(mel[i%16]+12);put(b,(np.sin(2*np.pi*f*tt)+0.5*np.sin(2*np.pi*f*2.76*tt)*np.exp(-tt*6))*np.exp(-tt*2.8),t,0.3)
+        t+=bt;i+=1
+MUS={'horror':m_horror,'beat':m_beat,'epic':m_epic,'musicbox':m_musicbox}
+# sfx
+def X(b,k,t,d=1.0):
+    if k=='groan':
+        m=int(1.1*SR);tt=np.arange(m)/SR;f0=np.linspace(95,70,m)+6*np.sin(2*np.pi*5*tt)
+        w=np.sign(np.sin(2*np.pi*np.cumsum(f0)/SR))*0.5+0.3*rng.standard_normal(m);put(b,lp(w,700)*env(m,0.15,0.4),t,0.45)
+    elif k=='boom':m=int(1.2*SR);tt=np.arange(m)/SR;put(b,np.sin(2*np.pi*np.linspace(80,28,m)*tt)*np.exp(-tt*3)+lp(rng.standard_normal(m),400)*np.exp(-tt*5),t,0.9)
+    elif k=='whoosh':m=int(0.35*SR);put(b,lp(hp(rng.standard_normal(m),600),3000)*np.sin(np.linspace(0,np.pi,m))**2,t,0.3)
+    elif k=='steps':
+        for q in np.arange(t,t+d,0.2):m=int(0.05*SR);put(b,lp(rng.standard_normal(m),800)*env(m,0.002,0.04),q,0.5)
+    elif k=='thud':m=int(0.5*SR);tt=np.arange(m)/SR;put(b,np.sin(2*np.pi*np.linspace(110,40,m)*tt)*np.exp(-tt*9)+lp(rng.standard_normal(m),500)*np.exp(-tt*12)*0.7,t,0.9)
+    elif k=='clang':
+        m=int(1.1*SR);tt=np.arange(m)/SR;x=sum(np.sin(2*np.pi*f*tt)*np.exp(-tt*dd) for f,dd in((1870,5),(2960,7),(4310,9),(830,4)))/4
+        put(b,x+hp(rng.standard_normal(m),3000)*np.exp(-tt*40),t,0.9)
+    elif k=='scratch':m=int(0.4*SR);put(b,hp(rng.standard_normal(m),900)*np.sin(np.cumsum(np.linspace(900,60,m))/SR*6)*env(m,0.005,0.1),t,0.5)
+    elif k=='rumble':m=int(d*SR);tt=np.arange(m)/SR;put(b,lp(rng.standard_normal(m),160)*(0.6+0.4*np.sin(2*np.pi*6*tt))*np.minimum(1,tt*2)*np.minimum(1,(d-tt)*2),t,0.6)
+    elif k=='wind':m=int(d*SR);tt=np.arange(m)/SR;put(b,lp(hp(rng.standard_normal(m),200),900)*(0.6+0.4*np.sin(2*np.pi*0.25*tt)),t,0.25)
+    elif k=='sparks':
+        for q in range(6):put(b,tone(2400+q*500,0.15,25),t+q*0.03,0.15)
+    elif k=='pop':put(b,tone(700,0.09,20),t,0.5)
+    elif k=='heartbeat':
+        for q in(0,0.22):m=int(0.14*SR);tt=np.arange(m)/SR;put(b,np.sin(2*np.pi*np.linspace(90,45,m)*tt)*np.exp(-tt*14),t+q,1.0)
+    elif k=='bell':
+        m=int(3.0*SR);tt=np.arange(m)/SR;x=sum(a*np.sin(2*np.pi*f*tt)*np.exp(-tt*dd) for f,a,dd in((220,1,0.9),(440*1.19,0.5,1.4),(660*1.02,0.35,2),(1108,0.2,3)))
+        put(b,x/2,t,0.8)
+    elif k=='laugh':  # 'ha-ha-ha' formant bursts
+        for q in range(5):
+            m=int(0.13*SR);tt=np.arange(m)/SR;f0=180-q*8;src=np.sign(np.sin(2*np.pi*f0*tt))+0.3*rng.standard_normal(m)
+            v=lp(hp(src,500),1400)*np.sin(np.linspace(0,np.pi,m))**0.6;put(b,v,t+q*0.17,0.5)
+    elif k=='zlaugh':
+        for q in range(4):
+            m=int(0.2*SR);tt=np.arange(m)/SR;f0=95-q*4;src=np.sign(np.sin(2*np.pi*f0*tt))+0.5*rng.standard_normal(m)
+            v=lp(src,800)*np.sin(np.linspace(0,np.pi,m));put(b,v,t+q*0.24,0.5)
+    elif k=='buzz':m=int(d*SR);tt=np.arange(m)/SR;put(b,hp(np.sign(np.sin(2*np.pi*120*tt)),2000)*(rng.random(m)<0.0+1)*(0.5+0.5*np.sign(np.sin(2*np.pi*7*tt))),t,0.06)
+    elif k=='riser':m=int(1.0*SR);put(b,hp(rng.standard_normal(m),1500)*np.linspace(0,1,m)**2,t,0.3)
+def mix(D,T,DUR):
+    N=int((DUR+1)*SR);mus=np.zeros(N);sfx=np.zeros(N);vo=np.zeros(N)
+    modes=[S.get('music','horror')]*len(SH)
+    for c in S.get('musicChanges',[]):
+        for i in range(c['shot'],len(SH)):modes[i]=c['music']
+    if S.get('musicFile'):
+        mp=os.path.join(W,S['musicFile']);tw=f'{AUD}/_m.wav';run(['ffmpeg','-v','error','-y','-i',mp,'-ar',str(SR),'-ac','1',tw])
+        m,_=sf.read(tw);m=m/(np.max(np.abs(m))+1e-9);mus[:]=np.tile(m,int(N/len(m))+1)[:N]*0.8
+    else:
+        i=0
+        while i<len(SH):
+            j=i
+            while j<len(SH) and modes[j]==modes[i] and not SH[j].get('silence'):j+=1
+            if j==i:i+=1;continue
+            f=MUS.get(modes[i]);
+            if f:f(mus,T[i],T[j])
+            i=j
+    for i,s in enumerate(SH):  # silence = cut music hard for that shot
+        if s.get('silence'):mus[int(T[i]*SR):int(T[i+1]*SR)]=0
+    # sfx: explicit + auto
+    for i,s in enumerate(SH):
+        for x in s.get('sfx',[]):
+            k,_,o=x.partition('@');X(sfx,k,T[i]+(float(o) if o else 0.05),D[i])
+        for c in s.get('chars',[]):
+            p=c.get('pose','')
+            if p=='run':X(sfx,'steps',T[i],min(D[i],2.5))
+        for f in s.get('fx',[]):
+            if f['type']=='sparks':X(sfx,'clang',T[i]+f.get('t',0));X(sfx,'sparks',T[i]+f.get('t',0))
+            if f['type']=='flash':X(sfx,'boom',T[i]+f.get('t',0))
+    if S.get('look')=='horror' or S.get('wind'):X(sfx,'wind',0,DUR)
+    for i,s in enumerate(SH):
+        p=f'{AUD}/s{i:02d}.wav'
+        if s.get('line') and os.path.exists(p):
+            x,sr=sf.read(p)
+            if x.ndim>1:x=x.mean(1)
+            x=resample_poly(x,SR,sr);x=x/(np.max(np.abs(x))+1e-9)*0.85;put(vo,x,T[i]+0.05)
+    e=lp(np.abs(vo),6);duck=1-0.5*np.clip(e/0.12,0,1)
+    out=vo+mus*S.get('musicVol',0.32)*duck+sfx*S.get('sfxVol',0.32);out=out[:int(DUR*SR)]
+    out=np.tanh(out*1.2);out=out/(np.max(np.abs(out))+1e-9)*0.84   # peak ~ -1.5 dB
+    f=np.ones(len(out));nf=int(0.4*SR);f[-nf:]=np.linspace(1,0,nf);out*=f
+    sf.write(f'{W}/mix.wav',np.stack([out,out],1),SR)
+
+# ---------------- captions ----------------
+def ts(t):return f'0:{int(t//60):02d}:{t%60:05.2f}'
+def ass(D,T,DUR):
+    L=['[Script Info]','ScriptType: v4.00+','PlayResX: 1080','PlayResY: 1920','ScaledBorderAndShadow: yes','','[V4+ Styles]',
+    'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
+    'Style: W,Poppins,190,&H0000E1FF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,5,40,40,0,1',
+    'Style: T,Poppins,140,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,2,0,1,9,2,5,40,40,0,1',
+    'Style: B,Poppins,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H000020D0,-1,0,0,0,100,100,0,0,3,18,0,7,40,40,0,1',
+    'Style: H,Poppins,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,0,8,40,40,60,1','','[Events]',
+    'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
+    cy=S.get('capY',1300);hc=S.get('hotColor','&H004A4AFF&')
+    for i,s in enumerate(SH):
+        if not s.get('line') or s.get('caption') is False:continue
+        dd=clip(i) or D[i]*0.8;ws=s['line'].split();tot=sum(len(w)+2 for w in ws);t=T[i]+0.05
+        hot={h.lower() for h in s.get('hot',[])}
+        for j,w in enumerate(ws):
+            d=dd*(len(w)+2)/tot;e=min(T[i+1],t+d+(0.3 if j==len(ws)-1 else 0));ww=w.strip('.,!?;:"').lower()
+            c=hc if ww in hot else '&H0000E1FF&'
+            txt=w.strip('.,;:"').upper()
+            L.append(f'Dialogue: 1,{ts(t)},{ts(e)},W,,0,0,0,,{{\\pos(540,{cy})\\c{c}\\fscx70\\fscy70\\t(0,90,\\fscx100\\fscy100)}}{txt}');t+=d
+    for i,s in enumerate(SH):
+        if s.get('text'):L.append(f'Dialogue: 2,{ts(T[i]+0.1)},{ts(T[i+1]-0.05)},T,,0,0,0,,{{\\pos(540,330)\\c&H2A2AE8&\\fscx40\\fscy40\\t(0,180,\\fscx100\\fscy100)}}{s["text"]}')
+        if s.get('badge'):L.append(f'Dialogue: 2,{ts(T[i]+0.4)},{ts(T[i+1])},B,,0,0,0,,{{\\pos(70,150)\\c&H3030FF&}}{s["badge"]}')
+    if S.get('header'):L.append(f'Dialogue: 0,{ts(0)},{ts(DUR)},H,,0,0,0,,{S["header"]}')
+    open(f'{W}/cap.ass','w').write('\n'.join(L))
+GRADE={'horror':'eq=saturation=0.72:contrast=1.18:gamma=0.93,colorbalance=bs=0.09:gs=0.03:rs=-0.06:rh=0.03,vignette=PI/4.2,noise=alls=5:allf=t',
+       'night':'eq=saturation=0.8:contrast=1.12:gamma=0.9,colorbalance=bs=0.12:rs=-0.05,vignette=PI/4.5',
+       'sunset':'colorbalance=rs=0.12:gs=0.02:bs=-0.12:rm=0.1:bm=-0.08,eq=saturation=1.15:gamma=0.92,vignette=PI/5',
+       'day':'eq=saturation=1.08:contrast=1.06,vignette=PI/5','none':'null'}
+def prep(i,FR,pat,fps,n):
+    """freeze-frame callout + white flash done on the frames themselves (keeps shot timing). returns (dir, pattern)."""
+    sh=SH[i];fz=sh.get('freeze');fl=[f['t'] for f in sh.get('fx',[]) if f['type']=='flash']
+    if not fz and not fl:return FR,pat
+    from PIL import Image,ImageDraw,ImageFont
+    d=os.path.join(W,'pf',f'{i:02d}');os.makedirs(d,exist_ok=True);src=lambda k:os.path.join(FR,pat%(i,k)) if pat.count('%')==2 else os.path.join(FR,pat%k)
+    ks=sorted(int(x.split('_')[-1][:4]) for x in os.listdir(FR) if x.startswith(f's{i:02d}_'));last=ks[-1] if ks else 0
+    a=round(fz['t']*fps) if fz else -1;m=round(fz.get('dur',0.6)*fps) if fz else 0
+    for k in range(n):
+        sk=min(a,last) if (fz and a<=k<a+m) else min(k,last)
+        im=Image.open(src(sk)).convert('RGB')
+        if fz and a<=k<a+m:
+            j=k-a;z=1+0.08*j/max(1,m-1);w,h=im.size;cw,ch=int(w/z),int(h/z);cx,cy=fz.get('cx',w//2),fz.get('cy',h//2)
+            x0=max(0,min(w-cw,cx-cw//2));y0=max(0,min(h-ch,cy-ch//2));im=im.crop((x0,y0,x0+cw,y0+ch)).resize((w,h),Image.LANCZOS)
+            im=Image.blend(im,Image.new('RGB',im.size,(0,0,0)),0.25) if j>0 else Image.blend(im,Image.new('RGB',im.size,(255,255,255)),0.6)
+            dr=ImageDraw.Draw(im);r=fz.get('r',95);px=(cx-x0)*w/cw;py=(cy-y0)*h/ch
+            dr.ellipse([px-r,py-r,px+r,py+r],outline=(235,30,30),width=9)
+            f=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',fz.get('size',64));ly=py+r+50 if py<h*0.55 else py-r-60
+            dr.text((w/2,ly),fz.get('label','!?'),font=f,fill=(255,40,40),anchor='mm',stroke_width=6,stroke_fill=(255,255,255))
+        for t in fl:
+            q=k-round(t*fps)
+            if 0<=q<3:im=Image.blend(im,Image.new('RGB',im.size,(255,255,255)),[0.85,0.5,0.2][q])
+        im.save(os.path.join(d,f'{k:04d}.png'))
+    return d,'%04d.png'
+
+def final():
+    D=json.load(open(f'{W}/durs.json')) if os.path.exists(f'{W}/durs.json') else durs()
+    T=[0]
+    for d in D:T.append(T[-1]+d)
+    DUR=T[-1];fps=S.get('fps',12);FR=os.path.join(W,opt('--frames','fr'));pat=opt('--pattern','s%02d_%04d.png')
+    mix(D,T,DUR)
+    if '--music-only' in A:print('mix.wav',DUR);return
+    ass(D,T,DUR);lst=open(f'{W}/vl.txt','w')
+    for i,d in enumerate(D):
+        n=round(d*fps);g=GRADE.get(SH[i].get('look',S.get('look','day')),'null')
+        fd,fp=prep(i,FR,pat,fps,n);ip=os.path.join(fd,fp.replace('%02d',f'{i:02d}').replace('%d',str(i)) if fd==FR else fp)
+        if SH[i].get('dipin'):g+=',fade=in:st=0:d=0.3'
+        if SH[i].get('dipout'):g+=f',fade=out:st={max(0,d-0.35):.2f}:d=0.35'
+        run(['ffmpeg','-v','error','-y','-framerate',str(fps),'-start_number','0','-i',ip,
+             '-vf',f'trim=end_frame={n},setpts=PTS-STARTPTS,{g},fps=30,scale=1080:1920:flags=lanczos,tpad=stop_mode=clone:stop_duration=2','-t',f'{d:.3f}',
+             '-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',f'{W}/v{i:02d}.mp4'])
+        lst.write(f"file '{W}/v{i:02d}.mp4'\n")
+    lst.close()
+    run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',f'{W}/vl.txt','-c','copy',f'{W}/raw.mp4'])
+    out=f'{W}/{S.get("slug","out")}.mp4'
+    def enc(crf):run(['ffmpeg','-v','error','-y','-i',f'{W}/raw.mp4','-i',f'{W}/mix.wav','-vf','subtitles=cap.ass','-map','0:v','-map','1:a','-c:v','libx264','-crf',str(crf),'-preset','medium','-maxrate','14M','-bufsize','28M','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],cwd=W)
+    enc(21)
+    if os.path.getsize(out)>200e6:enc(26)
+    run(['ffmpeg','-v','error','-y','-i',out,'-vf',f'fps=1,scale=180:-1,tile=9x{-(-int(DUR)//9)}','-frames:v','1',f'{W}/chk.jpg'])
+    r=subprocess.run(['ffmpeg','-i',out,'-af','volumedetect','-f','null','-'],capture_output=True,text=True).stderr
+    print([l.split('] ')[-1] for l in r.splitlines() if 'max_volume' in l or 'mean_volume' in l]);print('OUT',out,round(DUR,2),'s',round(os.path.getsize(out)/1e6,1),'MB')
+if '--split' in A:split(os.path.abspath(opt('--split')))
+elif '--durs' in A:durs()
+elif '--final' in A or '--music-only' in A:final()
+else:print(__doc__)
