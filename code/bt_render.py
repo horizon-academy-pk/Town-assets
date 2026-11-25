@@ -83,6 +83,8 @@ def shot(idx):
     P = []
     for j in (0, 1):
         L = Vector(cam['l%d' % j]); p = L+(Vector(cam['p%d' % j])-L)*K; p.z = max(0.7, p.z); P.append(p)
+    lamps = sorted([o for o in bpy.data.objects if o.type == 'LIGHT' and o.name.startswith('lamp_')], key=lambda o: (o.location-P[0]).length)
+    for o in lamps[sh.get('maxLamps', 6):]: bpy.data.objects.remove(o)   # EEVEE cost grows with every light
     D = DURS[idx]; n = max(1, round(D*FPS))
     frames = [int(n*0.6)] if STILL else range(n); T0 = time.time(); done = 0
     for f in frames:

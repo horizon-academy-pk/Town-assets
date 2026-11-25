@@ -1,0 +1,1207 @@
+{
+ "title": "Rule #01: Never Laugh After Dark",
+ "slug": "rule01",
+ "fps": 12,
+ "size": [
+  540,
+  960
+ ],
+ "samples": 4,
+ "look": "horror",
+ "set": "hollowmere",
+ "music": "horror",
+ "musicChanges": [
+  {
+   "shot": 17,
+   "music": "file:music/cartoon_chase_trap.mp3"
+  },
+  {
+   "shot": 20,
+   "music": "horror"
+  }
+ ],
+ "tempo": 1.0,
+ "pad": 0.35,
+ "cast": {
+  "max": {
+   "skin": "#e8b894",
+   "shirt": "#b8561a",
+   "pants": "#26324a",
+   "face": "Cheerful Grin",
+   "acc": [
+    "goggles"
+   ],
+   "mouth": [
+    "Cheerful Grin",
+    "Happy D Face"
+   ]
+  },
+  "lily": {
+   "skin": "#f0c8a0",
+   "shirt": "#c04a6a",
+   "pants": "#3a2a40",
+   "face": "Smiling Girl",
+   "acc": [
+    "bow"
+   ],
+   "mouth": [
+    "Smiling Girl",
+    "Joyous Surprise"
+   ]
+  },
+  "z": {
+   "skin": "#9aa88a",
+   "shirt": "#5a5048",
+   "pants": "#2a2a30",
+   "face": "Angry Zombie",
+   "grime": 1,
+   "variants": true,
+   "acc": [
+    "eyeglow",
+    "torn"
+   ],
+   "faces": [
+    "Angry Zombie",
+    "Green Drool Angry Zombie",
+    "Zombie",
+    "Emotionally Distressed Zombie"
+   ]
+  },
+  "kid": {
+   "skin": "#9aa88a",
+   "shirt": "#4a5a6a",
+   "pants": "#2a2a30",
+   "face": "Monster Smile",
+   "grime": 1,
+   "acc": [
+    "cap",
+    "eyeglow"
+   ],
+   "cap": "#2a6ad8"
+  },
+  "kidh": {
+   "skin": "#e8c8a0",
+   "shirt": "#4a5a6a",
+   "pants": "#2a2a30",
+   "face": "Laughing Fun Face",
+   "acc": [
+    "cap"
+   ],
+   "cap": "#2a6ad8"
+  },
+  "collins": {
+   "skin": "#d8a880",
+   "shirt": "#3a4a3a",
+   "pants": "#2a2a2a",
+   "face": "Know It All Grin",
+   "acc": [
+    "beard",
+    "apron"
+   ]
+  }
+ },
+ "shots": [
+  {
+   "line": "Three hours earlier...",
+   "text": "3 HOURS EARLIER",
+   "caption": false,
+   "sfx": [
+    "riser@0"
+   ],
+   "look": "night",
+   "cam": {
+    "p0": [
+     0,
+     -10,
+     14
+    ],
+    "p1": [
+     0,
+     -8,
+     11
+    ],
+    "l0": [
+     0,
+     0,
+     1
+    ],
+    "l1": [
+     0,
+     0,
+     1
+    ],
+    "lens": 26,
+    "dist": 1.3
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": 0,
+     "pose": "cheer",
+     "face": "Crazy Happy"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 1.6,
+     "y": 0,
+     "rz": 0,
+     "pose": "laugh",
+     "face": "Laughing Fun Face"
+    }
+   ],
+   "crowd": {
+    "cast": "z",
+    "n": 10,
+    "mode": "ring",
+    "r": 5.2,
+    "pose": "zlaugh",
+    "face": "Monster Smile"
+   }
+  },
+  {
+   "line": "In this town, you can't laugh after dark.",
+   "hot": [
+    "laugh",
+    "dark"
+   ],
+   "dust": true,
+   "cam": {
+    "p0": [
+     -1.6,
+     -9,
+     1.4
+    ],
+    "p1": [
+     -0.8,
+     -7,
+     1.9
+    ],
+    "l0": [
+     0,
+     4,
+     3.4
+    ],
+    "l1": [
+     0,
+     4,
+     3.8
+    ],
+    "lens": 24
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": 0,
+     "pose": "talk",
+     "talk": true
+    }
+   ],
+   "crowd": {
+    "cast": "z",
+    "n": 4,
+    "mode": "line",
+    "x0": -5,
+    "x1": 5,
+    "y0": 30,
+    "pose": "zstand"
+   },
+   "sfx": [
+    "groan@1.4"
+   ]
+  },
+  {
+   "line": "The rule is nailed on the old board.",
+   "hot": [
+    "rule"
+   ],
+   "props": [
+    {
+     "type": "rule_board",
+     "text": "NEVER LAUGH|AFTER DARK",
+     "num": "RULE #01",
+     "x": 5,
+     "y": 6,
+     "rz": 0
+    }
+   ],
+   "sfx": [
+    "bell@0.05"
+   ],
+   "cam": {
+    "p0": [
+     4,
+     -9,
+     4.6
+    ],
+    "p1": [
+     4.5,
+     -6.5,
+     4.4
+    ],
+    "l0": [
+     5,
+     6,
+     4.2
+    ],
+    "l1": [
+     5,
+     6,
+     4.2
+    ],
+    "lens": 28,
+    "dist": 1.0
+   }
+  },
+  {
+   "line": "My name is Max. I never broke it.",
+   "hot": [
+    "max"
+   ],
+   "cam": {
+    "orbit": [
+     -25,
+     15
+    ],
+    "r": 8.5,
+    "h": 3.9,
+    "l0": [
+     0,
+     0,
+     3.8
+    ],
+    "l1": [
+     0,
+     0,
+     3.8
+    ],
+    "p0": [
+     0,
+     -8,
+     4
+    ],
+    "p1": [
+     0,
+     -8,
+     4
+    ],
+    "lens": 34
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": 0,
+     "pose": "talk",
+     "talk": true
+    }
+   ]
+  },
+  {
+   "line": "Every evening, the bell rings once.",
+   "look": "sunset",
+   "sfx": [
+    "bell@0.4"
+   ],
+   "cam": {
+    "p0": [
+     -3,
+     90,
+     1.2
+    ],
+    "p1": [
+     -2,
+     94,
+     2.0
+    ],
+    "l0": [
+     0,
+     150,
+     40
+    ],
+    "l1": [
+     0,
+     150,
+     52
+    ],
+    "lens": 24,
+    "dist": 1
+   }
+  },
+  {
+   "line": "Shops close. Windows lock.",
+   "look": "sunset",
+   "sfx": [
+    "thud@0.5",
+    "thud@1.2"
+   ],
+   "cam": {
+    "p0": [
+     -3,
+     -12,
+     4
+    ],
+    "p1": [
+     -2,
+     -10,
+     4
+    ],
+    "l0": [
+     7,
+     1,
+     3.5
+    ],
+    "l1": [
+     7,
+     1,
+     3.5
+    ],
+    "lens": 26,
+    "dist": 1
+   },
+   "chars": [
+    {
+     "id": "c",
+     "cast": "collins",
+     "x": 4,
+     "y": -3,
+     "rz": -60,
+     "pose": "walk",
+     "to": [
+      8.5,
+      1.0
+     ],
+     "toDur": 2
+    }
+   ]
+  },
+  {
+   "line": "Last year, a kid laughed on the roof.",
+   "hot": [
+    "roof"
+   ],
+   "set": null,
+   "hdr": "roof",
+   "ground": "concrete",
+   "look": "night",
+   "sfx": [
+    "laugh@0.6"
+   ],
+   "cam": {
+    "p0": [
+     3,
+     -9,
+     2
+    ],
+    "p1": [
+     2,
+     -8,
+     2.4
+    ],
+    "l0": [
+     0,
+     2,
+     3.5
+    ],
+    "l1": [
+     0,
+     2,
+     3.5
+    ],
+    "lens": 28
+   },
+   "chars": [
+    {
+     "id": "k",
+     "cast": "kidh",
+     "x": 0,
+     "y": 2,
+     "pose": "laugh"
+    }
+   ]
+  },
+  {
+   "line": "Only his cap was found.",
+   "fx": [
+    {
+     "type": "dark"
+    }
+   ],
+   "silence": true,
+   "sfx": [
+    "wind@0"
+   ],
+   "cam": {
+    "p0": [
+     0,
+     -4,
+     2.6
+    ],
+    "p1": [
+     0,
+     -3.4,
+     1.8
+    ],
+    "l0": [
+     0,
+     1,
+     0.3
+    ],
+    "l1": [
+     0,
+     1,
+     0.3
+    ],
+    "lens": 34,
+    "dist": 2.4
+   },
+   "props": [
+    {
+     "type": "cap",
+     "x": 0,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "line": "Last night, Lily told me a joke.",
+   "hot": [
+    "lily",
+    "joke"
+   ],
+   "dust": true,
+   "cam": {
+    "p0": [
+     1,
+     -10,
+     2.6
+    ],
+    "p1": [
+     0.5,
+     -8.5,
+     3
+    ],
+    "l0": [
+     1.2,
+     0.3,
+     3.4
+    ],
+    "l1": [
+     1.2,
+     0.3,
+     3.4
+    ],
+    "lens": 28
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -0.4,
+     "y": 0,
+     "pose": "idle",
+     "rz": 25
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 2.4,
+     "y": 0.6,
+     "rz": -25,
+     "pose": "talk",
+     "talk": true
+    }
+   ]
+  },
+  {
+   "line": "The worst joke ever.",
+   "cam": {
+    "p0": [
+     0.5,
+     -5.5,
+     3.9
+    ],
+    "p1": [
+     0.3,
+     -4.8,
+     3.9
+    ],
+    "l0": [
+     0,
+     0,
+     4.6
+    ],
+    "l1": [
+     0,
+     0,
+     4.6
+    ],
+    "lens": 34,
+    "dist": 2.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": 0,
+     "pose": "shrug",
+     "face": "Not Again!"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 3.5,
+     "y": 4,
+     "rz": -20,
+     "pose": "laugh",
+     "face": "Laughing Fun Face"
+    }
+   ]
+  },
+  {
+   "line": "I held my breath.",
+   "sfx": [
+    "heartbeat@0.1"
+   ],
+   "cam": {
+    "p0": [
+     0,
+     -4.6,
+     4.3
+    ],
+    "p1": [
+     0,
+     -3.9,
+     4.3
+    ],
+    "l0": [
+     0,
+     0,
+     4.4
+    ],
+    "l1": [
+     0,
+     0,
+     4.4
+    ],
+    "lens": 40,
+    "dist": 1.7
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": 0,
+     "pose": "holdbreath",
+     "face": "Hold It In"
+    }
+   ]
+  },
+  {
+   "line": "And then... I laughed.",
+   "hot": [
+    "laughed"
+   ],
+   "text": "HE LAUGHED",
+   "sfx": [
+    "laugh@0.85",
+    "boom@0.85"
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "t": 0.85
+    }
+   ],
+   "cam": {
+    "p0": [
+     0,
+     -5,
+     3.6
+    ],
+    "p1": [
+     0,
+     -4.2,
+     4.0
+    ],
+    "l0": [
+     0,
+     0,
+     4.4
+    ],
+    "l1": [
+     0,
+     0,
+     4.4
+    ],
+    "lens": 34,
+    "dist": 1.9,
+    "shake": [
+     0.85
+    ]
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": 0,
+     "pose": "holdbreath",
+     "face": "Hold It In",
+     "faceAt": [
+      [
+       0.85,
+       "Laughing Fun Face"
+      ]
+     ]
+    }
+   ],
+   "poseAt": true
+  },
+  {
+   "line": "The street lights went out.",
+   "sfx": [
+    "thud@0.2",
+    "thud@0.6",
+    "thud@1.0",
+    "buzz@0"
+   ],
+   "fx": [
+    {
+     "type": "lightsout",
+     "t": 0.15,
+     "dur": 1.3
+    }
+   ],
+   "cam": {
+    "p0": [
+     0,
+     -10,
+     2.4
+    ],
+    "p1": [
+     0,
+     -8.5,
+     2.6
+    ],
+    "l0": [
+     0,
+     30,
+     6
+    ],
+    "l1": [
+     0,
+     30,
+     6.5
+    ],
+    "lens": 24,
+    "dist": 1
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -0.8,
+     "y": 10,
+     "rz": 0,
+     "pose": "scared",
+     "face": "Shocked"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 0.8,
+     "y": 10,
+     "rz": 0,
+     "pose": "scared",
+     "face": "Shocked"
+    }
+   ]
+  },
+  {
+   "line": "Footsteps. Everywhere.",
+   "hot": [
+    "everywhere"
+   ],
+   "fx": [
+    {
+     "type": "dark"
+    }
+   ],
+   "sfx": [
+    "steps@0"
+   ],
+   "dust": true,
+   "cam": {
+    "p0": [
+     1,
+     -5,
+     0.8
+    ],
+    "p1": [
+     0.6,
+     -4.5,
+     0.9
+    ],
+    "l0": [
+     0,
+     8,
+     1.5
+    ],
+    "l1": [
+     0,
+     8,
+     2
+    ],
+    "lens": 24
+   },
+   "crowd": {
+    "cast": "z",
+    "n": 5,
+    "mode": "line",
+    "x0": -4,
+    "x1": 4,
+    "y0": 14,
+    "anim": "zombie_walk",
+    "to_dy": -4
+   }
+  },
+  {
+   "line": "Zombies. Dozens of them.",
+   "hot": [
+    "zombies"
+   ],
+   "fx": [
+    {
+     "type": "dark"
+    }
+   ],
+   "sfx": [
+    "groan@0.2"
+   ],
+   "cam": {
+    "p0": [
+     5,
+     40,
+     3
+    ],
+    "p1": [
+     4,
+     44,
+     3.5
+    ],
+    "l0": [
+     -6,
+     66,
+     4
+    ],
+    "l1": [
+     -6,
+     66,
+     4
+    ],
+    "lens": 26,
+    "dist": 1
+   },
+   "crowd": {
+    "cast": "z",
+    "n": 8,
+    "mode": "grid",
+    "cols": 2,
+    "x0": -9,
+    "x1": -5,
+    "y0": 60,
+    "y1": 74,
+    "rz": 90,
+    "anim": "zombie_walk",
+    "to_dx": 5,
+    "to_dy": 0
+   }
+  },
+  {
+   "line": "They surrounded us.",
+   "fx": [
+    {
+     "type": "dark"
+    }
+   ],
+   "sfx": [
+    "rumble@0"
+   ],
+   "cam": {
+    "orbit": [
+     0,
+     40
+    ],
+    "r": 10,
+    "h": 19,
+    "l0": [
+     0,
+     0,
+     0
+    ],
+    "l1": [
+     0,
+     0,
+     0
+    ],
+    "p0": [
+     0,
+     -6,
+     15
+    ],
+    "p1": [
+     0,
+     -6,
+     15
+    ],
+    "lens": 28
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -0.8,
+     "y": 0,
+     "pose": "cower",
+     "face": "Absolutely Shocked"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 0.8,
+     "y": 0,
+     "rz": 0,
+     "pose": "cower",
+     "face": "Classic Scared Noob"
+    }
+   ],
+   "crowd": {
+    "cast": "z",
+    "n": 12,
+    "mode": "ring",
+    "r": 4.6,
+    "pose": "zstand"
+   }
+  },
+  {
+   "line": "Then... a zombie laughed.",
+   "hot": [
+    "laughed"
+   ],
+   "fx": [
+    {
+     "type": "dark"
+    }
+   ],
+   "silence": true,
+   "sfx": [
+    "zlaugh@0.9"
+   ],
+   "freeze": {
+    "t": 1.05,
+    "dur": 0.6,
+    "label": "LAUGHING?!",
+    "cx": 270,
+    "cy": 330,
+    "r": 120
+   },
+   "cam": {
+    "p0": [
+     0.6,
+     -6,
+     3.6
+    ],
+    "p1": [
+     0.3,
+     -5,
+     3.8
+    ],
+    "l0": [
+     0,
+     0,
+     3.6
+    ],
+    "l1": [
+     0,
+     0,
+     3.6
+    ],
+    "lens": 32,
+    "dist": 1.5
+   },
+   "chars": [
+    {
+     "id": "z1",
+     "cast": "z",
+     "x": 0,
+     "y": 0,
+     "pose": "zstand",
+     "faceAt": [
+      [
+       0.9,
+       "Monster Smile"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": "The whole crowd was laughing?!",
+   "hot": [
+    "laughing"
+   ],
+   "sfx": [
+    "zlaugh@0.1",
+    "zlaugh@0.7"
+   ],
+   "cam": {
+    "p0": [
+     -3,
+     -12,
+     2
+    ],
+    "p1": [
+     2,
+     -11,
+     2.6
+    ],
+    "l0": [
+     0,
+     3,
+     3
+    ],
+    "l1": [
+     0,
+     3,
+     3
+    ],
+    "lens": 26
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": -1,
+     "pose": "freeze",
+     "face": "Absolutely Shocked"
+    }
+   ],
+   "crowd": {
+    "cast": "z",
+    "n": 8,
+    "mode": "grid",
+    "cols": 4,
+    "x0": -5,
+    "x1": 5,
+    "y0": 3,
+    "y1": 6,
+    "pose": "zlaugh",
+    "face": "Monster Smile"
+   }
+  },
+  {
+   "line": "They just wanted to hear the joke.",
+   "hot": [
+    "joke"
+   ],
+   "cam": {
+    "p0": [
+     -2,
+     -11,
+     3
+    ],
+    "p1": [
+     -1,
+     -9.5,
+     3.2
+    ],
+    "l0": [
+     0,
+     2,
+     3
+    ],
+    "l1": [
+     0,
+     2,
+     3
+    ],
+    "lens": 28
+   },
+   "chars": [
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 0,
+     "y": 0,
+     "rz": 0,
+     "pose": "talk",
+     "talk": true
+    }
+   ],
+   "crowd": {
+    "cast": "z",
+    "n": 6,
+    "mode": "line",
+    "x0": -6,
+    "x1": 6,
+    "y0": 4,
+    "rz": 180,
+    "pose": "zlaugh",
+    "face": "Monster Smile"
+   }
+  },
+  {
+   "line": "The kid from the roof was there too.",
+   "hot": [
+    "kid"
+   ],
+   "cam": {
+    "orbit": [
+     20,
+     -15
+    ],
+    "r": 7.5,
+    "h": 3.3,
+    "p0": [
+     0,
+     -6,
+     3.8
+    ],
+    "p1": [
+     0,
+     -6,
+     3.8
+    ],
+    "l0": [
+     0,
+     0,
+     3.8
+    ],
+    "l1": [
+     0,
+     0,
+     3.8
+    ],
+    "lens": 32
+   },
+   "chars": [
+    {
+     "id": "k",
+     "cast": "kid",
+     "x": 0,
+     "y": 0,
+     "pose": "zlaugh"
+    }
+   ]
+  },
+  {
+   "line": "But who wrote this rule?",
+   "hot": [
+    "who"
+   ],
+   "props": [
+    {
+     "type": "rule_board",
+     "text": "NEVER LAUGH|AFTER DARK",
+     "num": "RULE #01",
+     "x": 5,
+     "y": 6,
+     "rz": 0
+    }
+   ],
+   "watcher": [
+    11,
+    40,
+    15
+   ],
+   "fx": [
+    {
+     "type": "flicker",
+     "t0": 0,
+     "t1": 9
+    }
+   ],
+   "sfx": [
+    "buzz@0"
+   ],
+   "cam": {
+    "p0": [
+     0,
+     -10,
+     3
+    ],
+    "p1": [
+     1.5,
+     -7,
+     3.6
+    ],
+    "l0": [
+     6,
+     10,
+     4.4
+    ],
+    "l1": [
+     6,
+     10,
+     4.6
+    ],
+    "lens": 28,
+    "dist": 1
+   }
+  },
+  {
+   "line": "Comment the next rule. Best one becomes Rule #02.",
+   "hot": [
+    "comment"
+   ],
+   "props": [
+    {
+     "type": "rule_board",
+     "text": "NEVER LAUGH|AFTER DARK",
+     "num": "RULE #01",
+     "x": 5,
+     "y": 6,
+     "rz": 0
+    }
+   ],
+   "text": "RULE #02 = ?",
+   "sfx": [
+    "bell@0.1"
+   ],
+   "dipout": true,
+   "cam": {
+    "p0": [
+     4,
+     -9,
+     4.6
+    ],
+    "p1": [
+     4.5,
+     -6.5,
+     4.4
+    ],
+    "l0": [
+     5,
+     6,
+     4.2
+    ],
+    "l1": [
+     5,
+     6,
+     4.2
+    ],
+    "lens": 28,
+    "dist": 1.0
+   }
+  }
+ ]
+}

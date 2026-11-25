@@ -220,6 +220,8 @@ def lights(look):
     cfg = {'horror': (1.6, (0.6, 0.75, 1.0)), 'day': (4.0, (1, 0.95, 0.88)), 'sunset': (2.5, (1, 0.5, 0.25)), 'night': (0.6, (0.5, 0.6, 1))}.get(look, (3, (1, 1, 1)))
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(40), 0, math.radians(30))); sun = bpy.context.object
     sun.data.energy = cfg[0]; sun.data.color = cfg[1]; sun.data.angle = 0.05
+    try: sun.data.shadow_maximum_resolution = 0.03  # 2x faster in big sets
+    except Exception: pass
     if look in ('horror', 'night'):
         bpy.ops.object.light_add(type='AREA', location=(0, 9, 7)); r = bpy.context.object; r.data.energy = 1800; r.data.size = 6
         r.data.color = (0.5, 0.8, 1.0); r.rotation_euler = (math.radians(-60), 0, 0); r.data.use_shadow = False
@@ -262,7 +264,7 @@ def render_setup(js):
     s = bpy.context.scene; s.render.engine = 'BLENDER_EEVEE'; s.eevee.taa_render_samples = js.get('samples', 4)
     s.render.resolution_x, s.render.resolution_y = js.get('size', [540, 960])
     s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'
-    for k, v in (('shadow_ray_count', 1), ('shadow_step_count', 2), ('use_raytracing', False)):
+    for k, v in (('shadow_ray_count', 1), ('shadow_step_count', 2), ('use_raytracing', False), ('shadow_resolution_scale', 0.5)):
         try: setattr(s.eevee, k, v)
         except Exception: pass
     bpy.ops.object.camera_add(); C = bpy.context.object; s.camera = C; C.data.sensor_width = 24
