@@ -159,6 +159,10 @@ def mix(D,T,DUR):
             j=i
             while j<len(SH) and modes[j]==modes[i] and not SH[j].get('silence'):j+=1
             if j==i:i+=1;continue
+            if str(modes[i]).startswith('file:'):
+                mp=modes[i][5:];mp=mp if os.path.isabs(mp) else os.path.join(os.environ.get('BT_ASSETS','/home/claude/assets'),mp)
+                tw=f'{AUD}/_mf.wav';run(['ffmpeg','-v','error','-y','-i',mp,'-ar',str(SR),'-ac','1',tw]);m,_=sf.read(tw);m=m/(np.max(np.abs(m))+1e-9)
+                n=int((T[j]-T[i])*SR);seg=np.tile(m,n//len(m)+1)[:n]*env(n,0.05,0.4)*0.9;put(mus,seg,T[i]);i=j;continue
             f=MUS.get(modes[i]);
             if f:f(mus,T[i],T[j])
             i=j
