@@ -427,3 +427,76 @@ def dust(cam_loc, t, n=40, seed=3):
     for i in range(n):
         p = Vector((rnd.uniform(-4, 4), rnd.uniform(2, 12), rnd.uniform(0.5, 7))); p.z += math.sin(t*0.6+i)*0.4; p.x += math.sin(t*0.4+i*1.7)*0.5
         bpy.ops.mesh.primitive_ico_sphere_add(radius=rnd.uniform(0.012, 0.03), location=Vector(cam_loc)+p, subdivisions=1); o = bpy.context.object; o.name = 'fx_d'; o.data.materials.append(m)
+
+# ================= MAFIA EXTENSION (Rule #04) =================
+def acc_fedora(ch, a):
+    m = mat('fedora', a.get('hatc', '#08080a'), 0.8); band = mat('fband', a.get('bandc', '#5a0e0e'), 0.5)
+    attach(ch, _cyl(1.08, 0.06, (0, 0, 4.97), m, v=24)); attach(ch, _cyl(0.66, 0.5, (0, 0, 5.24), m, v=24)); attach(ch, _cyl(0.675, 0.14, (0, 0, 5.07), band, v=24))
+def acc_shades(ch, a):
+    g = mat('shades', '#050505', 0.05, 0.6)
+    for x in (-0.25, 0.25): attach(ch, _cube((0.36, 0.06, 0.2), (x, -0.64, 4.6), g))
+    attach(ch, _cube((0.9, 0.05, 0.05), (0, -0.64, 4.66), g))
+def acc_tie(ch, a):
+    attach(ch, _cube((0.55, 0.06, 2.0), (0, -0.53, 2.6), mat('shirtw', '#d8d4cc', 0.7)), 'Torso')
+    attach(ch, _cube((0.22, 0.08, 1.6), (0, -0.56, 2.75), mat('tie', a.get('tiec', '#8a0e0e'), 0.5)), 'Torso')
+def acc_ring(ch, a):
+    o = _cube((0.22, 0.22, 0.12), (-1.5, -0.32, 1.6), mat('gold', '#d8a840', 0.2, 1)); bone_attach(ch, o, 'Hand.L')
+def acc_gun(ch, a):
+    gm = mat('gunm', '#16161a', 0.3, 0.9)
+    parts = [_cube((0.2, 0.28, 0.5), (-1.5, -0.3, 1.75), gm), _cube((0.18, 0.22, 1.0), (-1.5, -0.42, 1.35), gm)]
+    for o in parts: bone_attach(ch, o, 'Hand.L')
+    tip = bpy.data.objects.new(ch['name']+'_tip', None); bpy.context.scene.collection.objects.link(tip); tip.location = (-1.5, -0.42, 0.75); bone_attach(ch, tip, 'Hand.L'); ch['tip'] = tip
+ACC.update(fedora=acc_fedora, shades=acc_shades, tie=acc_tie, ring=acc_ring, gun=acc_gun)
+
+_pose_prev = pose
+def pose(kind, t, ph=0):
+    s_ = math.sin
+    if kind == 'aim':   P = {'Upperarm.L': (-1.55+s_(t*2+ph)*0.02, 0, 0.05), 'Head': (0.05, 0, 0), 'Uppertorso': (0, 0.05, 0)}
+    elif kind == 'shoot':  # recoil kicks
+        k = max(0, s_(t*9+ph))**8; P = {'Upperarm.L': (-1.55-k*0.35, 0, 0.05), 'Head': (0.05, 0, 0)}
+    elif kind == 'stand':  P = {'Upperarm.L': (0.05, 0, 0.08), 'Upperarm.R': (0.05, 0, -0.08), 'Head': (0, 0, s_(t*0.7+ph)*0.06)}
+    elif kind == 'knock':  P = {'Upperarm.L': (-1.4+max(0, s_(t*14))*0.35, 0, 0)}
+    elif kind == 'hatoff': u = min(1, t/0.8); P = {'Upperarm.L': (-2.6*u, 0, 0.3*u), 'Head': (-0.3*u, 0, 0)}
+    elif kind == 'clean': P = {'Upperarm.L': (-0.9, 0, 0.3+s_(t*6)*0.35), 'Head': (-0.25, 0, 0)}
+    else: return _pose_prev(kind, t, ph)
+    br = s_(t*2.4+ph)*0.025; ut = P.get('Uppertorso', (0, 0, 0)); P['Uppertorso'] = (ut[0]+br, ut[1], ut[2]); return P
+
+def black_car(x, y, rz=0, col='#0b0b0e', lights=False):
+    body = mat('bcar', col, 0.18, 0.7); gl = mat('bglass', '#05070a', 0.03, 0.9); ty = mat('btyre', '#0a0a0a', 0.9); ch = mat('chrome', '#c8c8cc', 0.15, 1)
+    hl = mat('hlamp', '#ffffff', 0.2, 0, '#fff2c8', 12 if lights else 0.2)
+    objs = [_cube((3.0, 7.0, 1.4), (0, 0, 1.25), body), _cube((2.7, 3.6, 1.2), (0, 0.6, 2.5), body), _cube((2.75, 3.3, 1.0), (0, 0.6, 2.5), gl),
+            _cube((3.05, 0.15, 0.3), (0, -3.55, 0.85), ch), _cube((0.6, 0.1, 0.35), (-1.0, -3.52, 1.45), hl), _cube((0.6, 0.1, 0.35), (1.0, -3.52, 1.45), hl)]
+    for wx in (-1.45, 1.45):
+        for wy in (-2.3, 2.3): objs.append(_cyl(0.65, 0.5, (wx, wy, 0.65), ty, (0, math.pi/2, 0)))
+    root = bpy.data.objects.new('bcar', None); bpy.context.scene.collection.objects.link(root)
+    for o in objs: o.parent = root
+    if lights:
+        for lx in (-1.0, 1.0):
+            bpy.ops.object.light_add(type='SPOT', location=(lx, -3.7, 1.45)); L = bpy.context.object; L.data.energy = 2500; L.data.spot_size = 0.9; L.rotation_euler = (math.radians(95), 0, 0); L.parent = root
+    root.location = (x, y, 0); root.rotation_euler = (0, 0, math.radians(rz)); return root
+
+def envelope_prop(x, y, z=0.02, rz=0, red=True, s=1.0):
+    from PIL import Image, ImageDraw, ImageFont
+    p = '/tmp/env_max.png'
+    if not os.path.exists(p):
+        im = Image.new('RGB', (512, 320), (214, 196, 160)); d = ImageDraw.Draw(im); F = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'
+        d.polygon([(0, 0), (256, 170), (512, 0)], fill=(196, 176, 138)); d.text((256, 230), 'MAX', font=ImageFont.truetype(F, 90), fill=(170, 10, 10), anchor='mm'); im.save(p)
+    m = bpy.data.materials.new('envm'); m.use_nodes = True; nt = m.node_tree; t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(p)
+    b = nt.nodes['Principled BSDF']; nt.links.new(t.outputs[0], b.inputs['Base Color']); b.inputs['Roughness'].default_value = 0.85
+    if red: b.inputs['Emission Color'].default_value = (1, 0.9, 0.8, 1); nt.links.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 0.35
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y, z)); o = bpy.context.object; o.scale = (1.3*s, 0.8*s, 1); o.rotation_euler = (0, 0, math.radians(rz)); o.data.materials.append(m)
+    bpy.ops.object.light_add(type='SPOT', location=(x, y-1, 5)); L = bpy.context.object; L.data.energy = 300; L.data.spot_size = 0.5; L.data.color = (1, 0.8, 0.6); L.rotation_euler = (math.radians(12), 0, 0)
+    return o
+
+def muzzle(ch, t, times, life=0.09):
+    tip = ch.get('tip')
+    if not tip: return False
+    for t0 in times:
+        k = t-t0
+        if 0 <= k < life:
+            bpy.context.view_layer.update(); p = tip.matrix_world.translation.copy()
+            m = mat('fx_mz', '#ffd080', 0.3, 0, '#ffb040', 40)
+            bpy.ops.mesh.primitive_ico_sphere_add(radius=0.45, location=p, subdivisions=1); o = bpy.context.object; o.name = 'fx_mz'; o.data.materials.append(m); o.scale = (0.6, 1.6, 0.6)
+            bpy.ops.object.light_add(type='POINT', location=p); l = bpy.context.object; l.name = 'fx_ml'; l.data.energy = 9000; l.data.color = (1, 0.65, 0.3); l.data.use_shadow = False
+            return True
+    return False

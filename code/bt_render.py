@@ -57,6 +57,11 @@ def shot(idx):
         elif p.get('type') == 'rule_board': rule_board(p.get('text', 'NEW RULE'), p.get('num', 'RULE #01'), (p.get('x', 3), p.get('y', 2), 0), p.get('rz', -20), p.get('s', 1))
         elif p.get('type') == 'cap':
             m = mat('capp', p.get('c', '#2a6ad8'), 0.6); _cube((1.3, 1.25, 0.35), (p['x'], p['y'], 0.18), m); _cube((1.0, 0.6, 0.08), (p['x']-0.1, p['y']-0.85, 0.05), m)
+        elif p.get('type') == 'box': _cube((p['sx'], p['sy'], p['sz']), (p['x'], p['y'], p.get('z', p['sz']/2)), mat('box', p.get('c', '#4a3020'), p.get('r', 0.6)))
+        elif p.get('type') == 'redlight':
+            bpy.ops.object.light_add(type='POINT', location=(p['x'], p['y'], p.get('z', 4))); L = bpy.context.object; L.data.energy = p.get('e', 1500); L.data.color = (1, 0.1, 0.08); L.data.use_shadow = False
+        elif p.get('type') == 'car': black_car(p.get('x', 0), p.get('y', 0), p.get('rz', 0), p.get('c', '#0b0b0e'), p.get('lights', False))
+        elif p.get('type') == 'envelope': envelope_prop(p.get('x', 0), p.get('y', 0), p.get('z', 0.02), p.get('rz', 0), True, p.get('s', 1))
         elif p.get('glb'): glb(p['glb'], (p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('s', 1), p.get('rz', 0), p.get('recolor'))
     cast = dict(JS.get('cast', {})); cast.setdefault('watcher', WATCHER); actors = []
     entries = [dict(c) for c in sh.get('chars', [])]
@@ -113,6 +118,11 @@ def shot(idx):
             if fx['type'] == 'flicker': lamp_state(1, tr, fx.get('t0', 0) <= tr <= fx.get('t1', 99))
             if fx['type'] == 'lightsout': lamp_state(1-max(0, min(1, (tr-fx.get('t', 0))/fx.get('dur', 1.0))))
             if fx['type'] == 'dark': lamp_state(0)
+            if fx['type'] == 'muzzle':
+                for q, ch in enumerate(actors):
+                    if ch.get('tip'): muzzle(ch, t, [x+q*fx.get('stagger', 0.07) for x in fx['times']])
+            if fx['type'] == 'impact':
+                for x in fx['times']: sparks(x, fx['pos'], t)
         p = lerp(P[0], P[1], e_); l = lerp(cam['l0'], cam['l1'], e_)
         if cam.get('orbit'):
             a = math.radians(cam['orbit'][0]+(cam['orbit'][1]-cam['orbit'][0])*e_); r = cam.get('r', 10); L0 = Vector(l)

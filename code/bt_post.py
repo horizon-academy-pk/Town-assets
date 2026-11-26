@@ -112,7 +112,20 @@ def m_musicbox(b,t0,t1):
         t+=bt;i+=1
 MUS={'horror':m_horror,'beat':m_beat,'epic':m_epic,'musicbox':m_musicbox}
 # sfx
+SFXF={}
+def sfxfile(k):
+    import glob,random as R
+    fs=sorted(glob.glob(os.environ.get('BT_ASSETS','/home/claude/assets')+f'/sfx/{k}*.mp3'))
+    if not fs:return None
+    p=fs[R.randrange(len(fs))]
+    if p not in SFXF:
+        tw=f'{AUD}/_sfx_{os.path.basename(p)}.wav';run(['ffmpeg','-v','error','-y','-i',p,'-ar',str(SR),'-ac','1',tw]);x,_=sf.read(tw);SFXF[p]=x/(np.max(np.abs(x))+1e-9)
+    return SFXF[p]
 def X(b,k,t,d=1.0):
+    x=sfxfile(k) if k in ('gunshot','machinegun','glass','engine') else None
+    if x is not None:
+        if k=='engine':x=x[:int(d*SR)]*np.minimum(1,np.arange(min(len(x),int(d*SR)))/(0.4*SR))
+        put(b,x,t,{'gunshot':1.0,'machinegun':0.9,'glass':0.7,'engine':0.5}[k]);return
     if k=='groan':
         m=int(1.1*SR);tt=np.arange(m)/SR;f0=np.linspace(95,70,m)+6*np.sin(2*np.pi*5*tt)
         w=np.sign(np.sin(2*np.pi*np.cumsum(f0)/SR))*0.5+0.3*rng.standard_normal(m);put(b,lp(w,700)*env(m,0.15,0.4),t,0.45)
@@ -144,6 +157,17 @@ def X(b,k,t,d=1.0):
             m=int(0.2*SR);tt=np.arange(m)/SR;f0=95-q*4;src=np.sign(np.sin(2*np.pi*f0*tt))+0.5*rng.standard_normal(m)
             v=lp(src,800)*np.sin(np.linspace(0,np.pi,m));put(b,v,t+q*0.24,0.5)
     elif k=='buzz':m=int(d*SR);tt=np.arange(m)/SR;put(b,hp(np.sign(np.sin(2*np.pi*120*tt)),2000)*(rng.random(m)<0.0+1)*(0.5+0.5*np.sign(np.sin(2*np.pi*7*tt))),t,0.06)
+    elif k=='gunshot':
+        m=int(1.6*SR);tt=np.arange(m)/SR;crack=hp(rng.standard_normal(m),1200)*np.exp(-tt*60);body=lp(rng.standard_normal(m),900)*np.exp(-tt*14);low=np.sin(2*np.pi*np.linspace(90,35,m)*tt)*np.exp(-tt*10)
+        tail=lp(rng.standard_normal(m),500)*np.exp(-tt*2.2)*0.18;x=crack*1.2+body+low*0.9+tail;put(b,x,t,1.0);put(b,lp(x,700)*0.35,t+0.18,1.0)
+    elif k=='glass':
+        m=int(1.2*SR);tt=np.arange(m)/SR;x=hp(rng.standard_normal(m),2500)*np.exp(-tt*9)
+        for q in range(18):x+=np.sin(2*np.pi*rng.uniform(2500,7000)*tt)*np.exp(-np.maximum(0,tt-rng.uniform(0,0.4))*25)*(tt>rng.uniform(0,0.4))*0.25
+        put(b,x,t,0.7)
+    elif k=='engine':m=int(d*SR);tt=np.arange(m)/SR;f=38+6*np.sin(2*np.pi*0.3*tt);w=np.sign(np.sin(2*np.pi*np.cumsum(f)/SR));put(b,lp(w*0.6+rng.standard_normal(m)*0.3,260)*np.minimum(1,tt/0.8)*np.minimum(1,(d-tt)*2),t,0.5)
+    elif k=='knock':
+        for q in(0,0.32):mm=int(0.18*SR);tt=np.arange(mm)/SR;put(b,lp(rng.standard_normal(mm),700)*np.exp(-tt*35)+np.sin(2*np.pi*140*tt)*np.exp(-tt*30),t+q,1.0)
+    elif k=='door':m=int(0.6*SR);tt=np.arange(m)/SR;put(b,np.sin(2*np.pi*np.linspace(90,50,m)*tt)*np.exp(-tt*12)+lp(rng.standard_normal(m),600)*np.exp(-tt*20),t,0.8)
     elif k=='riser':m=int(1.0*SR);put(b,hp(rng.standard_normal(m),1500)*np.linspace(0,1,m)**2,t,0.3)
 def mix(D,T,DUR):
     N=int((DUR+1)*SR);mus=np.zeros(N);sfx=np.zeros(N);vo=np.zeros(N)
@@ -178,6 +202,10 @@ def mix(D,T,DUR):
         for f in s.get('fx',[]):
             if f['type']=='sparks':X(sfx,'clang',T[i]+f.get('t',0));X(sfx,'sparks',T[i]+f.get('t',0))
             if f['type']=='flash':X(sfx,'boom',T[i]+f.get('t',0))
+            if f['type']=='muzzle':
+                for q in f['times']:X(sfx,'gunshot',T[i]+q/s.get('slow',1.0))
+            if f['type']=='impact':
+                for q in f['times']:X(sfx,'glass' if f.get('glass') else 'clang',T[i]+q/s.get('slow',1.0))
     if S.get('look')=='horror' or S.get('wind'):X(sfx,'wind',0,DUR)
     for i,s in enumerate(SH):
         p=f'{AUD}/s{i:02d}.wav'
