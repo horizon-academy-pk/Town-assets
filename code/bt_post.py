@@ -167,6 +167,16 @@ def X(b,k,t,d=1.0):
     elif k=='engine':m=int(d*SR);tt=np.arange(m)/SR;f=38+6*np.sin(2*np.pi*0.3*tt);w=np.sign(np.sin(2*np.pi*np.cumsum(f)/SR));put(b,lp(w*0.6+rng.standard_normal(m)*0.3,260)*np.minimum(1,tt/0.8)*np.minimum(1,(d-tt)*2),t,0.5)
     elif k=='knock':
         for q in(0,0.32):mm=int(0.18*SR);tt=np.arange(mm)/SR;put(b,lp(rng.standard_normal(mm),700)*np.exp(-tt*35)+np.sin(2*np.pi*140*tt)*np.exp(-tt*30),t+q,1.0)
+    elif k=='powerdown':m=int(1.2*SR);tt=np.arange(m)/SR;f=np.linspace(220,30,m);put(b,lp(np.sign(np.sin(2*np.pi*np.cumsum(f)/SR)),1200)*np.exp(-tt*1.5)*0.6+hp(rng.standard_normal(m),2000)*np.exp(-tt*30)*0.4,t,0.7)
+    elif k=='phonedie':
+        for q,f in enumerate((880,660,440)):m=int(0.16*SR);tt=np.arange(m)/SR;put(b,np.sin(2*np.pi*f*tt)*env(m,0.005,0.05),t+q*0.18,0.35)
+    elif k=='sob':
+        for q in range(4):
+            m=int(0.35*SR);tt=np.arange(m)/SR;f0=np.linspace(260,190,m)*(1+0.04*np.sin(2*np.pi*9*tt));w=np.sign(np.sin(2*np.pi*np.cumsum(f0)/SR))*0.4+0.6*rng.standard_normal(m)
+            put(b,lp(hp(w,250),1600)*np.sin(np.linspace(0,np.pi,m))**1.5,t+q*0.42+rng.uniform(0,0.1),0.35)
+    elif k=='hum':
+        n=int(d*SR);tt=np.arange(n)/SR;mel=[57,60,62,64,62,60,57,55];f=np.array([mid(mel[int(x/0.6)%8]) for x in tt]);w=np.sin(2*np.pi*np.cumsum(f)/SR)+0.4*np.sin(4*np.pi*np.cumsum(f)/SR)
+        put(b,lp(w,900)*env(n,0.2,0.4)*0.5,t,0.5)
     elif k=='door':m=int(0.6*SR);tt=np.arange(m)/SR;put(b,np.sin(2*np.pi*np.linspace(90,50,m)*tt)*np.exp(-tt*12)+lp(rng.standard_normal(m),600)*np.exp(-tt*20),t,0.8)
     elif k=='riser':m=int(1.0*SR);put(b,hp(rng.standard_normal(m),1500)*np.linspace(0,1,m)**2,t,0.3)
 def mix(D,T,DUR):
