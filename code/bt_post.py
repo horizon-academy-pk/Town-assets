@@ -254,10 +254,12 @@ def ass(D,T,DUR):
         if s.get('badge'):L.append(f'Dialogue: 2,{ts(T[i]+0.4)},{ts(T[i+1])},B,,0,0,0,,{{\\pos(70,150)\\c&H3030FF&}}{s["badge"]}')
     if S.get('header'):L.append(f'Dialogue: 0,{ts(0)},{ts(DUR)},H,,0,0,0,,{S["header"]}')
     open(f'{W}/cap.ass','w').write('\n'.join(L))
-GRADE={'horror':'eq=saturation=0.72:contrast=1.18:gamma=0.93,colorbalance=bs=0.09:gs=0.03:rs=-0.06:rh=0.03,vignette=PI/4.2,noise=alls=5:allf=t',
-       'night':'eq=saturation=0.8:contrast=1.12:gamma=0.9,colorbalance=bs=0.12:rs=-0.05,vignette=PI/4.5',
-       'sunset':'colorbalance=rs=0.12:gs=0.02:bs=-0.12:rm=0.1:bm=-0.08,eq=saturation=1.15:gamma=0.92,vignette=PI/5',
-       'day':'eq=saturation=1.08:contrast=1.06,vignette=PI/5','none':'null'}
+GLOW='split[ga][gb];[gb]curves=all=0/0 0.72/0 1/1,gblur=sigma=16[gc];[ga][gc]blend=all_mode=screen:all_opacity=0.45'   # bloom on lamps, neon, muzzle flashes
+GRADE={'horror':'eq=saturation=0.74:contrast=1.15:gamma=1.03,colorbalance=bs=0.08:gs=0.03:rs=-0.05:rh=0.03,'+GLOW+',vignette=PI/4.6,noise=alls=4:allf=t',
+       'night':'eq=saturation=0.85:contrast=1.1:gamma=1.02,colorbalance=bs=0.1:rs=-0.04,'+GLOW+',vignette=PI/4.8',
+       'mafia':'eq=saturation=0.8:contrast=1.16:gamma=1.0,colorbalance=rs=0.05:gs=0.01:bs=-0.03:rh=0.04:bh=-0.03,'+GLOW+',vignette=PI/4.6,noise=alls=3:allf=t',
+       'sunset':'colorbalance=rs=0.12:gs=0.02:bs=-0.12:rm=0.1:bm=-0.08,eq=saturation=1.15:gamma=0.97,'+GLOW+',vignette=PI/5',
+       'day':'eq=saturation=1.1:contrast=1.07,vignette=PI/5.5','none':'null'}
 def prep(i,FR,pat,fps,n):
     """freeze-frame callout + white flash done on the frames themselves (keeps shot timing). returns (dir, pattern)."""
     sh=SH[i];fz=sh.get('freeze');fl=[f['t'] for f in sh.get('fx',[]) if f['type']=='flash']

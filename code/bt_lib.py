@@ -225,7 +225,7 @@ def lights(look):
     if look in ('horror', 'night'):
         bpy.ops.object.light_add(type='AREA', location=(0, 9, 7)); r = bpy.context.object; r.data.energy = 1800; r.data.size = 6
         r.data.color = (0.5, 0.8, 1.0); r.rotation_euler = (math.radians(-60), 0, 0); r.data.use_shadow = False
-        bpy.ops.object.light_add(type='POINT', location=(-5, 2, 3)); p = bpy.context.object; p.data.energy = 500; p.data.color = (1, 0.15, 0.1); p.data.use_shadow = False
+        bpy.ops.object.light_add(type='POINT', location=(-5, 2, 3)); p = bpy.context.object; p.data.energy = 500; p.data.color = (1, 0.15, 0.1); p.data.use_shadow = False; p.data.specular_factor = 0.25
 
 def glb(path, loc, s=1, rz=0, recolor=None):
     if not os.path.isabs(path): path = f'{AS}/glb/{path}'
@@ -269,8 +269,8 @@ def render_setup(js):
         except Exception: pass
     bpy.ops.object.camera_add(); C = bpy.context.object; s.camera = C; C.data.sensor_width = 24
     C.data.dof.use_dof = True; C.data.dof.aperture_fstop = 2.8
-    bpy.ops.object.light_add(type='AREA', location=(0, 0, 0)); f = bpy.context.object; f.data.energy = js.get('fill', 250); f.data.size = 3
-    f.data.color = (1, 0.95, 0.9); f.data.use_shadow = False; f.parent = C; f.location = (0.6, 0.8, 0)  # camera fill keeps faces readable
+    bpy.ops.object.light_add(type='SPOT', location=(0, 0, 0)); f = bpy.context.object; f.data.energy = js.get('fill', 250)*1.8; f.data.spot_size = 0.55; f.data.spot_blend = 0.7; f.data.shadow_soft_size = 1.5  # narrow cone: lights faces, not the ground in front of the lens
+    f.data.color = (1, 0.95, 0.9); f.data.use_shadow = False; f.data.specular_factor = 0.0; f.parent = C; f.location = (0.6, 1.2, 0)  # camera fill keeps faces readable
     return C
 def aim(C, p, l): C.location = p; C.rotation_euler = (Vector(l)-Vector(p)).to_track_quat('-Z', 'Y').to_euler()
 
@@ -312,6 +312,7 @@ def acc_hood(ch, a):
 ACC['hood'] = acc_hood
 
 # ---------------- Hollowmere 3D town set (bt_city.py builds it) ----------------
+LAMP_E = 1400   # street lamp energy at night (brightness rule: faces and street always readable)
 def city(look='horror', name='hollowmere', fog=None):
     """Append the coded town. Night looks: lit windows, street lamps, signs glow, dark sky with stars, fog."""
     p = f'{AS}/sets/{name}.blend'
@@ -324,9 +325,9 @@ def city(look='horror', name='hollowmere', fog=None):
         if m.name.startswith('win_'): b.inputs['Emission Strength'].default_value = (2.2 if night else 0.0) if 'ffd7a0' not in m.name else (3.0 if night else 0.4)
         if m.get('sign'): b.inputs['Emission Strength'].default_value = 1.6 if night else 0.15
     for o in c.objects:
-        if o.type == 'LIGHT' and o.name.startswith('lamp_'): o.data.energy = 900 if night else 0
+        if o.type == 'LIGHT' and o.name.startswith('lamp_'): o.data.energy = LAMP_E if night else 0
     sky(look)
-    f = fog if fog is not None else {'horror': 0.0022, 'night': 0.0016, 'day': 0.0008, 'sunset': 0.001}.get(look, 0.0)
+    f = fog if fog is not None else {'horror': 0.0022, 'night': 0.0016, 'day': 0.0003, 'sunset': 0.0006}.get(look, 0.0)
     if f: world_fog(f, (0.3, 0.36, 0.48) if night else (0.9, 0.85, 0.8))
     return c
 
@@ -336,7 +337,7 @@ def sky(look='horror'):
     tc = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'], sp.inputs[0])
     if look in ('day', 'sunset'):
         cr = N.new('ShaderNodeValToRGB'); e = cr.color_ramp.elements; e[0].position = 0.5; e[1].position = 0.8
-        e[0].color = (0.75, 0.85, 1.0, 1) if look == 'day' else (1.0, 0.55, 0.3, 1); e[1].color = (0.18, 0.38, 0.85, 1) if look == 'day' else (0.25, 0.2, 0.45, 1)
+        e[0].color = (0.55, 0.72, 0.98, 1) if look == 'day' else (1.0, 0.55, 0.3, 1); e[1].color = (0.18, 0.38, 0.85, 1) if look == 'day' else (0.25, 0.2, 0.45, 1)
         L.new(sp.outputs['Z'], cr.inputs[0]); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6; nz.inputs['Detail'].default_value = 8
         L.new(tc.outputs['Generated'], nz.inputs['Vector']); cl = N.new('ShaderNodeMapRange'); cl.inputs['From Min'].default_value = 0.55; cl.inputs['From Max'].default_value = 0.75
         L.new(nz.outputs['Fac'], cl.inputs[0]); mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L.new(cl.outputs[0], mx.inputs['Factor'])
@@ -371,7 +372,7 @@ def pose(kind, t, ph=0):
     elif kind == 'talk':     # hand gestures on a slow loop
         a = s_(t*3.2+ph); b = s_(t*2.1+ph+1); P = {'Upperarm.R': (-0.9-0.5*max(0, a), 0, 0.25), 'Upperarm.L': (-0.3-0.4*max(0, b), 0, -0.15), 'Head': (s_(t*2.5)*0.06, 0, s_(t*1.3)*0.15)}
     elif kind == 'lookaround':
-        P = {'Head': (0, 0, s_(t*1.6+ph)*0.8), 'Uppertorso': (0, 0, s_(t*1.6+ph)*0.15), 'Upperarm.L': (-0.15, 0, 0.1), 'Upperarm.R': (-0.15, 0, -0.1)}
+        P = {'Head': (0, s_(t*1.6+ph)*0.8, 0), 'Uppertorso': (0, s_(t*1.6+ph)*0.15, 0), 'Upperarm.L': (-0.15, 0, 0.1), 'Upperarm.R': (-0.15, 0, -0.1)}
     elif kind == 'cower':    # arms over head
         P = {'Upperarm.L': (-2.6, 0, -0.7), 'Upperarm.R': (-2.6, 0, 0.7), 'Uppertorso': (0.35, 0, 0), 'Head': (0.3, 0, s_(t*30)*0.04)}
     elif kind == 'holdbreath':  # hands over mouth, cheeks puffed (pair with face "Hold It In")
@@ -413,7 +414,7 @@ def lamp_state(on_frac, t=0, flicker=False):
     lamps = sorted([o for o in bpy.data.objects if o.type == 'LIGHT' and o.name.startswith('lamp_')], key=lambda o: o.location.y)
     n = len(lamps); cut = int(round(n*on_frac))
     for i, o in enumerate(lamps):
-        e = 900 if i < cut else 0
+        e = LAMP_E if i < cut else 0
         if flicker and e and random.Random(int(t*12)*31+i).random() < 0.35: e = 60
         o.data.energy = e
     g = bpy.data.materials.get('lampglow')

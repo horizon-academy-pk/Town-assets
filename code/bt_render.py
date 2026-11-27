@@ -7,6 +7,7 @@ import sys, os, json, math, time, subprocess, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bt_lib import *
 from bt_lib import _cube
+from bt_style import *   # v3 look: outfits, hair, shoes, look-at, rim light (overrides make_char)
 
 argv = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 SP = os.path.abspath(argv[0]); WORK = os.path.dirname(SP); JS = json.load(open(SP))
@@ -47,11 +48,14 @@ def crowd_list(cr):
 def shot(idx):
     sh = JS['shots'][idx]; base = setup(); s = bpy.context.scene; random.seed(idx)
     look = sh.get('look', JS.get('look', 'day'))
+    look = {'mafia': 'night'}.get(look, look)   # 'mafia' = night set + warm noir grade in bt_post
     world(sh.get('hdr'), sh.get('hdrRot', 0), sh.get('hdrStrength', {'horror': 0.65, 'night': 0.4}.get(look, 1.0)))
     SET = sh.get('set', JS.get('set'))
     if SET: city(look, SET, sh.get('fog')); 
     else: ground(sh.get('ground', 'asphalt' if look in ('horror', 'night') else 'sand'))
     lights(look)
+    MOVERS = []   # props that drive: (obj, start, end, dur, t0)
+    RIMO = rim_light(look) if sh.get('rim', JS.get('rim', True)) else None
     for p in sh.get('props', []):
         if p.get('type') == 'speakers': speakers(p.get('y', 3), p.get('x', 4.5))
         elif p.get('type') == 'rule_board': rule_board(p.get('text', 'NEW RULE'), p.get('num', 'RULE #01'), (p.get('x', 3), p.get('y', 2), 0), p.get('rz', -20), p.get('s', 1))
@@ -60,7 +64,9 @@ def shot(idx):
         elif p.get('type') == 'box': _cube((p['sx'], p['sy'], p['sz']), (p['x'], p['y'], p.get('z', p['sz']/2)), mat('box', p.get('c', '#4a3020'), p.get('r', 0.6)))
         elif p.get('type') == 'redlight':
             bpy.ops.object.light_add(type='POINT', location=(p['x'], p['y'], p.get('z', 4))); L = bpy.context.object; L.data.energy = p.get('e', 1500); L.data.color = (1, 0.1, 0.08); L.data.use_shadow = False
-        elif p.get('type') == 'car': black_car(p.get('x', 0), p.get('y', 0), p.get('rz', 0), p.get('c', '#0b0b0e'), p.get('lights', False))
+        elif p.get('type') == 'car':
+            o = black_car(p.get('x', 0), p.get('y', 0), p.get('rz', 0), p.get('c', '#0b0b0e'), p.get('lights', False))
+            if p.get('to'): MOVERS.append((o, Vector((p.get('x', 0), p.get('y', 0), 0)), Vector((p['to'][0], p['to'][1], 0)), p.get('toDur', 2.0), p.get('toAt', 0.0)))
         elif p.get('type') == 'envelope': envelope_prop(p.get('x', 0), p.get('y', 0), p.get('z', 0.02), p.get('rz', 0), True, p.get('s', 1))
         elif p.get('glb'): glb(p['glb'], (p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('s', 1), p.get('rz', 0), p.get('recolor'))
     cast = dict(JS.get('cast', {})); cast.setdefault('watcher', WATCHER); actors = []
@@ -113,11 +119,14 @@ def shot(idx):
             else:
                 if 'em' in ch: mute(ch, True)
                 pz = e.get('pose', 'idle'); ch['arm'].location = (x, y, bounce(pz, t, ch['ph'])); ch['arm'].rotation_euler = (0, 0, math.radians(rz)); apply_pose(ch, pz, t, ch['ph'])
+        for o, a0, a1, dd, t0 in MOVERS:   # cars ease out to a stop at 'to'
+            k = max(0, min(1, (t-t0)/max(0.1, dd))); k = 1-(1-k)**2; o.location = a0.lerp(a1, k)
         for fx in sh.get('fx', []):
             if fx['type'] == 'sparks': sparks(fx['t'], fx['pos'], t)
             if fx['type'] == 'flicker': lamp_state(1, tr, fx.get('t0', 0) <= tr <= fx.get('t1', 99))
             if fx['type'] == 'lightsout': lamp_state(1-max(0, min(1, (tr-fx.get('t', 0))/fx.get('dur', 1.0))))
             if fx['type'] == 'dark': lamp_state(0)
+            if fx['type'] == 'lightson': lamp_state(max(0, min(1, (tr-fx.get('t', 0))/fx.get('dur', 1.0))))
             if fx['type'] == 'muzzle':
                 for q, ch in enumerate(actors):
                     if ch.get('tip'): muzzle(ch, t, [x+q*fx.get('stagger', 0.07) for x in fx['times']])
@@ -133,6 +142,17 @@ def shot(idx):
             k = t-ts
             if 0 < k < 0.3: p = p+Vector((math.sin(k*80)*0.15, 0, math.cos(k*90)*0.12))*(1-k/0.3)
         aim(C, p, l)
+        ids = {ch['e'].get('id'): ch for ch in actors if ch['e'].get('id')}
+        for ch in actors:
+            tg = ch['e'].get('look')
+            if not tg or ch['e'].get('anim'): continue
+            if tg == 'cam': tp = p
+            elif isinstance(tg, str) and tg in ids: tp = ids[tg]['arm'].location+Vector((0, 0, 4.4))
+            elif isinstance(tg, (list, tuple)): tp = Vector((tg[0], tg[1], tg[2] if len(tg) > 2 else 4.4))
+            else: continue
+            look_at(ch, tp, ch['e'].get('lookAmt', 1.0))
+        if RIMO and actors:
+            grp = actors[:3]; cen = sum((c['arm'].location for c in grp), Vector((0, 0, 0)))/len(grp); place_rim(RIMO, cen, p)
         if sh.get('dust', JS.get('dust')): dust(p, tr)
         if actors: C.data.dof.focus_distance = max(1, (actors[0]['arm'].location+Vector((0, 0, 3))-p).length)
         bpy.context.view_layer.update(); s.render.filepath = fn; bpy.ops.render.render(write_still=True); done += 1

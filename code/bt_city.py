@@ -137,11 +137,13 @@ class MB:
 PAL = [('brick', '#7a3524'), ('brick', '#8a4a30'), ('plaster', '#d8cbb0'), ('stone', '#8a8478'), ('plaster', '#5f8a8a'), ('wood', '#6a4a30'),
        ('brick', '#5a3a30'), ('plaster', '#c9a25a'), ('plaster', '#9ab0c0'), ('stone', '#6a6a70')]
 SHOPS = ['COLLINS GENERAL STORE', 'HOLLOWMERE BAKERY', 'PHARMACY', 'BARBER', 'DINER', 'HARDWARE', 'BOOKS', 'POST OFFICE', 'TOYS', 'CINEMA', 'CAFE', 'HOTEL']
+BLD = []
 AWN = ['#8a2020', '#1f5a3a', '#203a6a', '#6a3a1a', '#3a3a3a', '#a06a10']
 
 def building(coll, side, y0, length, floors, style, shop=None, name='b', garage=False):
     """side -1 = west (x<0, facade faces +X), +1 = east. Facade plane at |x| = 10.5."""
     n = -side; xf = side*10.5; depth = 18; H = 8.5; top = floors*H + 1.0
+    BLD.append(dict(side=side, y0=y0, L=length, floors=floors, kind=style[0], shop=shop, garage=garage))
     W = lambda v: xf + n*v  # local v (towards street) -> world x
     mb = MB(name); kind, col = style; wm = wall(kind, col, 'x'); trim = basic('trim_'+col, '#e8e2d4' if kind != 'plaster' else '#4a3a30', 0.6)
     dark = basic('frame_dark', '#1e1a18', 0.5); ym = y0 + length/2
@@ -269,6 +271,113 @@ def back_rows(coll):
                     if R.random() < 0.45: mb.box((x0-side*10.05, y+3+k*6, z), (0.2, 2.6, 3.6), lit)
             mb.build(coll); y += L+0.6
 
+# ================= v3 detail pass (top-creator density: every frame full of story props) =================
+NEON = [('LUCKY\'S', '#ff3a8a'), ('BAR', '#ff4040'), ('HOTEL', '#40d8ff'), ('PAWN', '#ffd040'), ('JAZZ', '#c060ff'), ('CLUB 7', '#ff6020'), ('DINER', '#40ffb0'), ('POOL', '#60a0ff')]
+def neon_mat(text, col):
+    return text_mat(text, '#0c0c10', col, 1024, 220, emit=3.0)
+def blade_sign(mb, side, y, z, text, col):
+    """neon sign sticking out of the facade (reads in every down-the-street shot)."""
+    n = -side; x0 = side*10.5 + n*1.9; iron = basic('iron', '#16181a', 0.35, 0.8)
+    mb.box((x0, y, z), (3.4, 0.4, 1.3), basic('signbox', '#101014', 0.5))
+    m = neon_mat(text, col)
+    for yy, flip in ((y-0.22, False), (y+0.22, True)):
+        p = [(x0-1.6, yy, z-0.55), (x0+1.6, yy, z-0.55), (x0+1.6, yy, z+0.55), (x0-1.6, yy, z+0.55)]
+        if flip ^ (side > 0): p = [p[1], p[0], p[3], p[2]]
+        mb.quad(p, m)
+    mb.box((side*10.5+n*0.2, y, z+0.9), (0.4, 0.12, 0.12), iron); mb.box((side*10.5+n*1.0, y, z+0.75), (1.8, 0.08, 0.08), iron)
+def fire_escape(mb, b):
+    """iron balconies + ladders on brick buildings (3+ floors)."""
+    side = b['side']; n = -side; H = 8.5; iron = basic('fe_iron', '#1c1d20', 0.45, 0.85)
+    yc = b['y0'] + b['L']*0.5; w = min(7.5, b['L']-3)
+    for f in range(1, b['floors']):
+        z = f*H + 0.6; xc = side*10.5 + n*0.95
+        mb.box((xc, yc, z), (1.9, w, 0.12), iron)                                  # grate floor
+        mb.box((side*10.5 + n*1.85, yc, z+1.3), (0.08, w, 0.08), iron)              # rail top
+        for k in range(int(w//0.6)+1): mb.box((side*10.5 + n*1.85, yc-w/2+k*0.6, z+0.65), (0.05, 0.05, 1.3), iron)
+        for sy in (-1, 1): mb.box((xc, yc+sy*w/2, z+0.65), (1.9, 0.06, 1.3), iron)
+        if f < b['floors']-1:                                                         # ladder to next floor
+            for k in range(9): mb.box((xc, yc+w/2-0.9, z+0.5+k*0.9), (0.9, 0.08, 0.06), iron)
+            for dx in (-0.45, 0.45): mb.box((xc+dx, yc+w/2-0.9, z+H/2), (0.06, 0.08, H), iron)
+def wires(coll):
+    """sagging cables across the street + two spans of string bulbs."""
+    mb = MB('wires'); cab = basic('cable', '#0a0a0a', 0.6); bulb = basic('bulb', '#fff0c0', 0.2, 0, '#ffd890', 8)
+    for k, y in enumerate(range(-100, 140, 22)):
+        if 40 < y < 62: continue
+        z0 = 19 + (k % 3)*2.5; n = 14
+        for i in range(n):
+            t0, t1 = i/n, (i+1)/n; x0, x1 = -10.3+20.6*t0, -10.3+20.6*t1
+            sag = lambda t: z0 - 2.2*4*t*(1-t)
+            mb.box(((x0+x1)/2, y + 1.5*t0, (sag(t0)+sag(t1))/2), (x1-x0+0.05, 0.06, 0.06), cab)
+            if y in (-12, 76) and i % 2 == 0: mb.box((x0, y+1.5*t0, sag(t0)-0.35), (0.22, 0.22, 0.3), bulb)
+    mb.build(coll)
+def posters(coll):
+    mb = MB('posters'); data = [('WANTED', '#d8c8a0', '#3a1a10'), ('MISSING', '#f0ece0', '#a01010'), ('VOTE MAYOR GRAVES', '#203a6a', '#f0e0a0'),
+                              ('NO TALKING AFTER 9', '#e8d8b0', '#1a1a1a'), ('LUCKY\'S TONIGHT', '#1a1014', '#ff4a8a'), ('HOLLOWMERE FAIR', '#e8c040', '#2a1a10')]
+    for i, b in enumerate(BLD):
+        if b['garage'] or i % 2: continue
+        t, bg, fg = data[i % len(data)]; m = text_mat(t, bg, fg, 512, 680)
+        side = b['side']; x = side*10.5 - side*0.06; y = b['y0'] + 1.6; z = 3.2
+        p = [(x, y-0.9, z-1.2), (x, y+0.9, z-1.2), (x, y+0.9, z+1.2), (x, y-0.9, z+1.2)]
+        if side > 0: p = [p[1], p[0], p[3], p[2]]
+        mb.quad(p, m)
+    mb.build(coll)
+def clutter(coll):
+    """sidewalk life: trash bags, crates, newspaper boxes, phone booth, parking meters, planters, A-frame signs, traffic lights, manholes."""
+    mb = MB('clutter'); bag = basic('trashbag', '#0c0d0e', 0.25); crate = wall('wood', '#7a5a38', 'x'); news = basic('newsbox', '#b02020', 0.4)
+    meter = basic('meter', '#3a3e44', 0.3, 0.8); pot = basic('planter', '#5a4a3a', 0.8); leaf = basic('shrub', '#2f5426', 0.8)
+    rnd = random.Random(11)
+    for y in (-96, -60, -30, 10, 34, 70, 92, 118):
+        side = -1 if (y//10) % 2 else 1; x = side*9.7
+        for k in range(3): mb.box((x - side*rnd.uniform(0, 0.5), y+k*0.9, 0.55+0.0*k), (1.0, 0.9, 1.0), bag)
+        mb.box((x, y-1.6, 0.6), (1.2, 1.2, 1.2), crate); mb.box((x+side*0.05, y-1.5, 1.75), (1.0, 1.0, 1.0), crate)
+    for y in (-48, 20, 86):                                                          # newspaper boxes
+        mb.box((9.3, y, 1.1), (0.9, 0.9, 2.2), news); mb.box((9.3, y-0.47, 1.6), (0.7, 0.05, 0.6), basic('newsglass', '#a8c0d0', 0.05, 0.3))
+    for y in range(-104, 140, 12):                                                   # parking meters at the curb
+        if 38 < y < 64 or abs(y) < 4: continue
+        for sx in (-1, 1): mb.cyl((sx*7.6, y, 0.3), 0.08, 2.4, meter, 8); mb.box((sx*7.6, y, 2.85), (0.35, 0.3, 0.6), meter)
+    for y in (-70, 4.5, 104):                                                        # planters by doors
+        for sx in (-1, 1): mb.box((sx*9.9, y, 0.6), (0.9, 0.9, 1.2), pot); mb.box((sx*9.9, y, 1.6), (1.0, 1.0, 0.9), leaf)
+    pb = basic('booth', '#8a1a14', 0.4); gl = basic('boothglass', '#9ab8c8', 0.05, 0.2)           # phone booth near the cross street
+    mb.box((-9.4, 36, 3.2), (1.8, 1.8, 6.4), pb); mb.box((-8.48, 36, 3.4), (0.05, 1.4, 4.2), gl); mb.box((-9.4, 36, 6.55), (1.9, 1.9, 0.3), pb)
+    for x, y in ((-8.0, 42.5), (8.0, 59.5)):                                         # traffic lights
+        mb.cyl((x, y, 0), 0.18, 11, meter, 10); mb.box((x - (x/abs(x))*0.0, y, 10.4), (0.9, 0.9, 2.6), basic('tlbox', '#1a1a1a', 0.5))
+        for z, c in ((11.3, '#ff2a20'), (10.4, '#ffb020'), (9.5, '#20ff70')):
+            mb.box((x, y-0.47*(1 if x < 0 else -1), z), (0.5, 0.05, 0.5), basic('tl'+c, c, 0.2, 0, c, 4 if c == '#ff2a20' else 0.4))
+    mh = basic('manhole', '#1c1c1a', 0.5, 0.6)
+    for y in (-80, -24, 30, 96): mb.cyl((rnd.uniform(-3, 3), y, -0.02), 1.2, 0.05, mh, 20)
+    crack = basic('crack', '#0a0a0a', 0.9)
+    for k in range(60): mb.box((rnd.uniform(-6.5, 6.5), rnd.uniform(-110, 200), 0.004), (rnd.uniform(0.04, 0.09), rnd.uniform(1, 4), 0.01), crack)
+    af = text_mat('OPEN', '#1a2a1a', '#f0e8c0', 512, 360)                             # A-frame signs
+    for y in (-8.5, 64):
+        mb.box((8.6, y, 1.2), (0.9, 0.12, 2.3), basic('aframe', '#3a2a1a', 0.7))
+        mb.quad([(8.6+0.45, y-0.07, 0.4), (8.6-0.45, y-0.07, 0.4), (8.6-0.45, y-0.07, 2.0), (8.6+0.45, y-0.07, 2.0)][::-1][::-1], af)
+    mb.build(coll)
+def blinds_and_units(coll):
+    """window blinds (lit slats) + AC units hanging under upper windows."""
+    mb = MB('facadebits'); sl = basic('blind', '#d8ccb0', 0.7); ac = basic('acunit', '#9a9a96', 0.4, 0.4); rnd = random.Random(21)
+    for b in BLD:
+        side = b['side']; n = -side; nwin = max(2, int(b['L'] // 5.5)); step = b['L']/nwin
+        for f in range(1, b['floors']):
+            for k in range(nwin):
+                y = b['y0'] + step*(k+0.5); z = f*8.5 + 4.25; r = rnd.random(); xw = side*10.5 + n*0.26
+                if r < 0.3:
+                    for q in range(6): mb.box((xw, y, z+1.6-q*0.38 - (0 if r < 0.15 else 1.0)), (0.04, 2.4, 0.12), sl)
+                elif r < 0.42: mb.box((side*10.5 + n*0.7, y+0.6, z-3.1), (1.2, 1.6, 1.0), ac)
+    mb.build(coll)
+def detail_pass(coll):
+    mb = MB('neon'); rnd = random.Random(5); used = 0
+    for b in BLD:
+        if b['garage'] or b['floors'] < 2: continue
+        if rnd.random() < 0.45:
+            t, c = NEON[used % len(NEON)]; used += 1
+            blade_sign(mb, b['side'], b['y0'] + 1.3, 11.5, t, c)
+    mb.build(coll)
+    fe = MB('fireescapes')
+    for b in BLD:
+        if b['kind'] == 'brick' and b['floors'] >= 3 and not b['garage'] and b['L'] >= 12: fire_escape(fe, b)
+    fe.build(coll)
+    wires(coll); posters(coll); clutter(coll); blinds_and_units(coll)
+
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     coll = bpy.data.collections.new('City'); bpy.context.scene.collection.children.link(coll)
@@ -293,7 +402,7 @@ def build():
     for i, (x, y, rz) in enumerate([(-5.2, -40, 0), (5.2, -20, 180), (-5.2, 24, 0), (5.2, 32, 180), (-5.2, 80, 0), (5.2, 96, 180), (-5.2, 120, 0)]):
         car(coll, x, y, rz, cols[i % len(cols)], i)
     for i, y in enumerate((-56, -4, 66, 104, 128)): tree(coll, 9.2 if i % 2 else -9.2, y, i)
-    street_bits(coll); clock_tower(coll); back_rows(coll)
+    street_bits(coll); clock_tower(coll); back_rows(coll); detail_pass(coll)
     os.makedirs(os.path.dirname(OUT), exist_ok=True); bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True); print('saved', OUT, len(coll.objects), 'objects')
 
 if __name__ == '__main__': build()
