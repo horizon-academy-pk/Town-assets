@@ -10,8 +10,8 @@ Real 3D blocky story Shorts: Roblox-style characters (Roblox Starter Rig + Roblo
 The user writes Roman Urdu + English and wants finished videos, not questions. If he only says "in this town bana do / mafia wali bana do", pick the story yourself.
 
 ## 0. Hard rules (user's standing requirements)
-- **ElevenLabs:** ONE generation (generations_count 1), only after the user okays the spend; never regenerate. Show the script and ask "voice bana dun?" in one line. Check credits with account_get_usage before saying they ran out; if short, give him the script with v4 tags ([whispering], [panicked]) to make himself.
-- **Assets from outside sources** (Roblox rigs/faces, Poly Haven, Poly Pizza/Quaternius, Mixamo, Pixabay SFX). Clothes, hair, small props and the town/interiors may be built in code (bt_style / bt_city / bt_rooms).
+- **ElevenLabs:** ONE generation (generations_count 1), only after the user okays the spend; never regenerate. Show the script and ask "voice bana dun?" in one line. Check credits with account_get_usage before saying they ran out (free account 10k chars/month; a 46-line script ~1,530). If credits are short or the MCP says 'free generations busy', give him the script with v4 tags ([whispering], [panicked]) to make on the website and upload the mp3.
+- **Assets from outside sources** (Roblox rigs/faces, Poly Haven, Poly Pizza/Quaternius, Mixamo, Pixabay SFX). Clothes, hair and small props may be built in code (bt_style). **Backgrounds real first (user's rule):** for any NEW place use a Poly Haven HDRI + matching real ground plane, or downloaded GLB sets when the camera must fly through; coded environments are the last resort. Hollowmere and its interiors (bt_city / bt_rooms) are the series' established coded sets - reuse and extend them rather than building new coded places.
 - **Real SFX:** gunshots, glass, engines, ricochets = downloaded files in `$BT_ASSETS/sfx/`, never synthesized. Anything code can't make well: download it, keep it in the repo.
 - **Genre default = MAFIA / crime** in Hollowmere (mob families, envelopes, debts, betrayals, the Don, safehouses, car chases, shootouts), told in the Rule Town format, ~1:45-2:15. Horror/zombie only when asked. Emotional/love stories belong to a separate channel, not this one.
 - **No body parts mixing:** character centres >= 2.8 apart, 3.2+ when a pose spreads the arms (cheer, scared, holdbreath, cower, shrug, point, dance). Lily at x +-3.0 next to Max. Crowds: grid/line spacing >= 3, ring r >= 0.55*n. Walk targets never cross another character. Check every multi-character still.
@@ -38,7 +38,12 @@ If a frame could belong to any other blocky channel, change it until it couldn't
 2. `export BT_ASSETS=/home/claude/town-assets`; `pip install -q --break-system-packages bpy soundfile scipy pillow`. Blender = bpy 5.x, run with `python3 -I`. Needs ffmpeg + Poppins (/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf).
 3. Work folder `/home/claude/bt/<slug>/`; scripts run straight from `$BT_ASSETS/code/`.
 Code (repo `code/`): `bt_lib.py` (rig copies, poses, Mixamo retarget, world, props, FX), `bt_style.py` (v3 outfits, hair, shoes, look-at, rim light; overrides make_char), `bt_render.py`, `bt_post.py` (split voice, mix, captions, grade, freeze callouts), `bt_watch.py` (keeps a render alive), `bt_city.py` (builds sets/hollowmere.blend), `bt_rooms.py` (builds sets/office|bar|warehouse.blend), `bake.py` (Mixamo FBX -> bk/*.json).
-New downloads: if the workspace can't reach the site, download in the user's Chrome, then he uploads a zip or grants ~/Downloads via the desktop bridge (built-in browser files may land as `<uuid>.tmp`). Poly Haven direct: `https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/2k/<name>_2k.exr`. Mixamo: user logs in himself (never type his password); FBX Binary, Without Skin, 30 fps; bake once with bake.py. Commit new assets to the matching repo folder and push (`git -c push.negotiate=true push`).
+If the repo can't be attached, ask the user to reconnect GitHub (the old embedded v1 code is retired; the repo is the only source of the code and sets).
+New downloads: if the workspace can't reach the site, download in the user's Chrome, then he uploads a zip or grants ~/Downloads via the desktop bridge (device_request_folder_access + device_stage_files; built-in browser files may land as `<uuid>.tmp` - identify by size and rename).
+- **Poly Pizza** (CC0, no login): model page -> Download -> Download GLB; bundles (Ultimate Modular Men Pack, Ultimate RPG Items Bundle, Animated Animal Pack) have Download GLTF. If the menu does nothing, run JS on the model page: fetch `/m/<id>`, find `static.poly.pizza/<uuid>.glb`, fetch `<uuid>.glb.br` and save it through an `<a download>` blob.
+- **Poly Haven:** `https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/2k/<name>_2k.exr` (1k is enough). In repo hdr/: alley (braustuble_alley), garage (abandoned_garage), roof (homecoming_center_rooftop), goegap (desert). Use absolute symlinks for hdr.
+- **Mixamo:** user logs in himself (never type his password); FBX Binary, Without Skin, 30 fps; whole packs when possible (Pro Sword and Shield 51, Scary Zombie 12, Lite Longbow 7, Acting Pack); bake once with bake.py.
+Commit new assets to the matching repo folder and push (`git -c push.negotiate=true push`); keep the repo private.
 
 ## 3. Characters (v3 look, bt_style.py)
 Cast entry keys: `skin shirt pants face acc[]` (old) + `outfit jacket jkind hair hairc shoes sole belt beltc tiec lapel pocket dressc brows cuffs hero`.
@@ -91,7 +96,8 @@ Interior cameras: stay inside (|x| < 14, y > -24, z < 13), lens 22-28, `dist` 1.
 - Every episode = one numbered rule: "RULE #07: Never answer the door twice." Number in title, badge and Rule Board prop (`{"type":"rule_board","text":"LINE1|LINE2","num":"RULE #07"}`).
 - Structure (~1:45-2:15, 40-55 lines, one line per shot, 2-9 words, cut every 1.5-2.5 s): cold open on the most shocking frame + "3 HOURS EARLIER" -> hook rule (shocking line, never a whisper) -> Rule Board -> 2-3 examples -> problem -> escalation (at least one interior scene) -> twist that reads without sound -> message -> clue about who writes the rules -> "Comment the next rule. Best one becomes Rule #NN" -> loop to the opening frame.
 - Western names only; all-ages (no gore). Hunt the Watcher: exactly one background shot (`"watcher":[x,y,rz]`), never pointed at. Episode 10 reveals who writes the rules; keep the clue log below.
-- Numbering: always the lowest unused number, never skip.
+- Numbering: always the lowest unused number, never skip. Viewer rules: use the top suggestion the user brings back and credit "Rule by @name" on the board if he gives a name.
+- Looks per rule: mafia = `mafia`, horror rules = `horror`, funny = `day`, emotional = `sunset`.
 - USED: #01 Never Laugh After Dark (clue: board said "Rule #01... approved"). #02 The Lights Listen (clue: the lamp outside the Mayor's house didn't answer). #03 Zombies Hate Music remake (twist: zombies cry at Grandpa's song, one is his brother; clue: board signed "M."). #04 Never Open The Envelope (mafia; numbered #04 by mistake, leave it). **NEXT = #05 Never Answer The Door Twice**, then #06 (the old "your shadow leaves at 6 pm" idea or a viewer rule).
 
 ## 8. Pipeline
@@ -102,7 +108,7 @@ Interior cameras: stay inside (|x| < 14, y > -24, z < 13), lens 22-28, `dist` 1.
 5. Full render, kept alive: `setsid nohup python3 $BT_ASSETS/code/bt_watch.py <json> > watch.log 2>&1 < /dev/null &`, then poll `ls fr | wc -l` with sleeps <= 10 min and do NOT end the turn while it renders (background jobs die when the reply ends). It resumes from existing frames.
 6. `python3 $BT_ASSETS/code/bt_post.py <json> --final` -> `<slug>.mp4` + chk.jpg. Read chk.jpg, check volumedetect, scan frames for mean brightness > 120 (camera inside a wall) or near-black; re-render only what's needed (`--shots 3,7`).
 7. Send with everything from the delivery rule.
-Speed (CPU, no GPU): 450x800, 10 fps, 3 samples = 4-8 s/frame in the town with 1-5 chars, ~8-12 s with outfits on 5+ chars; a 1:47 episode (~1070 frames) = ~2-2.5 h. Anim crowds max 8 (12 crashed the still render). Final post upsamples to 30 fps 1080x1920.
+Speed (CPU, no GPU): 450x800, 10 fps, 3 samples = 4-8 s/frame in the town with 1-5 chars, ~8-12 s with outfits on 5+ chars; a 1:47 episode (~1070 frames) = ~2-2.5 h. Anim crowds max 8 (12 crashed the still render); a second parallel render only with small casts (7 GB RAM). Final post upsamples to 30 fps 1080x1920. The user's own i7 8th-gen (Intel graphics) runs EEVEE ~3-6x faster, and Google AI Pro includes Colab GPU units for heavy jobs.
 
 ## 9. story.json schema
 ```
@@ -130,7 +136,7 @@ Durations come from durs.json (clip + pad; last shot +0.8).
 - Horror recipe (Zombies Hate Music): zombie skin #9aa88a/#8a9a78 with grime, dark torn clothes, cold rim + red accent light, wet asphalt, film grain. A projected-HDRI floor makes characters float: always a real ground plane. Base rig hidden at z -500.
 - Bone-parented pieces: view_layer.update() before copying matrix_world; glTF objects need rotation_mode 'XYZ'. NLA in Blender 5: `strip.action_slot = action.slots[0]`. A world volume blacks out the sun in Blender 5: fog is a volume box.
 - Captions ~190 px for single words. Mixamo retarget: damped-track empties 1000 units along each limb; mixamo Left = rig ".R"; ground feet by the lowest foot each frame.
-- Rule #01: close-ups at dist 1.15 cut heads (use 1.45-1.7), board 2.0; the 'roof' HDRI looks like day: force ground concrete + horror look. A long render can die: check pgrep, resume with --shots.
+- Rule #01: close-ups at dist 1.15 cut heads (use 1.45-1.7), board 2.0, a small prop (cap) ~1.3; the 'roof' HDRI looks like day: force ground concrete + horror look. A long render can die: check pgrep, resume with --shots.
 - Rule #04 (mafia, 1:45): ~1:50 long versions with 40-50 lines work; cameras inside parked cars/trees come out black/green.
 - Rule #02 (1:47): hook must be the shocking line, not a whisper. Character facing camera: rz = atan of camera direction.
 - Rule #03 (1:47): orbits away from |x| > 9; two-shot orbit r 15-16; two characters facing each other rz +-40; crane starting inside a ring must start above z 7.
