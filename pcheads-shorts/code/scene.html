@@ -1,0 +1,55 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const W=720,H=1280;
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});
+renderer.setSize(W,H); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x20232a);
+const fgScene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(50,W/H,0.05,100);
+const L=new GLTFLoader(); const cache={};
+async function M(name){ if(!cache[name]) cache[name]=(await L.loadAsync('/models/'+name+'.glb')).scene; const o=cache[name].clone(true);
+  o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}}); return o;}
+async function put(name,x,y,z,ry=0,s=1,target=scene,tint=null){const o=await M(name);o.position.set(x,y,z);o.rotation.y=ry;o.scale.setScalar(s);
+ if(tint!==null) o.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.color=new THREE.Color(tint);}});target.add(o);return o;}
+const S=1.35;
+for(let x=0;x<6;x++)for(let z=0;z<6;z++) await put('floorFull',x,0,-z,0,1,scene,((x+z)%2)?0x5b6168:0x4d535a);
+const backTypes=['wall','wallWindow','wall','wall','wallWindow','wall'];
+for(let x=0;x<6;x++) await put(backTypes[x],x,0,-6+0.05,0,1,scene,0x7f8b66);
+for(let x=0;x<6;x++) await put('wall',x,1.29,-6+0.05,0,1,scene,0x6f7a58);
+const leftTypes=['wall','wallDoorway','wall','wall','wall','wall'];
+for(let z=0;z<6;z++){ await put(leftTypes[z],0.05,0,-z,Math.PI/2,1,scene,0x7f8b66); await put('wall',0.05,1.29,-z,Math.PI/2,1,scene,0x6f7a58);}
+for(let z=0;z<6;z++){ await put(z==2?'wallWindow':'wall',6-0.05,0,-z-1,-Math.PI/2,1,scene,0x7f8b66); await put('wall',6-0.05,1.29,-z-1,-Math.PI/2,1,scene,0x6f7a58);}
+const ceil=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshStandardMaterial({color:0x3b3f38,side:THREE.DoubleSide})); ceil.rotation.x=Math.PI/2; ceil.position.set(3,2.58,-3); scene.add(ceil);
+for(let x=0;x<6;x++){ await put('wall',x+1,0,0,Math.PI,1,scene,0x7f8b66); await put('wall',x+1,1.29,0,Math.PI,1,scene,0x6f7a58);}
+const tbl=await put('table',3-0.84*S/2,0,-2.2+0.447*S/2,0,S,scene,0x9a8064);
+await put('computerKeyboard',2.62,0.327*S,-2.2,0.2,1);
+await put('desk',0.25,0,-5.4,0,S); await put('computerScreen',0.55,0.384*S,-5.55,0,S); await put('chairDesk',0.75,0,-4.75,Math.PI,S);
+await put('bookcaseClosed',2.2,0,-5.7,0,S); await put('bookcaseClosedDoors',2.8,0,-5.7,0,S);
+await put('pottedPlant',5.5,0,-5.5,0,S); await put('pottedPlant',0.45,0,-0.6,0,S*0.9);
+await put('lampSquareFloor',5.55,0,-3.6,0,S); await put('trashcan',3.7,0,-5.6,0,S);
+await put('sideTableDrawers',5.2,0,-1.6,-Math.PI/2,S); await put('coatRackStanding',0.4,0,-3.3,0,S);
+await put('televisionModern',3.6,1.4,-5.9,0,S); await put('lampSquareCeiling',2.92,2.35,-2.4,0,S*1.2);
+scene.add(new THREE.HemisphereLight(0xdfe8ff,0x3a3328,0.55));
+const sun=new THREE.DirectionalLight(0xfff1dc,1.2); sun.position.set(6,8,3); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6}); scene.add(sun); sun.target.position.set(3,0,-3); scene.add(sun.target);
+const spot=new THREE.SpotLight(0xffe2a8,9,8,0.6,0.5,1.2); spot.position.set(3,2.35,-2.4); spot.target.position.set(3,0,-2.4); spot.castShadow=true;
+scene.add(spot); scene.add(spot.target);
+const cone=new THREE.Mesh(new THREE.ConeGeometry(1.25,2.3,32,1,true),new THREE.MeshBasicMaterial({color:0xfff2c0,transparent:true,opacity:0.07,depthWrite:false,side:THREE.DoubleSide}));
+cone.position.set(3,1.2,-2.4); scene.add(cone);
+const tblFg=tbl.clone(true); fgScene.add(tblFg); fgScene.add(new THREE.HemisphereLight(0xdfe8ff,0x3a3328,0.55));
+fgScene.add(sun.clone()); const sp2=spot.clone(); sp2.target=spot.target; fgScene.add(sp2);
+window.renderShot=(c)=>{
+  cam.fov=c.fov; cam.position.set(...c.pos); cam.up.set(0,1,0); cam.lookAt(...c.target); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  scene.background=new THREE.Color(0x20232a); renderer.setClearColor(0x000000,1);
+  renderer.render(scene,cam); const bg=renderer.domElement.toDataURL('image/png');
+  fgScene.background=null; renderer.setClearColor(0x000000,0); renderer.render(fgScene,cam); const fg=renderer.domElement.toDataURL('image/png');
+  return {bg,fg};
+};
+window.READY=true;
+</script></body></html>

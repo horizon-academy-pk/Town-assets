@@ -1,0 +1,5 @@
+music/*  - YouTube Audio Library (YouTube Audio Library licence, no attribution required, OK for monetised YouTube videos):
+  sneaky_business = "Sneaky Business" - Biz Baz Studio | nutty_comedy = "Nutty Comedy" - Biz Baz Studio
+  tiptoes = "TipToes" - Myuu | curious_kitten = "The Curious Kitten" - Aaron Kenny | got_him_from_behind = "Got Him From Behind" - The Soundlings
+sfx/yt_* - YouTube Audio Library sound effects (Cartoon category), split into one-shots and normalised
+sfx/record_scratch_* - made by scrubbing sneaky_business like a turntable (no outside licence)

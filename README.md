@@ -16,3 +16,4 @@ Use in a new chat: ask Claude to attach `horizon-academy-pk/town-assets`, clone 
 | SKILL.md | copy of the skill |
 
 Keep this repo **private**: Roblox faces/rigs and Mixamo files are for personal production use, not redistribution.
+| pcheads-shorts/ | **PC Heads** Shorts: skill (SKILL.md), code, audio pack - see pcheads-shorts/README.md |
