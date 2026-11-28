@@ -137,6 +137,7 @@ def character(c, who, x, y, ex, m, t, side, extra):
         extra["screen"](c)
     else:
         face(c, who, ex, m, t, extra.get("blink", False))
+        if extra.get("overlay"): extra["overlay"](c)
     c.restore(); c.restore()
 
 def printer(c, x, y, t, printing=0):

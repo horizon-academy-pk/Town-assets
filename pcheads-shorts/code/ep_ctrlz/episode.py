@@ -20,8 +20,8 @@ VIL_CU = shot((2.5, 0.98, -0.95), (2.53, 0.95, -1.2), (2.55, 0.76, -2.8), (2.55,
 COP_LOW= shot((3.25, 0.45, -0.85), (3.3, 0.47, -1.05), (3.45, 0.92, -2.8), (3.45, 0.92, -2.8), 50)
 VIL_HI = shot((2.15, 1.95, -1.25), (2.25, 1.8, -1.45), (2.55, 0.6, -2.8), (2.55, 0.62, -2.8), 50)
 VIL_LOWR = shot((2.8, 0.75, -1.0), (2.7, 0.8, -1.2), (2.55, 0.8, -2.8), (2.55, 0.8, -2.8), 50)
-TWO    = shot((3.0, 1.1, -0.45), (3.0, 1.05, -0.75), (3.0, 0.72, -2.8), (3.0, 0.72, -2.8), 50)
-TWO_R  = shot((2.7, 1.12, -0.35), (2.85, 1.08, -0.6), (3.0, 0.72, -2.8), (3.0, 0.72, -2.8), 50)
+TWO    = shot((3.0, 1.15, -0.3), (3.0, 1.1, -0.45), (3.0, 0.72, -2.8), (3.0, 0.72, -2.8), 60)
+TWO_R  = shot((2.8, 1.2, -0.3), (2.9, 1.12, -0.45), (3.0, 0.72, -2.8), (3.0, 0.72, -2.8), 60)
 PRN_SH = shot((1.75, 1.05, -4.0), (1.55, 0.95, -4.3), (1.05, 0.62, -5.42), (1.05, 0.6, -5.42), 50)
 REACT_COP = shot((3.46, 0.95, -1.15), (3.46, 0.95, -1.17), (3.45, 0.76, -2.8), (3.45, 0.76, -2.8), 50)
 
@@ -43,33 +43,54 @@ def scr_restore(c):
     c.new_path()
 _T = [0.0]
 
+def scr_sprinkles(c):
+    rnd = random.Random(7)
+    c.set_source_rgba(1, 0.55, 0.75, 0.85); c.move_to(55, 60); c.curve_to(95, 40, 140, 55, 140, 85); c.curve_to(110, 92, 70, 88, 55, 60); c.fill()
+    cols = [(1, .3, .4), (.3, .8, 1), (1, .9, .2), (.4, 1, .5), (1, 1, 1), (.9, .5, 1)]
+    for i in range(16):
+        x = rnd.uniform(-130, 135); y = rnd.uniform(-85, 80)
+        if abs(x) < 95 and -30 < y < 15: y += 45 if y > -10 else -40
+        c.save(); c.translate(x, y); c.rotate(rnd.uniform(0, 3.14)); rrect(c, -9, -3, 18, 6, 3)
+        c.set_source_rgb(*cols[i % 6]); c.fill(); c.restore()
+    c.new_path()
+SPR = dict(overlay=scr_sprinkles)
+
 BEATS = [
- dict(sp='cop', a='c1', txt="WHO ate my DONUT?!", key=['WHO', 'DONUT?!'], ex='angry', cam=OPEN, slam=0.05,
+ dict(sp='cop', a='c1', txt="WHO ATE MY DONUT?!", key=['WHO', 'DONUT?!'], ex='angry', cam=OPEN, slam=0.05, extra_vil=SPR,
       sfx=[(0.0, S('FGHTImpt_PunchHardest_OS_01'), 0.9), (0.02, U('yt_cartoon_metal_thunk_02'), 0.5)], icons=[(0.3, 'cop', 'anger')]),
- dict(sp='vil', a='v1', txt="Nobody. I pressed CTRL+Z.", key=['CTRL+Z.'], ex='smug', cam=VIL_CU),
+ dict(sp='vil', a='v1', txt="What donut?", key=['donut?'], ex='smug', cam=VIL_CU, extra_vil=SPR),
+ dict(act='react', who='cop', ex='deadpan', icon='dots', d=0.6, cam=REACT_COP),
+ dict(sp='cop', a='c2', txt="You have SPRINKLES on your FACE.", key=['SPRINKLES', 'FACE.'], ex='stern', cam=COP_LOW, extra_vil=SPR),
+ dict(sp='vil', a='v2', txt="That's... my SCREENSAVER.", key=['SCREENSAVER.'], ex='sus', cam=VIL_LOWR, extra_vil=SPR, zoom=0.9,
+      icons=[(0.3, 'vil', 'sweat')], sfx=[(0.3, U('yt_face_stretch_01'), 0.25)]),
+ dict(act='react', who='cop', ex='deadpan', icon='dots', d=0.55, cam=REACT_COP, sfx=[(0.1, S('MUSCStngr_BanjoHumorous_OS_02'), 0.4)]),
+ dict(sp='cop', a='c3', txt="Confess.", key=['Confess.'], ex='angry', cam=TWO, extra_vil=SPR, zoom=0.0, who_zoom='cop'),
+ dict(sp='vil', a='v3', txt="Or... I just press CTRL+Z.", key=['CTRL+Z.'], ex='smug', cam=VIL_CU, extra_vil=SPR),
  dict(act='ctrlz', d=1.9, sfx=[(0.0, S('SWSH_Swoosh_OS_01'), 0.3), (0.32, U('yt_cartoon_metal_thunk_01'), 0.35), (0.48, U('yt_cartoon_metal_thunk_03'), 0.35),
       (0.55, S('UIClick_CasualMusicalConfirm_OS_01'), 0.5), (1.25, S('UIAlert_SciFiHighTechError_OS_01'), 0.55)], impact=1.25),
- dict(act='react', who='cop', ex='deadpan', icon='dots', d=0.7, cam=REACT_COP),
- dict(sp='cop', a='c2', txt="That's not how CRIME works.", key=['CRIME'], ex='deadpan', cam=COP_LOW),
- dict(sp='vil', a='v2', txt="FINE! CTRL! ALT! DELETE!", key=['CTRL!', 'ALT!', 'DELETE!'], ex='panic', cam=VIL_HI,
+ dict(act='react', who='cop', ex='deadpan', icon='dots', d=0.55, cam=REACT_COP),
+ dict(sp='cop', a='c4', txt="That's not how CRIME works.", key=['CRIME'], ex='deadpan', cam=COP_LOW, extra_vil=SPR),
+ dict(sp='vil', a='v4', txt="FINE! CTRL! ALT! DELETE!", key=['CTRL!', 'ALT!', 'DELETE!'], ex='panic', cam=VIL_HI, extra_vil=SPR,
       icons=[(0.1, 'vil', 'sweat')], extra=dict(fan=8), speed=(0.0, 0.4),
       sfx=[(0.25, U('yt_cartoon_metal_thunk_01'), 0.3), (0.7, U('yt_cartoon_metal_thunk_02'), 0.3), (1.15, U('yt_cartoon_metal_thunk_03'), 0.35)]),
  dict(act='taskmgr', d=2.5, sfx=[(0.0, S('SWSH_Swoosh_OS_01'), 0.3)] + [(0.15 + 0.22 * i, U('yt_cartoon_boing'), 0.2) for i in range(4)] +
       [(1.45, S('UIClick_CasualMusicalConfirm_OS_01'), 0.35), (1.7, S('UIAlert_SciFiHighTechError_OS_01'), 0.6)]),
- dict(sp='cop', a='c3', txt="Nice try.", key=['Nice', 'try.'], ex='smirk', cam=COP_CU, zoom=0.1),
- dict(sp='vil', a='v3', txt="Okay... ALT... F4.", key=['ALT...', 'F4.'], ex='sus', cam=VIL_LOWR,
+ dict(sp='cop', a='c5', txt="Nice try.", key=['Nice', 'try.'], ex='smirk', cam=COP_CU, zoom=0.1),
+ dict(sp='vil', a='v5', txt="Okay... ALT... F4.", key=['ALT...', 'F4.'], ex='sus', cam=VIL_LOWR, extra_vil=SPR,
       sfx=[(0.0, U('yt_xylophone_tiptoe_scale'), 0.3)]),
  dict(act='altf4', d=1.25, sfx=[(0.0, S('SWSH_Swoosh_OS_01'), 0.3), (0.3, U('yt_cartoon_metal_thunk_01'), 0.4), (0.45, U('yt_cartoon_metal_thunk_02'), 0.4),
       (0.7, U('yt_slide_whistle_rise_and_fall_01'), 0.35)]),
- dict(act='react', who='cop', ex='deadpan', icon='dots', d=1.0, cam=TWO, extra_vil=dict(screen=scr_shutdown),
-      sfx=[(0.3, S('MUSCStngr_BanjoHumorous_OS_02'), 0.5)]),
- dict(sp='cop', a='c4', txt="Printer. Print his AUTOSAVE.", key=['AUTOSAVE.'], ex='stern', cam=TWO_R, extra_vil=dict(screen=scr_shutdown)),
+ dict(act='react', who='cop', ex='deadpan', icon='dots', d=0.9, cam=TWO, extra_vil=dict(screen=scr_shutdown)),
+ dict(sp='cop', a='c6', txt="I can see your POWER LIGHT.", key=['POWER', 'LIGHT.'], ex='stern', cam=TWO_R, extra_vil=dict(screen=scr_shutdown)),
+ dict(sp='vil', a='v6', txt="...no you can't.", key=["can't."], ex='sus', cam=VIL_CU, extra_vil=dict(screen=scr_shutdown), zoom=0.2, sfx_tail=True),
+ dict(act='react', who='cop', ex='deadpan', icon='dots', d=0.7, cam=REACT_COP, sfx=[(0.15, S('MUSCStngr_BanjoHumorous_OS_01'), 0.45)]),
+ dict(sp='cop', a='c7', txt="Printer. Print his AUTOSAVE.", key=['AUTOSAVE.'], ex='angry', cam=TWO_R, extra_vil=dict(screen=scr_shutdown)),
  dict(act='prn', d=0.7, cam=PRN_SH, sfx=[(0.0, S('MACHMisc_MachineGeneric_LOOP_01'), 0.35)]),
  dict(act='evid', d=2.0, sfx=[(0.0, S('MACHMisc_MachineGeneric_LOOP_01'), 0.3), (1.35, U('yt_slapping_three_faces'), 0.7),
       (1.4, S('DSGNImpt_ImpactCreepyReverb_OS_01'), 0.4)]),
- dict(sp='cop', a='c5', txt="CTRL+S. Saved. FOREVER.", key=['CTRL+S.', 'FOREVER.'], ex='smug', cam=TWO, zoom=1.2, who_zoom='cop',
+ dict(sp='cop', a='c8', txt="CTRL+S. Saved. FOREVER.", key=['CTRL+S.', 'FOREVER.'], ex='smug', cam=TWO, zoom=1.2, who_zoom='cop',
       extra_vil=dict(screen=scr_restore), sfx=[(1.25, S('MUSCStngr_ElectricGuitarNegative_OS_01'), 0.45)]),
- dict(sp='vil', a='v4', txt="AGH- I can explain-", key=['AGH-'], ex='glitch', cam=VIL_HI, glitch=True, impact=0.02,
+ dict(sp='vil', a='v7', txt="AGH- I can explain-", key=['AGH-'], ex='glitch', cam=VIL_HI, glitch=True, impact=0.02, extra_vil=SPR,
       sfx=[(0.0, S('METLHndl_ElectricBoxOpen_OS_01'), 0.6), (0.05, S('UIAlert_SciFiHighTechError_OS_01'), 0.5), (0.0, S('FGHTImpt_PunchHarder_OS_02'), 0.6)]),
  dict(act='freeze', d=2.0, title="YEP. AUTOSAVE SNITCHED.", sub="you can't Ctrl+Z a donut",
       sfx=[(0.0, U('record_scratch_stop'), 0.9), (0.4, S('MUSCStngr_BanjoHumorous_OS_01'), 0.6)]),
@@ -81,7 +102,7 @@ def trim(a, sr=SR, thr=0.012):
     if not len(idx): return a
     return a[max(0, idx[0] - int(0.02 * sr)): min(len(a), idx[-1] + int(0.05 * sr))]
 
-TEMPO = 1.05
+TEMPO = 1.2
 def vfile(name):
     src = f'vo/{name}.wav'; dst = f'vo/_f_{name}.wav'
     if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
@@ -273,7 +294,7 @@ def draw_scene(n, b, t, cm):
     # listener expressions
     if b.get('sp') == 'vil' and b['ex'] == 'panic': ex_of['cop'] = 'deadpan'
     _T[0] = t
-    LST = {'c1': 'sus', 'c2': 'smug', 'c3': 'panic', 'v1': 'deadpan', 'v2': 'deadpan', 'v3': 'sus', 'v4': 'smug'}
+    LST = {'c1': 'sus', 'c2': 'panic', 'c3': 'sus', 'c4': 'smug', 'c5': 'panic', 'v1': 'deadpan', 'v2': 'deadpan', 'v3': 'deadpan', 'v4': 'deadpan', 'v5': 'sus', 'v6': 'deadpan', 'v7': 'smug'}
     if b.get('sp') and b['a'] in LST: ex_of['cop' if b['sp'] == 'vil' else 'vil'] = LST[b['a']]
     order = sorted(['vil', 'cop'], key=lambda w: -(project(ANCH[w], cm) or (0, 0, 0))[2] if project(ANCH[w], cm) else 0)
     for who in order:
