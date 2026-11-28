@@ -517,7 +517,7 @@ Make a contact sheet (`ffmpeg -vf fps=1.2,scale=150:-1,tile=8x3`) and peek every
 
 ## Delivery
 **Every delivered Short (both formats) ALWAYS comes with its upload kit in the same reply, sent with SendUserMessage right after the MP4. Never send a video without it, and resend the kit with every new version of the video.** The kit always has 4 parts: **Title, Description (with the TAGS INSIDE it), Pinned comment, Thumbnail prompt**.
-**TAGS GO INSIDE THE DESCRIPTION (user rule, Nov 2026):** the user uploads Shorts where YouTube has NO separate tags field, so the tags must be the last lines of the description itself, inside the same copy-paste code block. Never put tags on a separate line outside the description block. Write them as a 'Tags:' line of comma-separated keywords plus the 2-3 hashtags.
+**TAGS GO INSIDE THE DESCRIPTION (user rule, Nov 2026):** the user uploads Shorts where YouTube has NO separate tags field, so the tags go INSIDE the description, TOGETHER WITH THE HASHTAGS: the hashtags line, then the tags line DIRECTLY under it (no blank line, nothing in between), as the last lines of the same copy-paste code block. Any other line (e.g. the ElevenLabs credit) goes ABOVE the hashtags. Never put tags outside the description block.
 Use exactly this layout (the description is ONE fenced code block so it copies in one tap):
 **Upload kit – <episode name>**
 **Title:** <relatable line + 2 emojis, <= 50 chars>
@@ -526,10 +526,9 @@ Use exactly this layout (the description is ONE fenced code block so it copies i
 <2-line hook>
 <comment question 👇>
 
-#shorts #animation #funny
-
 Voices: ElevenLabs (elevenlabs.io)      <- only when ElevenLabs voices are used
 
+#shorts #animation #funny
 Tags: <12-15 comma-separated tags: topic words, the meme, funny animation, tech humor, relatable, funny shorts, pc heads>
 ```
 **Pinned comment:** <one question that invites replies>
