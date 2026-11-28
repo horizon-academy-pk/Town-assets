@@ -516,20 +516,24 @@ def project(P, c):
 Make a contact sheet (`ffmpeg -vf fps=1.2,scale=150:-1,tile=8x3`) and peek every beat. Fix and re-render if: a head is cut off or a close-up is so tight only the face shows; a character or the printer floats above/inside furniture; the table hides a face; a prop sits in mid-air; the camera stands still; captions overlap faces; audio and mouth are out of sync. Then the retention checklist (all must pass): frame 0 already has motion and a voice by 0.3 s; never 2 s without a new visual event; every punchline has a reaction shot; at least one snap zoom, one reaction icon and one meme beat; every line is heard in full and the video ends on a punchline + stinger, never mid-word; nothing in the UI safe zones; total 45-60 s with a joke every ~3 s; the title is relatable in one line. Only then send the MP4.
 
 ## Delivery
-**Every delivered Short (both formats) ALWAYS comes with its upload kit in the same reply, sent with SendUserMessage right after the MP4. Never send a video without it, and resend the kit with every new version of the video.** Use exactly this block:
-```
+**Every delivered Short (both formats) ALWAYS comes with its upload kit in the same reply, sent with SendUserMessage right after the MP4. Never send a video without it, and resend the kit with every new version of the video.** The kit always has 4 parts: **Title, Description (with the TAGS INSIDE it), Pinned comment, Thumbnail prompt**.
+**TAGS GO INSIDE THE DESCRIPTION (user rule, Nov 2026):** the user uploads Shorts where YouTube has NO separate tags field, so the tags must be the last lines of the description itself, inside the same copy-paste code block. Never put tags on a separate line outside the description block. Write them as a 'Tags:' line of comma-separated keywords plus the 2-3 hashtags.
+Use exactly this layout (the description is ONE fenced code block so it copies in one tap):
 **Upload kit – <episode name>**
 **Title:** <relatable line + 2 emojis, <= 50 chars>
-**Description (copy-paste):**
-<2-line hook + a comment question 👇>
+**Description (copy-paste, tags included):**
+```
+<2-line hook>
+<comment question 👇>
 
 #shorts #animation #funny
 
-Voices: ElevenLabs (elevenlabs.io)   <- only when ElevenLabs voices are used
-Tags: <12-15 comma-separated tags: topic words, the meme, 'funny animation', 'tech humor', 'relatable', 'funny shorts'>
+Voices: ElevenLabs (elevenlabs.io)      <- only when ElevenLabs voices are used
+
+Tags: <12-15 comma-separated tags: topic words, the meme, funny animation, tech humor, relatable, funny shorts, pc heads>
+```
 **Pinned comment:** <one question that invites replies>
 **Thumbnail prompt:** <9:16, the set (police room or neon podcast studio), the characters in the episode's key moment with their exact look, thick black cartoon outlines, big bold yellow text of max 3 words>
-```
 Channel: **PC Heads** (handle @PCHeadsTV suggested); keep titles, tags and thumbnails consistent with that brand.
 
-Send the MP4 with one line of context, then: a thumbnail prompt (9:16, low-poly 3D police room, the two monitor-head characters with thick black outlines, big bold text; tight close-up of the villain mid-panic with sweat drops plus the cop's deadpan face, max 3 words of text), and a ready-to-paste YouTube description with hashtags and a Tags line. Title = relatable line + 2 emojis (<= 50 chars). Use only 2-3 hashtags (#shorts #animation #funny); more stops helping. Add a pinned-comment question that invites replies ("What's YOUR worst Wi-Fi excuse? 👇"). Add the episode's premise to the done list in the premise bank. After each episode and each piece of user feedback, propose an update to this skill so the next episode keeps the improvement.
+Send the MP4 with one line of context, then: a thumbnail prompt (9:16, low-poly 3D police room, the two monitor-head characters with thick black outlines, big bold text; tight close-up of the villain mid-panic with sweat drops plus the cop's deadpan face, max 3 words of text), and a ready-to-paste YouTube description with the hashtags AND the tags inside it (no separate tags field on Shorts). Title = relatable line + 2 emojis (<= 50 chars). Use only 2-3 hashtags (#shorts #animation #funny); more stops helping. Add a pinned-comment question that invites replies ("What's YOUR worst Wi-Fi excuse? 👇"). Add the episode's premise to the done list in the premise bank. After each episode and each piece of user feedback, propose an update to this skill so the next episode keeps the improvement.
