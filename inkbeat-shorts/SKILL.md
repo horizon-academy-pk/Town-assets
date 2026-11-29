@@ -52,7 +52,14 @@ cd ~/pcheads_assets && git clone -q --depth 1 https://github.com/facebookincubat
 6. **QA**: `python3 -I skill_src/scripts/flicker.py video.mp4` (spikes only during fast TO moves are fine), `analyze_pacing.py` (target 56 +/- 4 beats/min; 68 was OK but on the fast side), 1.2 fps contact sheet eye-checked.
 7. **Deliver** the MP4 + title (relatable + 2 emojis), description with the hashtags and the tags line inside one code block, pinned comment, and thumbnail prompt.
 
-Done episodes: "The Lost Key" (7 s sample: grandma lost the key, it was in Sam's pocket), "The Last Cookie" (16 s), "Who Broke It?" (17.7 s, `WhoBroke.tsx` in `LivingRoom`: vase broken, 3 suspects, "comment now" + 3-2-1 CUs, sepia rewind shows Grandma's duster did it, Busted; the first episode with the cinematic look).
+## Explainer format (Nov 29 2026, "How Dams Work", `Dam.tsx`)
+- Engineering explainer in try-fail-REWIND format (like the user's dam reference): narrator lines ~27, ~50 s, Kokoro speed 1.0. Worker character `MAX` spec inside Dam.tsx (orange vest, `hat:"cap"` + `hatColor:"#e09a00"` reads as a hard hat).
+- Set = cutaway river channel: water boxes with the near face open toward the lens (camera always on +z), dam spans z -3.2..3 so its end face is the cross-section. Dam geometry `cellGeo()` = rectangle clipped to the triangle profile + ExtrudeGeometry; pour = 8 layers, blocks = 4x5 cells with pipe dots.
+- Camera: `poseAt` drift + PUSH/ORBIT compound inside a line, so wide setups (8-10 m) + a TO at every line start, and pair PUSHes with PULLs. Keep the character inside every wide (check stills at each line).
+- `Smoke` spheres look like white balls outdoors: don't use for splashes. Things hidden behind far hills: put distant sets (city) in the open valley.
+- Render ~9 min per 140-frame chunk outdoors (2 cores). Mix spec: `project/src/demo/dam_mix.json`.
+
+Done episodes: "How Dams Work" (50 s, `Dam.tsx`), "The Lost Key" (7 s sample: grandma lost the key, it was in Sam's pocket), "The Last Cookie" (16 s), "Who Broke It?" (17.7 s, `WhoBroke.tsx` in `LivingRoom`: vase broken, 3 suspects, "comment now" + 3-2-1 CUs, sepia rewind shows Grandma's duster did it, Busted; the first episode with the cinematic look).
 
 Viral formats to use next (English audience): guess-who / comment-bait mysteries, expectation vs reality, New Year resolution day 1 vs day 3, "POV: mom is 5 minutes away", Santa cookie trap (December), the last slice (rule of three + twist).
 
