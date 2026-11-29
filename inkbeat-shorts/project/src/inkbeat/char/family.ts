@@ -83,7 +83,7 @@ export const ARM_R: [number, number] = [0.026, 0.021];
 /** pant-leg radius at the hip and at the ankle */
 export const LEG_R: [number, number] = [0.034, 0.027];
 /** hand ball radius; the thumb is THUMB × that */
-export const HAND_R = 0.031;
+export const HAND_R = 0.034;
 export const THUMB = 0.44;
 /** ankle height (the shoe sits below it) and the leg spread at the ankle (fraction of TORSO_R) */
 export const ANKLE_Y = 0.05;

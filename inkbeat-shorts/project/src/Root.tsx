@@ -6,6 +6,7 @@ import { DemoMove, MOVE_FRAMES } from "./demo/DemoMove";
 import { SUB } from "./inkbeat/core/frame";
 import { LostKey, KEY_FRAMES } from "./demo/LostKey";
 import { Cookie, COOKIE_FRAMES } from "./demo/Cookie";
+import { WhoBroke, BROKE_FRAMES } from "./demo/WhoBroke";
 
 // DemoHero: a low hero framing with foreground props. Demo: one still. Demo-<mood>: the same frame in each act light. DemoWide: the whole set.
 // DemoCast: the three example characters in a row (a landscape family sheet).
@@ -19,10 +20,12 @@ export const Root: React.FC = () => (
       <Composition key={m} id={`Demo-${m}`} component={Demo} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{ mood: m, wide: false }} />
     ))}
     <Composition id="DemoCast" component={DemoCast} durationInFrames={30} fps={30} width={1920} height={1080} defaultProps={{ mood: "day" }} />
+    <Composition id="HandCU" component={DemoCast} durationInFrames={30} fps={30} width={1920} height={1080} defaultProps={{ mood: "day", close: true }} />
     <Composition id="DemoMove" component={DemoMove} durationInFrames={MOVE_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ sub: false }} />
     <Composition id="DemoMoveSub" component={DemoMove} durationInFrames={MOVE_FRAMES * SUB} fps={30 * SUB} width={1080} height={1920} defaultProps={{ sub: true }} />
     <Composition id="LostKey" component={LostKey} durationInFrames={KEY_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ sub: false }} />
     <Composition id="LostKeySub" component={LostKey} durationInFrames={KEY_FRAMES * SUB} fps={30 * SUB} width={1080} height={1920} defaultProps={{ sub: true }} />
     <Composition id="Cookie" component={Cookie} durationInFrames={COOKIE_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ sub: false }} />
+    <Composition id="WhoBroke" component={WhoBroke} durationInFrames={BROKE_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ sub: false }} />
   </>
 );

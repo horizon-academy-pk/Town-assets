@@ -35,7 +35,6 @@ import {
   LIGHT,
   NECK_R,
   SKIN,
-  THUMB,
   TORSO_DEPTH,
   TORSO_R,
   WALK,
@@ -53,7 +52,6 @@ import {
   hattedHairGeo,
   headGeo,
   shoeGeo,
-  sphere,
   taperTube,
   torsoGeo,
 } from "./geometry";
@@ -380,8 +378,7 @@ export const Character3D: React.FC<CharacterProps> = (props) => {
                   <Inked geo={a.geo} mat={sleeveMat} ink={ink("limb")} under={under("limb")} cast={cast} />
                   <Inked geo={cuffGeo()} mat={cuffMat} ink={ink("limb", 0.6)} under={0.2} cast={cast} position={a.wrist} quaternion={quatAlong(a.fore)} scale={[ARM_R[1] * b.limb * 1.18, ARM_R[1] * b.limb * 0.75, ARM_R[1] * b.limb * 1.18]} />
                   <group position={a.hand} quaternion={quatAlong(a.fore)}>
-                    <Inked geo={handGeo()} mat={skinM} ink={ink("hand")} under={under("hand")} cast={cast} scale={handScale} />
-                    <Inked geo={sphere()} mat={skinM} ink={ink("hand", 0.7)} under={0.2} cast={cast} position={[-a.side * handScale * 0.62, -handScale * 0.15, handScale * 0.62]} scale={handScale * THUMB} />
+                    <Inked geo={handGeo(a.side, a.side === 1 && props.hold ? 0.9 : 0.32)} mat={skinM} ink={ink("hand")} under={under("hand")} cast={cast} scale={handScale} />
                   </group>
                 </group>
               ))}

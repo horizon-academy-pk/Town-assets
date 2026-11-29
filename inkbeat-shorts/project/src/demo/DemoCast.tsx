@@ -18,13 +18,13 @@ const ROW: { key: keyof typeof CAST; p: V3; yaw: number; hold?: "mug" | "book" |
   { key: "kid", p: [1.15, 0, 0.1], yaw: -0.3 },
 ];
 
-export const DemoCast: React.FC<{ mood?: string }> = ({ mood = "day" }) => {
+export const DemoCast: React.FC<{ mood?: string; close?: boolean }> = ({ mood = "day", close = false }) => {
   const ready = useFonts();
   const f = useCurrentFrame();
   if (!ready) return <AbsoluteFill style={{ background: "#1a1220" }} />;
   const t = 1.2 + f / 30;
   const m = moodOf(mood);
-  const cam = aim([0.2, 1.25, 5.6], [0, 1.0, 0], 34, 0.5);
+  const cam = close ? aim([0.45, 0.95, 1.6], [0.35, 0.8, 0], 30, 0.5) : aim([0.2, 1.25, 5.6], [0, 1.0, 0], 34, 0.5);
   const center: V3 = [0, 1.25, 0];
   return (
     <AbsoluteFill style={{ background: "#1a1220" }}>

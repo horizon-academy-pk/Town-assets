@@ -2,7 +2,7 @@
 // numbers in family.ts; Character3D scales the root group by `height`. Head parts (head, ears, hair, hats, glasses)
 // are head-local: origin at the head's widest row, before the per-character head scale. All builders are cached.
 import * as THREE from "three";
-import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { mergeGeometries, mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import {
   CHEEK_FULL,
   EAR,
@@ -453,17 +453,66 @@ export const sphere = (() => {
   return () => (g ??= new THREE.SphereGeometry(1, 28, 20));
 })();
 
-/** a mitten hand: a slightly flattened ball (radius 1, scaled by the hand radius) */
-export const handGeo = (() => {
-  let g: THREE.BufferGeometry | null = null;
-  return () => {
-    if (g) return g;
-    const s = new THREE.SphereGeometry(1, 28, 20);
-    s.scale(0.92, 1.08, 0.82);
-    g = smoothSeams(s);
-    return g;
+/** a cartoon hand (radius-1 units, scaled by the hand radius): a soft palm, four fat relaxed fingers with a gentle
+ * curl toward the palm side (+z) and a fanned spread, and a thumb on the inner side (-side x). Local +y runs along
+ * the forearm toward the fingertips. One merged mesh, so the ink hull reads as one clean silhouette. */
+const handCache = new Map<number, THREE.BufferGeometry>();
+export const handGeo = (side = 1, curl = 0.32) => {
+  const key = side * 10 + Math.round(curl * 100) / 1000;
+  const hit = handCache.get(key);
+  if (hit) return hit;
+  const parts: THREE.BufferGeometry[] = [];
+  const strip = (g: THREE.BufferGeometry) => {
+    const o = new THREE.BufferGeometry();
+    o.setAttribute("position", g.getAttribute("position").clone());
+    o.setAttribute("normal", g.getAttribute("normal").clone());
+    o.setAttribute("uv", g.getAttribute("uv").clone());
+    o.setIndex(g.getIndex()!.clone());
+    return o;
   };
-})();
+  const palm = new THREE.SphereGeometry(1, 28, 20);
+  palm.scale(0.98, 0.92, 0.6);
+  parts.push(strip(palm));
+  // fingers: x across the palm (index finger next to the thumb), length, fan angle
+  const F: [number, number, number][] = [
+    [-0.52, 0.86, 0.16],
+    [-0.17, 1.0, 0.05],
+    [0.18, 0.94, -0.05],
+    [0.5, 0.72, -0.16],
+  ];
+  for (const [x, len, fan] of F) {
+    const r = 0.235;
+    const c = new THREE.CapsuleGeometry(r, len * 0.62, 6, 14);
+    c.translate(0, (len * 0.62) / 2, 0); // base at the origin
+    // two-joint curl: bend the upper half more
+    const pos = c.getAttribute("position") as THREE.BufferAttribute;
+    const v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      const u = Math.max(0, v.y) / (len * 0.62 + r);
+      const a = curl * 1.5 * u * u; // progressive curl along the finger
+      const y = v.y * Math.cos(a) - v.z * Math.sin(a) * 0.3;
+      const z = v.z + v.y * Math.sin(a);
+      pos.setXYZ(i, v.x, y, z);
+    }
+    c.computeVertexNormals();
+    c.rotateX(curl * 0.55);
+    c.rotateZ(fan * side);
+    c.translate(x * side, 0.5, 0.06);
+    parts.push(strip(c));
+  }
+  const th = new THREE.CapsuleGeometry(0.27, 0.42, 6, 14);
+  th.translate(0, 0.21, 0);
+  th.rotateX(0.55);
+  th.rotateZ(0.95 * side);
+  th.translate(-0.7 * side, -0.18, 0.28);
+  parts.push(strip(th));
+  const g = smoothSeams(mergeGeometries(parts, false)!);
+  for (const p of parts) p.dispose();
+  if (handCache.size > 16) handCache.clear();
+  handCache.set(key, g);
+  return g;
+};
 
 /** a cuff ring (sleeve end / pant hem): a short flared band around +y, radius 1 */
 export const cuffGeo = (() => {

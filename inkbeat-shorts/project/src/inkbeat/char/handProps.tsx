@@ -6,7 +6,7 @@ import { CLOTH } from "./family";
 import { Inked } from "./Inked";
 import { charMat } from "./material";
 
-export type HandPropKind = "mug" | "key" | "book" | "phone";
+export type HandPropKind = "mug" | "key" | "book" | "phone" | "ball" | "duster";
 export const HAND_PROPS: HandPropKind[] = ["mug", "key", "book", "phone"];
 
 const rounded = (w: number, h: number, d: number, r: number) => {
@@ -62,7 +62,14 @@ const G = () => {
   const cam = new THREE.CylinderGeometry(0.0035, 0.0035, 0.002, 12);
   cam.rotateX(Math.PI / 2);
   cam.translate(0.01, 0.034, -0.0055);
-  geos = { bow, shaft, bit1, bit2, mug, stripe, drink, handle, cover, pages, band, phone, screen, cam };
+  // ball: a white soccer-style ball with dark patches (sits against the palm side)
+  const ball = new THREE.IcosahedronGeometry(0.085, 4);
+  const patch = new THREE.SphereGeometry(0.032, 14, 10);
+  patch.scale(1, 1, 0.35);
+  // duster: a wooden handle running past the fingertips, a fluffy feather head
+  const stick = cyl(0.0075, 0.0085, 0.26, -0.03, 12);
+  const fluff = new THREE.IcosahedronGeometry(0.045, 2);
+  geos = { ball, patch, stick, fluff, bow, shaft, bit1, bit2, mug, stripe, drink, handle, cover, pages, band, phone, screen, cam };
   return geos;
 };
 
@@ -105,6 +112,31 @@ export const HandProp: React.FC<{ kind: HandPropKind }> = ({ kind }) => {
           <Inked geo={g.cam} mat={charMat("#101218", { spec: 1 })} ink={0} />
         </group>
       );
+    case "ball": {
+      const dirs: [number, number, number][] = [[0, 0, 1], [0.8, 0.3, 0.5], [-0.8, 0.3, 0.5], [0, -0.85, 0.5], [0.5, 0.85, -0.1], [-0.5, 0.85, -0.1], [0, 0.1, -1]];
+      return (
+        <group position={[0, 0.02, 0.1]}>
+          <Inked geo={g.ball} mat={charMat("#f6f2ea", { spec: 0.5, gloss: 0.35 })} ink={0.005} />
+          {dirs.map((d, i) => {
+            const v = new THREE.Vector3(...d).normalize();
+            const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), v);
+            return <Inked key={i} geo={g.patch} mat={charMat("#1e2430", { spec: 0.4 })} ink={0} position={v.clone().multiplyScalar(0.081).toArray() as [number, number, number]} quaternion={q} />;
+          })}
+        </group>
+      );
+    }
+    case "duster": {
+      const F: [number, number, number, number][] = [[0, 0.27, 0.0, 1.1], [0.035, 0.25, 0.01, 0.9], [-0.035, 0.25, -0.01, 0.92], [0.01, 0.3, -0.03, 0.85], [-0.015, 0.31, 0.03, 0.8], [0.03, 0.22, -0.02, 0.75], [-0.03, 0.22, 0.025, 0.78]];
+      const cols = ["#ff6fa8", "#ff8fc0", "#ffb0d4", "#e65a96"];
+      return (
+        <group position={[0, 0.0, 0.012]}>
+          <Inked geo={g.stick} mat={charMat("#8a5a32", { spec: 0.4, gloss: 0.3 })} ink={0.0035} />
+          {F.map(([x, y, z, s], i) => (
+            <Inked key={i} geo={g.fluff} mat={charMat(cols[i % 4], { spec: 0.15 })} ink={i === 0 ? 0.004 : 0} position={[x, y, z]} scale={[s, s * 1.25, s]} />
+          ))}
+        </group>
+      );
+    }
     default:
       return null;
   }

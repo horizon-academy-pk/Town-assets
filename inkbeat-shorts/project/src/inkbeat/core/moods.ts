@@ -36,6 +36,12 @@ type MkOpts = {
   ink: string;
   camFill: [string, number];
   cast: { rim: [string, number]; fill: [string, number] };
+  /** cinematic extras: split-toning strength, vignette amount/color, ink width px */
+  split?: number;
+  vig?: number;
+  vigColor?: string;
+  inkPx?: number;
+  lift?: string;
 };
 export const mk = (o: MkOpts): MoodPreset => ({
   note: o.note,
@@ -51,11 +57,11 @@ export const mk = (o: MkOpts): MoodPreset => ({
   sky: o.sky,
   toon: { shadowTint: o.toon.shadowTint, shadowAmt: 0.9, hiTint: o.toon.hiTint, hiAmt: 0.6, rimColor: o.toon.rimColor, rimAmt: 0.42, paint: 0.05 },
   post: {
-    outline: { enabled: true, color: o.ink, widthPx: 3.2, depthThreshold: 0.07, normalThreshold: 0.34, strength: 0.95, fadeNear: 8, fadeFar: 30, farWidth: 0.6, farOpacity: 0.45, wobble: 0, jumpEdges: 0, idEdges: 1, minPx: 2.5, clothFlat: true },
+    outline: { enabled: true, color: o.ink, widthPx: o.inkPx ?? 3.0, depthThreshold: 0.07, normalThreshold: 0.34, strength: 0.95, fadeNear: 8, fadeFar: 30, farWidth: 0.6, farOpacity: 0.45, wobble: 0, jumpEdges: 0, idEdges: 1, minPx: 2.5, clothFlat: true },
     dof: { enabled: true, focusDistance: 3, focusRange: 4, maxBlurPx: 1.4 },
-    bloom: { enabled: true, threshold: 1.15, strength: 0.5, radiusPx: 42, scatter: 0.45, tint: o.bloomTint },
-    grade: { exposure: o.grade.exposure, contrast: o.grade.contrast, saturation: o.grade.saturation, lift: "#2f232e", gamma: "#808080", gain: o.grade.gain, shadowTint: o.grade.shadowTint, highlightTint: o.grade.highlightTint, splitAmount: 0.1, sharpen: 0.45 },
-    vignette: { amount: 0.22, softness: 0.8, color: "#1a1020" },
+    bloom: { enabled: true, threshold: 1.1, strength: 0.62, radiusPx: 42, scatter: 0.45, tint: o.bloomTint },
+    grade: { exposure: o.grade.exposure, contrast: o.grade.contrast, saturation: o.grade.saturation, lift: o.lift ?? "#2f232e", gamma: "#808080", gain: o.grade.gain, shadowTint: o.grade.shadowTint, highlightTint: o.grade.highlightTint, splitAmount: o.split ?? 0.18, sharpen: 0.5 },
+    vignette: { amount: o.vig ?? 0.34, softness: 0.68, color: o.vigColor ?? "#140c18" },
     grain: 0,
   },
   camFill: { color: o.camFill[0], intensity: o.camFill[1] },
@@ -63,6 +69,25 @@ export const mk = (o: MkOpts): MoodPreset => ({
 });
 
 export const MOODS: Record<string, MoodPreset> = {
+  /** CINEMATIC interior day: low warm window sun (orange key, long shadows) against a teal ambient and teal shadows,
+   * a hot rim from the window side, deep contrast: the "teal and orange" film look */
+  home: mk({
+    note: "cinematic interior, window sun", hemi: ["#9fd0d8", "#2f4a5a", 0.62], key: ["#ffb466", 5.6, [-0.75, 0.5, 0.35]], rim: ["#ffd29a", 3.4, [-0.5, 0.45, -0.75]],
+    fill: ["#5fb8c8", 0.55, [0.85, 0.25, 0.45]], prac: ["#ffb35a", 7, "#ffe2a8"], fog: ["#3a4a58", 0.012],
+    sky: sky("#2a3a5a", "#4a6a8a", "#8aa8c0"),
+    toon: { shadowTint: [0.78, 0.98, 1.12], hiTint: [1.14, 1.0, 0.82], rimColor: "#ffd8a0" },
+    grade: { exposure: 0.82, contrast: 1.24, saturation: 1.16, shadowTint: "#1f6a78", highlightTint: "#ffc890", gain: "#fff6ea" }, bloomTint: "#ffc890", ink: "#14181e",
+    camFill: ["#e8f4ff", 0.22], cast: { rim: ["#ffc070", 2.6], fill: ["#a8e0ea", 0.55] }, split: 0.26, vig: 0.38, vigColor: "#0a1418", inkPx: 2.8, lift: "#102026",
+  }),
+  /** FLASHBACK: warm sepia memory, softer contrast, heavy vignette */
+  rewind: mk({
+    note: "flashback memory", hemi: ["#ffd8b0", "#5a3a3a", 0.75], key: ["#ffc890", 5.0, [-0.75, 0.5, 0.35]], rim: ["#ffe0b0", 3.0, [-0.5, 0.45, -0.75]],
+    fill: ["#c8a8d8", 0.45, [0.85, 0.25, 0.45]], prac: ["#ffb35a", 7, "#ffe2a8"], fog: ["#6a4a3a", 0.014],
+    sky: sky("#5a4a3a", "#8a6a4a", "#c0a080"),
+    toon: { shadowTint: [1.0, 0.88, 0.9], hiTint: [1.12, 1.04, 0.86], rimColor: "#ffe0b0" },
+    grade: { exposure: 0.9, contrast: 1.1, saturation: 0.62, shadowTint: "#5a3020", highlightTint: "#ffd8a0", gain: "#fff0dc" }, bloomTint: "#ffd8a0", ink: "#2a1a10",
+    camFill: ["#ffe8d0", 0.25], cast: { rim: ["#ffd8a0", 2.4], fill: ["#e8d0c0", 0.5] }, split: 0.3, vig: 0.55, vigColor: "#1a0c04", inkPx: 2.8, lift: "#3a2618",
+  }),
   /** bright crisp day: warm sun, blue sky fill, violet shade (L* ≈ 50–54) */
   day: mk({
     note: "bright crisp day", hemi: ["#cfe0ff", "#7a6a8a", 0.95], key: ["#fff0d6", 4.6, [0.55, 0.65, 0.45]], rim: ["#fff4dc", 1.8, [-0.6, 0.45, -0.7]],
