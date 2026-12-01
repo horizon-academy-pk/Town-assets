@@ -77,66 +77,37 @@ BEATS = [
  dict(sp='cop', a='c1', txt="WHERE. IS. MY. RAM?!", key=['WHERE.', 'RAM?!'], ex='angry', cam=OPEN, slam=0.05, extra_vil=R1, music=True,
       sfx=[(0.0, S('FGHTImpt_PunchHardest_OS_01'), 0.9), (0.02, U('yt_cartoon_metal_thunk_02'), 0.5)], icons=[(0.3, 'cop', 'anger')], impact=0.05),
  dict(sp='vil', a='v1', txt="What RAM? I was BORN with this RAM.", key=['BORN'], ex='smug', cam=VIL_CU, extra_vil=R1),
- dict(act='prnbeep', d=0.75, cam=PRN_SH, sfx=[(0.08, S('UIAlert_SciFiHighTechError_OS_01'), 0.45), (0.35, S('UIAlert_SciFiHighTechError_OS_01'), 0.45)]),
  dict(sp='cop', a='c2', txt="Then why is RAM taped to your HEAD?", key=['RAM', 'HEAD?'], ex='stern', cam=COP_LOW, extra_vil=R1),
  dict(sp='vil', a='v2', txt="...Those are my ANTENNAS.", key=['ANTENNAS.'], ex='sus', cam=VIL_HI_W, extra_vil=R1, zoom=0.5,
       icons=[(0.2, 'vil', 'sweat')], sfx=[(0.3, U('yt_face_stretch_01'), 0.25)]),
- dict(act='react', who='cop', ex='deadpan', icon='dots', d=0.6, cam=REACT_COP, extra_vil=R1, sfx=[(0.1, S('MUSCStngr_BanjoHumorous_OS_02'), 0.4)]),
+ dict(act='react', who='cop', ex='deadpan', icon='dots', d=0.5, cam=REACT_COP, extra_vil=R1, sfx=[(0.1, S('MUSCStngr_BanjoHumorous_OS_02'), 0.4)]),
  dict(sp='cop', a='c3', txt="I'm so slow I can't even fin... finish my SENTENCES!", key=['slow', 'SENTENCES!'], ex='angry', cam=COP_CU, extra_vil=R1,
-      extra_cop=LAG, buf=(0.36, 0.62)),
- dict(sp='vil', a='v3', txt="Sounds like a YOU problem.", key=['YOU'], ex='smirk', cam=VIL_LOWR, extra_vil=R1, extra=dict(fan=4)),
- dict(sp='cop', a='c4', txt="It's a RAM problem!", key=['RAM'], ex='angry', cam=TWO, slam=0.05, extra_vil=R1, who_zoom='cop', zoom=0.1,
-      sfx=[(0.05, U('yt_slapping_three_faces'), 0.55)], icons=[(0.15, 'cop', 'anger')]),
- # ---- excuse 1: download
+      extra_cop=LAG, buf=(0.32, 0.5)),
+ dict(sp='vil', a='v3', txt="Sounds like a YOU problem.", key=['YOU'], ex='smirk', cam=VIL_LOWR, extra_vil=R1, extra=dict(fan=4), zoom=0.4),
  dict(sp='vil', a='v4', txt="FINE! I DOWNLOADED more RAM!", key=['DOWNLOADED', 'RAM!'], ex='panic', cam=VIL_HI, extra_vil=R1, extra=dict(fan=8),
       icons=[(0.1, 'vil', 'sweat')], speed=(0.0, 0.4)),
- dict(act='download', d=2.0, sfx=[(0.0, S('SWSH_Swoosh_OS_01'), 0.3), (0.4, U('yt_cartoon_metal_thunk_01'), 0.35), (1.45, S('UIClick_CasualMusicalConfirm_OS_01'), 0.55)]),
+ dict(act='download', d=1.5, sfx=[(0.0, S('SWSH_Swoosh_OS_01'), 0.3), (0.3, U('yt_cartoon_metal_thunk_01'), 0.35), (1.05, S('UIClick_CasualMusicalConfirm_OS_01'), 0.55)]),
  dict(sp='cop', a='c5', txt="You can't download RAM.", key=["can't", 'RAM.'], ex='deadpan', cam=COP_CU, extra_vil=R1),
- dict(sp='vil', a='v5', txt="Then what did I DOWNLOAD?!", key=['DOWNLOAD?!'], ex='shock', cam=VIL_CU, extra_vil=R1, icons=[(0.15, 'vil', 'quest')]),
- dict(act='virus', d=2.1, sfx=[(0.0, S('SWSH_Swoosh_OS_01'), 0.3)] + [(0.3 + 0.25 * i, U('yt_cartoon_boing'), 0.18) for i in range(4)] +
-      [(1.45, S('UIAlert_SciFiHighTechError_OS_01'), 0.6)], impact=1.45),
- dict(act='react', who='vil', ex='panic', icon='skull', d=0.6, cam=VIL_CU_R, extra_vil=R1, extra=dict(fan=8), sfx=[(0.1, S('MUSCStngr_LossMallet_OS_01'), 0.4)]),
- # ---- excuse 2: Chrome
  dict(sp='vil', a='v6', txt="Okay. Chrome GAVE it to me.", key=['Chrome', 'GAVE'], ex='smug', cam=VIL_LOWR, extra_vil=R2,
       sfx=[(0.15, U('yt_cartoon_boing'), 0.45)]),
- dict(sp='cop', a='c6', txt="Chrome has NEVER given anyone RAM.", key=['NEVER'], ex='stern', cam=COP_LOW, extra_vil=R2, zoom=0.5),
- dict(act='tm', d=2.0, sfx=[(0.0, S('SWSH_Swoosh_OS_01'), 0.3)] + [(0.15 + 0.22 * i, U('yt_cartoon_boing'), 0.18) for i in range(3)] + [(1.25, U('yt_cartoon_metal_thunk_03'), 0.45)]),
- dict(act='react', who='vil', ex='sus', icon='sweat', d=0.55, cam=VIL_CU_R, extra_vil=R2),
- # ---- excuse 3: the cloud
+ dict(act='tm', d=1.55, sfx=[(0.0, S('SWSH_Swoosh_OS_01'), 0.3)] + [(0.15 + 0.22 * i, U('yt_cartoon_boing'), 0.18) for i in range(3)] + [(1.25, U('yt_cartoon_metal_thunk_03'), 0.45)]),
  dict(sp='vil', a='v7', txt="Fine. I got it from the CLOUD.", key=['CLOUD.'], ex='smug', cam=VIL_CU, extra_vil=R2),
- dict(act='cloud', d=1.9, sfx=[(0.0, S('SWSH_Swoosh_OS_01'), 0.3)] + [(0.3 + 0.2 * i, U('yt_cartoon_boing'), 0.15) for i in range(4)]),
+ dict(act='cloud', d=1.5, sfx=[(0.0, S('SWSH_Swoosh_OS_01'), 0.3)] + [(0.3 + 0.2 * i, U('yt_cartoon_boing'), 0.15) for i in range(4)]),
  dict(sp='cop', a='c7', txt="The cloud is just someone ELSE'S computer.", key=["ELSE'S", 'computer.'], ex='deadpan', cam=COP_CU, extra_vil=R2),
  dict(sp='vil', a='v8', txt="Exactly. YOURS.", key=['YOURS.'], ex='smug', cam=VIL_LOWR, extra_vil=R2, zoom=0.45),
- dict(act='react', who='cop', ex='deadpan', icon='dots', d=0.6, cam=REACT_COP, extra_vil=R2),
  dict(sp='vil', a='v9', txt="...wait.", key=['wait.'], ex='shock', cam=VIL_CU, extra_vil=R2, icons=[(0.0, 'vil', 'excl')], extra=dict(fan=8),
       sfx=[(0.0, U('record_scratch_baby'), 0.5)]),
- # ---- mid twist: the cop freezes, the villain sneaks out
- dict(sp='cop', a='c8', txt="You just confe-", key=['confe-'], ex='angry', cam=TWO, extra_vil=R2, sfx_tail=True),
- dict(act='freezecop', d=1.1, cam=COP_CU_S, extra_cop=FROZEN, extra_vil=R2,
-      sfx=[(0.0, S('UIAlert_SciFiHighTechError_OS_01'), 0.5), (0.25, U('yt_slide_whistle_rise_and_fall_01'), 0.25)], impact=0.0),
- dict(sp='vil', a='v10', txt="He's frozen. I'm OUT.", key=['frozen.', 'OUT.'], ex='smug', cam=TWO_W, extra_cop=FROZEN, extra_vil=R2, vdx=SNEAK,
-      sfx=[(0.0, U('yt_xylophone_tiptoe_scale'), 0.45)]),
- dict(sp='cop', a='c9', txt="Nice try.", key=['Nice', 'try.'], ex='smirk', cam=COP_CU, extra_vil=R2, vdx=(-0.55, -0.55), zoom=0.05),
- dict(act='react', who='vil', ex='panic', icon='sweat', d=0.6, cam=VIL_SNEAK, extra_vil=R2, vdx=(-0.55, -0.55), extra=dict(fan=9),
-      sfx=[(0.05, S('MUSCStngr_BanjoHumorous_OS_01'), 0.4)]),
- # ---- printer B-plot + evidence
  dict(sp='cop', a='c10', txt="Printer! PRINT the confession!", key=['PRINT', 'confession!'], ex='angry', cam=TWO_R, extra_vil=R2,
       sfx=[(0.3, U('yt_drum_roll_02'), 0.3)]),
- dict(act='jam', d=1.3, sfx=[(0.0, S('MACHMisc_MachineGeneric_LOOP_01'), 0.3), (0.6, U('yt_cartoon_metal_thunk_03'), 0.5), (0.7, S('UIAlert_SciFiHighTechError_OS_01'), 0.5)], impact=0.6),
- dict(sp='vil', a='v11', txt="Ha! Even the printer's on MY side!", key=['printer', 'MY'], ex='smug', cam=VIL_LOWR, extra_vil=R2),
- dict(act='slap', d=0.7, sfx=[(0.22, U('yt_slapping_three_faces'), 0.8), (0.25, U('yt_cartoon_ringing_hit_01'), 0.35)], impact=0.24),
- dict(act='evid', d=2.0, sfx=[(0.0, S('MACHMisc_MachineGeneric_LOOP_01'), 0.3), (1.35, U('yt_slapping_three_faces'), 0.7), (1.4, S('DSGNImpt_ImpactCreepyReverb_OS_01'), 0.4)]),
- dict(sp='cop', a='c11', txt="Printers jam for everyone... except the POLICE.", key=['POLICE.'], ex='smug', cam=TWO, extra_vil=R2, who_zoom='cop', zoom=None,
-      sfx_end=(S('MUSCStngr_ElectricGuitarNegative_OS_01'), 0.45)),
+ dict(act='evid', d=1.65, sfx=[(0.0, S('MACHMisc_MachineGeneric_LOOP_01'), 0.3), (1.35, U('yt_slapping_three_faces'), 0.7), (1.4, S('DSGNImpt_ImpactCreepyReverb_OS_01'), 0.4)]),
  dict(sp='vil', a='v12', txt="AGH- I can explain-", key=['AGH-'], ex='glitch', cam=VIL_HI, glitch=True, impact=0.02, extra_vil=R2,
       sfx=[(0.0, S('METLHndl_ElectricBoxOpen_OS_01'), 0.6), (0.05, S('UIAlert_SciFiHighTechError_OS_01'), 0.5), (0.0, S('FGHTImpt_PunchHarder_OS_02'), 0.6)]),
- # ---- double ending: RAM goes home, now HE lags
- dict(act='ramfly', d=1.0, cam=TWO, sfx=[(0.0, S('SWSH_Swoosh_OS_01'), 0.4)] + [(0.25 + 0.12 * i, U('yt_cartoon_boing'), 0.25) for i in range(5)]),
- dict(sp='cop', a='c12', txt="Ahh. Sixty-four gigs. I feel TWENTY again!", key=['Sixty-four', 'TWENTY'], ex='smug', cam=COP_LOW, extra_cop=FAST,
+ dict(act='ramfly', d=0.8, cam=TWO, sfx=[(0.0, S('SWSH_Swoosh_OS_01'), 0.4)] + [(0.25 + 0.12 * i, U('yt_cartoon_boing'), 0.25) for i in range(5)]),
+ dict(sp='cop', a='c12', txt="Ahh. Sixty-four gigs.", key=['Sixty-four', 'gigs.'], ex='smug', cam=COP_LOW, extra_cop=FAST,
       speed=(0.0, 0.6), icons=[(0.1, 'cop', 'excl')], sfx=[(0.0, S('MUSCStngr_VictoryMallet_OS_01'), 0.35)]),
  dict(sp='vil', a='v13', txt="I c-c-can expl...", key=['expl...'], ex='panic', cam=VIL_HI_W, extra_vil=VLAG, extra=dict(fan=0.3)),
  dict(sp='cop', a='c13', txt="Sounds like a YOU problem.", key=['YOU'], ex='deadpan', cam=COP_CU, extra_cop=FAST, zoom=0.55),
- dict(act='freeze', d=2.0, title="YEP. KARMA LOADED.", sub="100% complete. 0% lag.",
+ dict(act='freeze', d=1.5, title="YEP. KARMA LOADED.", sub="100% complete. 0% lag.",
       sfx=[(0.0, U('record_scratch_stop'), 0.9), (0.4, S('MUSCStngr_BanjoHumorous_OS_01'), 0.6)]),
 ]
 
@@ -147,13 +118,30 @@ def trim(a, sr=SR, thr=0.012):
     if not len(idx): return a
     return a[max(0, idx[0] - int(0.02 * sr)): min(len(a), idx[-1] + int(0.05 * sr))]
 
-TEMPO = 1.05
+TEMPO = 1.3
 def vfile(name):
     src = f'vo/{name}.wav'; dst = f'vo/_f_{name}.wav'
     if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af', f'atempo={TEMPO}', '-ar', str(SR), '-ac', '1', dst], check=True)
-    return trim(load(dst))
+    return squeeze(trim(load(dst)))
+def squeeze(a, sr=SR, thr=0.012, keep=0.16):
+    # shorten pauses inside a line (v3 leaves long gaps) so the pace stays fast
+    win = int(0.02 * sr); n = len(a) // win
+    if n < 3: return a
+    loud = np.array([np.abs(a[i*win:(i+1)*win]).max() > thr for i in range(n)])
+    out = []; run = []
+    for i in range(n):
+        seg = a[i*win:(i+1)*win]
+        if loud[i]:
+            if run: out.append(np.concatenate(run)[:int(keep*sr)]); run = []
+            out.append(seg)
+        else: run.append(seg)
+    out.append(a[n*win:])
+    return np.concatenate(out)
 def voice(name):
+    if name == 'v12':
+        agh = trim(load(f'{UA}/voice/vil_agh_callum_panic.wav'))
+        return np.concatenate([agh, np.zeros(int(0.05 * SR)), vfile('v12')])
     if name == 'c1cut':
         a = vfile('c1'); return a[:int(len(a) * 0.66)]
     return vfile(name)
@@ -265,15 +253,15 @@ def draw_download(c, k):
     text(c, "DOWNLOAD", 360, 500, 64, (0.12, 0.12, 0.15), 0); text(c, "FREE RAM", 360, 575, 64, (0.15, 0.6, 0.25), 0)
     _ramicon(c, 360, 650, 1.3)
     _txt(c, "64 GB  -  100% LEGIT  -  NO VIRUS", 92, 730, 26, (0.85, 0.1, 0.1))
-    down = 0.4 <= k < 0.5
+    down = 0.3 <= k < 0.38
     rrect(c, 160, 770, 400, 90, 16); c.set_source_rgb(0.12, 0.62, 0.25) if not down else c.set_source_rgb(0.08, 0.45, 0.18); c.fill()
     text(c, "DOWNLOAD", 360, 832, 46, (1, 1, 1), 0)
-    if k < 0.55: p = ease(min(1, k / 0.4)); mitten(c, 640 - 220 * p, 1220 - 380 * p, -0.3, 2.0)
-    if k > 0.55:
-        p = min(1, (k - 0.55) / 0.85); rrect(c, 90, 900, 540, 46, 10); c.set_source_rgb(0.85, 0.85, 0.88); c.fill()
+    if k < 0.42: p = ease(min(1, k / 0.3)); mitten(c, 640 - 220 * p, 1220 - 380 * p, -0.3, 2.0)
+    if k > 0.4:
+        p = min(1, (k - 0.4) / 0.6); rrect(c, 90, 900, 540, 46, 10); c.set_source_rgb(0.85, 0.85, 0.88); c.fill()
         rrect(c, 90, 900, 540 * p, 46, 10); c.set_source_rgb(0.2, 0.75, 0.3); c.fill()
         _txt(c, f"Downloading RAM... {int(p*100)}%", 92, 990, 30)
-    if k > 1.45: stamp(c, "RAM ADDED?", 360, 1120, k - 1.45, -0.08, 56, (0.15, 0.6, 0.25))
+    if k > 1.05: stamp(c, "RAM ADDED?", 360, 1120, k - 1.05, -0.08, 56, (0.15, 0.6, 0.25))
 def draw_virus(c, k):
     _bg(c); window(c, 50, 380, 620, 600, "FREE_RAM.exe - Setup")
     _txt(c, "Installed successfully:", 90, 490, 34)
@@ -312,8 +300,8 @@ def draw_cloud(c, k):
         if k < t0: continue
         f = (k - t0) / 0.9; x = 200 + rnd.uniform(0, 320); y = 520 + f * 700
         if y < H + 60: _ramicon(c, x, y, 0.6, rnd.uniform(-0.6, 0.6) + f)
-    if k > 1.0:   # the cable from the cloud goes straight into... the cop's PC
-        p = ease(min(1, (k - 1.0) / 0.35))
+    if k > 0.8:   # the cable from the cloud goes straight into... the cop's PC
+        p = ease(min(1, (k - 0.8) / 0.3))
         c.set_source_rgb(*INK); c.set_line_width(10); c.move_to(470, 500); c.curve_to(620, 600, 650, 800, 650, 800 + 260 * p); c.stroke()
         if p >= 1:
             rrect(c, 380, 1030, 300, 80, 12); fs(c, (0.16, 0.18, 0.25), 6)
