@@ -1,6 +1,6 @@
 ---
-name: blender-town-stories
-description: Make 'In This Town' / Rule Town blocky Shorts in real 3D with Blender: Roblox-style rigs + HD faces on real HDRI backgrounds, Mixamo motion, ElevenLabs voice, captions, sound. Use for any In This Town, horror, zombie or blocky 3D Short.
+name: "blender-town-stories"
+description: "Make 'In This Town' / Rule Town blocky Shorts in real 3D with Blender: Roblox-style rigs + HD faces on real HDRI backgrounds, Mixamo motion, ElevenLabs voice, captions, sound. Use for any In This Town, horror, zombie or blocky 3D Short."
 ---
 
 # Blender Town Stories (Rule Town / Hollowmere, v3 "top-creator" look)
@@ -19,6 +19,7 @@ The user writes Roman Urdu + English and wants finished videos, not questions. I
 - **Deliver with:** title + emojis; DESCRIPTION in a code block (2-line hook, teaser without the twist, "Did you spot the Watcher? Which second?", "Comment the next rule - best one becomes Rule #NN", hashtags line, then "Tags:" with 12-16 comma-separated tags); thumbnail prompt (code block); honest weak-spot list; "audio not listened to".
 - Files > 400 MB can't be sent: final crf 21-24.
 - Keep this skill improving: after every video add a Lessons line and propose the update; push code/asset changes to the repo.
+- **Mobile only (Dec 2026):** the user works from his phone. Never ask him to open the laptop, Kaggle or Colab. Final renders go GitHub -> Kaggle GPU (section 8, step 5). His part: okay the script/voice; one-time repo secrets (KAGGLE_USERNAME, KAGGLE_KEY, SKETCHFAB_TOKEN).
 
 ## 1. Top-creator standard (research, Nov 2026) - check every episode against this
 What the big Roblox/blocky story channels do (Laylaa-style clean vibrant look, KadenFumbleDown-style serialized story episodes, NROnimation-style Blender/C4D shorts with compositing, the Fiverr "viral Roblox shorts" formula):
@@ -32,9 +33,19 @@ What the big Roblox/blocky story channels do (Laylaa-style clean vibrant look, K
 8. **Clean edit:** cut every 1.5-2.5 s, sound effects on every action, music changes at the twist, loop ending.
 If a frame could belong to any other blocky channel, change it until it couldn't.
 
+**Quality target (user's 3:39 reference, Dec 2026) - this is the bar now:**
+- Photoreal 3D worlds: real school, suburban houses with porches, frozen lake + pine forest, autumn streets, kitchen/hallway/bus interiors. Build them from downloaded models + 4K PBR textures + a 4K HDRI sky (the 4K pack, see section 2). Coded boxes (Hollowmere) do not reach this: use them only as filler, and move every new place to real assets.
+- Characters: classic blocky Roblox bodies with textured clothes (hoodie, puffer jacket, beanie), big hand-drawn cartoon faces (huge eyes, wide mouths) swapped on every beat.
+- Light: Cycles GI, soft sun shadows, moonlit nights with warm windows and string lights, glowing ghosts/props, underwater blue.
+- Particles in most shots: falling leaves, snow, sparks, bubbles, dust.
+- Camera: drone aerials, low angles, moving close-ups. Cut about every 3.5 s, with movement inside every shot.
+- Captions: ONE word at a time, white with a black outline, centred (`capStyle:"clean"`, capY ~1320).
+
 ## 2. Setup (every new session)
 1. Attach the private repo `horizon-academy-pk/town-assets` (add_repo) and clone only what's needed (assets are big):
-   `git clone --depth 1 --filter=blob:none --sparse https://github.com/horizon-academy-pk/town-assets /home/claude/town-assets` (timeout 10 min), then `git sparse-checkout set code rigs faces sets bk sfx music` (+ `hdr glb mixamo` only if the story needs them). Never run `git ls-tree -l` on the blobless clone (it downloads every blob).
+   `git clone --depth 1 --filter=blob:none --sparse https://github.com/horizon-academy-pk/town-assets /home/claude/town-assets` (timeout 10 min), then `git sparse-checkout set code rigs faces sets bk sfx music kaggle jobs fonts assets` (+ `hdr glb mixamo` only if the story needs them). Never run `git ls-tree -l` on the blobless clone (it downloads every blob).
+   **4K pack:** HDRIs, PBR textures, Poly Haven props and Sketchfab buildings/cars live only in the private Kaggle dataset `<user>/town-assets-4k` (too big for git). What is in it: `assets/catalog/catalog.json` + contact sheets `assets/catalog/{hdri,textures,models,sketchfab}.jpg` + `credits.txt` (CC-BY credits go in the video description). To add assets, edit `assets/manifest.json` (pin good Sketchfab uids in `sketchfab.uids`) and push; Actions -> assets-4k rebuilds the pack. In stories: `"hdr":"4k/hdri/<name>.hdr"`, `{"glb":"/abs or 4k/models/sf/<file>.glb"}`; on GPU a plain hdr name picks its 4K version automatically.
+   The workspace reaches only GitHub (git + api.github.com through the proxy, no token needed). Poly Haven, Sketchfab and Kaggle are reached from GitHub Actions and the Kaggle kernel.
 2. `export BT_ASSETS=/home/claude/town-assets`; `pip install -q --break-system-packages bpy soundfile scipy pillow`. Blender = bpy 5.x, run with `python3 -I`. Needs ffmpeg + Poppins (/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf).
 3. Work folder `/home/claude/bt/<slug>/`; scripts run straight from `$BT_ASSETS/code/`.
 Code (repo `code/`): `bt_lib.py` (rig copies, poses, Mixamo retarget, world, props, FX), `bt_style.py` (v3 outfits, hair, shoes, look-at, rim light; overrides make_char), `bt_render.py`, `bt_post.py` (split voice, mix, captions, grade, freeze callouts), `bt_watch.py` (keeps a render alive), `bt_city.py` (builds sets/hollowmere.blend), `bt_rooms.py` (builds sets/office|bar|warehouse.blend), `bake.py` (Mixamo FBX -> bk/*.json).
@@ -98,21 +109,31 @@ Interior cameras: stay inside (|x| < 14, y > -24, z < 13), lens 22-28, `dist` 1.
 - Western names only; all-ages (no gore). Hunt the Watcher: exactly one background shot (`"watcher":[x,y,rz]`), never pointed at. Episode 10 reveals who writes the rules; keep the clue log below.
 - Numbering: always the lowest unused number, never skip. Viewer rules: use the top suggestion the user brings back and credit "Rule by @name" on the board if he gives a name.
 - Looks per rule: mafia = `mafia`, horror rules = `horror`, funny = `day`, emotional = `sunset`.
-- USED: #01 Never Laugh After Dark (clue: board said "Rule #01... approved"). #02 The Lights Listen (clue: the lamp outside the Mayor's house didn't answer). #03 Zombies Hate Music remake (twist: zombies cry at Grandpa's song, one is his brother; clue: board signed "M."). #04 Never Open The Envelope (mafia; numbered #04 by mistake, leave it). **NEXT = #05 Never Answer The Door Twice**, then #06 (the old "your shadow leaves at 6 pm" idea or a viewer rule).
+- USED: #01 Never Laugh After Dark (clue: board said "Rule #01... approved"). #02 The Lights Listen (clue: the lamp outside the Mayor's house didn't answer). #03 Zombies Hate Music remake (twist: zombies cry at Grandpa's song, one is his brother; clue: board signed "M."). #04 Never Open The Envelope (mafia; numbered #04 by mistake, leave it). #05 Never Answer The Door Twice (mafia; Max + Lily hidden in Lucky's, fake-Lily voice at the door, twist: the Mayor knocks with the Family; clue: board stamped "APPROVED - M.G."). **NEXT = #06** (the old "your shadow leaves at 6 pm" idea or a viewer rule).
 
 ## 8. Pipeline
 1. Write `<slug>.json` (schema below). Pick sets per beat (street + at least one interior for mafia stories).
 2. Script -> ask user -> ElevenLabs once (voice VALF `unWb9iRIK7Xxf4A5Hfis` for Max stories, Atlas `3YzGaTGef0x5PLEK9yGq` for epic; model eleven_v4; lines separated by blank lines) -> el.mp3 in the work folder.
 3. `python3 $BT_ASSETS/code/bt_post.py <json> --split el.mp3` -> audio/sNN.wav + durs.json.
 4. `python3 -I $BT_ASSETS/code/bt_render.py <json> --still` -> stills/sheet.jpg. Read it; fix framing, overlaps, hidden faces before any full render.
-5. Full render, kept alive: `setsid nohup python3 $BT_ASSETS/code/bt_watch.py <json> > watch.log 2>&1 < /dev/null &`, then poll `ls fr | wc -l` with sleeps <= 10 min and do NOT end the turn while it renders (background jobs die when the reply ends). It resumes from existing frames.
-6. `python3 $BT_ASSETS/code/bt_post.py <json> --final` -> `<slug>.mp4` + chk.jpg. Read chk.jpg, check volumedetect, scan frames for mean brightness > 120 (camera inside a wall) or near-black; re-render only what's needed (`--shots 3,7`).
+5. **Render on Kaggle GPU (default, all from the phone; details in kaggle/README.md).**
+   - Make `jobs/<slug>/`: the story json, durs.json, audio/ and `job.json` `{"slug":..,"story":"<slug>.json","mode":"stills","size":"1080x1920"}`. If the 4K pack is missing repo folders, add `"extra":["rigs","faces","sets","bk","sfx","music","hdr"]`.
+   - Add `RENDER`, and `STATUS` containing `queued <UTC yyyy-mm-dd HH:MM>`. Commit, then `git -c push.negotiate=true push`.
+   - Action kaggle-render uploads the job as dataset `<user>/town-job` and starts kernel `<user>/town-render` on T4 x2.
+   - kaggle-collect runs every 2 h. It publishes the result as a pre-release `render-<slug>-MMDD-HHMM` (stills: sheet.jpg + stills/; final: `<slug>.mp4` + chk.jpg; always status.json + log.txt), sets STATUS to done/failed, and starts the next waiting job.
+   - Watch with curl on `https://api.github.com/repos/horizon-academy-pk/town-assets/`: `actions/runs?per_page=5`, `contents/jobs/<slug>/STATUS`, `releases?per_page=5`.
+   - To collect right away: `POST actions/workflows/kaggle-collect.yml/dispatches` with `{"ref":"main"}`.
+   - Download an asset: `curl -L -H 'Accept: application/octet-stream' <asset url> -o f`.
+   - Order: GPU stills first (minutes), fix them, then `"mode":"final"` with a new RENDER commit and STATUS queued again. To test a few shots, add `"shots":"3,7"`.
+   - Don't hold the turn for hours. Tell the user it is rendering, and use send_later to come back.
+   - Only if Kaggle is down: render on the workspace CPU with bt_watch.py (450x800 EEVEE, old way).
+6. Check the result: chk.jpg, volumedetect, near-black or too-bright frames. Kaggle does not keep frames, so a fix means a `shots` test, then the final again.
 7. Send with everything from the delivery rule.
-Speed (CPU, no GPU): 450x800, 10 fps, 3 samples = 4-8 s/frame in the town with 1-5 chars, ~8-12 s with outfits on 5+ chars; a 1:47 episode (~1070 frames) = ~2-2.5 h. Anim crowds max 8 (12 crashed the still render); a second parallel render only with small casts (7 GB RAM). Final post upsamples to 30 fps 1080x1920. The user's own i7 8th-gen (Intel graphics) runs EEVEE ~3-6x faster, and Google AI Pro includes Colab GPU units for heavy jobs.
+Speed: workspace CPU (EEVEE, 450x800) ~7 frames/min, fallback only. Kaggle T4 x2 (Cycles, 1080x1920): write the measured s/frame here after the first run (status.json has s_per_frame). Budget: ~30 GPU h/week and 12 h per session, so keep a 2-min video (24 fps = 2,880 frames) under ~4 h: gpuSamples 64-96 with adaptive sampling + OptiX denoise, few volume boxes. Anim crowds max 8. Final post outputs 30 fps 1080x1920.
 
 ## 9. story.json schema
 ```
-{ "title":"Never Answer The Door Twice","slug":"rule05","fps":10,"size":[450,800],"samples":3,
+{ "title":"Never Answer The Door Twice","slug":"rule05","fps":24,"size":[450,800],"samples":3,"gpuSamples":96,"capStyle":"clean",
   "look":"mafia","set":"hollowmere","music":"horror","musicChanges":[{"shot":30,"music":"file:music/neon_heist_groove.mp3"}],
   "capY":1300,"tempo":1.06,"pad":0.4,"rim":true,"dust":false,
   "cast":{ "max":{...see section 3...}, "don":{...} },
@@ -140,4 +161,12 @@ Durations come from durs.json (clip + pad; last shot +0.8).
 - Rule #04 (mafia, 1:45): ~1:50 long versions with 40-50 lines work; cameras inside parked cars/trees come out black/green.
 - Rule #02 (1:47): hook must be the shocking line, not a whisper. Character facing camera: rz = atan of camera direction.
 - Rule #03 (1:47): orbits away from |x| > 9; two-shot orbit r 15-16; two characters facing each other rz +-40; crane starting inside a ring must start above z 7.
+- Rule #05 (1:35, 44 lines, 1,457 credits): `export BT_ASSETS` in EVERY bash call (env doesn't persist; without it stills silently fail and old stills fool you). Lens 24 on this rig is tight: medium-wide needs 13-18 units distance (8-10 = chest-up). Orbit = `orbit:[a0,a1]` degrees around l0, `h` is ADDED to the look z (use h 0.6-1.2 for eye level) and orbit shots still need p0/p1 (set = l0). a=180 puts the camera at +Y of the target. `shake` lives inside `cam`. Camera looking -Y: screen-right = -X. Lucky's door scene: door box on the front wall (0,-25.7), chars at y -21..-23, cams at y -8..-14 (bar's left/back corners too cramped). Sidewalk props need z 0.45. `freeze` cx/cy/r are in RAW frame pixels (450x800), not 1080x1920; label lands at cy+r+50. `sunset` look in interiors/streets came out heavy magenta: use `day` for morning beats. Old Garage area (y 58-80) and the phone booth (-9.4,36) render black/close: point 'empty shop' shots at the left facades around y -30..-15. Render speed: ~7 frames/min on 2 cores (951 frames = 2h10).
 - v3 upgrade (Nov 2026, top-creator research): outfits/hair/shoes/bevels/fabric + plastic materials (bt_style), look-at heads, camera-relative rim light, narrow fill spot (the old area fill and rim lit white blobs into the wet puddles), neon/fire escapes/cables/clutter/posters in Hollowmere, office/bar/warehouse interiors, `mafia` grade + bloom. Found and fixed: the old `lookaround` pose only tilted the head (yaw is bone Y). Material caches must be revalidated per shot (setup() opens a new .blend each shot).
+- GPU/Kaggle setup (Dec 2026):
+  - Kaggle's Python is older than bpy 5.3's (3.13), so the kernel builds a uv venv.
+  - GPU switches: Cycles via env BT_GPU=1 (bt_lib.cycles_gpu: OptiX > CUDA, one process per GPU via BT_GPU_ID + `--part k/n`), BT_SIZE=1080x1920, BT_EXT=jpg.
+  - `size` stays the 450x800 authoring/preview size: freeze cx/cy/r are written in it, and post scales them.
+  - Hollowmere was lit for EEVEE, so in Cycles it renders darker with dim faces. Raise the fill/rim and check the first GPU stills.
+  - P100 retired on Kaggle (Sep 2026).
+  - The repo was renamed horizon-academy-pk/Town-assets; the old URL redirects.
