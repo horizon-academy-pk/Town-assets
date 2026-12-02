@@ -1,0 +1,1488 @@
+{
+ "hdri": [
+  {
+   "name": "alley",
+   "id": "braustuble_alley",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "urban",
+    "natural light",
+    "low contrast",
+    "overcast",
+    "midday"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/braustuble_alley.png?width=256&height=256"
+  },
+  {
+   "name": "garage",
+   "id": "abandoned_garage",
+   "res": "4k",
+   "categories": [
+    "indoor",
+    "medium contrast",
+    "urban",
+    "natural light",
+    "midday",
+    "overcast"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/abandoned_garage.png?width=256&height=256"
+  },
+  {
+   "name": "roof",
+   "id": "homecoming_center_rooftop",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "urban",
+    "natural light",
+    "high contrast",
+    "clear",
+    "midday"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/homecoming_center_rooftop.png?width=256&height=256"
+  },
+  {
+   "name": "goegap",
+   "id": "goegap",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light",
+    "collection: namaqualand"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/goegap.png?width=256&height=256"
+  },
+  {
+   "name": "blaubeuren_night",
+   "id": "blaubeuren_night",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "urban",
+    "night",
+    "partly cloudy",
+    "high contrast",
+    "artificial light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/blaubeuren_night.png?width=256&height=256"
+  },
+  {
+   "name": "blue_lagoon_night",
+   "id": "blue_lagoon_night",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "urban",
+    "night",
+    "partly cloudy",
+    "high contrast",
+    "artificial light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/blue_lagoon_night.png?width=256&height=256"
+  },
+  {
+   "name": "blaubeuren_church_square",
+   "id": "blaubeuren_church_square",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "urban",
+    "night",
+    "overcast",
+    "medium contrast",
+    "artificial light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/blaubeuren_church_square.png?width=256&height=256"
+  },
+  {
+   "name": "cedar_bridge_sunset_1",
+   "id": "cedar_bridge_sunset_1",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "skies",
+    "partly cloudy",
+    "sunrise-sunset",
+    "medium contrast",
+    "urban"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/cedar_bridge_sunset_1.png?width=256&height=256"
+  },
+  {
+   "name": "abandoned_parking",
+   "id": "abandoned_parking",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/abandoned_parking.png?width=256&height=256"
+  },
+  {
+   "name": "cambridge",
+   "id": "cambridge",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "urban",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/cambridge.png?width=256&height=256"
+  },
+  {
+   "name": "moonless_golf",
+   "id": "moonless_golf",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "clear",
+    "medium contrast",
+    "natural light",
+    "artificial light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/moonless_golf.png?width=256&height=256"
+  },
+  {
+   "name": "dikhololo_night",
+   "id": "dikhololo_night",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "nature",
+    "night",
+    "clear",
+    "low contrast",
+    "natural light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/dikhololo_night.png?width=256&height=256"
+  },
+  {
+   "name": "satara_night",
+   "id": "satara_night",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "clear",
+    "night",
+    "high contrast",
+    "artificial light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/satara_night.png?width=256&height=256"
+  },
+  {
+   "name": "kloppenheim_02",
+   "id": "kloppenheim_02",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_02.png?width=256&height=256"
+  },
+  {
+   "name": "satara_night_no_lamps",
+   "id": "satara_night_no_lamps",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "clear",
+    "night",
+    "low contrast",
+    "natural light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/satara_night_no_lamps.png?width=256&height=256"
+  },
+  {
+   "name": "shanghai_bund",
+   "id": "shanghai_bund",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "urban",
+    "night",
+    "partly cloudy",
+    "high contrast",
+    "artificial light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/shanghai_bund.png?width=256&height=256"
+  },
+  {
+   "name": "kloofendal_48d_partly_cloudy_puresky",
+   "id": "kloofendal_48d_partly_cloudy_puresky",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_48d_partly_cloudy_puresky.png?width=256&height=256"
+  },
+  {
+   "name": "golden_gate_hills",
+   "id": "golden_gate_hills",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "high contrast",
+    "midday",
+    "morning-afternoon"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/golden_gate_hills.png?width=256&height=256"
+  },
+  {
+   "name": "noon_grass",
+   "id": "noon_grass",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/noon_grass.png?width=256&height=256"
+  },
+  {
+   "name": "rural_asphalt_road",
+   "id": "rural_asphalt_road",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "high contrast",
+    "midday"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rural_asphalt_road.png?width=256&height=256"
+  },
+  {
+   "name": "lilienstein",
+   "id": "lilienstein",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/lilienstein.png?width=256&height=256"
+  },
+  {
+   "name": "the_sky_is_on_fire",
+   "id": "the_sky_is_on_fire",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/the_sky_is_on_fire.png?width=256&height=256"
+  },
+  {
+   "name": "spruit_sunrise",
+   "id": "spruit_sunrise",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/spruit_sunrise.png?width=256&height=256"
+  },
+  {
+   "name": "overcast_soil_puresky",
+   "id": "overcast_soil_puresky",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "low contrast",
+    "overcast",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/overcast_soil_puresky.png?width=256&height=256"
+  },
+  {
+   "name": "cannon",
+   "id": "cannon",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/cannon.png?width=256&height=256"
+  },
+  {
+   "name": "mud_road_puresky",
+   "id": "mud_road_puresky",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/mud_road_puresky.png?width=256&height=256"
+  },
+  {
+   "name": "brown_photostudio_02",
+   "id": "brown_photostudio_02",
+   "res": "4k",
+   "categories": [
+    "urban",
+    "studio",
+    "indoor",
+    "artificial light",
+    "natural light",
+    "medium contrast"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/brown_photostudio_02.png?width=256&height=256"
+  },
+  {
+   "name": "studio_small_09",
+   "id": "studio_small_09",
+   "res": "4k",
+   "categories": [
+    "medium contrast",
+    "indoor",
+    "urban",
+    "artificial light",
+    "studio"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/studio_small_09.png?width=256&height=256"
+  },
+  {
+   "name": "studio_small_08",
+   "id": "studio_small_08",
+   "res": "4k",
+   "categories": [
+    "low contrast",
+    "indoor",
+    "urban",
+    "artificial light",
+    "studio"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/studio_small_08.png?width=256&height=256"
+  },
+  {
+   "name": "studio_small_03",
+   "id": "studio_small_03",
+   "res": "4k",
+   "categories": [
+    "indoor",
+    "urban",
+    "studio",
+    "high contrast",
+    "artificial light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/studio_small_03.png?width=256&height=256"
+  }
+ ],
+ "textures": [
+  {
+   "id": "asphalt_02",
+   "kw": "asphalt",
+   "maps": {
+    "Diffuse": "4k/tex/asphalt_02/Diffuse.jpg",
+    "nor_gl": "4k/tex/asphalt_02/nor_gl.jpg",
+    "Rough": "4k/tex/asphalt_02/Rough.jpg",
+    "AO": "4k/tex/asphalt_02/AO.jpg",
+    "Displacement": "4k/tex/asphalt_02/Displacement.jpg",
+    "arm": "4k/tex/asphalt_02/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/asphalt_02.png?width=256&height=256"
+  },
+  {
+   "id": "aerial_asphalt_01",
+   "kw": "asphalt",
+   "maps": {
+    "Diffuse": "4k/tex/aerial_asphalt_01/Diffuse.jpg",
+    "nor_gl": "4k/tex/aerial_asphalt_01/nor_gl.jpg",
+    "Rough": "4k/tex/aerial_asphalt_01/Rough.jpg",
+    "AO": "4k/tex/aerial_asphalt_01/AO.jpg",
+    "Displacement": "4k/tex/aerial_asphalt_01/Displacement.jpg",
+    "arm": "4k/tex/aerial_asphalt_01/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/aerial_asphalt_01.png?width=256&height=256"
+  },
+  {
+   "id": "asphalt_01",
+   "kw": "asphalt",
+   "maps": {
+    "Diffuse": "4k/tex/asphalt_01/Diffuse.jpg",
+    "nor_gl": "4k/tex/asphalt_01/nor_gl.jpg",
+    "Rough": "4k/tex/asphalt_01/Rough.jpg",
+    "AO": "4k/tex/asphalt_01/AO.jpg",
+    "Displacement": "4k/tex/asphalt_01/Displacement.jpg",
+    "arm": "4k/tex/asphalt_01/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/asphalt_01.png?width=256&height=256"
+  },
+  {
+   "id": "red_brick",
+   "kw": "brick",
+   "maps": {
+    "Diffuse": "4k/tex/red_brick/Diffuse.jpg",
+    "nor_gl": "4k/tex/red_brick/nor_gl.jpg",
+    "Rough": "4k/tex/red_brick/Rough.jpg",
+    "AO": "4k/tex/red_brick/AO.jpg",
+    "Displacement": "4k/tex/red_brick/Displacement.jpg",
+    "arm": "4k/tex/red_brick/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/red_brick.png?width=256&height=256"
+  },
+  {
+   "id": "red_brick_03",
+   "kw": "brick",
+   "maps": {
+    "Diffuse": "4k/tex/red_brick_03/Diffuse.jpg",
+    "nor_gl": "4k/tex/red_brick_03/nor_gl.jpg",
+    "Rough": "4k/tex/red_brick_03/Rough.jpg",
+    "AO": "4k/tex/red_brick_03/AO.jpg",
+    "Displacement": "4k/tex/red_brick_03/Displacement.jpg",
+    "arm": "4k/tex/red_brick_03/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/red_brick_03.png?width=256&height=256"
+  },
+  {
+   "id": "brick_4",
+   "kw": "brick",
+   "maps": {
+    "Diffuse": "4k/tex/brick_4/Diffuse.jpg",
+    "nor_gl": "4k/tex/brick_4/nor_gl.jpg",
+    "Rough": "4k/tex/brick_4/Rough.jpg",
+    "AO": "4k/tex/brick_4/AO.jpg",
+    "Displacement": "4k/tex/brick_4/Displacement.jpg",
+    "arm": "4k/tex/brick_4/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/brick_4.png?width=256&height=256"
+  },
+  {
+   "id": "castle_brick_02_red",
+   "kw": "brick",
+   "maps": {
+    "Diffuse": "4k/tex/castle_brick_02_red/Diffuse.jpg",
+    "nor_gl": "4k/tex/castle_brick_02_red/nor_gl.jpg",
+    "Rough": "4k/tex/castle_brick_02_red/Rough.jpg",
+    "AO": "4k/tex/castle_brick_02_red/AO.jpg",
+    "Displacement": "4k/tex/castle_brick_02_red/Displacement.jpg",
+    "arm": "4k/tex/castle_brick_02_red/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/castle_brick_02_red.png?width=256&height=256"
+  },
+  {
+   "id": "concrete_floor_worn_001",
+   "kw": "concrete",
+   "maps": {
+    "Diffuse": "4k/tex/concrete_floor_worn_001/Diffuse.jpg",
+    "nor_gl": "4k/tex/concrete_floor_worn_001/nor_gl.jpg",
+    "Rough": "4k/tex/concrete_floor_worn_001/Rough.jpg",
+    "AO": "4k/tex/concrete_floor_worn_001/AO.jpg",
+    "Displacement": "4k/tex/concrete_floor_worn_001/Displacement.jpg",
+    "arm": "4k/tex/concrete_floor_worn_001/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/concrete_floor_worn_001.png?width=256&height=256"
+  },
+  {
+   "id": "concrete_floor_02",
+   "kw": "concrete",
+   "maps": {
+    "Diffuse": "4k/tex/concrete_floor_02/Diffuse.jpg",
+    "nor_gl": "4k/tex/concrete_floor_02/nor_gl.jpg",
+    "Rough": "4k/tex/concrete_floor_02/Rough.jpg",
+    "AO": "4k/tex/concrete_floor_02/AO.jpg",
+    "Displacement": "4k/tex/concrete_floor_02/Displacement.jpg",
+    "arm": "4k/tex/concrete_floor_02/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/concrete_floor_02.png?width=256&height=256"
+  },
+  {
+   "id": "concrete_layers_02",
+   "kw": "concrete",
+   "maps": {
+    "Diffuse": "4k/tex/concrete_layers_02/Diffuse.jpg",
+    "nor_gl": "4k/tex/concrete_layers_02/nor_gl.jpg",
+    "Rough": "4k/tex/concrete_layers_02/Rough.jpg",
+    "AO": "4k/tex/concrete_layers_02/AO.jpg",
+    "Displacement": "4k/tex/concrete_layers_02/Displacement.jpg",
+    "arm": "4k/tex/concrete_layers_02/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/concrete_layers_02.png?width=256&height=256"
+  },
+  {
+   "id": "cobblestone_floor_04",
+   "kw": "cobblestone",
+   "maps": {
+    "Diffuse": "4k/tex/cobblestone_floor_04/Diffuse.jpg",
+    "nor_gl": "4k/tex/cobblestone_floor_04/nor_gl.jpg",
+    "Rough": "4k/tex/cobblestone_floor_04/Rough.jpg",
+    "AO": "4k/tex/cobblestone_floor_04/AO.jpg",
+    "Displacement": "4k/tex/cobblestone_floor_04/Displacement.jpg",
+    "arm": "4k/tex/cobblestone_floor_04/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/cobblestone_floor_04.png?width=256&height=256"
+  },
+  {
+   "id": "grassy_cobblestone",
+   "kw": "cobblestone",
+   "maps": {
+    "Diffuse": "4k/tex/grassy_cobblestone/Diffuse.jpg",
+    "nor_gl": "4k/tex/grassy_cobblestone/nor_gl.jpg",
+    "Rough": "4k/tex/grassy_cobblestone/Rough.jpg",
+    "AO": "4k/tex/grassy_cobblestone/AO.jpg",
+    "Displacement": "4k/tex/grassy_cobblestone/Displacement.jpg",
+    "arm": "4k/tex/grassy_cobblestone/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/grassy_cobblestone.png?width=256&height=256"
+  },
+  {
+   "id": "snow_02",
+   "kw": "snow",
+   "maps": {
+    "Diffuse": "4k/tex/snow_02/Diffuse.jpg",
+    "nor_gl": "4k/tex/snow_02/nor_gl.jpg",
+    "Rough": "4k/tex/snow_02/Rough.jpg",
+    "AO": "4k/tex/snow_02/AO.jpg",
+    "Displacement": "4k/tex/snow_02/Displacement.jpg",
+    "arm": "4k/tex/snow_02/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/snow_02.png?width=256&height=256"
+  },
+  {
+   "id": "snow_01",
+   "kw": "snow",
+   "maps": {
+    "Diffuse": "4k/tex/snow_01/Diffuse.jpg",
+    "nor_gl": "4k/tex/snow_01/nor_gl.jpg",
+    "Rough": "4k/tex/snow_01/Rough.jpg",
+    "AO": "4k/tex/snow_01/AO.jpg",
+    "Displacement": "4k/tex/snow_01/Displacement.jpg",
+    "arm": "4k/tex/snow_01/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/snow_01.png?width=256&height=256"
+  },
+  {
+   "id": "snow_field_aerial",
+   "kw": "snow",
+   "maps": {
+    "Diffuse": "4k/tex/snow_field_aerial/Diffuse.jpg",
+    "nor_gl": "4k/tex/snow_field_aerial/nor_gl.jpg",
+    "Rough": "4k/tex/snow_field_aerial/Rough.jpg",
+    "AO": "4k/tex/snow_field_aerial/AO.jpg",
+    "Displacement": "4k/tex/snow_field_aerial/Displacement.jpg",
+    "arm": "4k/tex/snow_field_aerial/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/snow_field_aerial.png?width=256&height=256"
+  },
+  {
+   "id": "aerial_grass_rock",
+   "kw": "grass",
+   "maps": {
+    "Diffuse": "4k/tex/aerial_grass_rock/Diffuse.jpg",
+    "nor_gl": "4k/tex/aerial_grass_rock/nor_gl.jpg",
+    "Rough": "4k/tex/aerial_grass_rock/Rough.jpg",
+    "AO": "4k/tex/aerial_grass_rock/AO.jpg",
+    "Displacement": "4k/tex/aerial_grass_rock/Displacement.jpg",
+    "arm": "4k/tex/aerial_grass_rock/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/aerial_grass_rock.png?width=256&height=256"
+  },
+  {
+   "id": "leafy_grass",
+   "kw": "grass",
+   "maps": {
+    "Diffuse": "4k/tex/leafy_grass/Diffuse.jpg",
+    "nor_gl": "4k/tex/leafy_grass/nor_gl.jpg",
+    "Rough": "4k/tex/leafy_grass/Rough.jpg",
+    "AO": "4k/tex/leafy_grass/AO.jpg",
+    "Displacement": "4k/tex/leafy_grass/Displacement.jpg",
+    "arm": "4k/tex/leafy_grass/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/leafy_grass.png?width=256&height=256"
+  },
+  {
+   "id": "forrest_ground_01",
+   "kw": "forrest_ground",
+   "maps": {
+    "Diffuse": "4k/tex/forrest_ground_01/Diffuse.jpg",
+    "nor_gl": "4k/tex/forrest_ground_01/nor_gl.jpg",
+    "Rough": "4k/tex/forrest_ground_01/Rough.jpg",
+    "AO": "4k/tex/forrest_ground_01/AO.jpg",
+    "Displacement": "4k/tex/forrest_ground_01/Displacement.jpg",
+    "arm": "4k/tex/forrest_ground_01/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/forrest_ground_01.png?width=256&height=256"
+  },
+  {
+   "id": "brown_mud_leaves_01",
+   "kw": "leaves",
+   "maps": {
+    "Diffuse": "4k/tex/brown_mud_leaves_01/Diffuse.jpg",
+    "nor_gl": "4k/tex/brown_mud_leaves_01/nor_gl.jpg",
+    "Rough": "4k/tex/brown_mud_leaves_01/Rough.jpg",
+    "AO": "4k/tex/brown_mud_leaves_01/AO.jpg",
+    "Displacement": "4k/tex/brown_mud_leaves_01/Displacement.jpg",
+    "arm": "4k/tex/brown_mud_leaves_01/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/brown_mud_leaves_01.png?width=256&height=256"
+  },
+  {
+   "id": "forest_leaves_02",
+   "kw": "leaves",
+   "maps": {
+    "Diffuse": "4k/tex/forest_leaves_02/Diffuse.jpg",
+    "nor_gl": "4k/tex/forest_leaves_02/nor_gl.jpg",
+    "Rough": "4k/tex/forest_leaves_02/Rough.jpg",
+    "AO": "4k/tex/forest_leaves_02/AO.jpg",
+    "Displacement": "4k/tex/forest_leaves_02/Displacement.jpg",
+    "arm": "4k/tex/forest_leaves_02/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/forest_leaves_02.png?width=256&height=256"
+  },
+  {
+   "id": "wood_floor",
+   "kw": "wood_floor",
+   "maps": {
+    "Diffuse": "4k/tex/wood_floor/Diffuse.jpg",
+    "nor_gl": "4k/tex/wood_floor/nor_gl.jpg",
+    "Rough": "4k/tex/wood_floor/Rough.jpg",
+    "AO": "4k/tex/wood_floor/AO.jpg",
+    "Displacement": "4k/tex/wood_floor/Displacement.jpg",
+    "arm": "4k/tex/wood_floor/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wood_floor.png?width=256&height=256"
+  },
+  {
+   "id": "wood_floor_deck",
+   "kw": "wood_floor",
+   "maps": {
+    "Diffuse": "4k/tex/wood_floor_deck/Diffuse.jpg",
+    "nor_gl": "4k/tex/wood_floor_deck/nor_gl.jpg",
+    "Rough": "4k/tex/wood_floor_deck/Rough.jpg",
+    "AO": "4k/tex/wood_floor_deck/AO.jpg",
+    "Displacement": "4k/tex/wood_floor_deck/Displacement.jpg",
+    "arm": "4k/tex/wood_floor_deck/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wood_floor_deck.png?width=256&height=256"
+  },
+  {
+   "id": "weathered_brown_planks",
+   "kw": "planks",
+   "maps": {
+    "Diffuse": "4k/tex/weathered_brown_planks/Diffuse.jpg",
+    "nor_gl": "4k/tex/weathered_brown_planks/nor_gl.jpg",
+    "Rough": "4k/tex/weathered_brown_planks/Rough.jpg",
+    "AO": "4k/tex/weathered_brown_planks/AO.jpg",
+    "Displacement": "4k/tex/weathered_brown_planks/Displacement.jpg",
+    "arm": "4k/tex/weathered_brown_planks/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/weathered_brown_planks.png?width=256&height=256"
+  },
+  {
+   "id": "brown_planks_03",
+   "kw": "planks",
+   "maps": {
+    "Diffuse": "4k/tex/brown_planks_03/Diffuse.jpg",
+    "nor_gl": "4k/tex/brown_planks_03/nor_gl.jpg",
+    "Rough": "4k/tex/brown_planks_03/Rough.jpg",
+    "AO": "4k/tex/brown_planks_03/AO.jpg",
+    "Displacement": "4k/tex/brown_planks_03/Displacement.jpg",
+    "arm": "4k/tex/brown_planks_03/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/brown_planks_03.png?width=256&height=256"
+  },
+  {
+   "id": "painted_plaster_wall",
+   "kw": "plaster",
+   "maps": {
+    "Diffuse": "4k/tex/painted_plaster_wall/Diffuse.jpg",
+    "nor_gl": "4k/tex/painted_plaster_wall/nor_gl.jpg",
+    "Rough": "4k/tex/painted_plaster_wall/Rough.jpg",
+    "AO": "4k/tex/painted_plaster_wall/AO.jpg",
+    "Displacement": "4k/tex/painted_plaster_wall/Displacement.jpg",
+    "arm": "4k/tex/painted_plaster_wall/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/painted_plaster_wall.png?width=256&height=256"
+  },
+  {
+   "id": "white_plaster_02",
+   "kw": "plaster",
+   "maps": {
+    "Diffuse": "4k/tex/white_plaster_02/Diffuse.jpg",
+    "nor_gl": "4k/tex/white_plaster_02/nor_gl.jpg",
+    "Rough": "4k/tex/white_plaster_02/Rough.jpg",
+    "AO": "4k/tex/white_plaster_02/AO.jpg",
+    "Displacement": "4k/tex/white_plaster_02/Displacement.jpg",
+    "arm": "4k/tex/white_plaster_02/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/white_plaster_02.png?width=256&height=256"
+  },
+  {
+   "id": "roof_09",
+   "kw": "roof",
+   "maps": {
+    "Diffuse": "4k/tex/roof_09/Diffuse.jpg",
+    "nor_gl": "4k/tex/roof_09/nor_gl.jpg",
+    "Rough": "4k/tex/roof_09/Rough.jpg",
+    "AO": "4k/tex/roof_09/AO.jpg",
+    "Displacement": "4k/tex/roof_09/Displacement.jpg",
+    "arm": "4k/tex/roof_09/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/roof_09.png?width=256&height=256"
+  },
+  {
+   "id": "roof_slates_03",
+   "kw": "roof",
+   "maps": {
+    "Diffuse": "4k/tex/roof_slates_03/Diffuse.jpg",
+    "nor_gl": "4k/tex/roof_slates_03/nor_gl.jpg",
+    "Rough": "4k/tex/roof_slates_03/Rough.jpg",
+    "AO": "4k/tex/roof_slates_03/AO.jpg",
+    "Displacement": "4k/tex/roof_slates_03/Displacement.jpg",
+    "arm": "4k/tex/roof_slates_03/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/roof_slates_03.png?width=256&height=256"
+  },
+  {
+   "id": "floor_tiles_06",
+   "kw": "tiles",
+   "maps": {
+    "Diffuse": "4k/tex/floor_tiles_06/Diffuse.jpg",
+    "nor_gl": "4k/tex/floor_tiles_06/nor_gl.jpg",
+    "Rough": "4k/tex/floor_tiles_06/Rough.jpg",
+    "AO": "4k/tex/floor_tiles_06/AO.jpg",
+    "Displacement": "4k/tex/floor_tiles_06/Displacement.jpg",
+    "arm": "4k/tex/floor_tiles_06/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/floor_tiles_06.png?width=256&height=256"
+  },
+  {
+   "id": "stone_tiles_02",
+   "kw": "tiles",
+   "maps": {
+    "Diffuse": "4k/tex/stone_tiles_02/Diffuse.jpg",
+    "nor_gl": "4k/tex/stone_tiles_02/nor_gl.jpg",
+    "Rough": "4k/tex/stone_tiles_02/Rough.jpg",
+    "AO": "4k/tex/stone_tiles_02/AO.jpg",
+    "Displacement": "4k/tex/stone_tiles_02/Displacement.jpg",
+    "arm": "4k/tex/stone_tiles_02/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/stone_tiles_02.png?width=256&height=256"
+  },
+  {
+   "id": "fabric_pattern_07",
+   "kw": "fabric",
+   "maps": {
+    "nor_gl": "4k/tex/fabric_pattern_07/nor_gl.jpg",
+    "Rough": "4k/tex/fabric_pattern_07/Rough.jpg",
+    "AO": "4k/tex/fabric_pattern_07/AO.jpg",
+    "arm": "4k/tex/fabric_pattern_07/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/fabric_pattern_07.png?width=256&height=256"
+  },
+  {
+   "id": "denmin_fabric_02",
+   "kw": "fabric",
+   "maps": {
+    "Diffuse": "4k/tex/denmin_fabric_02/Diffuse.jpg",
+    "nor_gl": "4k/tex/denmin_fabric_02/nor_gl.jpg",
+    "Rough": "4k/tex/denmin_fabric_02/Rough.jpg",
+    "AO": "4k/tex/denmin_fabric_02/AO.jpg",
+    "Displacement": "4k/tex/denmin_fabric_02/Displacement.jpg",
+    "arm": "4k/tex/denmin_fabric_02/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/denmin_fabric_02.png?width=256&height=256"
+  },
+  {
+   "id": "metal_plate",
+   "kw": "metal",
+   "maps": {
+    "Diffuse": "4k/tex/metal_plate/Diffuse.jpg",
+    "nor_gl": "4k/tex/metal_plate/nor_gl.jpg",
+    "Rough": "4k/tex/metal_plate/Rough.jpg",
+    "AO": "4k/tex/metal_plate/AO.jpg",
+    "Displacement": "4k/tex/metal_plate/Displacement.jpg",
+    "arm": "4k/tex/metal_plate/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/metal_plate.png?width=256&height=256"
+  },
+  {
+   "id": "green_metal_rust",
+   "kw": "metal",
+   "maps": {
+    "Diffuse": "4k/tex/green_metal_rust/Diffuse.jpg",
+    "nor_gl": "4k/tex/green_metal_rust/nor_gl.jpg",
+    "Rough": "4k/tex/green_metal_rust/Rough.jpg",
+    "AO": "4k/tex/green_metal_rust/AO.jpg",
+    "Displacement": "4k/tex/green_metal_rust/Displacement.jpg",
+    "arm": "4k/tex/green_metal_rust/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/green_metal_rust.png?width=256&height=256"
+  },
+  {
+   "id": "coast_sand_rocks_02",
+   "kw": "rock",
+   "maps": {
+    "Diffuse": "4k/tex/coast_sand_rocks_02/Diffuse.jpg",
+    "nor_gl": "4k/tex/coast_sand_rocks_02/nor_gl.jpg",
+    "Rough": "4k/tex/coast_sand_rocks_02/Rough.jpg",
+    "AO": "4k/tex/coast_sand_rocks_02/AO.jpg",
+    "Displacement": "4k/tex/coast_sand_rocks_02/Displacement.jpg",
+    "arm": "4k/tex/coast_sand_rocks_02/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/coast_sand_rocks_02.png?width=256&height=256"
+  },
+  {
+   "id": "aerial_rocks_02",
+   "kw": "rock",
+   "maps": {
+    "Diffuse": "4k/tex/aerial_rocks_02/Diffuse.jpg",
+    "nor_gl": "4k/tex/aerial_rocks_02/nor_gl.jpg",
+    "Rough": "4k/tex/aerial_rocks_02/Rough.jpg",
+    "AO": "4k/tex/aerial_rocks_02/AO.jpg",
+    "Displacement": "4k/tex/aerial_rocks_02/Displacement.jpg",
+    "arm": "4k/tex/aerial_rocks_02/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/aerial_rocks_02.png?width=256&height=256"
+  }
+ ],
+ "models": [
+  {
+   "id": "tree_small_02",
+   "kw": "tree",
+   "file": "4k/models/ph/tree_small_02/tree_small_02.gltf",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: verdant_trail"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/tree_small_02.png?width=256&height=256"
+  },
+  {
+   "id": "jacaranda_tree",
+   "kw": "tree",
+   "file": "4k/models/ph/jacaranda_tree/jacaranda_tree.gltf",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: verdant_trail"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/jacaranda_tree.png?width=256&height=256"
+  },
+  {
+   "id": "island_tree_02",
+   "kw": "tree",
+   "file": "4k/models/ph/island_tree_02/island_tree_02.gltf",
+   "categories": [
+    "nature",
+    "plants",
+    "trees"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/island_tree_02.png?width=256&height=256"
+  },
+  {
+   "id": "fir_tree_01",
+   "kw": "tree",
+   "file": "4k/models/ph/fir_tree_01/fir_tree_01.gltf",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: pine_forest"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/fir_tree_01.png?width=256&height=256"
+  },
+  {
+   "id": "island_tree_01",
+   "kw": "tree",
+   "file": "4k/models/ph/island_tree_01/island_tree_01.gltf",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: verdant_trail"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/island_tree_01.png?width=256&height=256"
+  },
+  {
+   "id": "street_rat",
+   "kw": "tree",
+   "file": "4k/models/ph/street_rat/street_rat.gltf",
+   "categories": [
+    "nature",
+    "creature",
+    "collection: hidden_alley"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/street_rat.png?width=256&height=256"
+  },
+  {
+   "id": "pine_tree_01",
+   "kw": "pine",
+   "file": "4k/models/ph/pine_tree_01/pine_tree_01.gltf",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: pine_forest"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/pine_tree_01.png?width=256&height=256"
+  },
+  {
+   "id": "pine_sapling_medium",
+   "kw": "pine",
+   "file": "4k/models/ph/pine_sapling_medium/pine_sapling_medium.gltf",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: pine_forest"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/pine_sapling_medium.png?width=256&height=256"
+  },
+  {
+   "id": "pine_roots",
+   "kw": "pine",
+   "file": "4k/models/ph/pine_roots/pine_roots.gltf",
+   "categories": [
+    "plants",
+    "nature",
+    "ground cover",
+    "collection: pine_forest"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/pine_roots.png?width=256&height=256"
+  },
+  {
+   "id": "wild_rooibos_bush",
+   "kw": "bush",
+   "file": "4k/models/ph/wild_rooibos_bush/wild_rooibos_bush.gltf",
+   "categories": [
+    "nature",
+    "plants",
+    "collection: namaqualand"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wild_rooibos_bush.png?width=256&height=256"
+  },
+  {
+   "id": "fern_02",
+   "kw": "fern",
+   "file": "4k/models/ph/fern_02/fern_02.gltf",
+   "categories": [
+    "plants",
+    "nature",
+    "collection: smugglers_cove",
+    "collection: pine_forest"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/fern_02.png?width=256&height=256"
+  },
+  {
+   "id": "street_lamp_01",
+   "kw": "lamp",
+   "file": "4k/models/ph/street_lamp_01/street_lamp_01.gltf",
+   "categories": [
+    "lighting",
+    "industrial",
+    "collection: hidden_alley"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/street_lamp_01.png?width=256&height=256"
+  },
+  {
+   "id": "modern_ceiling_lamp_01",
+   "kw": "lamp",
+   "file": "4k/models/ph/modern_ceiling_lamp_01/modern_ceiling_lamp_01.gltf",
+   "categories": [
+    "lighting"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/modern_ceiling_lamp_01.png?width=256&height=256"
+  },
+  {
+   "id": "desk_lamp_arm_01",
+   "kw": "lamp",
+   "file": "4k/models/ph/desk_lamp_arm_01/desk_lamp_arm_01.gltf",
+   "categories": [
+    "lighting",
+    "rigged",
+    "collection: the_shed"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/desk_lamp_arm_01.png?width=256&height=256"
+  },
+  {
+   "id": "street_lamp_02",
+   "kw": "lamp",
+   "file": "4k/models/ph/street_lamp_02/street_lamp_02.gltf",
+   "categories": [
+    "lighting",
+    "industrial",
+    "collection: hidden_alley"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/street_lamp_02.png?width=256&height=256"
+  },
+  {
+   "id": "bench_vice_01",
+   "kw": "bench",
+   "file": "4k/models/ph/bench_vice_01/bench_vice_01.gltf",
+   "categories": [
+    "tools",
+    "industrial",
+    "rigged",
+    "collection: the_shed"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/bench_vice_01.png?width=256&height=256"
+  },
+  {
+   "id": "painted_wooden_bench",
+   "kw": "bench",
+   "file": "4k/models/ph/painted_wooden_bench/painted_wooden_bench.gltf",
+   "categories": [
+    "furniture",
+    "seating"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/painted_wooden_bench.png?width=256&height=256"
+  },
+  {
+   "id": "Barrel_01",
+   "kw": "barrel",
+   "file": "4k/models/ph/Barrel_01/Barrel_01.gltf",
+   "categories": [
+    "industrial",
+    "containers"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/Barrel_01.png?width=256&height=256"
+  },
+  {
+   "id": "Barrel_02",
+   "kw": "barrel",
+   "file": "4k/models/ph/Barrel_02/Barrel_02.gltf",
+   "categories": [
+    "industrial",
+    "containers",
+    "collection: the_shed"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/Barrel_02.png?width=256&height=256"
+  },
+  {
+   "id": "wooden_crate_01",
+   "kw": "crate",
+   "file": "4k/models/ph/wooden_crate_01/wooden_crate_01.gltf",
+   "categories": [
+    "containers",
+    "collection: smugglers_cove"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wooden_crate_01.png?width=256&height=256"
+  },
+  {
+   "id": "wooden_crate_02",
+   "kw": "crate",
+   "file": "4k/models/ph/wooden_crate_02/wooden_crate_02.gltf",
+   "categories": [
+    "containers",
+    "props",
+    "collection: smugglers_cove"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wooden_crate_02.png?width=256&height=256"
+  },
+  {
+   "id": "modern_arm_chair_01",
+   "kw": "chair",
+   "file": "4k/models/ph/modern_arm_chair_01/modern_arm_chair_01.gltf",
+   "categories": [
+    "furniture",
+    "seating",
+    "office"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/modern_arm_chair_01.png?width=256&height=256"
+  },
+  {
+   "id": "outdoor_table_chair_set_01",
+   "kw": "chair",
+   "file": "4k/models/ph/outdoor_table_chair_set_01/outdoor_table_chair_set_01.gltf",
+   "categories": [
+    "furniture",
+    "seating"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/outdoor_table_chair_set_01.png?width=256&height=256"
+  },
+  {
+   "id": "GreenChair_01",
+   "kw": "chair",
+   "file": "4k/models/ph/GreenChair_01/GreenChair_01.gltf",
+   "categories": [
+    "furniture",
+    "seating"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/GreenChair_01.png?width=256&height=256"
+  },
+  {
+   "id": "plastic_monobloc_chair_01",
+   "kw": "chair",
+   "file": "4k/models/ph/plastic_monobloc_chair_01/plastic_monobloc_chair_01.gltf",
+   "categories": [
+    "furniture",
+    "seating",
+    "collection: the_shed"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/plastic_monobloc_chair_01.png?width=256&height=256"
+  },
+  {
+   "id": "wooden_table_02",
+   "kw": "table",
+   "file": "4k/models/ph/wooden_table_02/wooden_table_02.gltf",
+   "categories": [
+    "furniture",
+    "table"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wooden_table_02.png?width=256&height=256"
+  },
+  {
+   "id": "round_wooden_table_01",
+   "kw": "table",
+   "file": "4k/models/ph/round_wooden_table_01/round_wooden_table_01.gltf",
+   "categories": [
+    "furniture",
+    "table"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/round_wooden_table_01.png?width=256&height=256"
+  },
+  {
+   "id": "WoodenTable_01",
+   "kw": "table",
+   "file": "4k/models/ph/WoodenTable_01/WoodenTable_01.gltf",
+   "categories": [
+    "furniture"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/WoodenTable_01.png?width=256&height=256"
+  },
+  {
+   "id": "wooden_picnic_table",
+   "kw": "table",
+   "file": "4k/models/ph/wooden_picnic_table/wooden_picnic_table.gltf",
+   "categories": [
+    "furniture",
+    "seating",
+    "table"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wooden_picnic_table.png?width=256&height=256"
+  },
+  {
+   "id": "sofa_02",
+   "kw": "sofa",
+   "file": "4k/models/ph/sofa_02/sofa_02.gltf",
+   "categories": [
+    "furniture",
+    "seating"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/sofa_02.png?width=256&height=256"
+  },
+  {
+   "id": "sofa_03",
+   "kw": "sofa",
+   "file": "4k/models/ph/sofa_03/sofa_03.gltf",
+   "categories": [
+    "furniture",
+    "seating"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/sofa_03.png?width=256&height=256"
+  },
+  {
+   "id": "Shelf_01",
+   "kw": "shelf",
+   "file": "4k/models/ph/Shelf_01/Shelf_01.gltf",
+   "categories": [
+    "furniture",
+    "shelves"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/Shelf_01.png?width=256&height=256"
+  },
+  {
+   "id": "wooden_bookshelf_worn",
+   "kw": "shelf",
+   "file": "4k/models/ph/wooden_bookshelf_worn/wooden_bookshelf_worn.gltf",
+   "categories": [
+    "furniture",
+    "shelves",
+    "collection: the_shed"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wooden_bookshelf_worn.png?width=256&height=256"
+  },
+  {
+   "id": "GothicCabinet_01",
+   "kw": "cabinet",
+   "file": "4k/models/ph/GothicCabinet_01/GothicCabinet_01.gltf",
+   "categories": [
+    "furniture",
+    "shelves"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/GothicCabinet_01.png?width=256&height=256"
+  },
+  {
+   "id": "vintage_cabinet_01",
+   "kw": "cabinet",
+   "file": "4k/models/ph/vintage_cabinet_01/vintage_cabinet_01.gltf",
+   "categories": [
+    "furniture",
+    "shelves"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/vintage_cabinet_01.png?width=256&height=256"
+  },
+  {
+   "id": "Television_01",
+   "kw": "television",
+   "file": "4k/models/ph/Television_01/Television_01.gltf",
+   "categories": [
+    "props",
+    "electronics",
+    "collection: the_shed"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/Television_01.png?width=256&height=256"
+  },
+  {
+   "id": "Chandelier_03",
+   "kw": "chandelier",
+   "file": "4k/models/ph/Chandelier_03/Chandelier_03.gltf",
+   "categories": [
+    "lighting",
+    "decorative"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/Chandelier_03.png?width=256&height=256"
+  },
+  {
+   "id": "Chandelier_01",
+   "kw": "chandelier",
+   "file": "4k/models/ph/Chandelier_01/Chandelier_01.gltf",
+   "categories": [
+    "lighting",
+    "decorative"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/Chandelier_01.png?width=256&height=256"
+  },
+  {
+   "id": "Lantern_01",
+   "kw": "lantern",
+   "file": "4k/models/ph/Lantern_01/Lantern_01.gltf",
+   "categories": [
+    "props",
+    "lighting"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/Lantern_01.png?width=256&height=256"
+  },
+  {
+   "id": "wooden_lantern_01",
+   "kw": "lantern",
+   "file": "4k/models/ph/wooden_lantern_01/wooden_lantern_01.gltf",
+   "categories": [
+    "props",
+    "lighting",
+    "collection: smugglers_cove"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wooden_lantern_01.png?width=256&height=256"
+  },
+  {
+   "id": "wine_bottles_01",
+   "kw": "bottle",
+   "file": "4k/models/ph/wine_bottles_01/wine_bottles_01.gltf",
+   "categories": [
+    "props",
+    "containers",
+    "dishes"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wine_bottles_01.png?width=256&height=256"
+  },
+  {
+   "id": "spray_paint_bottles_02",
+   "kw": "bottle",
+   "file": "4k/models/ph/spray_paint_bottles_02/spray_paint_bottles_02.gltf",
+   "categories": [
+    "industrial",
+    "props",
+    "tools",
+    "collection: hidden_alley"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/spray_paint_bottles_02.png?width=256&height=256"
+  },
+  {
+   "id": "spray_paint_bottles",
+   "kw": "bottle",
+   "file": "4k/models/ph/spray_paint_bottles/spray_paint_bottles.gltf",
+   "categories": [
+    "props",
+    "containers",
+    "industrial",
+    "collection: the_shed"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/spray_paint_bottles.png?width=256&height=256"
+  },
+  {
+   "id": "rock_moss_set_02",
+   "kw": "rock",
+   "file": "4k/models/ph/rock_moss_set_02/rock_moss_set_02.gltf",
+   "categories": [
+    "rocks",
+    "nature",
+    "collection: pine_forest"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rock_moss_set_02.png?width=256&height=256"
+  },
+  {
+   "id": "rock_moss_set_01",
+   "kw": "rock",
+   "file": "4k/models/ph/rock_moss_set_01/rock_moss_set_01.gltf",
+   "categories": [
+    "rocks",
+    "nature",
+    "collection: pine_forest"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rock_moss_set_01.png?width=256&height=256"
+  },
+  {
+   "id": "Rockingchair_01",
+   "kw": "rock",
+   "file": "4k/models/ph/Rockingchair_01/Rockingchair_01.gltf",
+   "categories": [
+    "furniture",
+    "seating"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/Rockingchair_01.png?width=256&height=256"
+  },
+  {
+   "id": "modular_chainlink_fence",
+   "kw": "fence",
+   "file": "4k/models/ph/modular_chainlink_fence/modular_chainlink_fence.gltf",
+   "categories": [
+    "structures",
+    "industrial",
+    "buildings",
+    "collection: hidden_alley"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/modular_chainlink_fence.png?width=256&height=256"
+  },
+  {
+   "id": "WetFloorSign_01",
+   "kw": "sign",
+   "file": "4k/models/ph/WetFloorSign_01/WetFloorSign_01.gltf",
+   "categories": [
+    "props",
+    "industrial",
+    "office"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/WetFloorSign_01.png?width=256&height=256"
+  },
+  {
+   "id": "signal_flashlight",
+   "kw": "sign",
+   "file": "4k/models/ph/signal_flashlight/signal_flashlight.gltf",
+   "categories": [
+    "collection: project_lighthouse",
+    "props",
+    "electronics"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/signal_flashlight.png?width=256&height=256"
+  },
+  {
+   "id": "fire_hydrant",
+   "kw": "hydrant",
+   "file": "4k/models/ph/fire_hydrant/fire_hydrant.gltf",
+   "categories": [
+    "industrial",
+    "structures",
+    "collection: hidden_alley"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/fire_hydrant.png?width=256&height=256"
+  },
+  {
+   "id": "CashRegister_01",
+   "kw": "cash_register",
+   "file": "4k/models/ph/CashRegister_01/CashRegister_01.gltf",
+   "categories": [
+    "appliances",
+    "props"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/CashRegister_01.png?width=256&height=256"
+  },
+  {
+   "id": "SchoolDesk_01",
+   "kw": "desk",
+   "file": "4k/models/ph/SchoolDesk_01/SchoolDesk_01.gltf",
+   "categories": [
+    "furniture"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/SchoolDesk_01.png?width=256&height=256"
+  },
+  {
+   "id": "metal_office_desk",
+   "kw": "desk",
+   "file": "4k/models/ph/metal_office_desk/metal_office_desk.gltf",
+   "categories": [
+    "collection: project_lighthouse",
+    "furniture",
+    "table",
+    "office"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/metal_office_desk.png?width=256&height=256"
+  }
+ ],
+ "sketchfab": [],
+ "built": "2026-12-02 05:40 UTC"
+}
