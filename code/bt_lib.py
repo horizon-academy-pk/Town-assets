@@ -287,7 +287,7 @@ def cycles_gpu(s, js):
     if not _DEV: _DEV.append(kind); print('cycles device', kind, 'gpu id', gid, [d.name for d in pr.devices if d.use], flush=True)
     c.samples = js.get('gpuSamples', 96); c.use_adaptive_sampling = True; c.adaptive_threshold = 0.03
     c.use_denoising = True
-    try: c.denoiser = 'OPTIX' if kind == 'OPTIX' else 'OPENIMAGEDENOISE'
+    try: c.denoiser = 'OPENIMAGEDENOISE'   # OptiX denoiser needs /usr/share/nvidia/nvoptix.bin, missing on Kaggle; OIDN runs on the GPU too
     except Exception: pass
     try: c.denoising_use_gpu = True
     except Exception: pass
