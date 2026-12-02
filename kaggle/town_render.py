@@ -139,6 +139,7 @@ try:
         while any(p.poll() is None for p in procs):
             time.sleep(60); h = have(); rate = h/max(1, time.time()-t_r)
             save_status(frames_done=h, s_per_frame=round(1/max(rate, 1e-6), 2), eta_min=round((need-h)/max(rate, 1e-6)/60, 1))
+            log(f'PROGRESS {h}/{need} frames ({100*h//max(1,need)}%), {round(1/max(rate,1e-6),1)} s/frame, ETA {round((need-h)/max(rate,1e-6)/60)} min')   # shows on the Kaggle Logs page
             if time.time()-T_START > BUDGET:
                 for p in procs: p.kill()
         tries += 1; log('render pass', tries, 'frames', have(), '/', need)
