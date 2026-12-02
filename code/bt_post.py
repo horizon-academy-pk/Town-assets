@@ -264,7 +264,7 @@ GRADE={'horror':'eq=saturation=0.74:contrast=1.15:gamma=1.03,colorbalance=bs=0.0
        'mafia':'eq=saturation=0.8:contrast=1.16:gamma=1.0,colorbalance=rs=0.05:gs=0.01:bs=-0.03:rh=0.04:bh=-0.03,'+GLOW+',vignette=PI/4.6,noise=alls=3:allf=t',
        'sunset':'colorbalance=rs=0.12:gs=0.02:bs=-0.12:rm=0.1:bm=-0.08,eq=saturation=1.15:gamma=0.97,'+GLOW+',vignette=PI/5',
        'day':'eq=saturation=1.1:contrast=1.07,vignette=PI/5.5','none':'null',
-       'winter_night':'eq=saturation=1.12:contrast=1.06:gamma=1.04,colorbalance=bs=0.05:rh=0.03:gh=0.01,'+GLOW.replace('0.45','0.35')+',vignette=PI/5',
+       'winter_night':'eq=saturation=1.18:contrast=1.07:gamma=1.06,colorbalance=bs=0.0:rh=0.05:gh=0.02:rm=0.03,'+GLOW.replace('0.45','0.35')+',vignette=PI/5',
        'winter_day':'eq=saturation=1.12:contrast=1.05,colorbalance=bs=0.03,vignette=PI/6'}
 def prep(i,FR,pat,fps,n):
     """freeze-frame callout + white flash done on the frames themselves (keeps shot timing). returns (dir, pattern)."""

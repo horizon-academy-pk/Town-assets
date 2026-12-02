@@ -204,7 +204,7 @@ def elm_street(look='winter_night', opts=None):
         for y in (-110, -60, -10, 40, 90, 140):
             h = HOUSES[(i := i+1) % len(HOUSES)]
             place(f'{SF}/{h}', (sx*44, y+rnd.uniform(-4, 4), 0), 90 if sx < 0 else -90, height=rnd.uniform(26, 32), name=f'house{i}')
-            warm_light((sx*31, y, 9), 900, name=f'win{i}'); warm_light((sx*31, y+6, 20), 500, name=f'win{i}b')
+            warm_light((sx*31, y, 9), 1800, name=f'win{i}'); warm_light((sx*31, y+6, 20), 900, name=f'win{i}b'); warm_light((sx*20, y-8, 6), 700, (1, 0.6, 0.3), 2, True, f'porch{i}')
             place(f'{SF}/fence_pack_low_poly_game_ready_f2ed9f.glb', (sx*24, y, 0), 90, length=34, name=f'fence{i}')
             place(f'{AS}/glb/lite/pine_sapling_medium.glb', (sx*rnd.uniform(52, 70), y+rnd.uniform(-20, 20), 0), rnd.uniform(0, 360), height=rnd.uniform(38, 55), name=f'pine{i}')
             place(f'{AS}/glb/lite/pine_sapling_medium.glb', (sx*rnd.uniform(18, 22), y+22+rnd.uniform(-3, 3), 0), rnd.uniform(0, 360), height=rnd.uniform(16, 24), name=f'fir{i}')
@@ -214,7 +214,12 @@ def elm_street(look='winter_night', opts=None):
     for (x, y, rz, car) in ((-6.5, -30, 0, 'low_poly_car_chrysler_saratoga_1960_3fa89e.glb'), (6.5, 55, 180, 'low_poly_car_chevrolet_c10_pickup_1963_679354.glb'), (-6.5, 100, 0, 'low_poly_car_chrysler_saratoga_1960_3fa89e.glb')):
         place(f'{SF}/{car}', (x, y, 0), rz, length=17, name='car')
     place(f'{PH}/fire_hydrant', (11, 28, 0), 0, height=2.8, name='hydrant')
-    bulbs((-24, 6, 9), (-24, 30, 9)); bulbs((24, -40, 9), (24, -16, 9))
+    bulbs((-24, 6, 9), (-24, 30, 9)); bulbs((24, -40, 9), (24, -16, 9)); bulbs((24, -16, 9), (24, 8, 9))
+    for sx in (-1, 1): drifts((sx*17, 0), 0, 1, 1, 9)
+    for y0 in range(-120, 140, 30):
+        for sx in (-1, 1): drifts((sx*16, y0), 1, 7, 6, y0+sx*100, avoid=((16, -6, 4), (18, -2, 3), (14, -10, 3)))
+    footprints((12, -14), (17, -4)); footprints((2, -40), (12, -14), seed=3)
+    sled((20, -14), 60)
     snow_cover()
 
 def frozen_lake(look='winter_night', opts=None):
@@ -231,6 +236,11 @@ def frozen_lake(look='winter_night', opts=None):
     place(f'{SF}/snowy_fallen_tree_65f7df.glb', (44, -138, 0), 20, length=40, name='log')
     place(f'{PH}/painted_wooden_bench', (22, -132, 0), 180, length=10, name='bench')
     place(f'{SF}/victorian_street_lamp_b7cebc.glb', (14, -134, 0), 0, height=16, name='lamp', snow=False); warm_light((14, -134, 15.2), 2200, (1, 0.7, 0.4), 0.5, True, 'lamp_')
+    place(f'{SF}/victorian_street_lamp_b7cebc.glb', (-18, -134, 0), 0, height=16, name='lamp2', snow=False); warm_light((-18, -134, 15.2), 2200, (1, 0.7, 0.4), 0.5, True, 'lamp_2')
+    bulbs((-18, -134, 13), (14, -134, 13), n=20, sag=2.5)
+    drifts((0, 0), 122, 146, 70, 4, avoid=((0, -128, 8), (-2, -130, 4)))
+    footprints((-2, -148), (0, -121)); footprints((6, -146), (6, -119), seed=2)
+    sled((-9, -128), 30)
     snow_cover()
 
 def max_room(look='winter_night', opts=None):
@@ -268,8 +278,8 @@ def max_room(look='winter_night', opts=None):
 
 def winter_lights(look):
     """moonlit night: cool sun + soft sky; warm practicals come from the sets"""
-    bpy.ops.object.light_add(type='SUN', rotation=(math.radians(55), 0, math.radians(-35))); s = bpy.context.object; s.data.energy = 0.9 if 'night' in look else 3.5
-    s.data.color = (0.62, 0.74, 1.0) if 'night' in look else (1, 0.96, 0.9); s.data.angle = 0.03
+    bpy.ops.object.light_add(type='SUN', rotation=(math.radians(55), 0, math.radians(-35))); s = bpy.context.object; s.data.energy = 0.75 if 'night' in look else 3.5
+    s.data.color = (0.72, 0.8, 1.0) if 'night' in look else (1, 0.96, 0.9); s.data.angle = 0.03
 
 def build(name, look='winter_night', opts=None):
     _CACHE.clear()   # setup() opened a new .blend: old materials/collections are gone
@@ -289,3 +299,26 @@ def scarf_prop(loc, rz=0, s=1.0):
     for k, (dx, dy, a) in enumerate(((0, 0, 0), (1.4, 0.5, 35), (-1.2, 0.3, -25))):
         bpy.ops.mesh.primitive_cube_add(size=1, location=(loc[0]+dx*s, loc[1]+dy*s, loc[2] if len(loc) > 2 else 0.12)); o = bpy.context.object
         o.scale = (1.6*s, 0.55*s, 0.08*s); o.rotation_euler = (0, 0, math.radians(rz+a)); o.data.materials.append(red); o['world'] = 1
+
+def drifts(center, r0, r1, n=40, seed=3, avoid=()):
+    """lumpy snow drifts and broken twigs so the foreground is never flat white"""
+    rnd = random.Random(seed); snow = bpy.data.materials.get('snow_ground') or pbr('snow_ground', 'snow_02', 0.06); twig = mat('twig', '#3a2614', 0.8)
+    for k in range(n):
+        a = rnd.uniform(0, 2*math.pi); r = rnd.uniform(r0, r1); x, y = center[0]+math.cos(a)*r, center[1]+math.sin(a)*r
+        if any(math.hypot(x-ax, y-ay) < ar for ax, ay, ar in avoid): continue
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=rnd.uniform(0.6, 2.2), location=(x, y, -0.35), segments=16, ring_count=8); o = bpy.context.object
+        o.scale = (rnd.uniform(1, 2.2), rnd.uniform(1, 2.2), rnd.uniform(0.25, 0.5)); o.data.materials.append(snow); o['world'] = 1
+        if k % 3 == 0:
+            bpy.ops.mesh.primitive_cylinder_add(radius=0.06, depth=rnd.uniform(1.2, 2.6), location=(x+1, y, 0.25), rotation=(math.radians(85), 0, rnd.uniform(0, 3))); t = bpy.context.object; t.data.materials.append(twig); t['world'] = 1
+def footprints(p0, p1, step=1.3, seed=1):
+    """a trail of dark boot prints in the snow from p0 to p1"""
+    m = bpy.data.materials.get('print') or mat('print', '#9aa8bc', 0.9); p0, p1 = Vector((*p0, 0)), Vector((*p1, 0)); d = p1-p0; n = int(d.length/step); side = Vector((-d.y, d.x, 0)).normalized()*0.45
+    for i in range(n):
+        p = p0+d*(i/max(1, n))+side*(1 if i % 2 else -1)
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.3, depth=0.04, location=(p.x, p.y, 0.05), vertices=12); o = bpy.context.object
+        o.scale = (0.5, 1.0, 1); o.rotation_euler = (0, 0, math.atan2(d.y, d.x)-math.pi/2); o.data.materials.append(m); o['world'] = 1
+def sled(loc, rz=0):
+    wood = mat('sledwood', '#8a4a22', 0.6); metal = mat('sledrun', '#b02020', 0.35, 0.6)
+    for x in (-0.5, 0, 0.5): o = _cube((0.35, 3.6, 0.12), (loc[0]+x, loc[1], 0.55), wood); o['world'] = 1; o['snowy'] = 1
+    for x in (-0.65, 0.65): o = _cube((0.08, 4.0, 0.12), (loc[0]+x, loc[1], 0.12), metal); o['world'] = 1
+    o = _cube((1.4, 0.12, 0.5), (loc[0], loc[1]+1.9, 0.6), wood); o['world'] = 1

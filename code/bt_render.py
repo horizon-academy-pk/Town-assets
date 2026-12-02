@@ -143,6 +143,7 @@ def shot(idx):
             if sp.get('turn'):
                 k = max(0, min(1, (t-sp['turn'][0])/0.6)); parts['head'].rotation_euler = (0, 0, math.radians(sp['turn'][1]*k*k*(3-2*k)))
             if sp.get('wobble'): root.rotation_euler.x = math.radians(math.sin(t*7)*sp['wobble'])
+            if not sp.get('turn') and not sp.get('still'): parts['head'].rotation_euler = (0, math.radians(math.sin(t*1.7+x0)*4), math.radians(math.sin(t*0.9+y0)*8))   # alive: slow head sway
         for o, a0, a1, dd, t0 in MOVERS:   # cars ease out to a stop at 'to'
             k = max(0, min(1, (t-t0)/max(0.1, dd))); k = 1-(1-k)**2; o.location = a0.lerp(a1, k)
         for fx in sh.get('fx', []):

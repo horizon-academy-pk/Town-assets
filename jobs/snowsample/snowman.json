@@ -35,13 +35,17 @@
    "shirt": "#e8e4dc",
    "pants": "#26324a",
    "jacket": "#2a5ab0",
-   "outfit": "jacket",
+   "outfit": "puffer",
    "hair": "spiky",
    "hairc": "#4a2a14",
    "face": "Cheerful Grin",
    "acc": [
-    "goggles"
+    "goggles",
+    "scarf",
+    "mittens"
    ],
+   "scarfc": "#e0a020",
+   "faceScale": 1.15,
    "hero": true
   },
   "lily": {
@@ -49,24 +53,38 @@
    "shirt": "#e8e4dc",
    "pants": "#2a2a3a",
    "jacket": "#c02a3a",
-   "outfit": "coat",
+   "outfit": "puffer",
    "hair": "bob",
    "hairc": "#c8842a",
    "face": "Smiling Girl",
    "acc": [
-    "bow"
+    "beanie",
+    "mittens"
    ],
+   "beaniec": "#f2f0f4",
+   "beanieb": "#e06090",
+   "mittc": "#e06090",
+   "faceScale": 1.15,
    "hero": true
   },
   "danny": {
    "skin": "#e0b090",
-   "shirt": "#b01818",
+   "shirt": "#e8e4dc",
    "pants": "#3a3028",
-   "jacket": "#6a4a2a",
-   "outfit": "jacket",
+   "jacket": "#7a5a34",
+   "outfit": "puffer",
    "hair": "short",
    "hairc": "#2a1a10",
    "face": "Friendly Smile",
+   "acc": [
+    "beanie",
+    "scarf",
+    "mittens"
+   ],
+   "beaniec": "#2a6a3a",
+   "scarfc": "#b01818",
+   "mittc": "#b01818",
+   "faceScale": 1.15,
    "hero": true
   },
   "twinA": {
@@ -74,10 +92,16 @@
    "shirt": "#e8e4dc",
    "pants": "#2a3a2a",
    "jacket": "#2a8a4a",
-   "outfit": "hoodie",
+   "outfit": "puffer",
    "hair": "curly",
    "hairc": "#8a4a1a",
    "face": "Laughing Fun Face",
+   "acc": [
+    "beanie",
+    "mittens"
+   ],
+   "beaniec": "#e0b020",
+   "faceScale": 1.15,
    "hero": true
   },
   "twinB": {
@@ -85,10 +109,16 @@
    "shirt": "#e8e4dc",
    "pants": "#2a3a2a",
    "jacket": "#e0b020",
-   "outfit": "hoodie",
+   "outfit": "puffer",
    "hair": "curly",
    "hairc": "#8a4a1a",
    "face": "Laughing Fun Face",
+   "acc": [
+    "beanie",
+    "mittens"
+   ],
+   "beaniec": "#2a8a4a",
+   "faceScale": 1.15,
    "hero": true
   }
  },
@@ -140,14 +170,14 @@
    "set": "frozen_lake",
    "cam": {
     "p0": [
-     -10,
-     -142,
-     7
+     -6,
+     -134,
+     5
     ],
     "p1": [
-     -6,
-     -136,
-     6
+     -3,
+     -131,
+     4.6
     ],
     "l0": [
      6,
@@ -180,23 +210,23 @@
    "set": "frozen_lake",
    "cam": {
     "p0": [
-     -14,
-     -138,
-     6
+     -10,
+     -134,
+     5.2
     ],
     "p1": [
-     -8,
-     -135,
-     5.5
+     -7,
+     -131,
+     4.8
     ],
     "l0": [
-     5,
-     -116,
-     4.5
+     3,
+     -118,
+     4
     ],
     "l1": [
-     5,
-     -116,
+     3,
+     -118,
      4
     ],
     "lens": 24,
@@ -207,23 +237,19 @@
      "id": "danny",
      "cast": "danny",
      "x": 0,
-     "y": -118,
-     "rz": 200,
+     "y": -119,
+     "rz": -34,
      "pose": "cheer",
-     "look": [
-      6,
-      -116,
-      4
-     ],
-     "face": "Friendly Smile"
+     "look": "cam",
+     "face": "Joyous Surprise"
     }
    ],
    "props": [
     {
      "type": "snowman",
      "x": 7,
-     "y": -115,
-     "rz": 190
+     "y": -116,
+     "rz": 200
     }
    ],
    "line": "That year, a boy named Danny built one."
@@ -232,24 +258,24 @@
    "set": "frozen_lake",
    "cam": {
     "p0": [
-     -30,
-     -138,
-     34
+     -24,
+     -140,
+     30
     ],
     "p1": [
-     -20,
-     -134,
-     10
+     -9,
+     -133,
+     7
     ],
     "l0": [
-     0,
-     -100,
+     2,
+     -110,
      3
     ],
     "l1": [
-     0,
-     -100,
-     3
+     2,
+     -118,
+     4
     ],
     "lens": 24,
     "dist": 1.0
@@ -266,10 +292,12 @@
     {
      "id": "danny",
      "cast": "danny",
-     "x": 0,
-     "y": -118,
-     "rz": 200,
-     "pose": "idle"
+     "x": 1,
+     "y": -120,
+     "rz": -30,
+     "pose": "idle",
+     "look": "cam",
+     "face": "Friendly Smile"
     }
    ],
    "line": "Right here, next to the frozen lake."
@@ -361,24 +389,24 @@
    "set": "frozen_lake",
    "cam": {
     "p0": [
-     16,
-     -140,
-     8
+     14,
+     -132,
+     6
     ],
     "p1": [
-     -4,
-     -142,
-     7
+     -2,
+     -133,
+     5.5
     ],
     "l0": [
      6,
      -116,
-     4
+     4.5
     ],
     "l1": [
      6,
      -116,
-     4
+     4.5
     ],
     "lens": 24,
     "dist": 1.0
@@ -1314,23 +1342,23 @@
    "cam": {
     "p0": [
      -1,
-     -121,
-     5
+     -119.5,
+     5.4
     ],
     "p1": [
      -1.5,
-     -121.6,
-     5
+     -120.2,
+     5.4
     ],
     "l0": [
      -2,
      -130,
-     4.4
+     4.9
     ],
     "l1": [
      -2,
      -130,
-     4.4
+     4.9
     ],
     "lens": 35,
     "dist": 1.0
@@ -2231,8 +2259,8 @@
      "cast": "twinA",
      "x": -3.4,
      "y": -126,
-     "rz": -20,
-     "pose": "cheer",
+     "rz": 200,
+     "pose": "laugh",
      "look": "max"
     },
     {
@@ -2240,7 +2268,7 @@
      "cast": "max",
      "x": 0,
      "y": -127,
-     "rz": 0,
+     "rz": 180,
      "pose": "idle",
      "look": "cam",
      "face": "Friendly Smile"
@@ -2250,9 +2278,10 @@
      "cast": "twinB",
      "x": 3.4,
      "y": -126,
-     "rz": 20,
-     "pose": "cheer",
-     "look": "max"
+     "rz": 160,
+     "pose": "idle",
+     "look": "max",
+     "face": "Happy Wink"
     }
    ],
    "line": "He stayed to keep the kids safe."

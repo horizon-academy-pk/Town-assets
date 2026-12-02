@@ -139,6 +139,18 @@ def outfit(ch, a):
         dm = cloth(a.get('dressc', shirt), 'cotton'); _sleeves(ch, dm, short=True); _collar(ch, dm, up=False)
         bpy.ops.mesh.primitive_cone_add(radius1=1.55, radius2=1.12, depth=1.1, vertices=24, location=(0, 0, 1.55)); o = bpy.context.object
         o.data.materials.append(dm); soft(o, 0.04); bone_attach(ch, o, 'Lowertorso')
+    elif kind == 'puffer':        # winter puffer jacket (reference look): quilted bands, high collar, zip, puffy sleeves
+        jm = cloth(jc, 'cotton'); dark = cloth(a.get('trim', '#1c1c22'))
+        for z0, z1, bone in ((2.0, 3.0, 'Lowertorso'), (3.0, 4.06, 'Uppertorso')):
+            for zz in [z0+(z1-z0)*k/3 for k in range(3)]:   # quilted bands = slightly fatter rings
+                _b(ch, (2.3, 1.3, (z1-z0)/3-0.03), (0, 0, zz+(z1-z0)/6), jm, bone, bev=0.12, seg=3)
+        _b(ch, (1.9, 0.9, 0.34), (0, 0.3, 4.16), jm, 'Uppertorso', bev=0.14, seg=3)          # collar at the back/sides only: never over the face
+        _b(ch, (0.06, 0.08, 2.0), (0, -0.68, 3.0), mat('zip', '#c8c0b0', 0.3, 1), 'Uppertorso', bev=0.0)
+        for x, s_ in ((-1.5, 'L'), (1.5, 'R')):
+            _b(ch, (1.24, 1.24, 1.1), (x, 0, 3.5), jm, f'Upperarm.{s_}', bev=0.16, seg=3)
+            _b(ch, (1.2, 1.2, 0.76), (x, 0, 2.66), jm, f'Lowerarm.{s_}', bev=0.16, seg=3)
+            _b(ch, (1.16, 1.16, 0.14), (x, 0, 2.26), dark, f'Lowerarm.{s_}', bev=0.04)
+        _b(ch, (2.3, 1.3, 0.16), (0, 0, 2.02), dark, 'Lowertorso', bev=0.05)
     elif kind == 'chef':
         am = cloth('#f2efe8'); _shell(ch, am); _sleeves(ch, am, cuff=am); _buttons(ch, '#2a2a2a', (0.35, -0.35), (2.5, 2.9, 3.3))
     if kind not in ('dress',) and a.get('belt', kind in ('tee', 'vest', 'police', 'jacket', 'suit', 'tux')): belt(ch, a)
@@ -194,6 +206,8 @@ def make_char(base, name, spec, face=None, light=False):
         for m in p.data.materials: plastic(m, 0.62 if spec.get('grime') else 0.5)
     if light and not spec.get('hero'):          # crowds: keep it cheap, only hair + shoes
         hair(ch, spec); shoes(ch, spec) if spec.get('outfit') else None; return ch
+    fs = spec.get('faceScale', 1.0)
+    if fs != 1.0: ch['face'].scale = (fs, fs, fs); ch['face'].location.z += (fs-1)*0.05
     outfit(ch, spec); hair(ch, spec); brows(ch, spec)
     if spec.get('shoes', True): shoes(ch, spec)
     if spec.get('cuffs'): pants_cuffs(ch, spec)
@@ -226,3 +240,23 @@ def place_rim(o, hero_loc, cam_loc, dist=9, h=7):
     d = d.normalized() if d.length > 1e-3 else Vector((0, 1, 0))
     o.location = Vector(hero_loc)+d*dist+Vector((0, 0, h))
     o.rotation_euler = (Vector(hero_loc)+Vector((0, 0, 3.6))-o.location).to_track_quat('-Z', 'Y').to_euler()
+
+# ---------------- winter accessories (reference look) ----------------
+from bt_lib import ACC, attach, _cube as _c3, mat as _m3
+def acc_beanie(ch, a):
+    m = cloth(a.get('beaniec', '#c8302a'), 'knit'); band = cloth(a.get('beanieb', '#f0ece4'), 'knit')
+    o = _c3((1.34, 1.3, 0.62), (0, 0, 5.1), m); soft(o, 0.22, 3); attach(ch, o)
+    o = _c3((1.38, 1.34, 0.22), (0, 0, 4.82), band); soft(o, 0.08, 2); attach(ch, o)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.26, location=(0, 0, 5.55), segments=16, ring_count=8); o = bpy.context.object; o.data.materials.append(band); attach(ch, o)
+def acc_scarf(ch, a):
+    m = cloth(a.get('scarfc', '#d8a020'), 'knit')
+    o = _c3((1.45, 1.4, 0.26), (0, 0, 4.0), m); soft(o, 0.12, 3); attach(ch, o)   # sits below the face
+    o = _c3((0.36, 0.14, 1.0), (0.4, -0.72, 3.45), m, (0.12, 0, 0.1)); soft(o, 0.06, 2); attach(ch, o)
+def acc_mittens(ch, a):
+    m = cloth(a.get('mittc', a.get('scarfc', '#d8a020')), 'knit')
+    for x, s_ in ((-1.5, 'L'), (1.5, 'R')): _b(ch, (0.95, 0.95, 0.5), (x, 0, 1.95), m, f'Lowerarm.{s_}', bev=0.14, seg=3)
+def acc_earmuffs(ch, a):
+    m = cloth(a.get('muffc', '#f0a0c0'), 'knit')
+    for x in (-0.68, 0.68):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.3, location=(x, 0, 4.45), segments=16, ring_count=8); o = bpy.context.object; o.scale = (0.6, 1, 1); o.data.materials.append(m); attach(ch, o)
+ACC.update(beanie=acc_beanie, scarf=acc_scarf, mittens=acc_mittens, earmuffs=acc_earmuffs)
