@@ -1,0 +1,49 @@
+# Push jobs/<slug>/RENDER (+ STATUS "queued ...") -> uploads the job to Kaggle and starts the GPU render.
+name: kaggle-render
+on:
+  push:
+    branches: [main, master]
+    paths: ['jobs/*/RENDER']
+  workflow_dispatch:
+    inputs:
+      job: {description: 'job folder name under jobs/', required: true}
+      force: {description: 'push even if the kernel is busy (cancels it)', type: boolean, default: false}
+permissions: {contents: write}
+concurrency: {group: town-kaggle, cancel-in-progress: false}
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            code
+            kaggle
+            fonts
+            jobs
+      - name: Check secrets
+        run: |
+          if [ -z "$KAGGLE_USERNAME" ] || [ -z "$KAGGLE_KEY" ]; then echo "::error::Add repo secrets KAGGLE_USERNAME and KAGGLE_KEY"; exit 1; fi
+      - run: pip install -q kaggle
+      - name: Submit queued jobs
+        run: |
+          if [ -n "${{ github.event.inputs.job }}" ]; then
+            python3 kaggle/submit.py "${{ github.event.inputs.job }}" ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+          else
+            for s in jobs/*/STATUS; do
+              d=$(dirname "$s"); j=$(basename "$d")
+              if [ -f "$d/RENDER" ] && grep -q '^queued' "$s"; then python3 kaggle/submit.py "$j"; break; fi
+            done
+            for s in jobs/*/STATUS; do   # any other queued jobs wait for the kernel
+              grep -q '^queued' "$s" && echo "waiting $(date -u '+%Y-%m-%d %H:%M') (kernel busy)" > "$s" || true
+            done
+          fi
+      - name: Save status
+        run: |
+          git config user.name "town-bot"; git config user.email "town-bot@users.noreply.github.com"
+          git add jobs/*/STATUS; git commit -m "render: status" || exit 0
+          git pull --rebase -q || true; git push

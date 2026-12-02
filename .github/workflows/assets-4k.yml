@@ -1,0 +1,46 @@
+# Run by hand (Actions -> assets-4k -> Run workflow), or when assets/manifest.json changes:
+# downloads the 4K pack and uploads it to Kaggle as <user>/town-assets-4k; catalog + contact sheets come back to assets/catalog/.
+name: assets-4k
+on:
+  workflow_dispatch:
+    inputs:
+      only: {description: 'parts to download (hdri textures models sketchfab), empty = all', required: false, default: ''}
+  push:
+    branches: [main, master]
+    paths: ['assets/manifest.json']
+permissions: {contents: write}
+concurrency: {group: town-assets, cancel-in-progress: false}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      SKETCHFAB_TOKEN: ${{ secrets.SKETCHFAB_TOKEN }}
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            assets
+            kaggle
+            fonts
+            rigs
+            faces
+            sets
+            bk
+            sfx
+            music
+            hdr
+            glb
+            mixamo
+            tex
+      - run: pip install -q kaggle pillow
+      - run: python3 kaggle/build_assets.py ${{ github.event.inputs.only }}
+      - name: Save catalog
+        run: |
+          git config user.name "town-bot"; git config user.email "town-bot@users.noreply.github.com"
+          git add assets/catalog; git commit -m "assets: 4K pack catalog" || exit 0
+          git pull --rebase -q || true; git push

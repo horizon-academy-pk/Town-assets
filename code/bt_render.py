@@ -13,6 +13,8 @@ argv = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 SP = os.path.abspath(argv[0]); WORK = os.path.dirname(SP); JS = json.load(open(SP))
 STILL = '--still' in argv or os.environ.get('MID')
 ONLY = [int(x) for x in argv[argv.index('--shots')+1].split(',')] if '--shots' in argv else None
+PART = tuple(int(v) for v in argv[argv.index('--part')+1].split('/')) if '--part' in argv else (0, 1)   # k/n: this process renders frames with f % n == k (one process per GPU)
+EXT = 'jpg' if os.environ.get('BT_EXT') == 'jpg' else 'png'
 FPS = JS.get('fps', 12); OUT = os.environ.get('OUT') or os.path.join(WORK, 'stills' if STILL else 'fr'); os.makedirs(OUT, exist_ok=True)
 DP = os.path.join(WORK, 'durs.json'); DURS = json.load(open(DP)) if os.path.exists(DP) else [2.5]*len(JS['shots'])
 CLOSE = 1.15; WIDE = 1.8
@@ -95,11 +97,11 @@ def shot(idx):
     for j in (0, 1):
         L = Vector(cam['l%d' % j]); p = L+(Vector(cam['p%d' % j])-L)*K; p.z = max(0.7, p.z); P.append(p)
     lamps = sorted([o for o in bpy.data.objects if o.type == 'LIGHT' and o.name.startswith('lamp_')], key=lambda o: (o.location-P[0]).length)
-    for o in lamps[sh.get('maxLamps', 6):]: bpy.data.objects.remove(o)   # EEVEE cost grows with every light
+    for o in lamps[sh.get('maxLamps', 24 if GPU else 6):]: bpy.data.objects.remove(o)   # EEVEE cost grows with every light (Cycles copes with many)
     D = DURS[idx]; n = max(1, round(D*FPS))
-    frames = [int(n*0.6)] if STILL else range(n); T0 = time.time(); done = 0
+    frames = [int(n*0.6)] if STILL else [f for f in range(n) if f % PART[1] == PART[0]]; T0 = time.time(); done = 0
     for f in frames:
-        fn = f'{OUT}/s{idx:02d}_{f:04d}.png'
+        fn = f'{OUT}/s{idx:02d}_{f:04d}.{EXT}'
         if os.path.exists(fn) and not STILL: continue
         tr = f/FPS; t = tr*sh.get('slow', 1.0); u = f/max(1, n-1); e_ = u*u*(3-2*u); clear_fx()
         for ch in actors:
@@ -160,6 +162,6 @@ def shot(idx):
 
 for i in (ONLY if ONLY is not None else range(len(JS['shots']))): shot(i)
 if STILL:
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-pattern_type', 'glob', '-i', f'{OUT}/s*.png', '-vf',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-pattern_type', 'glob', '-i', f'{OUT}/s*.{EXT}', '-vf',
                     f"scale=216:-1,drawtext=text='%{{n}}':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=5x{-(-len(JS['shots'])//5)}", f'{OUT}/sheet.jpg'])
     print('sheet', f'{OUT}/sheet.jpg')

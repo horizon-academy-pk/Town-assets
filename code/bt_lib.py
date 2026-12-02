@@ -196,6 +196,13 @@ def drive(ch, j, base, rz, root=True):
 def world(hdr, rot=0, strength=1.0):
     s = bpy.context.scene; w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; nt = w.node_tree; bg = nt.nodes['Background']
     p = f'{AS}/hdr/{hdr}.exr' if hdr and not hdr.endswith(('.exr', '.hdr')) else hdr
+    if p and not os.path.isabs(p) and '/' in p: p = f'{AS}/{p}'   # e.g. "4k/hdri/blaubeuren_night.hdr" from the Kaggle 4K pack
+    if p and not os.path.exists(p) and hdr and '/' not in hdr:   # GPU pack keeps 4K versions of the same names
+        for alt in (f'{AS}/4k/hdri/{hdr}.hdr', f'{AS}/4k/hdri/{hdr}.exr'):
+            if os.path.exists(alt): p = alt; break
+    if GPU and hdr and '/' not in hdr:
+        for alt in (f'{AS}/4k/hdri/{hdr}.hdr', f'{AS}/4k/hdri/{hdr}.exr'):
+            if os.path.exists(alt): p = alt; break
     if p and os.path.exists(p):
         e = nt.nodes.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(p)
         tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, 0, math.radians(rot))
@@ -260,11 +267,45 @@ def sparks(t0, pos, t, life=0.35):
 def clear_fx():
     for o in [o for o in bpy.data.objects if o.name.startswith('fx_')]: bpy.data.objects.remove(o)
 
+GPU = bool(os.environ.get('BT_GPU'))   # final render on Kaggle: Cycles + GPU at full size (see kaggle/town_render.py)
+_DEV = []
+def cycles_gpu(s, js):
+    """Cycles on the GPU named by BT_GPU_ID (one process per GPU), OptiX if it is there, else CUDA, else CPU."""
+    s.render.engine = 'CYCLES'; c = s.cycles; pr = bpy.context.preferences.addons['cycles'].preferences
+    kind = None
+    for k in ('OPTIX', 'CUDA'):
+        try:
+            pr.compute_device_type = k; pr.refresh_devices()
+            if [d for d in pr.devices if d.type == k]: kind = k; break
+        except Exception: pass
+    gid = os.environ.get('BT_GPU_ID')
+    if kind:
+        gpus = [d for d in pr.devices if d.type == kind]
+        for d in pr.devices: d.use = False
+        for i, d in enumerate(gpus): d.use = gid is None or str(i) == gid
+        c.device = 'GPU'
+    if not _DEV: _DEV.append(kind); print('cycles device', kind, 'gpu id', gid, [d.name for d in pr.devices if d.use], flush=True)
+    c.samples = js.get('gpuSamples', 96); c.use_adaptive_sampling = True; c.adaptive_threshold = 0.03
+    c.use_denoising = True
+    try: c.denoiser = 'OPTIX' if kind == 'OPTIX' else 'OPENIMAGEDENOISE'
+    except Exception: pass
+    try: c.denoising_use_gpu = True
+    except Exception: pass
+    c.max_bounces = 6; c.diffuse_bounces = 3; c.glossy_bounces = 3; c.transmission_bounces = 6; c.volume_bounces = 0; c.transparent_max_bounces = 8
+    c.caustics_reflective = False; c.caustics_refractive = False; c.blur_glossy = 1.0; c.sample_clamp_indirect = 8
+    c.volume_step_rate = 4; c.volume_max_steps = 96; c.use_fast_gi = False
+    s.render.use_persistent_data = True
 def render_setup(js):
-    s = bpy.context.scene; s.render.engine = 'BLENDER_EEVEE'; s.eevee.taa_render_samples = js.get('samples', 4)
-    s.render.resolution_x, s.render.resolution_y = js.get('size', [540, 960])
+    s = bpy.context.scene
+    if GPU: cycles_gpu(s, js)
+    else: s.render.engine = 'BLENDER_EEVEE'; s.eevee.taa_render_samples = js.get('samples', 4)
+    sz = os.environ.get('BT_SIZE')   # e.g. 1080x1920 for the final GPU render
+    s.render.resolution_x, s.render.resolution_y = [int(v) for v in sz.split('x')] if sz else js.get('size', [540, 960])
+    s.render.resolution_percentage = 100
+    if os.environ.get('BT_EXT') == 'jpg': s.render.image_settings.file_format = 'JPEG'; s.render.image_settings.quality = 95
     s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'
     for k, v in (('shadow_ray_count', 1), ('shadow_step_count', 2), ('use_raytracing', False), ('shadow_resolution_scale', 0.5)):
+        if GPU: break
         try: setattr(s.eevee, k, v)
         except Exception: pass
     bpy.ops.object.camera_add(); C = bpy.context.object; s.camera = C; C.data.sensor_width = 24

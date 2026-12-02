@@ -237,15 +237,19 @@ def ass(D,T,DUR):
     'Style: W,Poppins,190,&H0000E1FF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,5,40,40,0,1',
     'Style: T,Poppins,140,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,2,0,1,9,2,5,40,40,0,1',
     'Style: B,Poppins,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H000020D0,-1,0,0,0,100,100,0,0,3,18,0,7,40,40,0,1',
+    'Style: C,Poppins,118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,9,3,5,40,40,0,1',
     'Style: H,Poppins,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,0,8,40,40,60,1','','[Events]',
     'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
-    cy=S.get('capY',1300);hc=S.get('hotColor','&H004A4AFF&')
+    cy=S.get('capY',1300);hc=S.get('hotColor','&H004A4AFF&');CLEAN=S.get('capStyle')=='clean'
     for i,s in enumerate(SH):
         if not s.get('line') or s.get('caption') is False:continue
         dd=clip(i) or D[i]*0.8;ws=s['line'].split();tot=sum(len(w)+2 for w in ws);t=T[i]+0.05
         hot={h.lower() for h in s.get('hot',[])}
         for j,w in enumerate(ws):
             d=dd*(len(w)+2)/tot;e=min(T[i+1],t+d+(0.3 if j==len(ws)-1 else 0));ww=w.strip('.,!?;:"').lower()
+            if CLEAN:   # reference look: one word, white, as spoken, small pop
+                c=hc if (ww in hot and S.get('hotColor')) else '&H00FFFFFF&';txt=w.strip('.,;:"')
+                L.append(f'Dialogue: 1,{ts(t)},{ts(e)},C,,0,0,0,,{{\\pos(540,{cy})\\c{c}\\fscx88\\fscy88\\t(0,70,\\fscx100\\fscy100)}}{txt}');t+=d;continue
             c=hc if ww in hot else '&H0000E1FF&'
             txt=w.strip('.,;:"').upper()
             L.append(f'Dialogue: 1,{ts(t)},{ts(e)},W,,0,0,0,,{{\\pos(540,{cy})\\c{c}\\fscx70\\fscy70\\t(0,90,\\fscx100\\fscy100)}}{txt}');t+=d
@@ -272,12 +276,13 @@ def prep(i,FR,pat,fps,n):
         sk=min(a,last) if (fz and a<=k<a+m) else min(k,last)
         im=Image.open(src(sk)).convert('RGB')
         if fz and a<=k<a+m:
-            j=k-a;z=1+0.08*j/max(1,m-1);w,h=im.size;cw,ch=int(w/z),int(h/z);cx,cy=fz.get('cx',w//2),fz.get('cy',h//2)
+            j=k-a;z=1+0.08*j/max(1,m-1);w,h=im.size;cw,ch=int(w/z),int(h/z);q_=w/S.get('size',[w])[0]   # cx/cy/r are written in story 'size' pixels; scale them to the real frame (1080 on GPU)
+            cx,cy=int(fz.get('cx',S.get('size',[w])[0]//2)*q_),int(fz.get('cy',S.get('size',[w,h])[1]//2)*q_)
             x0=max(0,min(w-cw,cx-cw//2));y0=max(0,min(h-ch,cy-ch//2));im=im.crop((x0,y0,x0+cw,y0+ch)).resize((w,h),Image.LANCZOS)
             im=Image.blend(im,Image.new('RGB',im.size,(0,0,0)),0.25) if j>0 else Image.blend(im,Image.new('RGB',im.size,(255,255,255)),0.6)
-            dr=ImageDraw.Draw(im);r=fz.get('r',95);px=(cx-x0)*w/cw;py=(cy-y0)*h/ch
-            dr.ellipse([px-r,py-r,px+r,py+r],outline=(235,30,30),width=9)
-            f=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',fz.get('size',64));ly=py+r+50 if py<h*0.55 else py-r-60
+            dr=ImageDraw.Draw(im);r=fz.get('r',95)*q_;px=(cx-x0)*w/cw;py=(cy-y0)*h/ch
+            dr.ellipse([px-r,py-r,px+r,py+r],outline=(235,30,30),width=max(9,int(9*q_)))
+            f=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',int(fz.get('size',64)*q_));ly=py+r+50*q_ if py<h*0.55 else py-r-60*q_
             dr.text((w/2,ly),fz.get('label','!?'),font=f,fill=(255,40,40),anchor='mm',stroke_width=6,stroke_fill=(255,255,255))
         for t in fl:
             q=k-round(t*fps)
@@ -289,7 +294,7 @@ def final():
     D=json.load(open(f'{W}/durs.json')) if os.path.exists(f'{W}/durs.json') else durs()
     T=[0]
     for d in D:T.append(T[-1]+d)
-    DUR=T[-1];fps=S.get('fps',12);FR=os.path.join(W,opt('--frames','fr'));pat=opt('--pattern','s%02d_%04d.png')
+    DUR=T[-1];fps=S.get('fps',12);FR=os.path.join(W,opt('--frames','fr'));pat=opt('--pattern','s%02d_%04d.jpg' if os.environ.get('BT_EXT')=='jpg' else 's%02d_%04d.png')
     mix(D,T,DUR)
     if '--music-only' in A:print('mix.wav',DUR);return
     ass(D,T,DUR);lst=open(f'{W}/vl.txt','w')

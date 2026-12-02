@@ -1,0 +1,139 @@
+# town_render.py - runs ON KAGGLE (script kernel, GPU T4 x2, internet on). Pushed by kaggle/submit.py.
+# Inputs (Kaggle datasets): <user>/town-job (code/, fonts/, job/<slug>/..., TOWN_JOB marker)
+#                           <user>/town-assets-4k (rigs faces sets bk sfx music hdr glb mixamo tex + 4k/, TOWN_ASSETS marker)
+# Output (/kaggle/working): <slug>.mp4, chk.jpg, sheet.jpg (stills mode), status.json, log.txt
+import os, sys, json, glob, subprocess, shutil, time, tarfile, zipfile
+JOB_SLUG = '__JOB_SLUG__'        # filled in by submit.py
+T_START = time.time(); OUTD = '/kaggle/working'; LOG = open(f'{OUTD}/log.txt', 'a')
+STATUS = {'job': JOB_SLUG, 'state': 'starting', 'started': time.strftime('%Y-%m-%d %H:%M:%S')}
+
+def log(*a):
+    s = time.strftime('%H:%M:%S ') + ' '.join(str(x) for x in a); print(s, flush=True); LOG.write(s + '\n'); LOG.flush()
+def save_status(**k):
+    STATUS.update(k); STATUS['elapsed_min'] = round((time.time()-T_START)/60, 1)
+    json.dump(STATUS, open(f'{OUTD}/status.json', 'w'), indent=1)
+def sh(cmd, check=True, env=None, **kw):
+    log('$', cmd if isinstance(cmd, str) else ' '.join(cmd))
+    r = subprocess.run(cmd, shell=isinstance(cmd, str), env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, **kw)
+    LOG.write(r.stdout[-20000:]); LOG.flush()
+    if check and r.returncode: raise RuntimeError(f'command failed ({r.returncode}): {cmd}\n{r.stdout[-3000:]}')
+    return r.stdout
+
+def find_root(marker):
+    """Kaggle mounts datasets under /kaggle/input/... (the layout has changed over time) and may leave zips unextracted."""
+    for p in glob.glob(f'/kaggle/input/**/{marker}', recursive=True): return os.path.dirname(p)
+    for a in glob.glob('/kaggle/input/**/*.zip', recursive=True) + glob.glob('/kaggle/input/**/*.tar*', recursive=True):
+        d = '/tmp/unpack/' + os.path.basename(a).split('.')[0]
+        if not os.path.isdir(d):
+            os.makedirs(d, exist_ok=True)
+            (zipfile.ZipFile(a).extractall if a.endswith('.zip') else tarfile.open(a).extractall)(d)
+        for p in glob.glob(f'{d}/**/{marker}', recursive=True): return os.path.dirname(p)
+    return None
+
+try:
+    save_status()
+    def materialize(root, name):
+        """Kaggle keeps folders uploaded with --dir-mode zip either extracted or as <folder>.zip: unzip those to /tmp."""
+        if not root or not glob.glob(f'{root}/*.zip'): return root
+        d = f'/tmp/mat/{name}'; os.makedirs(d, exist_ok=True)
+        for x in os.listdir(root):
+            s = f'{root}/{x}'
+            if x.endswith('.zip'):
+                if not os.path.isdir(f'{d}/{x[:-4]}'): zipfile.ZipFile(s).extractall(f'{d}/{x[:-4]}')
+            elif not os.path.exists(f'{d}/{x}'): os.symlink(s, f'{d}/{x}')
+        for x in os.listdir(d):   # zips that held a single top folder of the same name -> flatten
+            if os.path.isdir(f'{d}/{x}/{x}') and len(os.listdir(f'{d}/{x}')) == 1: os.rename(f'{d}/{x}/{x}', f'{d}/{x}.tmp'); os.rmdir(f'{d}/{x}'); os.rename(f'{d}/{x}.tmp', f'{d}/{x}')
+        return d
+    JR = materialize(find_root('TOWN_JOB'), 'job'); AR = materialize(find_root('TOWN_ASSETS'), 'assets')
+    log('job root', JR, 'assets root', AR); sh('nvidia-smi -L', check=False)
+    if not JR: raise RuntimeError('town-job dataset not attached / not found under /kaggle/input')
+    J = json.load(open(f'{JR}/job/job.json'))
+    if J['slug'] != JOB_SLUG: raise RuntimeError(f'stale town-job dataset: has {J["slug"]}, kernel wants {JOB_SLUG} (dataset version not ready yet)')
+    MODE = J.get('mode', 'final'); SIZE = os.environ.get('TOWN_SIZE') or J.get('size', '1080x1920')
+
+    # ---- BT_ASSETS = code from the job + binary folders from the assets pack (or the job, for small extras)
+    TA = '/tmp/town-assets'; os.makedirs(TA, exist_ok=True)
+    shutil.copytree(f'{JR}/code', f'{TA}/code', dirs_exist_ok=True)
+    for root in [r for r in (AR, f'{JR}/extra') if r and os.path.isdir(r)]:
+        for d in os.listdir(root):
+            if d in ('code',) or d.startswith('.') or not os.path.isdir(f'{root}/{d}'): continue
+            dst = f'{TA}/{d}'
+            if not os.path.exists(dst): os.symlink(f'{root}/{d}', dst)
+            elif os.path.islink(dst):   # merge job extras over the pack: copy into a real dir
+                src0 = os.readlink(dst); os.unlink(dst); shutil.copytree(src0, dst, symlinks=True); shutil.copytree(f'{root}/{d}', dst, dirs_exist_ok=True)
+            else: shutil.copytree(f'{root}/{d}', dst, dirs_exist_ok=True)
+    if not AR:   # no 4K pack yet: the job carries everything it needs in extra/
+        log('WARNING: town-assets-4k not attached, using only job extras')
+    log('BT_ASSETS:', sorted(os.listdir(TA)))
+
+    # ---- fonts + ffmpeg
+    fd = '/usr/share/fonts/truetype/google-fonts'; os.makedirs(fd, exist_ok=True)
+    for f in glob.glob(f'{JR}/fonts/*.ttf'): shutil.copy(f, fd)
+    sh('fc-cache -f >/dev/null 2>&1 || true', check=False)
+    if not shutil.which('ffmpeg'): sh('apt-get -qq update && apt-get -qq install -y ffmpeg >/dev/null', check=False)
+    if not shutil.which('ffmpeg'):
+        sh([sys.executable, '-m', 'pip', 'install', '-q', 'imageio-ffmpeg']); import imageio_ffmpeg
+        os.symlink(imageio_ffmpeg.get_ffmpeg_exe(), '/usr/local/bin/ffmpeg')
+
+    # ---- Python 3.13 + bpy (the bpy wheel is tied to its Python version; Kaggle's own Python is older)
+    BPY = J.get('bpy', '5.3.0'); VPY = '/tmp/venv/bin/python'
+    if not os.path.exists(VPY):
+        sh([sys.executable, '-m', 'pip', 'install', '-q', 'uv'])
+        sh('uv venv -q -p 3.13 /tmp/venv')
+        sh(f'uv pip install -q --python {VPY} bpy=={BPY} soundfile scipy pillow numpy')
+    probe = sh([VPY, '-I', '-c', "import bpy;p=bpy.context.preferences.addons['cycles'].preferences;r=[]\n"
+                "for k in ('OPTIX','CUDA'):\n p.compute_device_type=k;p.refresh_devices();r+=[(d.type,d.name) for d in p.devices if d.type==k]\nprint('DEVICES',r)"], check=False)
+    devs = [l for l in probe.splitlines() if l.startswith('DEVICES')]; log(devs)
+    if (not devs or ('OPTIX' not in devs[0] and 'CUDA' not in devs[0])) and not os.environ.get('TOWN_ALLOW_CPU'): raise RuntimeError('bpy sees no CUDA/OptiX GPU - check the accelerator is GPU T4 x2\n' + probe[-2000:])
+
+    # ---- work folder
+    W = f'/tmp/work/{JOB_SLUG}'; shutil.copytree(f'{JR}/job', W, dirs_exist_ok=True)
+    SP = f'{W}/{J.get("story", JOB_SLUG + ".json")}'; S = json.load(open(SP))
+    if J.get('fps'): S['fps'] = J['fps']
+    if J.get('overrides'): S.update(J['overrides'])
+    json.dump(S, open(SP, 'w'), indent=1)
+    if not os.path.exists(f'{W}/durs.json'):
+        sh([VPY, '-I', f'{TA}/code/bt_post.py', SP, '--durs'], env=dict(os.environ, BT_ASSETS=TA), check=False)
+    durs = json.load(open(f'{W}/durs.json')) if os.path.exists(f'{W}/durs.json') else [2.5]*len(S['shots'])
+    fps = S.get('fps', 24); need = sum(max(1, round(d*fps)) for d in durs)
+    ngpu = max(1, len([l for l in sh('nvidia-smi -L', check=False).splitlines() if l.startswith('GPU')]))
+    ENV = dict(os.environ, BT_ASSETS=TA, BT_GPU='1', BT_SIZE=SIZE, BT_EXT='jpg', PYTHONUNBUFFERED='1')
+    extra = ['--shots', J['shots']] if J.get('shots') else []
+    save_status(state='rendering', mode=MODE, frames_needed=need, gpus=ngpu, devices=devs[0])
+
+    if MODE == 'stills':
+        sh([VPY, '-I', f'{TA}/code/bt_render.py', SP, '--still'] + extra, env=ENV)
+        shutil.copy(f'{W}/stills/sheet.jpg', f'{OUTD}/sheet.jpg')
+        os.makedirs(f'{OUTD}/stills', exist_ok=True)
+        for f in sorted(glob.glob(f'{W}/stills/s*.jpg')): shutil.copy(f, f'{OUTD}/stills/')
+        save_status(state='done', mode=MODE); raise SystemExit(0)
+
+    # ---- full render: one Blender process per GPU, restart crashed ones, stop before the 12 h limit
+    BUDGET = J.get('budget_h', 10.8)*3600; FR = f'{W}/fr'; os.makedirs(FR, exist_ok=True)
+    have = lambda: len(glob.glob(f'{FR}/*.jpg')); tries = 0; t_r = time.time()
+    while have() < need and tries < 6 and time.time()-T_START < BUDGET:
+        procs = [subprocess.Popen([VPY, '-I', f'{TA}/code/bt_render.py', SP, '--part', f'{k}/{ngpu}'] + extra,
+                                  env=dict(ENV, BT_GPU_ID=str(k)), stdout=open(f'{W}/render{k}.log', 'a'), stderr=subprocess.STDOUT) for k in range(ngpu)]
+        while any(p.poll() is None for p in procs):
+            time.sleep(60); h = have(); rate = h/max(1, time.time()-t_r)
+            save_status(frames_done=h, s_per_frame=round(1/max(rate, 1e-6), 2), eta_min=round((need-h)/max(rate, 1e-6)/60, 1))
+            if time.time()-T_START > BUDGET:
+                for p in procs: p.kill()
+        tries += 1; log('render pass', tries, 'frames', have(), '/', need)
+    for k in range(ngpu):
+        if os.path.exists(f'{W}/render{k}.log'): LOG.write(open(f'{W}/render{k}.log').read()[-6000:])
+    if extra: save_status(state='done', note='partial shots render (test)');
+    if have() < need and not extra: raise RuntimeError(f'only {have()}/{need} frames rendered (time budget or crashes) - see log.txt')
+
+    # ---- post: grade, captions, audio mix, encode
+    if extra:   # test of a few shots: plain clip of what was rendered, no audio
+        sh(f'ffmpeg -v error -y -framerate {fps} -pattern_type glob -i "{FR}/*.jpg" -c:v libx264 -crf 20 -pix_fmt yuv420p {OUTD}/{JOB_SLUG}_test.mp4')
+    else:
+        sh([VPY, '-I', f'{TA}/code/bt_post.py', SP, '--final'], env=ENV, cwd=W)
+        for f in (f'{W}/{S.get("slug", JOB_SLUG)}.mp4', f'{W}/chk.jpg'): shutil.copy(f, OUTD)
+    save_status(state='done', frames_done=have())
+    log('DONE')
+except SystemExit: pass
+except Exception as e:
+    import traceback; log('ERROR', e); LOG.write(traceback.format_exc()); save_status(state='failed', error=str(e)[:1500])
+    # no re-raise: a clean exit keeps /kaggle/working (log + status) downloadable; collect.py reads status.json

@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""submit.py <slug> - runs on GitHub Actions. Uploads jobs/<slug> + code as the private Kaggle dataset town-job,
+then pushes the town-render GPU kernel for it. Writes jobs/<slug>/STATUS (the workflow commits it).
+If the kernel is busy with another job, the job waits (STATUS=waiting) and collect.py submits it later.
+Needs env KAGGLE_USERNAME + KAGGLE_KEY (repo secrets)."""
+import os, sys, json, shutil, subprocess, time
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); U = os.environ['KAGGLE_USERNAME']
+KERNEL = f'{U}/town-render'; JOBDS = f'{U}/town-job'; ASSETDS = f'{U}/town-assets-4k'
+
+def k(*a, check=True):
+    r = subprocess.run(['kaggle', *a], capture_output=True, text=True); out = (r.stdout + r.stderr).strip()
+    print('kaggle', ' '.join(a), '->', out[-800:], flush=True)
+    if check and r.returncode: raise SystemExit(f'kaggle {a[0]} {a[1]} failed: {out[-800:]}')
+    return out
+def status_file(slug, text): open(f'{R}/jobs/{slug}/STATUS', 'w').write(text.strip() + '\n')
+def kernel_state():
+    o = k('kernels', 'status', KERNEL, check=False).lower()
+    for s in ('running', 'queued', 'complete', 'error', 'cancel'):
+        if f'"{s}' in o or f'status {s}' in o or f'kernelworkerstatus.{s}' in o: return s
+    return 'none'   # never pushed yet
+
+def submit(slug, force=False):
+    jd = f'{R}/jobs/{slug}'; job = json.load(open(f'{jd}/job.json')); job['slug'] = slug
+    st = kernel_state()
+    if st in ('running', 'queued') and not force:
+        status_file(slug, f'waiting {time.strftime("%Y-%m-%d %H:%M")} (kernel busy)'); print('kernel busy -> waiting'); return 'waiting'
+    # 1) job dataset
+    D = '/tmp/town-job'; shutil.rmtree(D, ignore_errors=True); os.makedirs(D)
+    shutil.copytree(f'{R}/code', f'{D}/code', ignore=shutil.ignore_patterns('__pycache__', '*.blend1'))
+    shutil.copytree(f'{R}/fonts', f'{D}/fonts')
+    shutil.copytree(jd, f'{D}/job', ignore=shutil.ignore_patterns('STATUS', 'RENDER', 'out'))
+    json.dump(job, open(f'{D}/job/job.json', 'w'), indent=1)
+    for extra in job.get('extra', []):   # repo folders the job needs when the 4K pack does not have them yet
+        if os.path.isdir(f'{R}/{extra}'): shutil.copytree(f'{R}/{extra}', f'{D}/extra/{extra}', dirs_exist_ok=True)
+    open(f'{D}/TOWN_JOB', 'w').write(slug)
+    json.dump({'title': 'town-job', 'id': JOBDS, 'licenses': [{'name': 'CC0-1.0'}]}, open(f'{D}/dataset-metadata.json', 'w'))
+    exists = 'ready' in k('datasets', 'status', JOBDS, check=False).lower()
+    if exists: k('datasets', 'version', '-p', D, '-m', f'job {slug}', '-r', 'zip', '-q')
+    else: k('datasets', 'create', '-p', D, '-r', 'zip', '-q')
+    for _ in range(60):   # wait until Kaggle has processed the new version
+        time.sleep(10)
+        if 'ready' in k('datasets', 'status', JOBDS, check=False).lower(): break
+    # 2) kernel
+    KD = '/tmp/town-kernel'; shutil.rmtree(KD, ignore_errors=True); os.makedirs(KD)
+    open(f'{KD}/town_render.py', 'w').write(open(f'{R}/kaggle/town_render.py').read().replace('__JOB_SLUG__', slug))
+    src = [JOBDS] + ([ASSETDS] if 'ready' in k('datasets', 'status', ASSETDS, check=False).lower() else [])
+    meta = {'id': KERNEL, 'title': 'town-render', 'code_file': 'town_render.py', 'language': 'python', 'kernel_type': 'script',
+            'is_private': True, 'enable_gpu': True, 'enable_tpu': False, 'enable_internet': True,
+            'dataset_sources': src, 'competition_sources': [], 'kernel_sources': [], 'model_sources': [],
+            'machine_shape': job.get('machine', 'NvidiaTeslaT4')}
+    json.dump(meta, open(f'{KD}/kernel-metadata.json', 'w'), indent=1)
+    out = k('kernels', 'push', '-p', KD, check=False)
+    if 'error' in out.lower() and 'machine_shape' in out.lower():   # older CLI / API without machine_shape
+        meta.pop('machine_shape'); json.dump(meta, open(f'{KD}/kernel-metadata.json', 'w'), indent=1); out = k('kernels', 'push', '-p', KD)
+    elif 'error' in out.lower() or 'invalid' in out.lower(): raise SystemExit('kernel push failed: ' + out)
+    status_file(slug, f'rendering {time.strftime("%Y-%m-%d %H:%M")} mode={job.get("mode", "final")} 4k={"yes" if len(src) > 1 else "no"}')
+    return 'rendering'
+
+if __name__ == '__main__':
+    print(submit(sys.argv[1], '--force' in sys.argv))

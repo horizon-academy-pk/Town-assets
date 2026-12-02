@@ -1,0 +1,15 @@
+{
+ "slug": "gputest",
+ "story": "gputest.json",
+ "mode": "stills",
+ "size": "1080x1920",
+ "extra": [
+  "rigs",
+  "faces",
+  "sets",
+  "bk",
+  "sfx",
+  "music",
+  "hdr"
+ ]
+}
