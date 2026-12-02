@@ -27,7 +27,9 @@ if running and st in ('complete', 'error', 'cancel'):
     ok = S.get('state') == 'done'
     tag = f'render-{slug}-{time.strftime("%m%d-%H%M")}'
     notes = json.dumps(S, indent=1)
-    up = [f for f in files if f.endswith(('.mp4', '.jpg', '.json', '.txt', '.log'))]
+    up, seen = [], set()   # release asset names must be unique (sheet.jpg is also in stills/)
+    for f in sorted(files, key=lambda f: f.count('/')):
+        if f.endswith(('.mp4', '.jpg', '.json', '.txt', '.log')) and os.path.basename(f) not in seen: seen.add(os.path.basename(f)); up.append(f)
     big = [f for f in up if os.path.getsize(f) > 1.9e9]
     for f in big: up.remove(f)
     subprocess.run(['gh', 'release', 'create', tag, *up, '--title', f'{slug} ({"done" if ok else "FAILED"})', '--notes', notes[:12000],
