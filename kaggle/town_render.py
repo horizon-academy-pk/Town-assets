@@ -54,11 +54,27 @@ try:
     # ---- BT_ASSETS = code from the job + binary folders from the assets pack (or the job, for small extras)
     TA = '/tmp/town-assets'; os.makedirs(TA, exist_ok=True)
     shutil.copytree(f'{JR}/code', f'{TA}/code', dirs_exist_ok=True)
-    for root in [r for r in (AR, f'{JR}/extra') if r and os.path.isdir(r)]:
+    def tree(r, depth=2):
+        out = []
+        for a, ds, fs in os.walk(r, followlinks=True):
+            lv = a[len(r):].count(os.sep)
+            if lv >= depth: ds[:] = []; continue
+            out.append(f'{a}: {sorted(ds)[:12]} {len(fs)} files')
+        return '\n'.join(out[:40])
+    for r in (JR, AR):
+        if r: log('layout\n' + tree(r))
+    roots = [r for r in (AR, f'{JR}/extra', JR) if r and os.path.isdir(r)]
+    for name in ('rigs', 'faces', 'sets', 'bk', 'sfx', 'music', 'hdr', 'glb', 'mixamo', 'tex', '4k'):   # find each folder wherever Kaggle put it
+        if os.path.exists(f'{TA}/{name}'): continue
+        hit = next((p for r in roots for p in [f'{r}/{name}'] + sorted(glob.glob(f'{r}/*/{name}')) + sorted(glob.glob(f'{r}/*/*/{name}')) if os.path.isdir(p)), None)
+        if hit: os.symlink(hit, f'{TA}/{name}'); log('asset folder', name, '->', hit)
+    for root in roots[:2]:
         for d in os.listdir(root):
             if d in ('code',) or d.startswith('.') or not os.path.isdir(f'{root}/{d}'): continue
             dst = f'{TA}/{d}'
             if not os.path.exists(dst): os.symlink(f'{root}/{d}', dst)
+            elif os.path.islink(dst) and os.path.realpath(dst) == os.path.realpath(f'{root}/{d}'): continue
+            elif d == '4k': continue   # never copy the big pack around
             elif os.path.islink(dst):   # merge job extras over the pack: copy into a real dir
                 src0 = os.readlink(dst); os.unlink(dst); shutil.copytree(src0, dst, symlinks=True); shutil.copytree(f'{root}/{d}', dst, dirs_exist_ok=True)
             else: shutil.copytree(f'{root}/{d}', dst, dirs_exist_ok=True)
