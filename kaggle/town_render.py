@@ -117,7 +117,8 @@ try:
     if not os.path.exists(f'{W}/durs.json'):
         sh([VPY, '-I', f'{TA}/code/bt_post.py', SP, '--durs'], env=dict(os.environ, BT_ASSETS=TA), check=False)
     durs = json.load(open(f'{W}/durs.json')) if os.path.exists(f'{W}/durs.json') else [2.5]*len(S['shots'])
-    fps = S.get('fps', 24); need = sum(max(1, round(d*fps)) for d in durs)
+    fps = S.get('fps', 24); sel = [int(x) for x in str(J['shots']).split(',')] if J.get('shots') else range(len(durs))
+    need = sum(max(1, round(durs[i]*fps)) for i in sel)   # only the shots this job renders
     ngpu = max(1, len([l for l in sh('nvidia-smi -L', check=False).splitlines() if l.startswith('GPU')]))
     ENV = dict(os.environ, BT_ASSETS=TA, BT_GPU='1', BT_SIZE=SIZE, BT_EXT='jpg', PYTHONUNBUFFERED='1')
     extra = ['--shots', J['shots']] if J.get('shots') else []
