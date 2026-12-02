@@ -32,17 +32,18 @@ def submit(slug, force=False):
     json.dump(job, open(f'{D}/job/job.json', 'w'), indent=1)
     for extra in job.get('extra', []):   # repo folders the job needs when the 4K pack does not have them yet
         if os.path.isdir(f'{R}/{extra}'): shutil.copytree(f'{R}/{extra}', f'{D}/extra/{extra}', dirs_exist_ok=True)
-    open(f'{D}/TOWN_JOB', 'w').write(slug)
+    nonce = time.strftime('%Y%m%d%H%M%S'); open(f'{D}/TOWN_JOB', 'w').write(f'{slug} {nonce}'); open(f'{D}/0_ver_{nonce}.txt', 'w').write(slug)
     json.dump({'title': 'town-job', 'id': JOBDS, 'licenses': [{'name': 'CC0-1.0'}]}, open(f'{D}/dataset-metadata.json', 'w'))
     exists = 'ready' in k('datasets', 'status', JOBDS, check=False).lower()
     o = k('datasets', 'version', '-p', D, '-m', f'job {slug}', '-r', 'zip', '-q') if exists else k('datasets', 'create', '-p', D, '-r', 'zip', '-q')
     if 'error' in o.lower() or 'invalid' in o.lower(): raise SystemExit('job dataset upload failed: ' + o[-500:])
-    for _ in range(60):   # wait until Kaggle has processed the new version
+    for i in range(90):   # 'status' says ready for the OLD version: wait until the new version's files are listed
         time.sleep(10)
-        if 'ready' in k('datasets', 'status', JOBDS, check=False).lower(): break
+        if f'0_ver_{nonce}.txt' in k('datasets', 'files', JOBDS, '--page-size', '200', check=False): print('job dataset version live after', (i+1)*10, 's'); break
+    else: raise SystemExit('new town-job dataset version did not go live in 15 min')
     # 2) kernel
     KD = '/tmp/town-kernel'; shutil.rmtree(KD, ignore_errors=True); os.makedirs(KD)
-    open(f'{KD}/town_render.py', 'w').write(open(f'{R}/kaggle/town_render.py').read().replace('__JOB_SLUG__', slug))
+    open(f'{KD}/town_render.py', 'w').write(open(f'{R}/kaggle/town_render.py').read().replace('__JOB_SLUG__', slug).replace('__NONCE__', nonce))
     src = [JOBDS] + ([ASSETDS] if 'ready' in k('datasets', 'status', ASSETDS, check=False).lower() else [])
     meta = {'id': KERNEL, 'title': 'town-render', 'code_file': 'town_render.py', 'language': 'python', 'kernel_type': 'script',
             'is_private': True, 'enable_gpu': True, 'enable_tpu': False, 'enable_internet': True,

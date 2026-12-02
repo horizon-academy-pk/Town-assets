@@ -3,7 +3,7 @@
 #                           <user>/town-assets-4k (rigs faces sets bk sfx music hdr glb mixamo tex + 4k/, TOWN_ASSETS marker)
 # Output (/kaggle/working): <slug>.mp4, chk.jpg, sheet.jpg (stills mode), status.json, log.txt
 import os, sys, json, glob, subprocess, shutil, time, tarfile, zipfile
-JOB_SLUG = '__JOB_SLUG__'        # filled in by submit.py
+JOB_SLUG = '__JOB_SLUG__'; NONCE = '__NONCE__'        # filled in by submit.py
 T_START = time.time(); OUTD = '/kaggle/working'; LOG = open(f'{OUTD}/log.txt', 'a')
 STATUS = {'job': JOB_SLUG, 'state': 'starting', 'started': time.strftime('%Y-%m-%d %H:%M:%S')}
 
@@ -47,6 +47,8 @@ try:
     JR = materialize(find_root('TOWN_JOB'), 'job'); AR = materialize(find_root('TOWN_ASSETS'), 'assets')
     log('job root', JR, 'assets root', AR); sh('nvidia-smi -L', check=False)
     if not JR: raise RuntimeError('town-job dataset not attached / not found under /kaggle/input')
+    got = open(f'{JR}/TOWN_JOB').read().split()
+    if not NONCE.startswith('__') and got[-1:] != [NONCE]: raise RuntimeError(f'stale town-job dataset mounted ({got}), wanted {NONCE}')
     J = json.load(open(f'{JR}/job/job.json'))
     if J['slug'] != JOB_SLUG: raise RuntimeError(f'stale town-job dataset: has {J["slug"]}, kernel wants {JOB_SLUG} (dataset version not ready yet)')
     MODE = J.get('mode', 'final'); SIZE = os.environ.get('TOWN_SIZE') or J.get('size', '1080x1920')
