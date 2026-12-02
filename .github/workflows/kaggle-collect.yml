@@ -19,6 +19,13 @@ jobs:
             kaggle
             fonts
             jobs
+            rigs
+            faces
+            sets
+            bk
+            sfx
+            music
+            hdr
       - name: Anything to collect?
         id: q
         run: |
