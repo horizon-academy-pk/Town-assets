@@ -16,7 +16,6 @@ jobs:
     timeout-minutes: 180
     env:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
       SKETCHFAB_TOKEN: ${{ secrets.SKETCHFAB_TOKEN }}
     steps:
       - name: Free disk space
@@ -37,9 +36,19 @@ jobs:
             glb
             mixamo
             tex
-      - run: pip install -q kaggle pillow
+      - name: Kaggle auth (old kaggle.json key or new API token)
+        env:
+          K_KEY: ${{ secrets.KAGGLE_KEY }}
+          K_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          T="${K_TOKEN:-$K_KEY}"
+          if [ -z "$T" ]; then echo "::error::Add repo secret KAGGLE_KEY (kaggle.com -> Settings -> API token)"; exit 1; fi
+          if echo "$T" | grep -Eq '^[0-9a-f]{32}$'; then echo "KAGGLE_KEY=$T" >> $GITHUB_ENV
+          else echo "KAGGLE_API_TOKEN=$T" >> $GITHUB_ENV; mkdir -p ~/.kaggle; printf '%s' "$T" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token; fi
+      - run: pip install -q -U kaggle pillow
       - run: python3 kaggle/build_assets.py ${{ github.event.inputs.only }}
       - name: Save catalog
+        if: always()
         run: |
           git config user.name "town-bot"; git config user.email "town-bot@users.noreply.github.com"
           git add assets/catalog; git commit -m "assets: 4K pack catalog" || exit 0

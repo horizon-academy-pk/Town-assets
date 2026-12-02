@@ -11,7 +11,6 @@ jobs:
     timeout-minutes: 40
     env:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -25,8 +24,18 @@ jobs:
         id: q
         run: |
           if grep -lqs -E '^(rendering|waiting)' jobs/*/STATUS; then echo "go=1" >> $GITHUB_OUTPUT; else echo "nothing pending"; fi
+      - name: Kaggle auth (old kaggle.json key or new API token)
+        if: steps.q.outputs.go == '1'
+        env:
+          K_KEY: ${{ secrets.KAGGLE_KEY }}
+          K_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          T="${K_TOKEN:-$K_KEY}"
+          if [ -z "$T" ]; then echo "::error::Add repo secret KAGGLE_KEY (kaggle.com -> Settings -> API token)"; exit 1; fi
+          if echo "$T" | grep -Eq '^[0-9a-f]{32}$'; then echo "KAGGLE_KEY=$T" >> $GITHUB_ENV
+          else echo "KAGGLE_API_TOKEN=$T" >> $GITHUB_ENV; mkdir -p ~/.kaggle; printf '%s' "$T" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token; fi
       - if: steps.q.outputs.go == '1'
-        run: pip install -q kaggle && python3 kaggle/collect.py
+        run: pip install -q -U kaggle && python3 kaggle/collect.py
       - if: steps.q.outputs.go == '1'
         name: Save status
         run: |
