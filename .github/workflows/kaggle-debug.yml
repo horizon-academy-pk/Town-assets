@@ -1,0 +1,15 @@
+name: kaggle-debug
+on: workflow_dispatch
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: kaggle}
+      - name: Kaggle login
+        env:
+          S_USER: ${{ secrets.KAGGLE_USERNAME }}
+          S_KEY: ${{ secrets.KAGGLE_KEY }}
+          S_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: pip install -q -U kaggle && python3 kaggle/auth.py
+      - run: python3 kaggle/debug.py
