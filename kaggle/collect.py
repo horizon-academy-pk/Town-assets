@@ -24,17 +24,17 @@ if running and st in ('complete', 'error', 'cancel'):
     except Exception: age_h = 99
     if S.get('job') not in (slug, None) and age_h < 13:   # output of the previous run: this job has not started yet
         print('stale output from', S.get('job'), '- job', slug, 'not finished yet'); sys.exit(0)
-    ok = S.get('state') == 'done'
+    ok = S.get('state') == 'done'; partial = S.get('state') == 'partial'
     tag = f'render-{slug}-{time.strftime("%m%d-%H%M")}'
     notes = json.dumps(S, indent=1)
     up, seen = [], set()   # release asset names must be unique (sheet.jpg is also in stills/)
     for f in sorted(files, key=lambda f: f.count('/')):
-        if f.endswith(('.mp4', '.jpg', '.json', '.txt', '.log')) and os.path.basename(f) not in seen: seen.add(os.path.basename(f)); up.append(f)
+        if f.endswith(('.mp4', '.jpg', '.json', '.txt', '.log', '.tar')) and os.path.basename(f) not in seen: seen.add(os.path.basename(f)); up.append(f)
     big = [f for f in up if os.path.getsize(f) > 1.9e9]
     for f in big: up.remove(f)
     subprocess.run(['gh', 'release', 'create', tag, *up, '--title', f'{slug} ({"done" if ok else "FAILED"})', '--notes', notes[:12000],
                     '--prerelease'], check=True)
-    status_file(slug, f'{"done" if ok else "failed"} {time.strftime("%Y-%m-%d %H:%M")} release={tag}')
+    status_file(slug, f'{"done" if ok else "partial" if partial else "failed"} {time.strftime("%Y-%m-%d %H:%M")} release={tag}')
     st = 'free'
 if st not in ('running', 'queued'):
     waiting = jobs_with('waiting')

@@ -131,13 +131,29 @@ try:
         save_status(state='done', mode=MODE); raise SystemExit(0)
 
     # ---- full render: one Blender process per GPU, restart crashed ones, stop before the 12 h limit
-    BUDGET = J.get('budget_h', 10.8)*3600; FR = f'{W}/fr'; os.makedirs(FR, exist_ok=True)
-    have = lambda: len(glob.glob(f'{FR}/*.jpg')); tries = 0; t_r = time.time()
+    BUDGET = J.get('budget_h', 10.8)*3600; FR = f'{OUTD}/fr'; os.makedirs(FR, exist_ok=True)   # frames live in the output: a run cut by the time limit keeps them
+    if os.path.isdir(f'{W}/fr_prev'):   # frames from an earlier partial run of this job (shipped by submit.py)
+        for f in glob.glob(f'{W}/fr_prev/*.jpg'): shutil.move(f, FR)
+        log('resumed with', len(glob.glob(f'{FR}/*.jpg')), 'frames from the previous run')
+    if os.path.lexists(f'{W}/fr'): os.remove(f'{W}/fr') if os.path.islink(f'{W}/fr') else shutil.rmtree(f'{W}/fr')
+    os.symlink(FR, f'{W}/fr')
+    have = lambda: len(glob.glob(f'{FR}/*.jpg')); tries = 0
     while have() < need and tries < 6 and time.time()-T_START < BUDGET:
+        t_r = time.time()
         procs = [subprocess.Popen([VPY, '-I', f'{TA}/code/bt_render.py', SP, '--part', f'{k}/{ngpu}'] + extra,
                                   env=dict(ENV, BT_GPU_ID=str(k)), stdout=open(f'{W}/render{k}.log', 'a'), stderr=subprocess.STDOUT) for k in range(ngpu)]
+        h0 = have(); last_change = time.time(); last_h = h0
         while any(p.poll() is None for p in procs):
-            time.sleep(60); h = have(); rate = h/max(1, time.time()-t_r)
+            time.sleep(60); h = have(); rate = max(h-h0, 0)/max(1, time.time()-t_r) or 1e-6
+            if h != last_h: last_h, last_change = h, time.time()
+            tails = []
+            for k in range(ngpu):
+                try: tails.append(open(f'{W}/render{k}.log').read()[-400:].strip().splitlines()[-1][:120])
+                except Exception: pass
+            log('GPU log:', ' | '.join(tails))
+            if time.time()-last_change > 900:   # no new frame for 15 min = hung Blender: kill, the loop restarts it
+                log('STALL: no new frame for 15 min - restarting the render processes')
+                for p in procs: p.kill()
             save_status(frames_done=h, s_per_frame=round(1/max(rate, 1e-6), 2), eta_min=round((need-h)/max(rate, 1e-6)/60, 1))
             log(f'PROGRESS {h}/{need} frames ({100*h//max(1,need)}%), {round(1/max(rate,1e-6),1)} s/frame, ETA {round((need-h)/max(rate,1e-6)/60)} min')   # shows on the Kaggle Logs page
             if time.time()-T_START > BUDGET:
@@ -146,7 +162,10 @@ try:
     for k in range(ngpu):
         if os.path.exists(f'{W}/render{k}.log'): LOG.write(open(f'{W}/render{k}.log').read()[-6000:])
     if extra: save_status(state='done', note='partial shots render (test)');
-    if have() < need and not extra: raise RuntimeError(f'only {have()}/{need} frames rendered (time budget or crashes) - see log.txt')
+    if have() < need and not extra:
+        subprocess.run(['tar', '-cf', f'{OUTD}/frames.tar', '-C', FR, '.'], check=False); shutil.rmtree(FR, ignore_errors=True)
+        save_status(state='partial', frames_done=have()); log(f'PARTIAL: {have()}/{need} frames kept in the output; submitting the job again resumes from them')
+        raise SystemExit(0)
 
     # ---- post: grade, captions, audio mix, encode
     if extra:   # test of a few shots: plain clip of what was rendered, no audio
@@ -154,6 +173,7 @@ try:
     else:
         sh([VPY, '-I', f'{TA}/code/bt_post.py', SP, '--final'], env=ENV, cwd=W)
         for f in (f'{W}/{S.get("slug", JOB_SLUG)}.mp4', f'{W}/chk.jpg'): shutil.copy(f, OUTD)
+        shutil.rmtree(FR, ignore_errors=True)   # done: frames not needed in the output
     save_status(state='done', frames_done=have())
     log('DONE')
 except SystemExit: pass

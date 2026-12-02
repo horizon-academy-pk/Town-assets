@@ -171,14 +171,21 @@ def snowman(loc, rz=0, scarf=True, goggles=False, hat=True, s=1.0, name='snowman
     root['parts'] = list(parts.keys()); return root, parts
 
 def snowfall(cam, t, n=160, seed=7, wind=(0.6, 0.0), near=4.0, far=40):
-    """falling flakes in front of the camera (fx_ objects, rebuilt every frame) - most reference shots have particles"""
-    rnd = random.Random(seed); m = bpy.data.materials.get('fx_flake') or mat('fx_flake', '#ffffff', 0.4, 0, '#f2f6ff', 1.2)
-    cam = Vector(cam)
-    for i in range(n):
-        d = rnd.uniform(near, far); x = rnd.uniform(-0.7, 0.7)*d; z0 = rnd.uniform(-0.9, 0.9)*d
-        sp = rnd.uniform(1.2, 2.2); z = ((z0-t*sp*3.4+40) % 80)-40
-        p = cam+Vector((x+math.sin(t*1.3+i)*0.4+wind[0]*t, d, z))
-        bpy.ops.mesh.primitive_ico_sphere_add(radius=rnd.uniform(0.025, 0.055)*(0.6+d/far), location=p, subdivisions=1); o = bpy.context.object; o.name = 'fx_flake'; o.data.materials.append(m)
+    """falling flakes in front of the camera. Made ONCE per shot (one mesh, instanced), then only moved each frame:
+    creating objects every frame forced Cycles to rebuild the scene each frame (the 7 h+ render)."""
+    rnd = random.Random(seed); cam = Vector(cam)
+    fl = [o for o in bpy.data.objects if o.name.startswith('flake_')]
+    if len(fl) != n:
+        for o in fl: bpy.data.objects.remove(o)
+        m = bpy.data.materials.get('flake') or mat('flake', '#ffffff', 0.4, 0, '#f2f6ff', 1.2)
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=1, subdivisions=1); base = bpy.context.object; base.data.materials.append(m); me = base.data; bpy.data.objects.remove(base)
+        fl = []
+        for i in range(n):
+            o = bpy.data.objects.new(f'flake_{i:03d}', me); bpy.context.scene.collection.objects.link(o); fl.append(o)
+    for i, o in enumerate(sorted(fl, key=lambda o: o.name)):
+        d = rnd.uniform(near, far); x = rnd.uniform(-0.7, 0.7)*d; z0 = rnd.uniform(-0.9, 0.9)*d; sp = rnd.uniform(1.2, 2.2); r = rnd.uniform(0.025, 0.055)*(0.6+d/far)
+        z = ((z0-t*sp*3.4+40) % 80)-40
+        o.location = cam+Vector((x+math.sin(t*1.3+i)*0.4+wind[0]*t, d, z)); o.scale = (r, r, r)
 
 # ---------------- sets ----------------
 HOUSES = ['american_house_798ffa.glb', 'suburban_house_efcc22.glb', 'suburban_shabby_house_low_poly_f46783.glb', 'lp_americans_house_mobile_bdd246.glb']

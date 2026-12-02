@@ -30,6 +30,16 @@ def submit(slug, force=False):
     shutil.copytree(f'{R}/fonts', f'{D}/fonts')
     shutil.copytree(jd, f'{D}/job', ignore=shutil.ignore_patterns('STATUS', 'RENDER', 'out'))
     json.dump(job, open(f'{D}/job/job.json', 'w'), indent=1)
+    try:   # resume: frames.tar from this job's latest release (a run cut by the time limit)
+        rel = json.loads(subprocess.run(['gh', 'release', 'list', '--json', 'tagName,createdAt', '-L', '50'], capture_output=True, text=True).stdout or '[]')
+        rel = sorted([r for r in rel if r['tagName'].startswith(f'render-{slug}-')], key=lambda r: r['createdAt'])
+        if rel and not job.get('fresh'):
+            d = '/tmp/prevfr'; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+            r = subprocess.run(['gh', 'release', 'download', rel[-1]['tagName'], '-p', 'frames.tar', '-D', d], capture_output=True, text=True)
+            if os.path.exists(f'{d}/frames.tar'):
+                os.makedirs(f'{D}/job/fr_prev', exist_ok=True); subprocess.run(['tar', '-xf', f'{d}/frames.tar', '-C', f'{D}/job/fr_prev'], check=True)
+                print('resuming with', len(os.listdir(f'{D}/job/fr_prev')), 'frames from', rel[-1]['tagName'])
+    except Exception as e: print('resume check failed', e)
     for extra in job.get('extra', []):   # repo folders the job needs when the 4K pack does not have them yet
         if os.path.isdir(f'{R}/{extra}'): shutil.copytree(f'{R}/{extra}', f'{D}/extra/{extra}', dirs_exist_ok=True)
     nonce = time.strftime('%Y%m%d%H%M%S'); open(f'{D}/TOWN_JOB', 'w').write(f'{slug} {nonce}'); open(f'{D}/0_ver_{nonce}.txt', 'w').write(slug)
