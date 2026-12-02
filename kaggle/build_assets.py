@@ -134,9 +134,12 @@ print('pack size', subprocess.run(['du', '-sh', P], capture_output=True, text=Tr
 # ---------- upload to Kaggle
 U = os.environ.get('KAGGLE_USERNAME')
 if U and '--no-upload' not in os.environ.get('BUILD_FLAGS', ''):
-    DS = f'{U}/town-assets-4k'
+    DS = f'{U}/town-assets-4k'; UP = '/tmp/pack-up'; shutil.rmtree(UP, ignore_errors=True); os.makedirs(UP)
+    subprocess.run(['tar', '-cf', f'{UP}/pack.bin', '-C', P, '.'], check=True); shutil.rmtree(P)   # one blob (see submit.py); frees runner disk
+    open(f'{UP}/TOWN_ASSETS', 'w').write(catalog['built']); shutil.copy(f'{CAT}/catalog.json', UP); P = UP
+    print('pack blob GB', round(os.path.getsize(f'{UP}/pack.bin')/1e9, 2), flush=True)
     json.dump({'title': 'town-assets-4k', 'id': DS, 'licenses': [{'name': 'other'}]}, open(f'{P}/dataset-metadata.json', 'w'))
     st = subprocess.run(['kaggle', 'datasets', 'status', DS], capture_output=True, text=True); print(st.stdout, st.stderr)
-    cmd = ['kaggle', 'datasets', 'version', '-p', P, '-m', 'pack ' + catalog['built'], '-r', 'zip', '-q'] if 'ready' in st.stdout.lower() else ['kaggle', 'datasets', 'create', '-p', P, '-r', 'zip', '-q']
+    cmd = ['kaggle', 'datasets', 'version', '-p', P, '-m', 'pack ' + catalog['built'], '-r', 'skip', '-q'] if 'ready' in st.stdout.lower() else ['kaggle', 'datasets', 'create', '-p', P, '-r', 'skip', '-q']
     r = subprocess.run(cmd, capture_output=True, text=True); print(r.stdout[-2000:], r.stderr[-2000:])
     if r.returncode or any(w in (r.stdout + r.stderr).lower() for w in ('error', 'invalid', 'denied')): sys.exit('kaggle upload failed')

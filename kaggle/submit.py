@@ -33,9 +33,13 @@ def submit(slug, force=False):
     for extra in job.get('extra', []):   # repo folders the job needs when the 4K pack does not have them yet
         if os.path.isdir(f'{R}/{extra}'): shutil.copytree(f'{R}/{extra}', f'{D}/extra/{extra}', dirs_exist_ok=True)
     nonce = time.strftime('%Y%m%d%H%M%S'); open(f'{D}/TOWN_JOB', 'w').write(f'{slug} {nonce}'); open(f'{D}/0_ver_{nonce}.txt', 'w').write(slug)
+    UP = '/tmp/town-job-up'; shutil.rmtree(UP, ignore_errors=True); os.makedirs(UP)   # one tar blob: Kaggle silently drops versions whose folders hold odd file names
+    subprocess.run(['tar', '-cf', f'{UP}/job.bin', '-C', D, '.'], check=True)
+    shutil.copy(f'{D}/TOWN_JOB', UP); shutil.copy(f'{D}/0_ver_{nonce}.txt', UP); D = UP
+    print('job blob MB', round(os.path.getsize(f'{UP}/job.bin')/1e6, 1))
     json.dump({'title': 'town-job', 'id': JOBDS, 'licenses': [{'name': 'CC0-1.0'}]}, open(f'{D}/dataset-metadata.json', 'w'))
     exists = 'ready' in k('datasets', 'status', JOBDS, check=False).lower()
-    o = k('datasets', 'version', '-p', D, '-m', f'job {slug}', '-r', 'zip', '-q') if exists else k('datasets', 'create', '-p', D, '-r', 'zip', '-q')
+    o = k('datasets', 'version', '-p', D, '-m', f'job {slug}', '-r', 'skip', '-q') if exists else k('datasets', 'create', '-p', D, '-r', 'skip', '-q')
     if 'error' in o.lower() or 'invalid' in o.lower(): raise SystemExit('job dataset upload failed: ' + o[-500:])
     for i in range(90):   # 'status' says ready for the OLD version: wait until the new version's files are listed
         time.sleep(10)

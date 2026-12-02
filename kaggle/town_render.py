@@ -34,6 +34,10 @@ try:
     save_status()
     def materialize(root, name):
         """Kaggle keeps folders uploaded with --dir-mode zip either extracted or as <folder>.zip: unzip those to /tmp."""
+        if root and os.path.exists(f'{root}/{name}.bin') or root and glob.glob(f'{root}/*.bin'):
+            b = (glob.glob(f'{root}/*.bin'))[0]; d = f'/tmp/mat/{name}'
+            if not os.path.isdir(d): os.makedirs(d); t0 = time.time(); subprocess.run(['tar', '-xf', b, '-C', d], check=True); log('unpacked', b, round(time.time()-t0), 's')
+            return d
         if not root or not glob.glob(f'{root}/*.zip'): return root
         d = f'/tmp/mat/{name}'; os.makedirs(d, exist_ok=True)
         for x in os.listdir(root):
@@ -47,7 +51,7 @@ try:
     JR = materialize(find_root('TOWN_JOB'), 'job'); AR = materialize(find_root('TOWN_ASSETS'), 'assets')
     log('job root', JR, 'assets root', AR); sh('nvidia-smi -L', check=False)
     if not JR: raise RuntimeError('town-job dataset not attached / not found under /kaggle/input')
-    got = open(f'{JR}/TOWN_JOB').read().split()
+    got = open(f'{JR}/TOWN_JOB').read().split() if os.path.exists(f'{JR}/TOWN_JOB') else []
     if not NONCE.startswith('__') and got[-1:] != [NONCE]: raise RuntimeError(f'stale town-job dataset mounted ({got}), wanted {NONCE}')
     J = json.load(open(f'{JR}/job/job.json'))
     if J['slug'] != JOB_SLUG: raise RuntimeError(f'stale town-job dataset: has {J["slug"]}, kernel wants {JOB_SLUG} (dataset version not ready yet)')
