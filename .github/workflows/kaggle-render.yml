@@ -29,6 +29,7 @@ jobs:
             sfx
             music
             hdr
+            glb/lite
       - name: Kaggle login
         env:
           S_USER: ${{ secrets.KAGGLE_USERNAME }}

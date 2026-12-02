@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bt_lib import *
 from bt_lib import _cube
 from bt_style import *   # v3 look: outfits, hair, shoes, look-at, rim light (overrides make_char)
+import bt_world   # photoreal sets from the 4K pack (elm_street, frozen_lake, max_room)
 
 argv = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 SP = os.path.abspath(argv[0]); WORK = os.path.dirname(SP); JS = json.load(open(SP))
@@ -51,12 +52,14 @@ def shot(idx):
     sh = JS['shots'][idx]; base = setup(); s = bpy.context.scene; random.seed(idx)
     look = sh.get('look', JS.get('look', 'day'))
     look = {'mafia': 'night'}.get(look, look)   # 'mafia' = night set + warm noir grade in bt_post
-    world(sh.get('hdr'), sh.get('hdrRot', 0), sh.get('hdrStrength', {'horror': 0.65, 'night': 0.4}.get(look, 1.0)))
-    SET = sh.get('set', JS.get('set'))
-    if SET: city(look, SET, sh.get('fog')); 
+    SET = sh.get('set', JS.get('set')); WSET = SET in bt_world.WORLDS
+    world(sh.get('hdr', JS.get('hdr') if WSET else None), sh.get('hdrRot', JS.get('hdrRot', 0)), sh.get('hdrStrength', JS.get('hdrStrength', {'horror': 0.65, 'night': 0.4, 'winter_night': 0.35}.get(look, 1.0))))
+    if WSET: bt_world.build(SET, look, sh); bt_world.winter_lights(look)
+    elif SET: city(look, SET, sh.get('fog'))
     else: ground(sh.get('ground', 'asphalt' if look in ('horror', 'night') else 'sand'))
-    lights(look)
+    if not WSET: lights(look)
     MOVERS = []   # props that drive: (obj, start, end, dur, t0)
+    SNOWMEN = []  # (root, parts, spec): spec may have to/toDur/toAt, turn [t, deg], sink [t, dur], wobble
     RIMO = rim_light(look) if sh.get('rim', JS.get('rim', True)) else None
     for p in sh.get('props', []):
         if p.get('type') == 'speakers': speakers(p.get('y', 3), p.get('x', 4.5))
@@ -71,6 +74,12 @@ def shot(idx):
             if p.get('to'): MOVERS.append((o, Vector((p.get('x', 0), p.get('y', 0), 0)), Vector((p['to'][0], p['to'][1], 0)), p.get('toDur', 2.0), p.get('toAt', 0.0)))
         elif p.get('type') == 'envelope': envelope_prop(p.get('x', 0), p.get('y', 0), p.get('z', 0.02), p.get('rz', 0), True, p.get('s', 1))
         elif p.get('glb'): glb(p['glb'], (p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('s', 1), p.get('rz', 0), p.get('recolor'))
+        elif p.get('type') == 'model': bt_world.place(p['path'], (p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0), p.get('height'), p.get('length'), name=p.get('name', 'model'), snow=p.get('snow', True))
+        elif p.get('type') == 'hole': bt_world.ice_hole((p.get('x', 0), p.get('y', 0)), p.get('r', 4.5))
+        elif p.get('type') == 'scarf': bt_world.scarf_prop((p.get('x', 0), p.get('y', 0), p.get('z', 0.12)), p.get('rz', 0), p.get('s', 1.0))
+        elif p.get('type') == 'snowman':
+            root, parts = bt_world.snowman((p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0), p.get('scarf', True), p.get('goggles', False), p.get('hat', True), p.get('s', 1.0))
+            SNOWMEN.append((root, parts, p))
     cast = dict(JS.get('cast', {})); cast.setdefault('watcher', WATCHER); actors = []
     entries = [dict(c) for c in sh.get('chars', [])]
     if sh.get('crowd'): entries += crowd_list(sh['crowd'])
@@ -121,6 +130,19 @@ def shot(idx):
             else:
                 if 'em' in ch: mute(ch, True)
                 pz = e.get('pose', 'idle'); ch['arm'].location = (x, y, bounce(pz, t, ch['ph'])); ch['arm'].rotation_euler = (0, 0, math.radians(rz)); apply_pose(ch, pz, t, ch['ph'])
+        for root, parts, sp in SNOWMEN:   # a snowman that comes alive: head turns, it glides/walks, sinks through the ice
+            x0, y0 = sp.get('x', 0), sp.get('y', 0); x, y, z = x0, y0, sp.get('z', 0)
+            if sp.get('to'):
+                k = max(0, min(1, (t-sp.get('toAt', 0))/max(0.1, sp.get('toDur', 2.0)))); k = k*k*(3-2*k); x, y = x0+(sp['to'][0]-x0)*k, y0+(sp['to'][1]-y0)*k
+                if 0 < k < 1 and sp.get('hop', True): z += abs(math.sin(t*9))*0.35
+            if sp.get('sink'):
+                k = max(0, min(1, (t-sp['sink'][0])/sp['sink'][1])); z -= k*k*9; root.rotation_euler.y = math.radians(k*18)
+            root.location = (x, y, z)
+            if sp.get('appear'):   # pops into existence (scale up with a little overshoot)
+                k = max(0, min(1, (t-sp['appear'][0])/sp['appear'][1])); k = 1+math.sin(k*math.pi)*0.12 if k < 1 and k > 0.6 else k/0.6 if k <= 0.6 else 1; root.scale = (max(1e-3, k*sp.get('s', 1)),)*3
+            if sp.get('turn'):
+                k = max(0, min(1, (t-sp['turn'][0])/0.6)); parts['head'].rotation_euler = (0, 0, math.radians(sp['turn'][1]*k*k*(3-2*k)))
+            if sp.get('wobble'): root.rotation_euler.x = math.radians(math.sin(t*7)*sp['wobble'])
         for o, a0, a1, dd, t0 in MOVERS:   # cars ease out to a stop at 'to'
             k = max(0, min(1, (t-t0)/max(0.1, dd))); k = 1-(1-k)**2; o.location = a0.lerp(a1, k)
         for fx in sh.get('fx', []):
@@ -156,6 +178,7 @@ def shot(idx):
         if RIMO and actors:
             grp = actors[:3]; cen = sum((c['arm'].location for c in grp), Vector((0, 0, 0)))/len(grp); place_rim(RIMO, cen, p)
         if sh.get('dust', JS.get('dust')): dust(p, tr)
+        if sh.get('snow', JS.get('snow')): bt_world.snowfall(p, tr+idx*3.1, sh.get('snowN', JS.get('snowN', 160)))
         if actors: C.data.dof.focus_distance = max(1, (actors[0]['arm'].location+Vector((0, 0, 3))-p).length)
         bpy.context.view_layer.update(); s.render.filepath = fn; bpy.ops.render.render(write_still=True); done += 1
     if done: print(f'shot {idx}: {done} frames, {(time.time()-T0)/done:.1f}s/frame', flush=True)
