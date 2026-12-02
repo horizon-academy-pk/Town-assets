@@ -15,7 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,16 +23,12 @@ jobs:
             kaggle
             fonts
             jobs
-      - name: Kaggle auth (old kaggle.json key or new API token)
+      - name: Kaggle login
         env:
-          K_KEY: ${{ secrets.KAGGLE_KEY }}
-          K_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-        run: |
-          T="${K_TOKEN:-$K_KEY}"
-          if [ -z "$T" ]; then echo "::error::Add repo secret KAGGLE_KEY (kaggle.com -> Settings -> API token)"; exit 1; fi
-          if echo "$T" | grep -Eq '^[0-9a-f]{32}$'; then echo "KAGGLE_KEY=$T" >> $GITHUB_ENV
-          else echo "KAGGLE_API_TOKEN=$T" >> $GITHUB_ENV; mkdir -p ~/.kaggle; printf '%s' "$T" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token; fi
-      - run: pip install -q -U kaggle
+          S_USER: ${{ secrets.KAGGLE_USERNAME }}
+          S_KEY: ${{ secrets.KAGGLE_KEY }}
+          S_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: pip install -q -U kaggle && python3 kaggle/auth.py
       - name: Submit queued jobs
         run: |
           if [ -n "${{ github.event.inputs.job }}" ]; then
