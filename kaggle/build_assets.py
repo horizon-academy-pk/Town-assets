@@ -139,4 +139,4 @@ if U and '--no-upload' not in os.environ.get('BUILD_FLAGS', ''):
     st = subprocess.run(['kaggle', 'datasets', 'status', DS], capture_output=True, text=True); print(st.stdout, st.stderr)
     cmd = ['kaggle', 'datasets', 'version', '-p', P, '-m', 'pack ' + catalog['built'], '-r', 'zip', '-q'] if 'ready' in st.stdout.lower() else ['kaggle', 'datasets', 'create', '-p', P, '-r', 'zip', '-q']
     r = subprocess.run(cmd, capture_output=True, text=True); print(r.stdout[-2000:], r.stderr[-2000:])
-    if r.returncode: sys.exit('kaggle upload failed')
+    if r.returncode or any(w in (r.stdout + r.stderr).lower() for w in ('error', 'invalid', 'denied')): sys.exit('kaggle upload failed')

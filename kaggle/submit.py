@@ -35,8 +35,8 @@ def submit(slug, force=False):
     open(f'{D}/TOWN_JOB', 'w').write(slug)
     json.dump({'title': 'town-job', 'id': JOBDS, 'licenses': [{'name': 'CC0-1.0'}]}, open(f'{D}/dataset-metadata.json', 'w'))
     exists = 'ready' in k('datasets', 'status', JOBDS, check=False).lower()
-    if exists: k('datasets', 'version', '-p', D, '-m', f'job {slug}', '-r', 'zip', '-q')
-    else: k('datasets', 'create', '-p', D, '-r', 'zip', '-q')
+    o = k('datasets', 'version', '-p', D, '-m', f'job {slug}', '-r', 'zip', '-q') if exists else k('datasets', 'create', '-p', D, '-r', 'zip', '-q')
+    if 'error' in o.lower() or 'invalid' in o.lower(): raise SystemExit('job dataset upload failed: ' + o[-500:])
     for _ in range(60):   # wait until Kaggle has processed the new version
         time.sleep(10)
         if 'ready' in k('datasets', 'status', JOBDS, check=False).lower(): break
@@ -52,7 +52,7 @@ def submit(slug, force=False):
     out = k('kernels', 'push', '-p', KD, check=False)
     if 'error' in out.lower() and 'machine_shape' in out.lower():   # older CLI / API without machine_shape
         meta.pop('machine_shape'); json.dump(meta, open(f'{KD}/kernel-metadata.json', 'w'), indent=1); out = k('kernels', 'push', '-p', KD)
-    elif 'error' in out.lower() or 'invalid' in out.lower(): raise SystemExit('kernel push failed: ' + out)
+    elif any(w in out.lower() for w in ('error', 'invalid', 'not valid', 'denied')): raise SystemExit('kernel push failed: ' + out)
     status_file(slug, f'rendering {time.strftime("%Y-%m-%d %H:%M")} mode={job.get("mode", "final")} 4k={"yes" if len(src) > 1 else "no"}')
     return 'rendering'
 
