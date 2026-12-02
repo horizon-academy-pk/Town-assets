@@ -31,7 +31,8 @@ jobs:
           sed 's#^#./#' /tmp/list.txt > /tmp/list2.txt
           tar -xf /tmp/dl/pack.bin -C /tmp/sub --wildcards -T /tmp/list2.txt 2>&1 | tail -5 || true
           rm /tmp/dl/pack.bin; cd /tmp/sub && tar -cf /tmp/dev-assets.tar . && du -sh /tmp/sub /tmp/dev-assets.tar
+          cd /tmp && split -b 1900M -d dev-assets.tar dev-assets.tar.part && rm dev-assets.tar && ls -la /tmp/dev-assets.tar.part*   # release assets max 2 GB
       - name: Publish release dev-assets
         run: |
           gh release delete dev-assets -y --cleanup-tag || true
-          gh release create dev-assets /tmp/dev-assets.tar --title "dev assets (subset of the 4K pack)" --notes "assets/dev_subset.txt" --prerelease
+          gh release create dev-assets /tmp/dev-assets.tar.part* --title "dev assets (subset of the 4K pack)" --notes "assets/dev_subset.txt" --prerelease
