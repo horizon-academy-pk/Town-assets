@@ -63,6 +63,7 @@ def submit(slug, force=False):
             'is_private': True, 'enable_gpu': True, 'enable_tpu': False, 'enable_internet': True,
             'dataset_sources': src, 'competition_sources': [], 'kernel_sources': [], 'model_sources': [],
             'machine_shape': job.get('machine', 'NvidiaTeslaT4')}
+    if not meta['machine_shape']: meta.pop('machine_shape')   # let Kaggle pick its default GPU
     json.dump(meta, open(f'{KD}/kernel-metadata.json', 'w'), indent=1)
     out = k('kernels', 'push', '-p', KD, check=False)
     if 'error' in out.lower() and 'machine_shape' in out.lower():   # older CLI / API without machine_shape
