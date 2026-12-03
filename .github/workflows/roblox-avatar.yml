@@ -1,0 +1,24 @@
+# Downloads Roblox avatars as 3D (OBJ + MTL + textures) via the public avatar-3d / outfit-3d thumbnail API
+# into avatars/<name>/. Inputs: CSV of entries name=user:<userId> | name=outfit:<outfitId> | name=username:<robloxName>
+#   | name=outfits:<robloxName> (all saved outfits of that account, named <name>_<outfit name>)
+name: roblox-avatar
+on:
+  workflow_dispatch:
+    inputs:
+      list: {description: 'e.g. noob=user:156, max=outfit:123456, me=outfits:MyRobloxName', required: true}
+permissions: {contents: write}
+concurrency: {group: town-avatars, cancel-in-progress: false}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: kaggle}
+      - run: python3 kaggle/roblox_avatar.py "${{ github.event.inputs.list }}"
+      - name: Save
+        run: |
+          git config user.name "town-bot"; git config user.email "town-bot@users.noreply.github.com"
+          git sparse-checkout add avatars || true
+          git add avatars; git commit -m "avatars: ${{ github.event.inputs.list }}" || exit 0
+          git pull --rebase -q || true; git push

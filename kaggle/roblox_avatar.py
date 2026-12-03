@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""roblox_avatar.py "name=user:156, b=outfit:123, me=outfits:SomeName" -> avatars/<name>/{avatar.obj,avatar.mtl,<hash>.png,meta.json}
+Public Roblox thumbnail endpoints (avatar-3d / outfit-3d) give the avatar as a posed OBJ with layered clothing, hair and
+accessories baked in (default R15 pose). The thumbnail can be 'Pending' for a while: we retry."""
+import sys, os, json, time, re, urllib.request, urllib.parse
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f'{R}/avatars'
+UA = {'User-Agent': 'Mozilla/5.0 town-assets', 'Accept': 'application/json'}
+def get(url, raw=False, tries=4):
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r: d = r.read()
+            return d if raw else json.loads(d)
+        except Exception as e:
+            print('  retry', k, url[:90], e); time.sleep(3+k*4)
+    raise SystemExit(f'failed {url}')
+def cdn(h):
+    i = 31
+    for c in h[:32]: i ^= ord(c)
+    return f'https://t{i % 8}.rbxcdn.com/{h}'
+def three_d(kind, ident):
+    url = {'user': f'https://thumbnails.roblox.com/v1/users/avatar-3d?userId={ident}', 'outfit': f'https://thumbnails.roblox.com/v1/users/outfit-3d?outfitId={ident}',
+           'asset': f'https://thumbnails.roblox.com/v1/assets-thumbnail-3d?assetId={ident}'}[kind]
+    for k in range(12):
+        j = get(url); st = j.get('state'); print(' ', kind, ident, st)
+        if st == 'Completed' and j.get('imageUrl'): return get(j['imageUrl'])
+        time.sleep(5)
+    raise SystemExit(f'3d thumbnail never completed for {kind} {ident}: {j}')
+def save(name, meta):
+    d = f'{OUT}/{name}'; os.makedirs(d, exist_ok=True)
+    obj = get(cdn(meta['obj']), raw=True).decode('utf-8', 'replace'); mtl = get(cdn(meta['mtl']), raw=True).decode('utf-8', 'replace')
+    for h in meta.get('textures', []): open(f'{d}/{h}.png', 'wb').write(get(cdn(h), raw=True))
+    for h in meta.get('textures', []): mtl = mtl.replace(h, f'{h}.png') if f'{h}.png' not in mtl else mtl
+    obj = re.sub(r'^mtllib .*$', 'mtllib avatar.mtl', obj, flags=re.M)
+    open(f'{d}/avatar.obj', 'w').write(obj); open(f'{d}/avatar.mtl', 'w').write(mtl); json.dump(meta, open(f'{d}/meta.json', 'w'), indent=1)
+    print('saved', name, len(obj)//1024, 'KB obj,', len(meta.get('textures', [])), 'textures')
+def user_id(username):
+    req = urllib.request.Request('https://users.roblox.com/v1/usernames/users', data=json.dumps({'usernames': [username], 'excludeBannedUsers': True}).encode(),
+                                 headers=dict(UA, **{'Content-Type': 'application/json'}))
+    with urllib.request.urlopen(req, timeout=60) as r: d = json.loads(r.read())['data']
+    if not d: raise SystemExit(f'no Roblox user {username}')
+    return d[0]['id']
+for item in [x.strip() for x in sys.argv[1].split(',') if x.strip()]:
+    name, spec = item.split('=', 1); kind, ident = spec.split(':', 1); name = re.sub(r'[^a-z0-9_-]', '_', name.lower())
+    print('==', name, kind, ident)
+    if kind == 'username': save(name, three_d('user', user_id(ident)))
+    elif kind == 'outfits':
+        uid = user_id(ident); data = get(f'https://avatar.roblox.com/v1/users/{uid}/outfits?page=1&itemsPerPage=50&isEditable=true').get('data', [])
+        print('  outfits:', [o['name'] for o in data])
+        for o in data: save(f"{name}_{re.sub(r'[^a-z0-9]+', '_', o['name'].lower()).strip('_')}", three_d('outfit', o['id']))
+    else: save(name, three_d(kind, ident))
