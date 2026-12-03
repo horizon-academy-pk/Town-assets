@@ -260,3 +260,7 @@ def acc_earmuffs(ch, a):
     for x in (-0.68, 0.68):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.3, location=(x, 0, 4.45), segments=16, ring_count=8); o = bpy.context.object; o.scale = (0.6, 1, 1); o.data.materials.append(m); attach(ch, o)
 ACC.update(beanie=acc_beanie, scarf=acc_scarf, mittens=acc_mittens, earmuffs=acc_earmuffs)
+
+
+# sample-pack characters (cyber, street, lava knight, banana, nerd, zombie, mafia, devil) + hold/carry poses
+import bt_cast

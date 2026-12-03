@@ -3,6 +3,9 @@
   python3 bt_post.py story.json --split el.mp3     # split one ElevenLabs take into audio/sNN.wav, tighten, write durs.json
   python3 bt_post.py story.json --final            # frames fr/sNN_FFFF.png -> graded, captioned, mixed <slug>.mp4 + chk.jpg
   python3 bt_post.py story.json --music-only       # mix.wav preview only
+  python3 bt_post.py story.json --voicefx          # re-time already split clips with the story's voice settings (originals kept in audio/orig/)
+Voice (story keys): "tempo" speed x (pitch kept, default 1.18 = quick funny TikTok delivery), "pitch" semitones (default +1),
+  or "voiceFx":"natural" (tempo 1.0, pitch 0) | "funny" (1.18, +1) | "chipmunk" (1.3, +3).
 Options: --frames DIR (default fr), --pattern 's%02d_%04d.png'
 """
 import sys,os,json,subprocess,numpy as np,soundfile as sf
@@ -44,13 +47,31 @@ def split(mp3):
         for n in range(N-2,0,-1):ch.append(bp[n][ch[-1]])
         ch=ch[::-1]
     st=[first]+[gaps[k][1] for k in ch];en=[gaps[k][0] for k in ch]+[last+1]
-    tempo=S.get('tempo',1.06)
     for n,(a,b) in enumerate(zip(st,en)):
         seg=x[max(0,a*w-int(0.03*sr)):min(len(x),b*w+int(0.08*sr))];raw=f'{AUD}/_r{idx[n]:02d}.wav';sf.write(raw,seg,sr)
-        af='silenceremove=stop_periods=-1:stop_duration=0.22:stop_threshold=-38dB'+(f',atempo={tempo}' if tempo and tempo!=1 else '')
-        run(['ffmpeg','-v','error','-y','-i',raw,'-af',af,f'{AUD}/s{idx[n]:02d}.wav']);os.remove(raw)
+        run(['ffmpeg','-v','error','-y','-i',raw,'-af','silenceremove=stop_periods=-1:stop_duration=0.22:stop_threshold=-38dB'+voice_af(sr),f'{AUD}/s{idx[n]:02d}.wav']);os.remove(raw)
         print(f'{idx[n]:2d} {L(a,b):5.2f}s exp {exp[n]:5.2f}  {SH[idx[n]]["line"]}')
     os.remove(wav);durs()
+VOICE={'natural':(1.0,0.0),'funny':(1.18,1.0),'chipmunk':(1.3,3.0)}
+def voice_settings():
+    t,p=VOICE.get(S.get('voiceFx','funny'),VOICE['funny'])
+    return S.get('tempo',t),S.get('pitch',p)
+def voice_af(sr):
+    """ffmpeg filter: speed x tempo (pitch kept by atempo) and +pitch semitones (asetrate), funny TikTok delivery"""
+    t,p=voice_settings();f=''
+    if p:r=2**(p/12);f+=f',asetrate={int(sr)}*{r:.5f},aresample={int(sr)}';t=t/r
+    if abs(t-1)>1e-3:f+=f',atempo={t:.5f}'
+    return f
+def voicefx():
+    """apply the voice settings to audio/sNN.wav that were split before (keeps originals in audio/orig/)"""
+    od=f'{AUD}/orig';os.makedirs(od,exist_ok=True)
+    for i in range(len(SH)):
+        p=f'{AUD}/s{i:02d}.wav';o=f'{od}/s{i:02d}.wav'
+        if not os.path.exists(p):continue
+        if not os.path.exists(o):os.replace(p,o)
+        sr=sf.info(o).samplerate;af=voice_af(sr).lstrip(',') or 'anull'
+        run(['ffmpeg','-v','error','-y','-i',o,'-af',af,'-ar',str(sr),p])
+    t,pt=voice_settings();print(f'voice tempo {t} pitch {pt:+} st');durs()
 def clip(i):
     p=f'{AUD}/s{i:02d}.wav'
     if not os.path.exists(p):return 0
@@ -319,6 +340,7 @@ def final():
     r=subprocess.run(['ffmpeg','-i',out,'-af','volumedetect','-f','null','-'],capture_output=True,text=True).stderr
     print([l.split('] ')[-1] for l in r.splitlines() if 'max_volume' in l or 'mean_volume' in l]);print('OUT',out,round(DUR,2),'s',round(os.path.getsize(out)/1e6,1),'MB')
 if '--split' in A:split(os.path.abspath(opt('--split')))
+if '--voicefx' in A:voicefx()
 elif '--durs' in A:durs()
 elif '--final' in A or '--music-only' in A:final()
 else:print(__doc__)

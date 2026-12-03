@@ -8,6 +8,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bt_lib import *
 from bt_lib import _cube
 from bt_style import *   # v3 look: outfits, hair, shoes, look-at, rim light (overrides make_char)
+import bt_cast, bt_lib
+import bt_orient   # computed facing / travel / poses (no more hand-guessed rz)
 import bt_world   # photoreal sets from the 4K pack (elm_street, frozen_lake, max_room)
 
 argv = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
@@ -37,7 +39,7 @@ def crowd_list(cr):
     n = cr.get('n', 8); mode = cr.get('mode', 'grid'); out = []
     for k in range(n):
         if mode == 'ring':
-            a = k/n*2*math.pi; r = cr.get('r', 4.2); out.append(dict(x=math.cos(a)*r, y=math.sin(a)*r, rz=math.degrees(a)-90))
+            a = k/n*2*math.pi; r = cr.get('r', 4.2); out.append(dict(x=math.cos(a)*r, y=math.sin(a)*r, rz=math.degrees(a)-90, back=True))
         elif mode == 'line':
             out.append(dict(x=cr.get('x0', -6)+(cr.get('x1', 6)-cr.get('x0', -6))*k/max(1, n-1), y=cr.get('y0', 6), rz=cr.get('rz', 0)))
         else:
@@ -85,7 +87,8 @@ def shot(idx):
     if sh.get('crowd'): entries += crowd_list(sh['crowd'])
     many = len(entries) > 6
     for k, e in enumerate(entries):
-        cid = e.get('cast', e.get('id', 'max')); spec = dict(cast.get(cid, {}))
+        cid = e.get('cast', e.get('id', 'max')); spec = bt_cast.resolve(dict(cast.get(cid, {})))
+        if 'pose' not in e and spec.get('pose'): e['pose'] = spec['pose']   # cast default pose (nerd holds books, mafia carries the gun)
         if spec.get('variants') and k:  # vary zombie colours a little
             rnd = random.Random(k); f = lambda h, d: '#%02x%02x%02x' % tuple(max(0, min(255, int(h[i:i+2], 16)+rnd.randint(-d, d))) for i in (1, 3, 5))
             spec['skin'] = f(spec.get('skin', '#9aa88a'), 14); spec['shirt'] = f(spec.get('shirt', '#5a5048'), 30)
@@ -97,7 +100,7 @@ def shot(idx):
         if e.get('talk'):
             mo = e.get('mouth', spec.get('mouth', ['Cheerful Grin', 'Happy D Face'])); ch['mouth'] = mo; ch['env'] = envelope(idx)
     if sh.get('watcher'):
-        w = sh['watcher']; ch = make_char(base, 'watcher', cast['watcher'], light=True); ch['e'] = dict(x=w[0], y=w[1], rz=w[2] if len(w) > 2 else 0, pose='idle'); ch['ph'] = 0; actors.append(ch)
+        w = sh['watcher']; ch = make_char(base, 'watcher', cast['watcher'], light=True); ch['e'] = dict(x=w[0], y=w[1], rz=w[2] if len(w) > 2 else 0, pose='idle', back=True); ch['ph'] = 0; actors.append(ch)
     cam = sh['cam']; C = render_setup(JS)
     if SET: C.data.dof.aperture_fstop = cam.get('fstop', 5.6); C.data.clip_end = 1500
     C.data.lens = cam.get('lens', 30)
@@ -113,11 +116,21 @@ def shot(idx):
         fn = f'{OUT}/s{idx:02d}_{f:04d}.{EXT}'
         if os.path.exists(fn) and not STILL: continue
         tr = f/FPS; t = tr*sh.get('slow', 1.0); u = f/max(1, n-1); e_ = u*u*(3-2*u); clear_fx()
+        p = lerp(P[0], P[1], e_); l = lerp(cam['l0'], cam['l1'], e_)
+        if cam.get('orbit'):
+            a = math.radians(cam['orbit'][0]+(cam['orbit'][1]-cam['orbit'][0])*e_); r = cam.get('r', 10); L0 = Vector(l)
+            p = L0+Vector((math.sin(a)*r, -math.cos(a)*r, cam.get('h', 2)))
+        hh = cam.get('hand', 0.07 if look in ('horror', 'night') else 0.03)
+        if hh: p = p+Vector((math.sin(tr*1.3+idx)*1.0+math.sin(tr*3.1)*0.4, 0, math.sin(tr*1.7+idx*2)*0.8+math.sin(tr*2.9)*0.3))*hh; l = Vector(l)+Vector((math.sin(tr*1.1)*0.5, 0, math.sin(tr*1.5)*0.4))*hh
+        for ts in cam.get('shake', []):
+            k = t-ts
+            if 0 < k < 0.3: p = p+Vector((math.sin(k*80)*0.15, 0, math.cos(k*90)*0.12))*(1-k/0.3)
+        others = {}
         for ch in actors:
-            e = ch['e']; x, y = e.get('x', 0), e.get('y', 0)
-            if e.get('to'): k = min(1, t/max(0.5, e.get('toDur', D))); x, y = x+(e['to'][0]-x)*k, y+(e['to'][1]-y)*k
-            rz = e.get('rz', 0)
-            if e.get('turn'): rz = rz+180-180*min(1, max(0, (t-e.get('turnAt', 0.6))/0.5))
+            e = ch['e']
+            if e.get('id'): x_, y_, *_ = bt_orient.travel(e, t); others[e['id']] = [x_, y_, 4.4]
+        for ch in actors:
+            e = ch['e']; st = bt_orient.actor_state(e, t, list(p), others); x, y, rz = st['x'], st['y'], st['rz']
             face = None
             for at, fc in e.get('faceAt', []):
                 if t >= at: face = fc
@@ -129,7 +142,7 @@ def shot(idx):
                 drive(ch, sample(a, max(0, ta), loop=e.get('loop', True)), (x, y, 0), rz, root=not e.get('loop', True))
             else:
                 if 'em' in ch: mute(ch, True)
-                pz = e.get('pose', 'idle'); ch['arm'].location = (x, y, bounce(pz, t, ch['ph'])); ch['arm'].rotation_euler = (0, 0, math.radians(rz)); apply_pose(ch, pz, t, ch['ph'])
+                pz = st['pose']; tp = t*st['ts']; ch['arm'].location = (x, y, bt_lib.bounce(pz, tp, ch['ph'])); ch['arm'].rotation_euler = (0, 0, math.radians(rz)); bt_lib.apply_pose(ch, pz, tp, ch['ph'])
         for root, parts, sp in SNOWMEN:   # a snowman that comes alive: head turns, it glides/walks, sinks through the ice
             x0, y0 = sp.get('x', 0), sp.get('y', 0); x, y, z = x0, y0, sp.get('z', 0)
             if sp.get('to'):
@@ -138,6 +151,10 @@ def shot(idx):
             if sp.get('sink'):
                 k = max(0, min(1, (t-sp['sink'][0])/sp['sink'][1])); z -= k*k*9; root.rotation_euler.y = math.radians(k*18)
             root.location = (x, y, z)
+            mv = sp.get('to') and 0 < (t-sp.get('toAt', 0))/max(0.1, sp.get('toDur', 2.0)) < 1
+            if mv and math.hypot(sp['to'][0]-x0, sp['to'][1]-y0) > 0.3 and not sp.get('backwards'): srz = bt_orient.ang_to([x0, y0, 0], [sp['to'][0], sp['to'][1], 0])
+            else: srz, _ = bt_orient.target_rz(sp, [x, y, 0], list(p), others)
+            root.rotation_euler.z = math.radians(srz)   # snowmen face the camera unless told otherwise (ep.1 showed only backs)
             if sp.get('appear'):   # pops into existence (scale up with a little overshoot)
                 k = max(0, min(1, (t-sp['appear'][0])/sp['appear'][1])); k = 1+math.sin(k*math.pi)*0.12 if k < 1 and k > 0.6 else k/0.6 if k <= 0.6 else 1; root.scale = (max(1e-3, k*sp.get('s', 1)),)*3
             if sp.get('turn'):
@@ -157,15 +174,6 @@ def shot(idx):
                     if ch.get('tip'): muzzle(ch, t, [x+q*fx.get('stagger', 0.07) for x in fx['times']])
             if fx['type'] == 'impact':
                 for x in fx['times']: sparks(x, fx['pos'], t)
-        p = lerp(P[0], P[1], e_); l = lerp(cam['l0'], cam['l1'], e_)
-        if cam.get('orbit'):
-            a = math.radians(cam['orbit'][0]+(cam['orbit'][1]-cam['orbit'][0])*e_); r = cam.get('r', 10); L0 = Vector(l)
-            p = L0+Vector((math.sin(a)*r, -math.cos(a)*r, cam.get('h', 2)))
-        hh = cam.get('hand', 0.07 if look in ('horror', 'night') else 0.03)
-        if hh: p = p+Vector((math.sin(tr*1.3+idx)*1.0+math.sin(tr*3.1)*0.4, 0, math.sin(tr*1.7+idx*2)*0.8+math.sin(tr*2.9)*0.3))*hh; l = Vector(l)+Vector((math.sin(tr*1.1)*0.5, 0, math.sin(tr*1.5)*0.4))*hh
-        for ts in cam.get('shake', []):
-            k = t-ts
-            if 0 < k < 0.3: p = p+Vector((math.sin(k*80)*0.15, 0, math.cos(k*90)*0.12))*(1-k/0.3)
         aim(C, p, l)
         ids = {ch['e'].get('id'): ch for ch in actors if ch['e'].get('id')}
         for ch in actors:

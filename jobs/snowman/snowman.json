@@ -27,7 +27,6 @@
    "music": "musicbox"
   }
  ],
- "tempo": 1.0,
  "pad": 0.35,
  "cast": {
   "max": {
@@ -154,7 +153,6 @@
      "type": "snowman",
      "x": 18,
      "y": -2,
-     "rz": 200,
      "scarf": false,
      "hat": false
     }
@@ -196,8 +194,7 @@
     {
      "type": "snowman",
      "x": 6,
-     "y": -116,
-     "rz": 190
+     "y": -116
     }
    ],
    "text": "1987",
@@ -238,7 +235,6 @@
      "cast": "danny",
      "x": 0,
      "y": -119,
-     "rz": -34,
      "pose": "cheer",
      "look": "cam",
      "face": "Joyous Surprise"
@@ -248,8 +244,7 @@
     {
      "type": "snowman",
      "x": 7,
-     "y": -116,
-     "rz": 200
+     "y": -116
     }
    ],
    "line": "That year, a boy named Danny built one."
@@ -284,8 +279,7 @@
     {
      "type": "snowman",
      "x": 6,
-     "y": -116,
-     "rz": 190
+     "y": -116
     }
    ],
    "chars": [
@@ -294,7 +288,6 @@
      "cast": "danny",
      "x": 1,
      "y": -120,
-     "rz": -30,
      "pose": "idle",
      "look": "cam",
      "face": "Friendly Smile"
@@ -336,8 +329,7 @@
     {
      "type": "snowman",
      "x": 6,
-     "y": -116,
-     "rz": 190
+     "y": -116
     }
    ],
    "sfx": [
@@ -379,8 +371,7 @@
     {
      "type": "snowman",
      "x": 6,
-     "y": -116,
-     "rz": 190
+     "y": -116
     }
    ],
    "line": "But the snowman was still smiling."
@@ -415,8 +406,7 @@
     {
      "type": "snowman",
      "x": 6,
-     "y": -116,
-     "rz": 190
+     "y": -116
     }
    ],
    "snowN": 260,
@@ -426,34 +416,33 @@
    "set": "frozen_lake",
    "cam": {
     "p0": [
-     7.5,
-     -124.5,
-     4.6
+     8.5,
+     -128,
+     4.8
     ],
     "p1": [
-     7,
-     -123.5,
-     4.5
+     8,
+     -126.5,
+     4.6
     ],
     "l0": [
      6.2,
      -116,
-     4.4
+     4.0
     ],
     "l1": [
      6.2,
      -116,
-     4.4
+     4.0
     ],
-    "lens": 40,
+    "lens": 35,
     "dist": 1.0
    },
    "props": [
     {
      "type": "snowman",
      "x": 6,
-     "y": -116,
-     "rz": 190
+     "y": -116
     }
    ],
    "line": "Same spot. Same red scarf."
@@ -489,7 +478,6 @@
      "type": "snowman",
      "x": 6,
      "y": -116,
-     "rz": 190,
      "appear": [
       0.6,
       0.5
@@ -540,7 +528,6 @@
      "cast": "max",
      "x": 2,
      "y": -30,
-     "rz": 0,
      "pose": "walk",
      "to": [
       2,
@@ -556,7 +543,6 @@
      "type": "snowman",
      "x": 18,
      "y": -2,
-     "rz": 200,
      "scarf": false,
      "hat": false
     }
@@ -598,7 +584,6 @@
      "cast": "max",
      "x": -6,
      "y": 2,
-     "rz": 150,
      "pose": "sad",
      "face": "Not Again!"
     }
@@ -610,32 +595,46 @@
    "snowN": 300,
    "cam": {
     "p0": [
-     0,
-     -100,
-     16
+     4,
+     -40,
+     22
     ],
     "p1": [
-     0,
-     -60,
-     10
+     7,
+     -27,
+     9
     ],
     "l0": [
-     0,
-     20,
-     5
+     14,
+     -8,
+     3
     ],
     "l1": [
-     0,
-     20,
-     5
+     15,
+     -7,
+     3
     ],
-    "lens": 24,
+    "lens": 26,
     "dist": 1.0
    },
    "sfx": [
     "wind@0"
    ],
-   "line": "So on the first snow of December,"
+   "line": "So on the first snow of December,",
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 15,
+     "y": -8,
+     "to": [
+      12,
+      -14
+     ],
+     "toDur": 2.2,
+     "face": "Joyous Surprise"
+    }
+   ]
   },
   {
    "set": "elm_street",
@@ -669,7 +668,6 @@
      "cast": "max",
      "x": 13,
      "y": -5,
-     "rz": -60,
      "pose": "cheer",
      "look": "cam",
      "face": "Joyous Surprise"
@@ -680,7 +678,6 @@
      "type": "snowman",
      "x": 18,
      "y": -2,
-     "rz": 200,
      "scarf": false,
      "hat": false
     }
@@ -722,7 +719,6 @@
      "cast": "lily",
      "x": 10,
      "y": -8,
-     "rz": -40,
      "pose": "shrug",
      "look": "max",
      "face": "Not Again!"
@@ -732,7 +728,6 @@
      "cast": "max",
      "x": 14.2,
      "y": -6,
-     "rz": 40,
      "pose": "idle",
      "look": "lily"
     }
@@ -742,7 +737,6 @@
      "type": "snowman",
      "x": 18,
      "y": -2,
-     "rz": 200,
      "scarf": false,
      "hat": false
     }
@@ -784,7 +778,6 @@
      "cast": "max",
      "x": -8,
      "y": 0,
-     "rz": 200,
      "pose": "idle",
      "face": "Classic Scared Noob",
      "look": [
@@ -807,26 +800,26 @@
    "curtains": "closed",
    "cam": {
     "p0": [
-     4,
+     5,
      -8,
-     10
+     7
     ],
     "p1": [
-     2,
-     -2,
-     11
+     4,
+     -5,
+     7.5
     ],
     "l0": [
-     0,
-     14,
-     12
+     -2,
+     9,
+     8
     ],
     "l1": [
-     0,
-     14,
-     12
+     -2,
+     9,
+     8.5
     ],
-    "lens": 28,
+    "lens": 26,
     "dist": 1.0,
     "shake": [
      0.5,
@@ -837,9 +830,8 @@
     {
      "id": "max",
      "cast": "max",
-     "x": -6,
-     "y": 4,
-     "rz": 180,
+     "x": 1,
+     "y": 3,
      "pose": "scared",
      "face": "Shocked"
     }
@@ -890,7 +882,8 @@
     "thud@0.7",
     "thud@1.2"
    ],
-   "line": "Tap. Tap. Tap."
+   "line": "Tap. Tap. Tap.",
+   "insert": true
   },
   {
    "set": "max_room",
@@ -927,7 +920,6 @@
      "cast": "max",
      "x": -3.5,
      "y": 9,
-     "rz": 180,
      "pose": "point",
      "face": "Shocked"
     }
@@ -937,7 +929,6 @@
      "type": "snowman",
      "x": 0,
      "y": 40,
-     "rz": 180,
      "s": 1.3
     }
    ],
@@ -977,15 +968,13 @@
      "type": "snowman",
      "x": 18,
      "y": -2,
-     "rz": 200,
      "scarf": false,
      "hat": false
     },
     {
      "type": "snowman",
      "x": 14,
-     "y": -10,
-     "rz": 200
+     "y": -10
     }
    ],
    "sfx": [
@@ -997,23 +986,23 @@
    "set": "elm_street",
    "cam": {
     "p0": [
-     9,
-     -20,
+     2,
+     -16,
      5
     ],
     "p1": [
-     11,
-     -18,
+     3,
+     -15,
      4.8
     ],
     "l0": [
-     14,
-     -10,
+     15,
+     -6,
      4.5
     ],
     "l1": [
-     14,
-     -10,
+     15,
+     -6,
      4.5
     ],
     "lens": 24,
@@ -1024,15 +1013,13 @@
      "type": "snowman",
      "x": 18,
      "y": -2,
-     "rz": 200,
      "scarf": false,
      "hat": false
     },
     {
      "type": "snowman",
-     "x": 14,
-     "y": -10,
-     "rz": 200
+     "x": 13,
+     "y": -9
     }
    ],
    "line": "Not his snowman. This one was older."
@@ -1067,8 +1054,7 @@
     {
      "type": "snowman",
      "x": 14,
-     "y": -10,
-     "rz": 200
+     "y": -10
     }
    ],
    "freeze": {
@@ -1112,7 +1098,6 @@
      "type": "snowman",
      "x": 14,
      "y": -10,
-     "rz": 200,
      "turn": [
       0.4,
       -75
@@ -1155,7 +1140,6 @@
      "type": "snowman",
      "x": 14,
      "y": -10,
-     "rz": 200,
      "to": [
       4,
       -20
@@ -1172,24 +1156,24 @@
    "set": "elm_street",
    "cam": {
     "p0": [
-     30,
-     -10,
-     7
-    ],
-    "p1": [
-     26,
-     -12,
+     4,
+     -19,
      6
     ],
+    "p1": [
+     0,
+     -22,
+     5.5
+    ],
     "l0": [
-     16,
-     -12,
-     4
+     18,
+     -11,
+     3.5
     ],
     "l1": [
-     16,
+     14,
      -12,
-     4
+     3.5
     ],
     "lens": 24,
     "dist": 1.0
@@ -1200,7 +1184,6 @@
      "cast": "max",
      "x": 24,
      "y": -10,
-     "rz": 110,
      "pose": "run",
      "to": [
       10,
@@ -1215,7 +1198,6 @@
      "type": "snowman",
      "x": 18,
      "y": -2,
-     "rz": 200,
      "scarf": false,
      "hat": false
     }
@@ -1230,24 +1212,24 @@
    "set": "elm_street",
    "cam": {
     "p0": [
-     0,
-     30,
-     7
+     2,
+     -50,
+     6
     ],
     "p1": [
-     0,
-     -10,
+     2,
+     -95,
      6
     ],
     "l0": [
-     0,
-     -40,
-     3
+     1,
+     -25,
+     3.5
     ],
     "l1": [
-     0,
-     -80,
-     3
+     1,
+     -62,
+     3.5
     ],
     "lens": 24,
     "dist": 1.0
@@ -1257,27 +1239,25 @@
      "type": "snowman",
      "x": 0,
      "y": -40,
-     "rz": 180,
      "to": [
       0,
-      -80
+      -70
      ],
-     "toDur": 3
+     "toDur": 3.0
     }
    ],
    "chars": [
     {
      "id": "max",
      "cast": "max",
-     "x": 3,
+     "x": 4,
      "y": -22,
-     "rz": 180,
      "pose": "walk",
      "to": [
-      3,
-      -62
+      4,
+      -55
      ],
-     "toDur": 3
+     "toDur": 3.0
     }
    ],
    "sfx": [
@@ -1316,8 +1296,7 @@
     {
      "type": "snowman",
      "x": 4,
-     "y": -122,
-     "rz": 0
+     "y": -122
     }
    ],
    "chars": [
@@ -1326,7 +1305,6 @@
      "cast": "max",
      "x": -4,
      "y": -134,
-     "rz": 0,
      "pose": "walk",
      "to": [
       -2,
@@ -1369,7 +1347,6 @@
      "cast": "max",
      "x": -2,
      "y": -130,
-     "rz": 180,
      "pose": "lookaround",
      "face": "Shocked"
     }
@@ -1383,23 +1360,23 @@
    "set": "frozen_lake",
    "cam": {
     "p0": [
-     -20,
-     -150,
+     -16,
+     -128,
      12
     ],
     "p1": [
      -10,
-     -140,
+     -122,
      9
     ],
     "l0": [
      0,
-     -60,
+     -62,
      3
     ],
     "l1": [
      0,
-     -60,
+     -66,
      3
     ],
     "lens": 24,
@@ -1410,27 +1387,27 @@
      "id": "twinA",
      "cast": "twinA",
      "x": -3,
-     "y": -60,
-     "rz": 150,
+     "y": -58,
      "pose": "cheer",
      "to": [
-      3,
-      -56
+      -3,
+      -70
      ],
-     "toDur": 2.5
+     "toDur": 1.9,
+     "glide": true
     },
     {
      "id": "twinB",
      "cast": "twinB",
      "x": 3,
-     "y": -64,
-     "rz": 200,
+     "y": -58,
      "pose": "laugh",
      "to": [
-      -3,
-      -62
+      3,
+      -70
      ],
-     "toDur": 2.5
+     "toDur": 1.9,
+     "glide": true
     }
    ],
    "sfx": [
@@ -1471,7 +1448,6 @@
      "cast": "twinA",
      "x": -4,
      "y": -58,
-     "rz": 120,
      "pose": "dance",
      "look": "twinB"
     },
@@ -1480,7 +1456,6 @@
      "cast": "twinB",
      "x": 4,
      "y": -62,
-     "rz": -60,
      "pose": "cheer",
      "look": "twinA"
     }
@@ -1523,7 +1498,6 @@
      "cast": "twinA",
      "x": -3.5,
      "y": -59,
-     "rz": 100,
      "pose": "dance"
     },
     {
@@ -1531,7 +1505,6 @@
      "cast": "twinB",
      "x": 3.5,
      "y": -61,
-     "rz": -80,
      "pose": "cheer"
     }
    ],
@@ -1581,7 +1554,6 @@
      "cast": "twinA",
      "x": -3.5,
      "y": -59,
-     "rz": 150,
      "pose": "scared",
      "face": "Absolutely Shocked"
     },
@@ -1590,7 +1562,6 @@
      "cast": "twinB",
      "x": 3.5,
      "y": -61,
-     "rz": 200,
      "pose": "cower",
      "face": "Classic Scared Noob"
     }
@@ -1647,7 +1618,6 @@
      "cast": "max",
      "x": -2,
      "y": -130,
-     "rz": 180,
      "pose": "freeze",
      "face": "Absolutely Shocked"
     }
@@ -1687,8 +1657,7 @@
     {
      "type": "snowman",
      "x": 4,
-     "y": -122,
-     "rz": 0
+     "y": -122
     }
    ],
    "sfx": [
@@ -1701,12 +1670,12 @@
    "slow": 1.0,
    "cam": {
     "p0": [
-     14,
-     -110,
-     6
+     24,
+     -96,
+     7
     ],
     "p1": [
-     10,
+     18,
      -80,
      6
     ],
@@ -1728,7 +1697,6 @@
      "type": "snowman",
      "x": 4,
      "y": -122,
-     "rz": 0,
      "to": [
       1,
       -66
@@ -1744,7 +1712,6 @@
      "cast": "twinA",
      "x": -3.5,
      "y": -59,
-     "rz": 150,
      "pose": "scared"
     },
     {
@@ -1752,7 +1719,6 @@
      "cast": "twinB",
      "x": 3.5,
      "y": -61,
-     "rz": 200,
      "pose": "cower"
     }
    ],
@@ -1766,23 +1732,23 @@
    "set": "frozen_lake",
    "cam": {
     "p0": [
-     -16,
-     -70,
-     7
+     -10,
+     -100,
+     6
     ],
     "p1": [
-     -14,
-     -78,
+     -8,
+     -96,
      6
     ],
     "l0": [
      0,
-     -70,
+     -72,
      3
     ],
     "l1": [
      0,
-     -70,
+     -80,
      3
     ],
     "lens": 24,
@@ -1792,8 +1758,7 @@
     {
      "type": "snowman",
      "x": 0,
-     "y": -60,
-     "rz": 180
+     "y": -60
     },
     {
      "type": "hole",
@@ -1808,7 +1773,6 @@
      "cast": "twinA",
      "x": -3.5,
      "y": -64,
-     "rz": 0,
      "pose": "run",
      "to": [
       -4,
@@ -1821,7 +1785,6 @@
      "cast": "twinB",
      "x": 3.5,
      "y": -66,
-     "rz": 0,
      "pose": "run",
      "to": [
       4,
@@ -1870,7 +1833,6 @@
      "type": "snowman",
      "x": 0,
      "y": -60,
-     "rz": 180,
      "sink": [
       0.4,
       1.4
@@ -1900,23 +1862,23 @@
    "set": "frozen_lake",
    "cam": {
     "p0": [
-     6,
-     -100,
+     5,
+     -62,
      5
     ],
     "p1": [
      4,
-     -90,
+     -66,
      5
     ],
     "l0": [
      0,
-     -70,
+     -80,
      3
     ],
     "l1": [
      0,
-     -70,
+     -74,
      3
     ],
     "lens": 24,
@@ -1928,13 +1890,12 @@
      "cast": "max",
      "x": 0,
      "y": -96,
-     "rz": 0,
      "pose": "run",
      "to": [
       0,
       -72
      ],
-     "toDur": 2.0,
+     "toDur": 1.4,
      "face": "Absolutely Shocked"
     }
    ],
@@ -1991,7 +1952,6 @@
      "cast": "max",
      "x": 0,
      "y": -67,
-     "rz": 0,
      "pose": "sad",
      "face": "Hold It In"
     }
@@ -2042,7 +2002,8 @@
      "rz": 20
     }
    ],
-   "line": "Only the red scarf was floating."
+   "line": "Only the red scarf was floating.",
+   "insert": true
   },
   {
    "set": "frozen_lake",
@@ -2076,7 +2037,6 @@
      "cast": "max",
      "x": 0,
      "y": -66,
-     "rz": 200,
      "pose": "sad",
      "face": "Hold It In"
     }
@@ -2135,7 +2095,8 @@
      "s": 1.0
     }
    ],
-   "line": "Sewn inside were two words."
+   "line": "Sewn inside were two words.",
+   "insert": true
   },
   {
    "set": "frozen_lake",
@@ -2177,7 +2138,8 @@
    "sfx": [
     "bell@0.2"
    ],
-   "line": "Danny. 1987."
+   "line": "Danny. 1987.",
+   "insert": true
   },
   {
    "set": "frozen_lake",
@@ -2211,7 +2173,6 @@
      "cast": "danny",
      "x": 24,
      "y": -132,
-     "rz": 200,
      "pose": "idle",
      "face": "Friendly Smile",
      "look": "cam"
@@ -2221,8 +2182,7 @@
     {
      "type": "snowman",
      "x": 4,
-     "y": -122,
-     "rz": 0
+     "y": -122
     }
    ],
    "line": "Danny never left Hollowmere."
@@ -2259,7 +2219,6 @@
      "cast": "twinA",
      "x": -3.4,
      "y": -126,
-     "rz": 200,
      "pose": "laugh",
      "look": "max"
     },
@@ -2268,7 +2227,6 @@
      "cast": "max",
      "x": 0,
      "y": -127,
-     "rz": 180,
      "pose": "idle",
      "look": "cam",
      "face": "Friendly Smile"
@@ -2278,7 +2236,6 @@
      "cast": "twinB",
      "x": 3.4,
      "y": -126,
-     "rz": 160,
      "pose": "idle",
      "look": "max",
      "face": "Happy Wink"
@@ -2320,14 +2277,12 @@
     {
      "type": "snowman",
      "x": 0,
-     "y": -118,
-     "rz": 190
+     "y": -118
     },
     {
      "type": "snowman",
      "x": 8,
      "y": -118,
-     "rz": 170,
      "scarf": false,
      "goggles": true,
      "hat": false
@@ -2342,40 +2297,38 @@
    "hdrStrength": 0.8,
    "cam": {
     "p0": [
-     0,
-     -129,
-     5.4
+     4,
+     -136,
+     6
     ],
     "p1": [
-     8,
-     -129,
-     5.4
+     4,
+     -133,
+     5.5
     ],
     "l0": [
      4,
      -118,
-     4.8
+     4.5
     ],
     "l1": [
      4,
      -118,
-     4.8
+     4.5
     ],
-    "lens": 30,
+    "lens": 26,
     "dist": 1.0
    },
    "props": [
     {
      "type": "snowman",
      "x": 0,
-     "y": -118,
-     "rz": 190
+     "y": -118
     },
     {
      "type": "snowman",
      "x": 8,
      "y": -118,
-     "rz": 170,
      "scarf": false,
      "goggles": true,
      "hat": false
@@ -2414,15 +2367,13 @@
      "type": "snowman",
      "x": 18,
      "y": -2,
-     "rz": 200,
      "scarf": false,
      "hat": false
     },
     {
      "type": "snowman",
-     "x": 22,
-     "y": 2,
-     "rz": 200
+     "x": 23,
+     "y": -4
     }
    ],
    "sfx": [
@@ -2430,5 +2381,6 @@
    ],
    "line": "Would you build a snowman on Elm Street?"
   }
- ]
+ ],
+ "voiceFx": "funny"
 }
