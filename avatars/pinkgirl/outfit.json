@@ -1,0 +1,99 @@
+{
+ "items": [
+  [
+   "pink long hair",
+   84773769674832,
+   41,
+   "Pink Long Hair"
+  ],
+  [
+   "crop top",
+   13803888713,
+   67,
+   "Crop Top"
+  ],
+  [
+   "red shorts",
+   111116522432369,
+   69,
+   "Red Shorts"
+  ],
+  [
+   "white sneakers",
+   13905362703,
+   66,
+   "White Sneakers "
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 86499666
+   },
+   {
+    "id": 86499698
+   },
+   {
+    "id": 86499716
+   },
+   {
+    "id": 86499753
+   },
+   {
+    "id": 86499793
+   },
+   {
+    "id": 62724852
+   },
+   {
+    "id": 10725638029
+   },
+   {
+    "id": 10725626210
+   },
+   {
+    "id": 84773769674832
+   },
+   {
+    "id": 13803888713,
+    "meta": {
+     "order": 4,
+     "version": 1
+    }
+   },
+   {
+    "id": 111116522432369,
+    "meta": {
+     "order": 5,
+     "version": 1
+    }
+   },
+   {
+    "id": 13905362703,
+    "meta": {
+     "order": 6,
+     "version": 1
+    }
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#EAB892",
+   "torsoColor": "#EAB892",
+   "leftArmColor": "#EAB892",
+   "rightArmColor": "#EAB892",
+   "leftLegColor": "#EAB892",
+   "rightLegColor": "#EAB892"
+  },
+  "scales": {
+   "height": 1,
+   "width": 1,
+   "head": 1,
+   "depth": 1,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "items": [
+  [
+   "blue jacket",
+   107326355994488,
+   67,
+   "Blue Jacket"
+  ],
+  [
+   "black baggy jeans",
+   99286811132039,
+   66,
+   "Black Realistic Baggy Jeans"
+  ],
+  [
+   "smug face",
+   13821348505,
+   42,
+   "Smug Face"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 107326355994488,
+    "meta": {
+     "order": 3,
+     "version": 1
+    }
+   },
+   {
+    "id": 99286811132039,
+    "meta": {
+     "order": 4,
+     "version": 1
+    }
+   },
+   {
+    "id": 13821348505
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#F5CD30",
+   "torsoColor": "#0D69AC",
+   "leftArmColor": "#F5CD30",
+   "rightArmColor": "#F5CD30",
+   "leftLegColor": "#A4BD47",
+   "rightLegColor": "#A4BD47"
+  },
+  "scales": {
+   "height": 1,
+   "width": 1,
+   "head": 1,
+   "depth": 1,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

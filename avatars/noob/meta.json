@@ -1,0 +1,41 @@
+{
+ "camera": {
+  "position": {
+   "x": -3.17298,
+   "y": 107.155,
+   "z": -6.4085
+  },
+  "direction": {
+   "x": -0.405579,
+   "y": 0.40558,
+   "z": -0.819152
+  },
+  "fov": 70.0
+ },
+ "aabb": {
+  "min": {
+   "x": -2.19703,
+   "y": 100.989,
+   "z": -0.764269
+  },
+  "max": {
+   "x": 2.23869,
+   "y": 106.183,
+   "z": 0.786428
+  }
+ },
+ "mtl": "1DAY-fe370b371f1a151a0adbb58d8d320a75",
+ "obj": "1DAY-58b680f8a2619f0e07eba18f2ce74ce9",
+ "textures": [
+  "1DAY-866affd82c4d9836b20e03295bacbfee",
+  "1DAY-930ab3444a5d139779e2d9d30def5250",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-a6c313d0ffb195999055f830bc4187a4",
+  "1DAY-a36087254384741c1035caa82cf3fbdd",
+  "1DAY-07399da743600cda20a616fcb3a52518",
+  "1DAY-7ffa9965f96555b8f1664a6a98b7413a",
+  "1DAY-e097efaf6adcb777549125cfd120b1f3",
+  "1DAY-a11ef5425251a96cde2ab20cede0dda7"
+ ]
+}
