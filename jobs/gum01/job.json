@@ -1,0 +1,11 @@
+{
+ "slug": "gum01",
+ "story": "gum01.json",
+ "mode": "final",
+ "size": "1080x1920",
+ "fps": 30,
+ "extra": [
+  "insideyou",
+  "mixamo"
+ ]
+}

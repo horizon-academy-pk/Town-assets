@@ -1,0 +1,26 @@
+{
+ "guy": {
+  "macro": {
+   "gender": 1,
+   "age": 0.55,
+   "muscle": 0.62,
+   "weight": 0.52,
+   "caucasian": 0.85,
+   "african": 0.1,
+   "asian": 0.05
+  },
+  "skin": "young_caucasian_male",
+  "eyes": "brown",
+  "eyebrows": "eyebrow002",
+  "eyelashes": "eyelashes01",
+  "hair": "short04",
+  "clothes": [
+   "male_casualsuit06",
+   "shoes01"
+  ],
+  "highlight": [
+   "stomach",
+   "oesophagus"
+  ]
+ }
+}

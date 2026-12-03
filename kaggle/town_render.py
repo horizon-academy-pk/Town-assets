@@ -122,7 +122,9 @@ try:
         sh([VPY, '-I', f'{TA}/code/bt_post.py', SP, '--durs'], env=dict(os.environ, BT_ASSETS=TA), check=False)
     durs = json.load(open(f'{W}/durs.json')) if os.path.exists(f'{W}/durs.json') else [2.5]*len(S['shots'])
     DANCE = S.get('kind') == 'dance'   # bt_dance.py: real Roblox avatars + emotes (no voice, music only)
-    RS = f'{TA}/code/' + ('bt_dance.py' if DANCE else 'bt_render.py')
+    IY = S.get('kind') == 'insideyou'  # iy_render.py: Inside You (realistic humans + x-ray anatomy)
+    RS = f'{TA}/code/' + ('bt_dance.py' if DANCE else 'iy_render.py' if IY else 'bt_render.py')
+    if IY: os.environ['IY_HOME'] = f'{TA}/insideyou'
     if DANCE: durs = [b*60.0/S.get('bpm', 120) for b in [sh_.get('beats', S.get('beatsPerShot', 4)) for sh_ in S['shots']]]
     fps = S.get('fps', 24); sel = [int(x) for x in str(J['shots']).split(',')] if J.get('shots') else range(len(durs))
     need = sum(max(1, round(durs[i]*fps)) for i in sel)   # only the shots this job renders
@@ -184,6 +186,7 @@ try:
         if DANCE:
             sh([VPY, '-I', RS, SP, '--encode'], env=ENV, cwd=W)
             sh(f'ffmpeg -v error -y -i {W}/{S.get("slug", JOB_SLUG)}.mp4 -vf "fps=1,scale=216:-1,tile=8x4" -frames:v 1 {W}/chk.jpg', check=False)
+        elif IY: sh([VPY, '-I', f'{TA}/code/iy_post.py', SP, '--final'], env=dict(ENV, IY_HOME=f'{TA}/insideyou'), cwd=W)
         else: sh([VPY, '-I', f'{TA}/code/bt_post.py', SP, '--final'], env=ENV, cwd=W)
         for f in (f'{W}/{S.get("slug", JOB_SLUG)}.mp4', f'{W}/chk.jpg'): shutil.copy(f, OUTD)
         shutil.rmtree(FR, ignore_errors=True)   # done: frames not needed in the output
