@@ -29,8 +29,11 @@ def search(kw):
         except SystemExit: pass
     return []
 def pick(kw, used_types):
+    want = None
+    if '@' in kw: kw, want = kw.split('@'); want = {int(x) for x in want.split('|')}   # "puffer jacket@67" = only JacketAccessory
     for it in search(kw):
-        at = it.get('assetType'); 
+        at = it.get('assetType')
+        if want and at not in want: continue
         if it.get('itemType') == 'Asset' and at in WEAR and at not in used_types:
             return it['id'], at, it.get('name')
     return None, None, None

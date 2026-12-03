@@ -98,87 +98,132 @@
   ]
  },
  "max": {
-  "body": "Man",
+  "body": "",
   "colors": {
-   "all": "#EAB892"
+   "head": "#EAB892",
+   "leftArm": "#EAB892",
+   "rightArm": "#EAB892",
+   "torso": "#2B6CC4",
+   "leftLeg": "#22314F",
+   "rightLeg": "#22314F"
   },
   "items": [
-   "blue puffer jacket",
-   "jeans",
-   "brown spiky hair",
-   "ski goggles",
-   "yellow scarf",
-   "winter boots"
+   "blue puffer jacket@67",
+   "jeans@66",
+   "brown spiky hair@41",
+   "goggles@41|8|42",
+   "yellow scarf@43|41",
+   "smile@18"
   ],
   "scales": {
-   "height": 0.9,
-   "width": 0.85
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
   }
  },
  "lily": {
-  "body": "Woman",
+  "body": "",
   "colors": {
-   "all": "#F2C9A0"
+   "head": "#F2C9A0",
+   "leftArm": "#F2C9A0",
+   "rightArm": "#F2C9A0",
+   "torso": "#C42B3A",
+   "leftLeg": "#1E1E26",
+   "rightLeg": "#1E1E26"
   },
   "items": [
-   "red puffer jacket",
-   "white beanie",
-   "brown hair",
-   "black leggings",
-   "winter boots"
+   "red puffer jacket@67",
+   "white beanie@8|41",
+   "long brown hair@41",
+   "black leggings@66|69",
+   "smiling girl@18"
   ],
   "scales": {
-   "height": 0.9,
-   "width": 0.85
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
   }
  },
  "twin_a": {
-  "body": "Man",
+  "body": "",
   "colors": {
-   "all": "#C69A75"
+   "head": "#C69A75",
+   "leftArm": "#C69A75",
+   "rightArm": "#C69A75",
+   "torso": "#3E9A4A",
+   "leftLeg": "#5A4632",
+   "rightLeg": "#5A4632"
   },
   "items": [
-   "green puffer jacket",
-   "orange beanie",
-   "cargo pants",
-   "white shoes"
+   "green puffer jacket@67",
+   "orange beanie@8|41",
+   "cargo pants@66",
+   "grin@18"
   ],
   "scales": {
-   "height": 0.9,
-   "width": 0.85
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
   }
  },
  "twin_b": {
-  "body": "Man",
+  "body": "",
   "colors": {
-   "all": "#C69A75"
+   "head": "#C69A75",
+   "leftArm": "#C69A75",
+   "rightArm": "#C69A75",
+   "torso": "#E2B62A",
+   "leftLeg": "#22314F",
+   "rightLeg": "#22314F"
   },
   "items": [
-   "yellow puffer jacket",
-   "blue beanie",
-   "jeans",
-   "white shoes"
+   "yellow puffer jacket@67",
+   "blue beanie@8|41",
+   "jeans@66",
+   "grin@18"
   ],
   "scales": {
-   "height": 0.9,
-   "width": 0.85
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
   }
  },
  "danny": {
-  "body": "Man",
+  "body": "",
   "colors": {
-   "all": "#F0D2B8"
+   "head": "#F0D2B8",
+   "leftArm": "#F0D2B8",
+   "rightArm": "#F0D2B8",
+   "torso": "#6B4A2E",
+   "leftLeg": "#4A3A2A",
+   "rightLeg": "#4A3A2A"
   },
   "items": [
-   "brown puffer jacket",
-   "red scarf",
-   "green beanie",
-   "brown pants",
-   "winter boots"
+   "brown puffer jacket@67",
+   "red scarf@43|41",
+   "green beanie@8|41",
+   "brown pants@66",
+   "smile@18"
   ],
   "scales": {
-   "height": 0.9,
-   "width": 0.85
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
   }
  }
 }
