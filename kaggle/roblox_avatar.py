@@ -35,7 +35,7 @@ def cdn(h):
                     d = r.read(); print('  cdn ok t', k, h[:20], 'round', rnd); return gzip.decompress(d) if d[:2] == b'\x1f\x8b' else d
             except Exception: pass
         time.sleep(8)
-    raise SystemExit(f'CDN refused {h} on t0..t7')
+    print(f'  CDN has no {h} on t0..t7'); return None
 def three_d(kind, ident):
     url = {'user': f'https://thumbnails.roblox.com/v1/users/avatar-3d?userId={ident}', 'outfit': f'https://thumbnails.roblox.com/v1/users/outfit-3d?outfitId={ident}',
            'asset': f'https://thumbnails.roblox.com/v1/assets-thumbnail-3d?assetId={ident}'}[kind]
@@ -47,8 +47,17 @@ def three_d(kind, ident):
     raise SystemExit(f'3d thumbnail never completed for {kind} {ident}: {j}')
 def save(name, meta):
     d = f'{OUT}/{name}'; os.makedirs(d, exist_ok=True)
-    obj = cdn(meta['obj']).decode('utf-8', 'replace'); mtl = cdn(meta['mtl']).decode('utf-8', 'replace')
-    for h in meta.get('textures', []): open(f'{d}/{h}.png', 'wb').write(cdn(h))
+    ob = cdn(meta['obj'])
+    if ob is None: raise SystemExit('avatar obj missing on the CDN')
+    obj = ob.decode('utf-8', 'replace'); mb = cdn(meta['mtl']); tex = []
+    for h in meta.get('textures', []):
+        b = cdn(h)
+        if b: open(f'{d}/{h}.png', 'wb').write(b); tex.append(h)
+    mats = list(dict.fromkeys(re.findall(r'^usemtl (\S+)', obj, flags=re.M)))
+    print('  materials', mats, 'textures', len(tex))
+    if mb: mtl = mb.decode('utf-8', 'replace')
+    else:   # no MTL on the CDN: one material per usemtl, the first texture on all of them (bt_avatar reassigns)
+        mtl = ''.join(f'newmtl {m}\nKd 1 1 1\n' + (f'map_Kd {tex[0]}.png\n' if tex else '') + '\n' for m in mats)
     for h in meta.get('textures', []): mtl = mtl.replace(h, f'{h}.png') if f'{h}.png' not in mtl else mtl
     obj = re.sub(r'^mtllib .*$', 'mtllib avatar.mtl', obj, flags=re.M)
     open(f'{d}/avatar.obj', 'w').write(obj); open(f'{d}/avatar.mtl', 'w').write(mtl); json.dump(meta, open(f'{d}/meta.json', 'w'), indent=1)
