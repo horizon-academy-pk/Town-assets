@@ -13,8 +13,22 @@ def jobs_with(word):
         if open(p).read().startswith(word): out.append(os.path.basename(os.path.dirname(p)))
     return out
 
+STUCK_MIN = 40   # a job queued this long on one account moves to the other account if its GPU is free
+def move_if_stuck(slug):
+    try: age_m = (time.time()-time.mktime(time.strptime(' '.join(open(f'{R}/jobs/{slug}/STATUS').read().split()[1:3]), '%Y-%m-%d %H:%M')))/60
+    except Exception: return
+    if age_m < STUCK_MIN: return
+    here = SM.ACCT
+    for a in SM.accounts():
+        if a == here: continue
+        SM.use(a)
+        if kernel_state() in ('running', 'queued'): continue
+        if 'ready' not in k('datasets', 'status', SM.ASSETDS, check=False).lower(): print('account', a, 'has no 4K pack yet - not moving'); continue
+        print(f'job {slug} queued {age_m:.0f} min on account {here} -> moving to account {a}'); submit(slug, acct=a); return
+
 def collect_one(slug):
     SM.use(SM.acct_of(slug)); st = kernel_state(); print('job', slug, 'account', SM.ACCT, 'kernel state', st)
+    if st == 'queued': return move_if_stuck(slug)
     if st not in ('complete', 'error', 'cancel'): return
     O = f'/tmp/out-{slug}'; os.makedirs(O, exist_ok=True)
     k('kernels', 'output', SM.KERNEL, '-p', O, '-o', check=False)
