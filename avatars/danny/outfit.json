@@ -1,0 +1,88 @@
+{
+ "items": [
+  [
+   "brown puffer jacket",
+   15786608879,
+   45,
+   "\u2661 brown puffer jacket 3.0"
+  ],
+  [
+   "red scarf",
+   74513963368621,
+   43,
+   "red scarf"
+  ],
+  [
+   "green beanie",
+   93445884632966,
+   8,
+   "Green Beanie"
+  ],
+  [
+   "brown pants",
+   8721985925,
+   66,
+   "Motorcycle Pants - Brown"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 14618207727
+   },
+   {
+    "id": 108239519605755
+   },
+   {
+    "id": 108001756989687
+   },
+   {
+    "id": 75554380965365
+   },
+   {
+    "id": 76526825205464
+   },
+   {
+    "id": 71283769148497
+   },
+   {
+    "id": 102083900112903
+   },
+   {
+    "id": 15786608879
+   },
+   {
+    "id": 74513963368621
+   },
+   {
+    "id": 93445884632966
+   },
+   {
+    "id": 8721985925,
+    "meta": {
+     "order": 6,
+     "version": 1
+    }
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#F0D2B8",
+   "torsoColor": "#F0D2B8",
+   "leftArmColor": "#F0D2B8",
+   "rightArmColor": "#F0D2B8",
+   "leftLegColor": "#F0D2B8",
+   "rightLegColor": "#F0D2B8"
+  },
+  "scales": {
+   "height": 0.9,
+   "width": 0.85,
+   "head": 1,
+   "depth": 1,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
