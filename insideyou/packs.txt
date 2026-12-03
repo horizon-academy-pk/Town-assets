@@ -1,0 +1,13 @@
+# MakeHuman asset packs for Inside You (name license) - files.makehumancommunity.org/asset_packs/<name>/<name>_<license>.zip
+makehuman_system_assets cc0
+system_clothes_materials01 cc0
+system_hair_materials01 cc0
+skins02 cc0
+skins01 cc0
+shirts01 cc0
+pants01 cc0
+shoes01 cc0
+suits01 cc0
+hair01 cc0
+eyebrows01 cc0
+eyelashes01 cc0

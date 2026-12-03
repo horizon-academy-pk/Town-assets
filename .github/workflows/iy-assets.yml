@@ -1,0 +1,32 @@
+# Inside You: downloads the free MakeHuman / MPFB2 asset packs (CC0) into the release "iy-assets",
+# so Claude's workspace (GitHub only) can build realistic humans. Packs listed in insideyou/packs.txt.
+name: iy-assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['insideyou/packs.txt']
+permissions: {contents: write}
+jobs:
+  packs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "insideyou"}
+      - name: Download packs
+        run: |
+          mkdir -p /tmp/packs && cd /tmp/packs
+          grep -v '^#' $GITHUB_WORKSPACE/insideyou/packs.txt | grep . | while read p lic; do
+            f="${p}_${lic:-cc0}.zip"
+            curl -fsSL --retry 3 -o "$f" "https://files.makehumancommunity.org/asset_packs/$p/$f" \
+              || curl -fsSL --retry 3 -o "$f" "https://files2.makehumancommunity.org/asset_packs/$p/$f" \
+              || echo "FAILED $p"
+          done
+          ls -la /tmp/packs
+      - name: Publish release iy-assets
+        run: |
+          gh release delete iy-assets -y --cleanup-tag || true
+          gh release create iy-assets /tmp/packs/*.zip --title "Inside You: MakeHuman asset packs (CC0)" --notes "insideyou/packs.txt" --prerelease
