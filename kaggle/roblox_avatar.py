@@ -37,7 +37,8 @@ def three_d(kind, ident):
            'asset': f'https://thumbnails.roblox.com/v1/assets-thumbnail-3d?assetId={ident}'}[kind]
     for k in range(12):
         j = get(url); st = j.get('state'); print(' ', kind, ident, st)
-        if st == 'Completed' and j.get('imageUrl'): return get(j['imageUrl'])
+        if st == 'Completed' and j.get('imageUrl'):
+            print('  imageUrl', j['imageUrl']); m = get(j['imageUrl']); print('  meta', json.dumps(m)[:600]); return m
         time.sleep(5)
     raise SystemExit(f'3d thumbnail never completed for {kind} {ident}: {j}')
 def save(name, meta):
