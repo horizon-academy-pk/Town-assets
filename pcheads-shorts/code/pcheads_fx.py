@@ -84,12 +84,12 @@ def squash(t, t0, amt=0.18, dur=0.35):
     v = amt * math.exp(-k * 12) * math.cos(k * 38)
     return 1 + v, 1 - v
 
-def freeze_label(c, t, t0, title, sub, dur=1.4):
+def freeze_label(c, t, t0, title, sub, dur=1.4, y=880):
     """Freeze-frame meme card (repeat the same frame for dur, record-scratch SFX)."""
     k = t - t0
     if k < 0 or k > dur: return
     c.set_source_rgba(0.15, 0.1, 0.05, 0.35); c.paint(); a = min(1, k / 0.1)
-    c.save(); c.translate(W / 2, 880); c.rotate(-0.04)
+    c.save(); c.translate(W / 2, y); c.rotate(-0.04)
     c.rectangle(-300, -70, 600, 140); c.set_source_rgba(0.05, 0.05, 0.06, 0.88 * a); c.fill()
     c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     for txt, sz, yy, col in ((title, 60, -6, (1, 0.85, 0.1)), (sub, 34, 46, (1, 1, 1))):

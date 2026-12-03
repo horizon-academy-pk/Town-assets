@@ -95,6 +95,7 @@ def character(c, who, x, y, ex, m, t, side, extra):
     else:
         c.move_to(-28,-205); c.line_to(28,-205); c.line_to(28,-172); c.curve_to(28,-150,0,-142,0,-142); c.curve_to(0,-142,-28,-150,-28,-172); c.close_path(); fs(c,(0.95,0.78,0.2),5)
         c.move_to(-12,-250); c.line_to(12,-250); c.line_to(18,-120); c.line_to(0,-100); c.line_to(-18,-120); c.close_path(); fs(c,(0.12,0.2,0.45),5)
+    if extra.get("body"): extra["body"](c)
     if who == "vil" and extra.get("cord"):
         c.set_source_rgb(*INK); c.set_line_width(8); c.move_to(-95,-40); c.curve_to(-220,10,-330,40,-395,-80); c.stroke()
     hand_y = -150
