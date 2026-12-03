@@ -23,12 +23,12 @@ def get(url, raw=False, tries=4):
         except Exception as e:
             print('  retry', k, url[:90], e); time.sleep(3+k*4)
     raise SystemExit(f'failed {url}')
-def cdn(h):
+def cdn(h, rounds=8):
     """CDN file for a hash: the t0..t7 host comes from the hash (old 32-char and new '30DAY-...' hashes); try them all"""
     i = 31
     for c in h: i ^= ord(c)
     hosts = [i % 8] + [k for k in range(8) if k != i % 8]
-    for rnd in range(8):   # files appear on the CDN a little after the thumbnail says Completed (S3 answers 403 until then)
+    for rnd in range(rounds):   # files appear on the CDN a little after the thumbnail says Completed (S3 answers 403 until then)
         for k in hosts:
             try:
                 with urllib.request.urlopen(urllib.request.Request(f'https://t{k}.rbxcdn.com/{h}', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as r:
@@ -49,7 +49,7 @@ def save(name, meta):
     d = f'{OUT}/{name}'; os.makedirs(d, exist_ok=True)
     ob = cdn(meta['obj'])
     if ob is None: raise SystemExit('avatar obj missing on the CDN')
-    obj = ob.decode('utf-8', 'replace'); mb = cdn(meta['mtl']); tex = []
+    obj = ob.decode('utf-8', 'replace'); mb = cdn(meta['mtl'], 30); tex = []
     for h in meta.get('textures', []):
         b = cdn(h)
         if b: open(f'{d}/{h}.png', 'wb').write(b); tex.append(h)
@@ -57,7 +57,7 @@ def save(name, meta):
     print('  materials', mats, 'textures', len(tex))
     if mb: mtl = mb.decode('utf-8', 'replace')
     else:   # no MTL on the CDN: one material per usemtl, the first texture on all of them (bt_avatar reassigns)
-        mtl = ''.join(f'newmtl {m}\nKd 1 1 1\n' + (f'map_Kd {tex[0]}.png\n' if tex else '') + '\n' for m in mats)
+        mtl = '# generated (MTL missing on the CDN)\n' + ''.join(f'newmtl {m}\nKd 1 1 1\n' + (f'map_Kd {tex[0]}.png\n' if tex else '') + '\n' for m in mats)
     for h in meta.get('textures', []): mtl = mtl.replace(h, f'{h}.png') if f'{h}.png' not in mtl else mtl
     obj = re.sub(r'^mtllib .*$', 'mtllib avatar.mtl', obj, flags=re.M)
     open(f'{d}/avatar.obj', 'w').write(obj); open(f'{d}/avatar.mtl', 'w').write(mtl); json.dump(meta, open(f'{d}/meta.json', 'w'), indent=1)
@@ -78,6 +78,10 @@ def top_bundles(n):
     except SystemExit: data = get('https://catalog.roblox.com/v1/search/items?category=Bundles&sortType=1&limit=30').get('data', [])
     return [x['id'] for x in data if x.get('itemType') == 'Bundle'][:n]
 if __name__ == '__main__':
+    if sys.argv[1].startswith('fixmtl'):
+        for n in sorted(os.listdir(OUT)):
+            if os.path.exists(f'{OUT}/{n}/avatar.mtl') and open(f'{OUT}/{n}/avatar.mtl').read().startswith('# generated') or (os.path.isdir(f'{OUT}/{n}') and sys.argv[1] == 'fixmtl:all'): fix_mtl(n)
+        sys.exit(0)
     for item in [x.strip() for x in sys.argv[1].split(',') if x.strip()]:
         name, spec = item.split('=', 1); kind, ident = spec.split(':', 1); name = re.sub(r'[^a-z0-9_-]', '_', name.lower())
         print('==', name, kind, ident)
@@ -97,3 +101,12 @@ if __name__ == '__main__':
                 except SystemExit as e: print('  skip', bid, e)
         else: save(name, three_d(kind, ident))
 
+
+def fix_mtl(name):
+    """re-fetch the real MTL for an avatar saved with a generated one"""
+    d = f'{OUT}/{name}'; meta = json.load(open(f'{d}/meta.json')); mb = cdn(meta['mtl'], 30)
+    if not mb: print('  still no MTL for', name); return
+    mtl = mb.decode('utf-8', 'replace')
+    for h in meta.get('textures', []):
+        if f'{h}.png' not in mtl: mtl = mtl.replace(h, f'{h}.png')
+    open(f'{d}/avatar.mtl', 'w').write(mtl); print('  MTL fixed', name)
