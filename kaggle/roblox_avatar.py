@@ -49,7 +49,7 @@ def save(name, meta):
     d = f'{OUT}/{name}'; os.makedirs(d, exist_ok=True)
     ob = cdn(meta['obj'])
     if ob is None: raise SystemExit('avatar obj missing on the CDN')
-    obj = ob.decode('utf-8', 'replace'); mb = cdn(meta['mtl'], 30); tex = []
+    obj = ob.decode('utf-8', 'replace'); mb = cdn(meta['mtl'], 4); tex = []
     for h in meta.get('textures', []):
         b = cdn(h)
         if b: open(f'{d}/{h}.png', 'wb').write(b); tex.append(h)
