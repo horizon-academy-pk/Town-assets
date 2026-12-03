@@ -1,0 +1,96 @@
+{
+ "items": [
+  [
+   "red tank top",
+   9178334525,
+   64,
+   "Red Tank Top"
+  ],
+  [
+   "black shorts",
+   126238981418046,
+   66,
+   "Black shorts"
+  ],
+  [
+   "black boots",
+   120087692470972,
+   69,
+   "\u2705Black boots\u2705"
+  ],
+  [
+   "buzz cut",
+   17889486032,
+   41,
+   "Black Buzz Cut"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 105609464376785
+   },
+   {
+    "id": 109836053223275
+   },
+   {
+    "id": 101229800952458
+   },
+   {
+    "id": 14618207727
+   },
+   {
+    "id": 122562081002480
+   },
+   {
+    "id": 73771571216068
+   },
+   {
+    "id": 95578967374826
+   },
+   {
+    "id": 9178334525,
+    "meta": {
+     "order": 3,
+     "version": 1
+    }
+   },
+   {
+    "id": 126238981418046,
+    "meta": {
+     "order": 4,
+     "version": 1
+    }
+   },
+   {
+    "id": 120087692470972,
+    "meta": {
+     "order": 5,
+     "version": 1
+    }
+   },
+   {
+    "id": 17889486032
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#A0734B",
+   "torsoColor": "#A0734B",
+   "leftArmColor": "#A0734B",
+   "rightArmColor": "#A0734B",
+   "leftLegColor": "#A0734B",
+   "rightLegColor": "#A0734B"
+  },
+  "scales": {
+   "height": 1,
+   "width": 1,
+   "head": 1,
+   "depth": 1,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

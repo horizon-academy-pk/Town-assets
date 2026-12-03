@@ -1,0 +1,83 @@
+{
+ "items": [
+  [
+   "police hat",
+   15752686682,
+   8,
+   "Police Hat"
+  ],
+  [
+   "police uniform",
+   89516629314568,
+   72,
+   "\ud83e\udd8a Nick Wilde's Police Uniform Zootopia Fox"
+  ],
+  [
+   "black pants",
+   86470054360088,
+   66,
+   "Black Pants"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 14618207727
+   },
+   {
+    "id": 108239519605755
+   },
+   {
+    "id": 108001756989687
+   },
+   {
+    "id": 75554380965365
+   },
+   {
+    "id": 76526825205464
+   },
+   {
+    "id": 71283769148497
+   },
+   {
+    "id": 102083900112903
+   },
+   {
+    "id": 15752686682
+   },
+   {
+    "id": 89516629314568,
+    "meta": {
+     "order": 4,
+     "version": 1
+    }
+   },
+   {
+    "id": 86470054360088,
+    "meta": {
+     "order": 5,
+     "version": 1
+    }
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#C69A75",
+   "torsoColor": "#C69A75",
+   "leftArmColor": "#C69A75",
+   "rightArmColor": "#C69A75",
+   "leftLegColor": "#C69A75",
+   "rightLegColor": "#C69A75"
+  },
+  "scales": {
+   "height": 1,
+   "width": 1,
+   "head": 1,
+   "depth": 1,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

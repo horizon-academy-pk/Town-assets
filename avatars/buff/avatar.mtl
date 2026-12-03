@@ -1,0 +1,99 @@
+newmtl Player1Mtl
+Material Color
+Ka 0.627451 0.45098 0.294118
+Kd 0.627451 0.45098 0.294118
+Ks 0.0393695 0.0282968 0.0184544 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-c628977bbc86483ca8384d3667421a2f.png
+map_Kd 1DAY-c628977bbc86483ca8384d3667421a2f.png
+map_d 1DAY-c628977bbc86483ca8384d3667421a2f.png
+
+newmtl Handle4Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-6ca9db4c6d50ba984a1b24416455ac0e.png
+map_Kd 1DAY-6ca9db4c6d50ba984a1b24416455ac0e.png
+map_d 1DAY-6ca9db4c6d50ba984a1b24416455ac0e.png
+
+newmtl Handle3Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ke 1 1 1
+Ks 0.055148 0.0548097 0.0558247 
+
+d 1
+
+Ns 255
+
+map_Ka 1DAY-8a04c68b6fa3bb3ae2b3bc669a35e57e.png
+map_Kd 1DAY-8a04c68b6fa3bb3ae2b3bc669a35e57e.png
+map_d 1DAY-8a04c68b6fa3bb3ae2b3bc669a35e57e.png
+
+map_Bump 1DAY-750f2de12ffcf6bab21e1da90eaa3f40.png
+
+map_Ns 1DAY-4090295e81e161ed76bbd72bba50a93d.png
+
+map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
+
+rbx_alphamode overlay
+
+newmtl Handle2Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ke 1 1 1
+Ks 0.055148 0.0548097 0.0558247 
+
+d 1
+
+Ns 255
+
+map_Ka 1DAY-5a91563430edb0c6ef3ed6efec9a89ee.png
+map_Kd 1DAY-5a91563430edb0c6ef3ed6efec9a89ee.png
+map_d 1DAY-5a91563430edb0c6ef3ed6efec9a89ee.png
+
+map_Bump 1DAY-6d16951d6616cbf23d67e66f9b3d0bd1.png
+
+map_Ns 1DAY-d2b8a60643f2da63856d0db5647a857b.png
+
+map_Ke 1DAY-a5e0300bf68b74b1f84630641a353c6c.png
+
+rbx_alphamode overlay
+
+newmtl Handle1Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ke 1 1 1
+Ks 0.055148 0.0548097 0.0558247 
+
+d 1
+
+Ns 255
+
+map_Ka 1DAY-8697eda5745b929423921569dbe226a7.png
+map_Kd 1DAY-8697eda5745b929423921569dbe226a7.png
+map_d 1DAY-8697eda5745b929423921569dbe226a7.png
+
+map_Bump 1DAY-e2c8e1cc5e88f018d8c7cb65a6e418be.png
+
+map_Ns 1DAY-c7135fd696ef76253783a146b03ec62f.png
+
+map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
+
+rbx_doublesided 1
+
+rbx_alphamode overlay
+

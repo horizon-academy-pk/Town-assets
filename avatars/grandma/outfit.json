@@ -1,0 +1,95 @@
+{
+ "items": [
+  [
+   "white hair bun",
+   134119773470912,
+   41,
+   "White Hair Buns"
+  ],
+  [
+   "cardigan",
+   80924978395208,
+   68,
+   "Cardigan - Grey"
+  ],
+  [
+   "light jeans",
+   86484672342979,
+   66,
+   "Light blue Baggy jeans "
+  ],
+  [
+   "glasses",
+   133451944762849,
+   8,
+   "Glasses"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 86499666
+   },
+   {
+    "id": 86499698
+   },
+   {
+    "id": 86499716
+   },
+   {
+    "id": 86499753
+   },
+   {
+    "id": 86499793
+   },
+   {
+    "id": 62724852
+   },
+   {
+    "id": 10725638029
+   },
+   {
+    "id": 10725626210
+   },
+   {
+    "id": 134119773470912
+   },
+   {
+    "id": 80924978395208,
+    "meta": {
+     "order": 4,
+     "version": 1
+    }
+   },
+   {
+    "id": 86484672342979,
+    "meta": {
+     "order": 5,
+     "version": 1
+    }
+   },
+   {
+    "id": 133451944762849
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#F2E0C8",
+   "torsoColor": "#F2E0C8",
+   "leftArmColor": "#F2E0C8",
+   "rightArmColor": "#F2E0C8",
+   "leftLegColor": "#F2E0C8",
+   "rightLegColor": "#F2E0C8"
+  },
+  "scales": {
+   "height": 1,
+   "width": 1,
+   "head": 1,
+   "depth": 1,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
