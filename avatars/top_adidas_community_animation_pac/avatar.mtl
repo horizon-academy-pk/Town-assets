@@ -1,0 +1,14 @@
+newmtl Player1Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka 30DAY-6d7003154ce75eeed9f4ec0291fef1b9.png
+map_Kd 30DAY-6d7003154ce75eeed9f4ec0291fef1b9.png
+map_d 30DAY-6d7003154ce75eeed9f4ec0291fef1b9.png
+

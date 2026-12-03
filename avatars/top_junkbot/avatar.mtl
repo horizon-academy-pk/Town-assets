@@ -1,0 +1,42 @@
+newmtl Player1Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka 30DAY-4eaee73fec135d1559cc31d15ed8e7f2.png
+map_Kd 30DAY-4eaee73fec135d1559cc31d15ed8e7f2.png
+map_d 30DAY-4eaee73fec135d1559cc31d15ed8e7f2.png
+
+newmtl Handle2Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka 30DAY-bed7b93f8b7d647f37c3af32b30e2af4.png
+map_Kd 30DAY-bed7b93f8b7d647f37c3af32b30e2af4.png
+map_d 30DAY-bed7b93f8b7d647f37c3af32b30e2af4.png
+
+newmtl Handle1Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka 30DAY-717fef6c6dd8da34410659418e647caa.png
+map_Kd 30DAY-717fef6c6dd8da34410659418e647caa.png
+map_d 30DAY-717fef6c6dd8da34410659418e647caa.png
+
