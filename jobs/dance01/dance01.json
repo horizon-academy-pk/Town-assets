@@ -1,0 +1,131 @@
+{
+ "slug": "dance01",
+ "kind": "dance",
+ "fps": 24,
+ "samples": 4,
+ "gpuSamples": 48,
+ "music": "music/cartoon_chase_trap.mp3",
+ "bpm": 143.6,
+ "beatsPerShot": 4,
+ "cast": [
+  {
+   "id": "noob",
+   "avatar": "noob",
+   "emote": "late_night_shuffle",
+   "x": -15,
+   "y": 0
+  },
+  {
+   "id": "pinkgirl",
+   "avatar": "pinkgirl",
+   "emote": "floss_dance",
+   "x": -9.5,
+   "y": 0.5,
+   "offset": 0.3
+  },
+  {
+   "id": "buff",
+   "avatar": "buff",
+   "emote": "gangnam_style",
+   "x": -3.5,
+   "y": 1.0
+  },
+  {
+   "id": "police",
+   "avatar": "police",
+   "emote": "hype_dance",
+   "x": 3,
+   "y": 1.0,
+   "offset": 0.7
+  },
+  {
+   "id": "grandma",
+   "avatar": "grandma",
+   "emote": "the_robot",
+   "x": 8.5,
+   "y": 0.5
+  },
+  {
+   "id": "streetboy",
+   "avatar": "streetboy",
+   "emote": "breakdance",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "gentleman",
+   "avatar": "gentleman",
+   "emote": "best_it_s_gangnam_style",
+   "x": -6.5,
+   "y": 6,
+   "offset": 1.1
+  },
+  {
+   "id": "emo",
+   "avatar": "emo",
+   "emote": "electro_shuffle",
+   "x": 6,
+   "y": 6,
+   "offset": 0.4
+  },
+  {
+   "id": "giant",
+   "avatar": "top_korblox_deathspeaker",
+   "emote": "original_gangnam_style",
+   "x": 0,
+   "y": 16,
+   "scale": 2.8
+  }
+ ],
+ "shots": [
+  {
+   "cam": "group",
+   "beats": 4
+  },
+  {
+   "cam": "solo",
+   "focus": "noob"
+  },
+  {
+   "cam": "solo",
+   "focus": "pinkgirl"
+  },
+  {
+   "cam": "low",
+   "focus": "buff"
+  },
+  {
+   "cam": "solo",
+   "focus": "police"
+  },
+  {
+   "cam": "orbit",
+   "beats": 4
+  },
+  {
+   "cam": "low",
+   "focus": "streetboy"
+  },
+  {
+   "cam": "solo",
+   "focus": "grandma"
+  },
+  {
+   "cam": "solo",
+   "focus": "emo"
+  },
+  {
+   "cam": "giant",
+   "focus": "giant",
+   "beats": 8
+  },
+  {
+   "cam": "group",
+   "beats": 4
+  }
+ ],
+ "size": [
+  270,
+  480
+ ]
+}

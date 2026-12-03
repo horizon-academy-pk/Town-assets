@@ -1,0 +1,10 @@
+{
+ "slug": "dance01",
+ "story": "dance01.json",
+ "mode": "final",
+ "size": "864x1536",
+ "extra": [
+  "avatars",
+  "anims"
+ ]
+}

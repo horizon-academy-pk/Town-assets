@@ -106,7 +106,7 @@ try:
     if not os.path.exists(VPY):
         sh([sys.executable, '-m', 'pip', 'install', '-q', 'uv'])
         sh('uv venv -q -p 3.13 /tmp/venv')
-        sh(f'uv pip install -q --python {VPY} bpy=={BPY} soundfile scipy pillow numpy')
+        sh(f'uv pip install -q --python {VPY} bpy=={BPY} soundfile scipy pillow numpy lz4 zstandard')
     probe = sh([VPY, '-I', '-c', "import bpy;p=bpy.context.preferences.addons['cycles'].preferences;r=[]\n"
                 "for k in ('OPTIX','CUDA'):\n p.compute_device_type=k;p.refresh_devices();r+=[(d.type,d.name) for d in p.devices if d.type==k]\nprint('DEVICES',r)"], check=False)
     devs = [l for l in probe.splitlines() if l.startswith('DEVICES')]; log(devs)
@@ -121,15 +121,19 @@ try:
     if not os.path.exists(f'{W}/durs.json'):
         sh([VPY, '-I', f'{TA}/code/bt_post.py', SP, '--durs'], env=dict(os.environ, BT_ASSETS=TA), check=False)
     durs = json.load(open(f'{W}/durs.json')) if os.path.exists(f'{W}/durs.json') else [2.5]*len(S['shots'])
+    DANCE = S.get('kind') == 'dance'   # bt_dance.py: real Roblox avatars + emotes (no voice, music only)
+    RS = f'{TA}/code/' + ('bt_dance.py' if DANCE else 'bt_render.py')
+    if DANCE: durs = [b*60.0/S.get('bpm', 120) for b in [sh_.get('beats', S.get('beatsPerShot', 4)) for sh_ in S['shots']]]
     fps = S.get('fps', 24); sel = [int(x) for x in str(J['shots']).split(',')] if J.get('shots') else range(len(durs))
     need = sum(max(1, round(durs[i]*fps)) for i in sel)   # only the shots this job renders
+    if DANCE: need = int(round(sum(durs)*fps))
     ngpu = max(1, len([l for l in sh('nvidia-smi -L', check=False).splitlines() if l.startswith('GPU')]))
     ENV = dict(os.environ, BT_ASSETS=TA, BT_GPU='1', BT_SIZE=SIZE, BT_EXT='jpg', PYTHONUNBUFFERED='1', SCAN_OUT=f'{OUTD}/scan')   # bt_scan reports + per-shot fixes land in the output
     extra = ['--shots', J['shots']] if J.get('shots') else []
     save_status(state='rendering', mode=MODE, frames_needed=need, gpus=ngpu, devices=devs[0])
 
     if MODE == 'stills':
-        sh([VPY, '-I', f'{TA}/code/bt_render.py', SP, '--still'] + extra, env=ENV)
+        sh([VPY, '-I', RS, SP, '--still'] + extra, env=ENV)
         shutil.copy(f'{W}/stills/sheet.jpg', f'{OUTD}/sheet.jpg')
         os.makedirs(f'{OUTD}/stills', exist_ok=True)
         for f in sorted(glob.glob(f'{W}/stills/s*.jpg')): shutil.copy(f, f'{OUTD}/stills/')
@@ -146,7 +150,7 @@ try:
     have = lambda: len(glob.glob(f'{FR}/*.jpg')); tries = 0
     while have() < need and tries < 6 and time.time()-T_START < BUDGET:
         t_r = time.time()
-        procs = [subprocess.Popen([VPY, '-I', f'{TA}/code/bt_render.py', SP, '--part', f'{k}/{ngpu}'] + extra,
+        procs = [subprocess.Popen([VPY, '-I', RS, SP, '--part', f'{k}/{ngpu}'] + extra,
                                   env=dict(ENV, BT_GPU_ID=str(k)), stdout=open(f'{W}/render{k}.log', 'a'), stderr=subprocess.STDOUT) for k in range(ngpu)]
         h0 = have(); last_change = time.time(); last_h = h0
         while any(p.poll() is None for p in procs):
@@ -177,7 +181,10 @@ try:
     if extra:   # test of a few shots: plain clip of what was rendered, no audio
         sh(f'ffmpeg -v error -y -framerate {fps} -pattern_type glob -i "{FR}/*.jpg" -c:v libx264 -crf 20 -pix_fmt yuv420p {OUTD}/{JOB_SLUG}_test.mp4')
     else:
-        sh([VPY, '-I', f'{TA}/code/bt_post.py', SP, '--final'], env=ENV, cwd=W)
+        if DANCE:
+            sh([VPY, '-I', RS, SP, '--encode'], env=ENV, cwd=W)
+            sh(f'ffmpeg -v error -y -i {W}/{S.get("slug", JOB_SLUG)}.mp4 -vf "fps=1,scale=216:-1,tile=8x4" -frames:v 1 {W}/chk.jpg', check=False)
+        else: sh([VPY, '-I', f'{TA}/code/bt_post.py', SP, '--final'], env=ENV, cwd=W)
         for f in (f'{W}/{S.get("slug", JOB_SLUG)}.mp4', f'{W}/chk.jpg'): shutil.copy(f, OUTD)
         shutil.rmtree(FR, ignore_errors=True)   # done: frames not needed in the output
     if os.path.exists(f'{OUTD}/scan/scan.txt'): shutil.copy(f'{OUTD}/scan/scan.txt', f'{OUTD}/scan.txt')
