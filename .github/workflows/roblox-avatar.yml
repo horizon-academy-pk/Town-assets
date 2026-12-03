@@ -15,7 +15,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: kaggle}
-      - run: python3 kaggle/roblox_avatar.py "${{ github.event.inputs.list }}"
+      - env: {ROBLOX_COOKIE: "${{ secrets.ROBLOX_COOKIE }}"}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request
+          c = os.environ.get('ROBLOX_COOKIE', '').strip(); c = c if c.startswith('.ROBLOSECURITY=') else '.ROBLOSECURITY=' + c
+          try:
+              r = urllib.request.urlopen(urllib.request.Request('https://users.roblox.com/v1/users/authenticated', headers={'Cookie': c, 'User-Agent': 'Mozilla/5.0'}), timeout=30)
+              print('roblox login ok as', json.loads(r.read()).get('name'))
+          except Exception as e: print('::warning::roblox login check failed:', e)
+          PY
+          python3 kaggle/roblox_avatar.py "${{ github.event.inputs.list }}"
       - name: Save
         run: |
           git config user.name "town-bot"; git config user.email "town-bot@users.noreply.github.com"

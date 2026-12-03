@@ -5,13 +5,20 @@ accessories baked in (default R15 pose). The thumbnail can be 'Pending' for a wh
 import sys, os, json, time, re, urllib.request, urllib.parse, urllib.error
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f'{R}/avatars'
 UA = {'User-Agent': 'Mozilla/5.0 town-assets', 'Accept': 'application/json'}
+CK = os.environ.get('ROBLOX_COOKIE', '').strip()
+if CK:   # login of a separate (alt) Roblox account: the 3D endpoints need it since 2025
+    if not CK.startswith('.ROBLOSECURITY='): CK = '.ROBLOSECURITY=' + CK
+    UA['Cookie'] = CK
+else: print('WARNING: secret ROBLOX_COOKIE is empty - the 3D endpoints will refuse')
 def get(url, raw=False, tries=4):
     for k in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r: d = r.read()
+            h = UA if 'roblox.com' in url else {'User-Agent': UA['User-Agent']}   # never send the cookie to the CDN
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r: d = r.read()
             return d if raw else json.loads(d)
         except urllib.error.HTTPError as e:
-            print('  retry', k, url[:90], e, e.read()[:300]); time.sleep(3+k*4)
+            body = e.read()[:300]; print('  retry', k, url[:90], e, body); time.sleep(3+k*4)
+            if e.code in (401, 403) and k >= 1: raise SystemExit('Roblox refused the login: check the ROBLOX_COOKIE secret (copy the whole .ROBLOSECURITY value again)')
         except Exception as e:
             print('  retry', k, url[:90], e); time.sleep(3+k*4)
     raise SystemExit(f'failed {url}')
@@ -37,7 +44,7 @@ def save(name, meta):
     print('saved', name, len(obj)//1024, 'KB obj,', len(meta.get('textures', [])), 'textures')
 def user_id(username):
     req = urllib.request.Request('https://users.roblox.com/v1/usernames/users', data=json.dumps({'usernames': [username], 'excludeBannedUsers': True}).encode(),
-                                 headers=dict(UA, **{'Content-Type': 'application/json'}))
+                                 headers={'User-Agent': UA['User-Agent'], 'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=60) as r: d = json.loads(r.read())['data']
     if not d: raise SystemExit(f'no Roblox user {username}')
     return d[0]['id']
@@ -50,3 +57,4 @@ for item in [x.strip() for x in sys.argv[1].split(',') if x.strip()]:
         print('  outfits:', [o['name'] for o in data])
         for o in data: save(f"{name}_{re.sub(r'[^a-z0-9]+', '_', o['name'].lower()).strip('_')}", three_d('outfit', o['id']))
     else: save(name, three_d(kind, ident))
+
