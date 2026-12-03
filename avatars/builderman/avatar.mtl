@@ -1,0 +1,16 @@
+newmtl Handle1Mtl
+Kd 1 1 1
+map_Kd 30DAY-cff5d5a352d7398713a85db44e10fc1a.png
+
+newmtl Player1Mtl
+Kd 1 1 1
+map_Kd 30DAY-cff5d5a352d7398713a85db44e10fc1a.png
+
+newmtl Player5Mtl
+Kd 1 1 1
+map_Kd 30DAY-cff5d5a352d7398713a85db44e10fc1a.png
+
+newmtl Player6Mtl
+Kd 1 1 1
+map_Kd 30DAY-cff5d5a352d7398713a85db44e10fc1a.png
+
