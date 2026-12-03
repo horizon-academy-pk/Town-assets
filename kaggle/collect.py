@@ -23,6 +23,8 @@ def move_if_stuck(slug):
         if a == here: continue
         SM.use(a)
         if kernel_state() in ('running', 'queued'): continue
+        if any(SM.acct_of(j) == a for j in jobs_with('rendering') if j != slug):   # that account still holds another job's uncollected output
+            print('account', a, 'has an uncollected job - not moving'); continue
         if 'ready' not in k('datasets', 'status', SM.ASSETDS, check=False).lower(): print('account', a, 'has no 4K pack yet - not moving'); continue
         print(f'job {slug} queued {age_m:.0f} min on account {here} -> moving to account {a}'); submit(slug, acct=a); return
 
