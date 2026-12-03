@@ -1,0 +1,95 @@
+{
+ "items": [
+  [
+   "red puffer jacket",
+   116404020866300,
+   67,
+   "Red Puffer Jacket"
+  ],
+  [
+   "white beanie",
+   120552877364921,
+   8,
+   "white beanie"
+  ],
+  [
+   "brown hair",
+   118855931034161,
+   41,
+   "brown hair"
+  ],
+  [
+   "black leggings",
+   15824475572,
+   66,
+   "black leggings"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 86499666
+   },
+   {
+    "id": 86499698
+   },
+   {
+    "id": 86499716
+   },
+   {
+    "id": 86499753
+   },
+   {
+    "id": 86499793
+   },
+   {
+    "id": 62724852
+   },
+   {
+    "id": 10725638029
+   },
+   {
+    "id": 10725626210
+   },
+   {
+    "id": 116404020866300,
+    "meta": {
+     "order": 3,
+     "version": 1
+    }
+   },
+   {
+    "id": 120552877364921
+   },
+   {
+    "id": 118855931034161
+   },
+   {
+    "id": 15824475572,
+    "meta": {
+     "order": 6,
+     "version": 1
+    }
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#F2C9A0",
+   "torsoColor": "#F2C9A0",
+   "leftArmColor": "#F2C9A0",
+   "rightArmColor": "#F2C9A0",
+   "leftLegColor": "#F2C9A0",
+   "rightLegColor": "#F2C9A0"
+  },
+  "scales": {
+   "height": 0.9,
+   "width": 0.85,
+   "head": 1,
+   "depth": 1,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

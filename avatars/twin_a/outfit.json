@@ -1,0 +1,79 @@
+{
+ "items": [
+  [
+   "green puffer jacket",
+   99851763454404,
+   45,
+   "Green Puffer Jacket 1.0"
+  ],
+  [
+   "orange beanie",
+   1103003368,
+   41,
+   "Orange Beanie with Black Hair"
+  ],
+  [
+   "cargo pants",
+   6984740059,
+   66,
+   "Cargo Pants - Brown"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 14618207727
+   },
+   {
+    "id": 108239519605755
+   },
+   {
+    "id": 108001756989687
+   },
+   {
+    "id": 75554380965365
+   },
+   {
+    "id": 76526825205464
+   },
+   {
+    "id": 71283769148497
+   },
+   {
+    "id": 102083900112903
+   },
+   {
+    "id": 99851763454404
+   },
+   {
+    "id": 1103003368
+   },
+   {
+    "id": 6984740059,
+    "meta": {
+     "order": 5,
+     "version": 1
+    }
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#C69A75",
+   "torsoColor": "#C69A75",
+   "leftArmColor": "#C69A75",
+   "rightArmColor": "#C69A75",
+   "leftLegColor": "#C69A75",
+   "rightLegColor": "#C69A75"
+  },
+  "scales": {
+   "height": 0.9,
+   "width": 0.85,
+   "head": 1,
+   "depth": 1,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
