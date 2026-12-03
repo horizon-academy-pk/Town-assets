@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['insideyou/packs.txt']
+    paths: ['insideyou/packs.txt', 'insideyou/sfx.txt']
 permissions: {contents: write}
 jobs:
   packs:
@@ -25,7 +25,8 @@ jobs:
               || curl -fsSL --retry 3 -o "$f" "https://files2.makehumancommunity.org/asset_packs/$p/$f" \
               || echo "FAILED $p"
           done
-          ls -la /tmp/packs
+          mkdir -p /tmp/sfx && grep -v '^#' $GITHUB_WORKSPACE/insideyou/sfx.txt | grep . | while read n u; do curl -fsSL --retry 3 -A 'Mozilla/5.0' -o /tmp/sfx/$n.mp3 "$u" || echo "FAILED $n"; done
+          cd /tmp/sfx && zip -q /tmp/packs/iy-sfx.zip *.mp3; ls -la /tmp/packs
       - name: Publish release iy-assets
         run: |
           gh release delete iy-assets -y --cleanup-tag || true

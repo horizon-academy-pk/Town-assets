@@ -1,0 +1,13 @@
+# CC0 sound effects (BigSoundBank, free and royalty free) - name url
+mouth1 https://bigsoundbank.com/UPLOAD/mp3/0352.mp3
+mouth2 https://bigsoundbank.com/UPLOAD/mp3/0353.mp3
+mouth3 https://bigsoundbank.com/UPLOAD/mp3/0354.mp3
+bubbles https://bigsoundbank.com/UPLOAD/mp3/0150.mp3
+broth https://bigsoundbank.com/UPLOAD/mp3/0492.mp3
+boil https://bigsoundbank.com/UPLOAD/mp3/0149.mp3
+gargle https://bigsoundbank.com/UPLOAD/mp3/1652.mp3
+straw https://bigsoundbank.com/UPLOAD/mp3/1244.mp3
+whoosh1 https://bigsoundbank.com/UPLOAD/mp3/1796.mp3
+whoosh2 https://bigsoundbank.com/UPLOAD/mp3/0573.mp3
+whoosh3 https://bigsoundbank.com/UPLOAD/mp3/1801.mp3
+whoosh4 https://bigsoundbank.com/UPLOAD/mp3/1799.mp3
