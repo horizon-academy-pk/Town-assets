@@ -131,7 +131,7 @@ def load(name, loc=(0, 0, 0), rz=0.0, scale=1.0, tag=None):
     # weights: body parts rigid (nearest bone to the part centre), clothing smooth (distance to bone segments), hair/hats -> Head
     segs = {b: (np.array(ad.bones[b].head_local), np.array(ad.bones[b].tail_local)) for b in ORDER}
     W = np.zeros((len(V), len(ORDER)), dtype=np.float32)
-    H = info['zn']-info['zf']
+    H = info['zn']-info['zf']; J0 = J
     for g, ix in groups.items():
         ix = np.array(sorted(ix), dtype=int)
         if not len(ix): continue
@@ -141,8 +141,14 @@ def load(name, loc=(0, 0, 0), rz=0.0, scale=1.0, tag=None):
             k = int(np.argmin(np.stack([_seg_dist(c[None], *segs[b]) for b in ORDER], 1)[0])); W[ix, k] = 1.0
         elif c[2] >= info['zn']-0.05*H and P[:, 2].min() > info['zn']-0.35*H:
             W[ix, ORDER.index('Head')] = 1.0
-        else:   # layered clothing / long hair: smooth, 3 nearest bones
-            w = 1.0/np.power(D+0.06, 4); cut = np.sort(w, 1)[:, -3][:, None]; w[w < cut] = 0
+        else:   # layered clothing / long hair: smooth, but a vertex never follows the other side's limb
+            side = np.array([1 if b.startswith('Left') else -1 if b.startswith('Right') else 0 for b in ORDER])
+            xs = P[:, 0][:, None]; mid = 0.12*H
+            bad = ((side[None, :] > 0) & (xs < -mid*0.3)) | ((side[None, :] < 0) & (xs > mid*0.3))
+            D = np.where(bad, 1e6, D)
+            crotch = (np.abs(P[:, 0]) < mid) & (P[:, 2] < J0['LowerTorso'].z+0.05*H) & (P[:, 2] > J0['LowerTorso'].z-0.25*H)
+            w = 1.0/np.power(D+0.03, 6); cut = np.sort(w, 1)[:, -2][:, None]; w[w < cut] = 0   # 2 nearest: blend only across one joint
+            w[crotch] = 0; w[crotch, ORDER.index('LowerTorso')] = 1.0   # the middle of trousers/skirts stays with the hips (no balloon)
             W[ix] = w/np.maximum(w.sum(1, keepdims=True), 1e-9)
     for k, b in enumerate(ORDER):
         vg = me.vertex_groups.new(name=b); nz = np.nonzero(W[:, k] > 1e-3)[0]
