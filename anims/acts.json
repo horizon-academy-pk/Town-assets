@@ -1,0 +1,8 @@
+{
+ "idle": ["stylish_idle"], "stand": ["stylish_idle"], "talk": ["stylish_idle"], "hold": ["stylish_idle"], "clean": ["stylish_idle"],
+ "walk": ["stylish_walk"], "holdwalk": ["stylish_walk"], "run": ["stylish_run"], "zwalk": ["toy_walk"], "zstand": ["stylish_idle"],
+ "cheer": ["jumping_cheer", "cheer_up_twice"], "dance": ["floss_dance"], "wave": ["wave"],
+ "scared": ["scared"], "cower": ["scared"], "holdbreath": ["scared"], "freeze": ["surprised"],
+ "point": ["point2", "point"], "shrug": ["shrug"], "sad": ["sad"], "laugh": ["laugh_it_up", "laughing_it_up_emote"],
+ "lookaround": ["thinking"], "applaud": ["applaud"], "sing": ["stylish_idle"], "knock": ["stylish_idle"]
+}

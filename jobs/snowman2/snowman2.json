@@ -1,0 +1,2297 @@
+{
+ "title": "The Snowman on Elm Street (Roblox avatars)",
+ "slug": "snowman2",
+ "fps": 24,
+ "size": [
+  450,
+  800
+ ],
+ "samples": 3,
+ "gpuSamples": 48,
+ "look": "winter_night",
+ "hdr": "satara_night",
+ "hdrStrength": 0.35,
+ "snow": true,
+ "snowN": 160,
+ "rim": true,
+ "capStyle": "clean",
+ "capY": 1320,
+ "music": "musicbox",
+ "musicChanges": [
+  {
+   "shot": 30,
+   "music": "epic"
+  },
+  {
+   "shot": 41,
+   "music": "musicbox"
+  }
+ ],
+ "pad": 0.35,
+ "cast": {
+  "max": {
+   "avatar": "max"
+  },
+  "lily": {
+   "avatar": "lily"
+  },
+  "danny": {
+   "avatar": "danny"
+  },
+  "twinA": {
+   "avatar": "twin_a"
+  },
+  "twinB": {
+   "avatar": "twin_b"
+  }
+ },
+ "shots": [
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     0,
+     -150,
+     70
+    ],
+    "p1": [
+     0,
+     -70,
+     12
+    ],
+    "l0": [
+     0,
+     10,
+     4
+    ],
+    "l1": [
+     0,
+     0,
+     5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 18,
+     "y": -2,
+     "scarf": false,
+     "hat": false
+    }
+   ],
+   "text": "HOLLOWMERE",
+   "sfx": [
+    "wind@0",
+    "whoosh@0.2"
+   ],
+   "line": "In Hollowmere, nobody builds a snowman on Elm Street."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     -6,
+     -134,
+     5
+    ],
+    "p1": [
+     -3,
+     -131,
+     4.6
+    ],
+    "l0": [
+     6,
+     -116,
+     4.5
+    ],
+    "l1": [
+     6,
+     -116,
+     4.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 6,
+     "y": -116
+    }
+   ],
+   "text": "1987",
+   "sfx": [
+    "wind@0"
+   ],
+   "line": "Not since the winter of 1987."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     -10,
+     -134,
+     5.2
+    ],
+    "p1": [
+     -7,
+     -131,
+     4.8
+    ],
+    "l0": [
+     3,
+     -118,
+     4
+    ],
+    "l1": [
+     3,
+     -118,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "danny",
+     "cast": "danny",
+     "x": 0,
+     "y": -119,
+     "pose": "cheer",
+     "look": "cam"
+    }
+   ],
+   "props": [
+    {
+     "type": "snowman",
+     "x": 7,
+     "y": -116
+    }
+   ],
+   "line": "That year, a boy named Danny built one."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     -22,
+     -140,
+     26
+    ],
+    "p1": [
+     -6,
+     -129,
+     6
+    ],
+    "l0": [
+     2,
+     -112,
+     3
+    ],
+    "l1": [
+     1,
+     -120,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 6,
+     "y": -116
+    }
+   ],
+   "chars": [
+    {
+     "id": "danny",
+     "cast": "danny",
+     "x": 1,
+     "y": -120,
+     "pose": "idle",
+     "look": "cam"
+    }
+   ],
+   "line": "Right here, next to the frozen lake."
+  },
+  {
+   "set": "frozen_lake",
+   "look": "winter_day",
+   "hdr": "kloppenheim_02",
+   "hdrStrength": 0.8,
+   "snow": false,
+   "cam": {
+    "p0": [
+     -12,
+     -146,
+     6
+    ],
+    "p1": [
+     -8,
+     -138,
+     5
+    ],
+    "l0": [
+     6,
+     -116,
+     4
+    ],
+    "l1": [
+     6,
+     -116,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 6,
+     "y": -116
+    }
+   ],
+   "sfx": [
+    "wind@0"
+   ],
+   "line": "The next morning, Danny was gone."
+  },
+  {
+   "set": "frozen_lake",
+   "look": "winter_day",
+   "hdr": "kloppenheim_02",
+   "hdrStrength": 0.8,
+   "snow": false,
+   "cam": {
+    "p0": [
+     2,
+     -128.5,
+     5.6
+    ],
+    "p1": [
+     3,
+     -126.5,
+     5.4
+    ],
+    "l0": [
+     6,
+     -116,
+     5.2
+    ],
+    "l1": [
+     6,
+     -116,
+     5.2
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 6,
+     "y": -116
+    }
+   ],
+   "line": "But the snowman was still smiling."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     14,
+     -132,
+     6
+    ],
+    "p1": [
+     -2,
+     -133,
+     5.5
+    ],
+    "l0": [
+     6,
+     -116,
+     4.5
+    ],
+    "l1": [
+     6,
+     -116,
+     4.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 6,
+     "y": -116
+    }
+   ],
+   "snowN": 260,
+   "line": "Every first snow, it comes back."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     8.5,
+     -128,
+     4.8
+    ],
+    "p1": [
+     8,
+     -126.5,
+     4.6
+    ],
+    "l0": [
+     6.2,
+     -116,
+     4.0
+    ],
+    "l1": [
+     6.2,
+     -116,
+     4.0
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 6,
+     "y": -116
+    }
+   ],
+   "line": "Same spot. Same red scarf."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     -20,
+     -140,
+     12
+    ],
+    "p1": [
+     -14,
+     -136,
+     9
+    ],
+    "l0": [
+     6,
+     -116,
+     3
+    ],
+    "l1": [
+     6,
+     -116,
+     3
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 6,
+     "y": -116,
+     "appear": [
+      0.6,
+      0.5
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "t": 0.6
+    }
+   ],
+   "sfx": [
+    "pop@0.6",
+    "riser@0"
+   ],
+   "line": "Nobody builds it. It just appears."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     4,
+     4,
+     1.6
+    ],
+    "p1": [
+     4,
+     0,
+     1.8
+    ],
+    "l0": [
+     2,
+     -16,
+     5
+    ],
+    "l1": [
+     2,
+     -16,
+     5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 2,
+     "y": -30,
+     "pose": "walk",
+     "to": [
+      2,
+      -14
+     ],
+     "toDur": 3,
+     "look": "cam"
+    }
+   ],
+   "props": [
+    {
+     "type": "snowman",
+     "x": 18,
+     "y": -2,
+     "scarf": false,
+     "hat": false
+    }
+   ],
+   "line": "Max didn't believe any of it."
+  },
+  {
+   "set": "max_room",
+   "snow": false,
+   "hdr": "satara_night",
+   "hdrStrength": 0.3,
+   "cam": {
+    "p0": [
+     10,
+     -22,
+     9
+    ],
+    "p1": [
+     8,
+     -18,
+     8.5
+    ],
+    "l0": [
+     -6,
+     2,
+     5
+    ],
+    "l1": [
+     -6,
+     2,
+     5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -6,
+     "y": 2,
+     "pose": "sad"
+    }
+   ],
+   "line": "He was twelve, and he was bored."
+  },
+  {
+   "set": "elm_street",
+   "snowN": 300,
+   "cam": {
+    "p0": [
+     4,
+     -40,
+     22
+    ],
+    "p1": [
+     7,
+     -27,
+     9
+    ],
+    "l0": [
+     14,
+     -8,
+     3
+    ],
+    "l1": [
+     15,
+     -7,
+     3
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "sfx": [
+    "wind@0"
+   ],
+   "line": "So on the first snow of December,",
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 15,
+     "y": -8,
+     "to": [
+      12,
+      -14
+     ],
+     "toDur": 2.2
+    }
+   ]
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     26,
+     -22,
+     4.5
+    ],
+    "p1": [
+     22,
+     -20,
+     4
+    ],
+    "l0": [
+     18,
+     -4,
+     3.5
+    ],
+    "l1": [
+     18,
+     -4,
+     3.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 13,
+     "y": -5,
+     "pose": "cheer",
+     "look": "cam"
+    }
+   ],
+   "props": [
+    {
+     "type": "snowman",
+     "x": 18,
+     "y": -2,
+     "scarf": false,
+     "hat": false
+    }
+   ],
+   "sfx": [
+    "pop@0.3"
+   ],
+   "line": "he built a snowman on Elm Street."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     4,
+     -22,
+     5.5
+    ],
+    "p1": [
+     6,
+     -20,
+     5.2
+    ],
+    "l0": [
+     14,
+     -6,
+     4
+    ],
+    "l1": [
+     14,
+     -6,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 10,
+     "y": -8,
+     "pose": "shrug",
+     "look": "max"
+    },
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 14.2,
+     "y": -6,
+     "pose": "idle",
+     "look": "lily"
+    }
+   ],
+   "props": [
+    {
+     "type": "snowman",
+     "x": 18,
+     "y": -2,
+     "scarf": false,
+     "hat": false
+    }
+   ],
+   "line": "Lily said it was a terrible idea."
+  },
+  {
+   "set": "max_room",
+   "snow": false,
+   "hdr": "satara_night",
+   "hdrStrength": 0.3,
+   "cam": {
+    "p0": [
+     14,
+     -20,
+     14
+    ],
+    "p1": [
+     10,
+     -16,
+     12
+    ],
+    "l0": [
+     -8,
+     4,
+     4
+    ],
+    "l1": [
+     -8,
+     4,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -8,
+     "y": 0,
+     "pose": "idle",
+     "look": [
+      0,
+      14,
+      12
+     ]
+    }
+   ],
+   "sfx": [
+    "heartbeat@0"
+   ],
+   "line": "That night, Max couldn't sleep."
+  },
+  {
+   "set": "max_room",
+   "snow": false,
+   "hdr": "satara_night",
+   "hdrStrength": 0.3,
+   "curtains": "closed",
+   "cam": {
+    "p0": [
+     8,
+     -14,
+     6
+    ],
+    "p1": [
+     7,
+     -11,
+     5.5
+    ],
+    "l0": [
+     0,
+     6,
+     5.2
+    ],
+    "l1": [
+     0,
+     6,
+     5.2
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "shake": [
+     0.5,
+     1.0
+    ]
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 1,
+     "y": 3,
+     "pose": "scared"
+    }
+   ],
+   "sfx": [
+    "thud@0.5",
+    "thud@1.0"
+   ],
+   "line": "Something was tapping on his window."
+  },
+  {
+   "set": "max_room",
+   "snow": false,
+   "hdr": "satara_night",
+   "hdrStrength": 0.3,
+   "curtains": "closed",
+   "cam": {
+    "p0": [
+     1.5,
+     -4.5,
+     5.4
+    ],
+    "p1": [
+     1,
+     -3.5,
+     5.2
+    ],
+    "l0": [
+     0,
+     5,
+     4.6
+    ],
+    "l1": [
+     0,
+     5,
+     4.6
+    ],
+    "lens": 35,
+    "dist": 1.0,
+    "shake": [
+     0.2,
+     0.7,
+     1.2
+    ]
+   },
+   "sfx": [
+    "thud@0.2",
+    "thud@0.7",
+    "thud@1.2"
+   ],
+   "line": "Tap. Tap. Tap.",
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": 5,
+     "pose": "scared"
+    }
+   ]
+  },
+  {
+   "set": "max_room",
+   "snow": false,
+   "hdr": "satara_night",
+   "hdrStrength": 0.3,
+   "cam": {
+    "p0": [
+     3,
+     -12,
+     8
+    ],
+    "p1": [
+     2,
+     -6,
+     8
+    ],
+    "l0": [
+     0,
+     14,
+     8
+    ],
+    "l1": [
+     0,
+     14,
+     8
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -3.5,
+     "y": 9,
+     "pose": "point"
+    }
+   ],
+   "props": [
+    {
+     "type": "snowman",
+     "x": 0,
+     "y": 40,
+     "s": 1.3
+    }
+   ],
+   "sfx": [
+    "whoosh@0.3"
+   ],
+   "line": "He opened the curtains."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     28,
+     -2,
+     14
+    ],
+    "p1": [
+     27,
+     -4,
+     12.5
+    ],
+    "l0": [
+     14,
+     -10,
+     3.5
+    ],
+    "l1": [
+     14,
+     -10,
+     3.5
+    ],
+    "lens": 28,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 18,
+     "y": -2,
+     "scarf": false,
+     "hat": false
+    },
+    {
+     "type": "snowman",
+     "x": 14,
+     "y": -10
+    }
+   ],
+   "sfx": [
+    "heartbeat@0"
+   ],
+   "line": "A snowman was standing in his yard."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     2,
+     -16,
+     5
+    ],
+    "p1": [
+     3,
+     -15,
+     4.8
+    ],
+    "l0": [
+     15,
+     -6,
+     4.5
+    ],
+    "l1": [
+     15,
+     -6,
+     4.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 18,
+     "y": -2,
+     "scarf": false,
+     "hat": false
+    },
+    {
+     "type": "snowman",
+     "x": 13,
+     "y": -9
+    }
+   ],
+   "line": "Not his snowman. This one was older."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     11.5,
+     -19.5,
+     5.2
+    ],
+    "p1": [
+     12,
+     -18.5,
+     5.1
+    ],
+    "l0": [
+     14,
+     -10,
+     4.6
+    ],
+    "l1": [
+     14,
+     -10,
+     4.6
+    ],
+    "lens": 38,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 14,
+     "y": -10
+    }
+   ],
+   "freeze": {
+    "t": 0.9,
+    "dur": 0.7,
+    "label": "RED SCARF",
+    "cx": 225,
+    "cy": 470,
+    "r": 90
+   },
+   "line": "And it was wearing a red scarf."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     11,
+     -20,
+     5.5
+    ],
+    "p1": [
+     12,
+     -19,
+     5.4
+    ],
+    "l0": [
+     14,
+     -10,
+     5
+    ],
+    "l1": [
+     14,
+     -10,
+     5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 14,
+     "y": -10,
+     "turn": [
+      0.4,
+      -75
+     ]
+    }
+   ],
+   "sfx": [
+    "scratch@0.4"
+   ],
+   "line": "It turned its head toward the lake."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     2,
+     -24,
+     4
+    ],
+    "p1": [
+     0,
+     -22,
+     4
+    ],
+    "l0": [
+     8,
+     -12,
+     3
+    ],
+    "l1": [
+     8,
+     -12,
+     3
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 14,
+     "y": -10,
+     "to": [
+      4,
+      -20
+     ],
+     "toDur": 2.2
+    }
+   ],
+   "sfx": [
+    "steps@0"
+   ],
+   "line": "Then it started walking."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     4,
+     -19,
+     6
+    ],
+    "p1": [
+     0,
+     -22,
+     5.5
+    ],
+    "l0": [
+     18,
+     -11,
+     3.5
+    ],
+    "l1": [
+     14,
+     -12,
+     3.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 24,
+     "y": -10,
+     "pose": "run",
+     "to": [
+      10,
+      -14
+     ],
+     "toDur": 2.0
+    }
+   ],
+   "props": [
+    {
+     "type": "snowman",
+     "x": 18,
+     "y": -2,
+     "scarf": false,
+     "hat": false
+    }
+   ],
+   "sfx": [
+    "steps@0",
+    "whoosh@0.5"
+   ],
+   "line": "Max grabbed his jacket and followed."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     2,
+     -50,
+     6
+    ],
+    "p1": [
+     2,
+     -95,
+     6
+    ],
+    "l0": [
+     1,
+     -25,
+     3.5
+    ],
+    "l1": [
+     1,
+     -62,
+     3.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 0,
+     "y": -40,
+     "to": [
+      0,
+      -70
+     ],
+     "toDur": 3.0
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 4,
+     "y": -22,
+     "pose": "walk",
+     "to": [
+      4,
+      -55
+     ],
+     "toDur": 3.0
+    }
+   ],
+   "sfx": [
+    "steps@0",
+    "wind@0"
+   ],
+   "line": "Down Elm Street, past the dark houses,"
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     -26,
+     -108,
+     22
+    ],
+    "p1": [
+     -14,
+     -116,
+     8
+    ],
+    "l0": [
+     -1,
+     -128,
+     4
+    ],
+    "l1": [
+     -1,
+     -128,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 4,
+     "y": -122
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -4,
+     "y": -134,
+     "pose": "walk",
+     "to": [
+      -2,
+      -128
+     ],
+     "toDur": 2
+    }
+   ],
+   "line": "all the way to the frozen lake."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     -1.5,
+     -139,
+     5.2
+    ],
+    "p1": [
+     -2,
+     -138.5,
+     5.2
+    ],
+    "l0": [
+     -2,
+     -130,
+     4.9
+    ],
+    "l1": [
+     -2,
+     -130,
+     4.9
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -2,
+     "y": -130,
+     "pose": "lookaround"
+    }
+   ],
+   "sfx": [
+    "laugh@0.4"
+   ],
+   "line": "And that's when Max heard it."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     -16,
+     -128,
+     12
+    ],
+    "p1": [
+     -10,
+     -122,
+     9
+    ],
+    "l0": [
+     0,
+     -62,
+     3
+    ],
+    "l1": [
+     0,
+     -66,
+     3
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": -3,
+     "y": -58,
+     "pose": "cheer",
+     "to": [
+      -3,
+      -70
+     ],
+     "toDur": 1.9,
+     "glide": true
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 3,
+     "y": -58,
+     "pose": "laugh",
+     "to": [
+      3,
+      -70
+     ],
+     "toDur": 1.9,
+     "glide": true
+    }
+   ],
+   "sfx": [
+    "laugh@0.2",
+    "laugh@1.2"
+   ],
+   "line": "Kids laughing, out on the ice."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     14,
+     -80,
+     6
+    ],
+    "p1": [
+     8,
+     -76,
+     5.5
+    ],
+    "l0": [
+     0,
+     -60,
+     3.5
+    ],
+    "l1": [
+     0,
+     -60,
+     3.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": -4,
+     "y": -58,
+     "pose": "dance",
+     "look": "twinB"
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 4,
+     "y": -62,
+     "pose": "cheer",
+     "look": "twinA"
+    }
+   ],
+   "text": "MIDNIGHT",
+   "sfx": [
+    "laugh@0.5"
+   ],
+   "line": "The Henderson twins, skating at midnight,"
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     10,
+     -80,
+     6
+    ],
+    "p1": [
+     8,
+     -76,
+     5
+    ],
+    "l0": [
+     0,
+     -60,
+     1.5
+    ],
+    "l1": [
+     0,
+     -60,
+     1.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": -3.5,
+     "y": -59,
+     "pose": "dance"
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 3.5,
+     "y": -61,
+     "pose": "cheer"
+    }
+   ],
+   "freeze": {
+    "t": 1.0,
+    "dur": 0.7,
+    "label": "THIN ICE",
+    "cx": 225,
+    "cy": 400,
+    "r": 120
+   },
+   "line": "right where the ice was thinnest."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     12,
+     -82,
+     7
+    ],
+    "p1": [
+     12,
+     -80,
+     6.5
+    ],
+    "l0": [
+     0,
+     -60,
+     2
+    ],
+    "l1": [
+     0,
+     -60,
+     2
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "shake": [
+     0.3,
+     0.5
+    ]
+   },
+   "chars": [
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": -3.5,
+     "y": -59,
+     "pose": "scared"
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 3.5,
+     "y": -61,
+     "pose": "cower"
+    }
+   ],
+   "props": [
+    {
+     "type": "hole",
+     "x": 0,
+     "y": -62,
+     "r": 1.2
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "t": 0.3
+    }
+   ],
+   "sfx": [
+    "glass@0.3",
+    "rumble@0.3"
+   ],
+   "line": "Then the ice cracked."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     -2.5,
+     -138.8,
+     4.9
+    ],
+    "p1": [
+     -2,
+     -138,
+     4.9
+    ],
+    "l0": [
+     -2,
+     -130,
+     4.5
+    ],
+    "l1": [
+     -2,
+     -130,
+     4.5
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -2,
+     "y": -130,
+     "pose": "freeze"
+    }
+   ],
+   "sfx": [
+    "heartbeat@0"
+   ],
+   "line": "Max froze."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     8,
+     -134,
+     1.2
+    ],
+    "p1": [
+     6,
+     -133,
+     1.4
+    ],
+    "l0": [
+     4,
+     -122,
+     5
+    ],
+    "l1": [
+     4,
+     -122,
+     5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 4,
+     "y": -122
+    }
+   ],
+   "sfx": [
+    "riser@0"
+   ],
+   "line": "But the snowman didn't."
+  },
+  {
+   "set": "frozen_lake",
+   "slow": 1.0,
+   "cam": {
+    "p0": [
+     24,
+     -96,
+     7
+    ],
+    "p1": [
+     18,
+     -80,
+     6
+    ],
+    "l0": [
+     4,
+     -100,
+     3
+    ],
+    "l1": [
+     2,
+     -66,
+     3
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 4,
+     "y": -122,
+     "to": [
+      1,
+      -66
+     ],
+     "toDur": 1.6,
+     "hop": false,
+     "wobble": 4
+    }
+   ],
+   "chars": [
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": -3.5,
+     "y": -59,
+     "pose": "scared"
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 3.5,
+     "y": -61,
+     "pose": "cower"
+    }
+   ],
+   "sfx": [
+    "whoosh@0.1",
+    "whoosh@0.9"
+   ],
+   "line": "It slid across the lake faster than anything."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     -10,
+     -100,
+     6
+    ],
+    "p1": [
+     -8,
+     -96,
+     6
+    ],
+    "l0": [
+     0,
+     -72,
+     3
+    ],
+    "l1": [
+     0,
+     -80,
+     3
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 0,
+     "y": -60
+    },
+    {
+     "type": "hole",
+     "x": 0,
+     "y": -58,
+     "r": 2.5
+    }
+   ],
+   "chars": [
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": -3.5,
+     "y": -64,
+     "pose": "run",
+     "to": [
+      -4,
+      -86
+     ],
+     "toDur": 2.2
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 3.5,
+     "y": -66,
+     "pose": "run",
+     "to": [
+      4,
+      -88
+     ],
+     "toDur": 2.2
+    }
+   ],
+   "sfx": [
+    "thud@0.2",
+    "steps@0.3"
+   ],
+   "line": "It pushed the twins back to the shore."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     10,
+     -76,
+     6
+    ],
+    "p1": [
+     9,
+     -74,
+     5
+    ],
+    "l0": [
+     0,
+     -60,
+     3
+    ],
+    "l1": [
+     0,
+     -60,
+     3
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "shake": [
+     0.4
+    ]
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 0,
+     "y": -60,
+     "sink": [
+      0.4,
+      1.4
+     ]
+    },
+    {
+     "type": "hole",
+     "x": 0,
+     "y": -60,
+     "r": 3
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "t": 0.4
+    }
+   ],
+   "sfx": [
+    "glass@0.4",
+    "rumble@0.5",
+    "boom@0.6"
+   ],
+   "line": "And the ice opened underneath it."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     5,
+     -62,
+     5
+    ],
+    "p1": [
+     4,
+     -66,
+     5
+    ],
+    "l0": [
+     0,
+     -80,
+     3
+    ],
+    "l1": [
+     0,
+     -74,
+     3
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": -96,
+     "pose": "run",
+     "to": [
+      0,
+      -72
+     ],
+     "toDur": 1.4
+    }
+   ],
+   "props": [
+    {
+     "type": "hole",
+     "x": 0,
+     "y": -60,
+     "r": 3
+    }
+   ],
+   "sfx": [
+    "steps@0"
+   ],
+   "line": "Max ran to the edge."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     12,
+     -74,
+     7
+    ],
+    "p1": [
+     11,
+     -72,
+     6.5
+    ],
+    "l0": [
+     -1,
+     -64,
+     3
+    ],
+    "l1": [
+     -1,
+     -64,
+     3
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "hole",
+     "x": 0,
+     "y": -60,
+     "r": 3
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": -67,
+     "pose": "sad"
+    }
+   ],
+   "sfx": [
+    "wind@0"
+   ],
+   "line": "The snowman was gone."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     6,
+     -66,
+     6
+    ],
+    "p1": [
+     5,
+     -65,
+     5
+    ],
+    "l0": [
+     0,
+     -60,
+     0.2
+    ],
+    "l1": [
+     0,
+     -60,
+     0.2
+    ],
+    "lens": 30,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "hole",
+     "x": 0,
+     "y": -60,
+     "r": 3
+    },
+    {
+     "type": "scarf",
+     "x": 0.5,
+     "y": -59.5,
+     "z": 0.1,
+     "rz": 20
+    }
+   ],
+   "line": "Only the red scarf was floating.",
+   "insert": true
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     6,
+     -74,
+     4.5
+    ],
+    "p1": [
+     5,
+     -72,
+     4.5
+    ],
+    "l0": [
+     0,
+     -66,
+     3.5
+    ],
+    "l1": [
+     0,
+     -66,
+     3.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": -66,
+     "pose": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "hole",
+     "x": 0,
+     "y": -60,
+     "r": 3
+    },
+    {
+     "type": "scarf",
+     "x": 0.8,
+     "y": -66.8,
+     "z": 2.6,
+     "rz": 90,
+     "s": 0.6
+    }
+   ],
+   "line": "Max pulled it out of the water."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     4,
+     -73,
+     6
+    ],
+    "p1": [
+     3,
+     -72,
+     5.5
+    ],
+    "l0": [
+     0,
+     -66,
+     0.3
+    ],
+    "l1": [
+     0,
+     -66,
+     0.3
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "scarf",
+     "x": 0,
+     "y": -66,
+     "z": 0.12,
+     "rz": 0,
+     "s": 1.0
+    }
+   ],
+   "line": "Sewn inside were two words.",
+   "insert": true
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     3,
+     -72,
+     5
+    ],
+    "p1": [
+     2.5,
+     -71,
+     4.6
+    ],
+    "l0": [
+     0,
+     -66,
+     0.3
+    ],
+    "l1": [
+     0,
+     -66,
+     0.3
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "scarf",
+     "x": 0,
+     "y": -66,
+     "z": 0.12,
+     "rz": 0,
+     "s": 1.0
+    }
+   ],
+   "text": "DANNY. 1987",
+   "sfx": [
+    "bell@0.2"
+   ],
+   "line": "Danny. 1987.",
+   "insert": true
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     -18,
+     -140,
+     10
+    ],
+    "p1": [
+     -12,
+     -136,
+     8
+    ],
+    "l0": [
+     10,
+     -125,
+     4
+    ],
+    "l1": [
+     10,
+     -125,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "danny",
+     "cast": "danny",
+     "x": 24,
+     "y": -132,
+     "pose": "idle",
+     "look": "cam"
+    }
+   ],
+   "props": [
+    {
+     "type": "snowman",
+     "x": 4,
+     "y": -122
+    }
+   ],
+   "line": "Danny never left Hollowmere."
+  },
+  {
+   "set": "frozen_lake",
+   "cam": {
+    "p0": [
+     -8,
+     -112,
+     5.5
+    ],
+    "p1": [
+     -6,
+     -114,
+     5.2
+    ],
+    "l0": [
+     0,
+     -124,
+     4
+    ],
+    "l1": [
+     0,
+     -124,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": -3.4,
+     "y": -126,
+     "pose": "laugh",
+     "look": "max"
+    },
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": -127,
+     "pose": "idle",
+     "look": "cam"
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 3.4,
+     "y": -126,
+     "pose": "idle",
+     "look": "max"
+    }
+   ],
+   "line": "He stayed to keep the kids safe."
+  },
+  {
+   "set": "frozen_lake",
+   "look": "winter_day",
+   "hdr": "kloppenheim_02",
+   "hdrStrength": 0.8,
+   "snow": true,
+   "cam": {
+    "p0": [
+     -14,
+     -142,
+     8
+    ],
+    "p1": [
+     -6,
+     -138,
+     6
+    ],
+    "l0": [
+     4,
+     -118,
+     4
+    ],
+    "l1": [
+     4,
+     -118,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 0,
+     "y": -118
+    },
+    {
+     "type": "snowman",
+     "x": 8,
+     "y": -118,
+     "scarf": false,
+     "goggles": true,
+     "hat": false
+    }
+   ],
+   "line": "Now every first snow, there are two snowmen."
+  },
+  {
+   "set": "frozen_lake",
+   "look": "winter_day",
+   "hdr": "kloppenheim_02",
+   "hdrStrength": 0.8,
+   "cam": {
+    "p0": [
+     4,
+     -142,
+     6.5
+    ],
+    "p1": [
+     4,
+     -139,
+     6
+    ],
+    "l0": [
+     4,
+     -118,
+     4.5
+    ],
+    "l1": [
+     4,
+     -118,
+     4.5
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 0,
+     "y": -118
+    },
+    {
+     "type": "snowman",
+     "x": 8,
+     "y": -118,
+     "scarf": false,
+     "goggles": true,
+     "hat": false
+    }
+   ],
+   "line": "One wears a red scarf. One wears goggles."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     0,
+     -70,
+     12
+    ],
+    "p1": [
+     0,
+     -150,
+     70
+    ],
+    "l0": [
+     0,
+     0,
+     5
+    ],
+    "l1": [
+     0,
+     10,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 18,
+     "y": -2,
+     "scarf": false,
+     "hat": false
+    },
+    {
+     "type": "snowman",
+     "x": 23,
+     "y": -4
+    }
+   ],
+   "sfx": [
+    "wind@0"
+   ],
+   "line": "Would you build a snowman on Elm Street?"
+  }
+ ],
+ "voiceFx": "funny"
+}

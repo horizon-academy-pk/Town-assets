@@ -18,7 +18,9 @@ def post(url, body):
         except urllib.error.HTTPError as e:
             t = e.headers.get('x-csrf-token')
             if e.code == 403 and t and t != CSRF['t']: CSRF['t'] = t; continue
-            print('  post', e.code, e.read()[:400]); time.sleep(15*(k+1))
+            body = e.read()[:400]; print('  post', e.code, body)
+            if e.code == 400: break   # bad definition: retrying will not help
+            time.sleep(45*(k+1) if e.code == 429 else 10)
     raise SystemExit('render request failed')
 def search(kw):
     q = urllib.parse.urlencode({'Keyword': kw, 'Limit': 30, 'SortType': 0, 'IncludeNotForSale': 'true'})
@@ -49,7 +51,7 @@ def render(defn):
     raise SystemExit(f'render never completed: {j}')
 names = [n for n in (sys.argv[1].split(',') if len(sys.argv) > 1 and sys.argv[1] else SPEC)]
 for name in names:
-    s = SPEC[name]; print('==', name); time.sleep(12)   # Roblox rate limits catalog + render
+    s = SPEC[name]; print('==', name); time.sleep(30)   # Roblox rate limits catalog + render
     assets = [{'id': i} for i in body(s.get('body'))]; used = set(); chosen = []
     for kw in s.get('items', []):
         aid, at, nm = pick(kw, used)

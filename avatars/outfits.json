@@ -111,7 +111,8 @@
    "winter boots"
   ],
   "scales": {
-   "height": 0.9
+   "height": 0.9,
+   "width": 0.85
   }
  },
  "lily": {
@@ -127,7 +128,8 @@
    "winter boots"
   ],
   "scales": {
-   "height": 0.88
+   "height": 0.9,
+   "width": 0.85
   }
  },
  "twin_a": {
@@ -139,10 +141,11 @@
    "green puffer jacket",
    "orange beanie",
    "cargo pants",
-   "sneakers"
+   "white shoes"
   ],
   "scales": {
-   "height": 0.85
+   "height": 0.9,
+   "width": 0.85
   }
  },
  "twin_b": {
@@ -154,10 +157,11 @@
    "yellow puffer jacket",
    "blue beanie",
    "jeans",
-   "sneakers"
+   "white shoes"
   ],
   "scales": {
-   "height": 0.85
+   "height": 0.9,
+   "width": 0.85
   }
  },
  "danny": {
@@ -173,7 +177,8 @@
    "winter boots"
   ],
   "scales": {
-   "height": 0.88
+   "height": 0.9,
+   "width": 0.85
   }
  }
 }
