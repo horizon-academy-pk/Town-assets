@@ -11,14 +11,14 @@ WEAR = {64, 65, 66, 67, 68, 69, 70, 71, 72, 41, 8, 42, 43, 44, 45, 46, 47, 18, 1
 LAYERED = {64, 65, 66, 67, 68, 69, 70, 71, 72}
 CSRF = {'t': ''}
 def post(url, body):
-    for k in range(4):
+    for k in range(6):
         h = dict(RA.UA, **{'Content-Type': 'application/json', 'X-CSRF-TOKEN': CSRF['t']})
         try:
             with urllib.request.urlopen(urllib.request.Request(url, data=json.dumps(body).encode(), headers=h, method='POST'), timeout=60) as r: return json.loads(r.read())
         except urllib.error.HTTPError as e:
             t = e.headers.get('x-csrf-token')
             if e.code == 403 and t and t != CSRF['t']: CSRF['t'] = t; continue
-            print('  post', e.code, e.read()[:400]); time.sleep(3)
+            print('  post', e.code, e.read()[:400]); time.sleep(15*(k+1))
     raise SystemExit('render request failed')
 def search(kw):
     q = urllib.parse.urlencode({'Keyword': kw, 'Limit': 30, 'SortType': 0, 'IncludeNotForSale': 'true'})
@@ -49,7 +49,7 @@ def render(defn):
     raise SystemExit(f'render never completed: {j}')
 names = [n for n in (sys.argv[1].split(',') if len(sys.argv) > 1 and sys.argv[1] else SPEC)]
 for name in names:
-    s = SPEC[name]; print('==', name)
+    s = SPEC[name]; print('==', name); time.sleep(12)   # Roblox rate limits catalog + render
     assets = [{'id': i} for i in body(s.get('body'))]; used = set(); chosen = []
     for kw in s.get('items', []):
         aid, at, nm = pick(kw, used)
