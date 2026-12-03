@@ -1,0 +1,79 @@
+{
+ "items": [
+  [
+   "curly hair",
+   103856453215647,
+   41,
+   "Black Curly Hair Textured "
+  ],
+  [
+   "yellow puffer jacket",
+   136941211300653,
+   45,
+   "Bright Yellow Puffer Vest 1.0"
+  ],
+  [
+   "cargo pants",
+   6984740059,
+   66,
+   "Cargo Pants - Brown"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 14618207727
+   },
+   {
+    "id": 108239519605755
+   },
+   {
+    "id": 108001756989687
+   },
+   {
+    "id": 75554380965365
+   },
+   {
+    "id": 76526825205464
+   },
+   {
+    "id": 71283769148497
+   },
+   {
+    "id": 102083900112903
+   },
+   {
+    "id": 103856453215647
+   },
+   {
+    "id": 136941211300653
+   },
+   {
+    "id": 6984740059,
+    "meta": {
+     "order": 5,
+     "version": 1
+    }
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#7C5A3E",
+   "torsoColor": "#7C5A3E",
+   "leftArmColor": "#7C5A3E",
+   "rightArmColor": "#7C5A3E",
+   "leftLegColor": "#7C5A3E",
+   "rightLegColor": "#7C5A3E"
+  },
+  "scales": {
+   "height": 1,
+   "width": 1,
+   "head": 1,
+   "depth": 1,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
