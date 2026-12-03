@@ -1,2 +1,19 @@
-{"slug": "snowman", "story": "snowman.json", "mode": "final", "size": "864x1536", "fps": 24, "budget_h": 10.5,
- "extra": ["rigs", "faces", "sets", "bk", "sfx", "music", "hdr", "glb"]}
+{
+ "slug": "snowman",
+ "story": "snowman.json",
+ "mode": "final",
+ "size": "864x1536",
+ "fps": 24,
+ "budget_h": 10.5,
+ "extra": [
+  "rigs",
+  "faces",
+  "sets",
+  "bk",
+  "sfx",
+  "music",
+  "hdr",
+  "glb"
+ ],
+ "machine": ""
+}

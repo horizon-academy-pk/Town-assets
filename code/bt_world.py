@@ -192,7 +192,7 @@ HOUSES = ['american_house_798ffa.glb', 'suburban_house_efcc22.glb', 'suburban_sh
 def elm_street(look='winter_night', opts=None):
     """Elm Street: snowy road along +Y, houses both sides behind picket fences, pines, lamps, parked classic cars.
     Road x -9..9, sidewalks/yards to |x| 26, house fronts at |x| ~30. Max's house = first house on the right (x +32, y 10)."""
-    snow = pbr('snow_ground', 'snow_02', 0.06); road = pbr('road_snow', 'asphalt_02', 0.08, '#8a8e96')
+    snow = pbr('snow_ground', 'snow_02', 0.06); road = pbr('road_snow', 'asphalt_02', 0.08, '#c2c8d2')   # packed snow over asphalt, not a black strip
     plane((900, 900), (0, 0, 0), snow, 'snowfield')
     r = plane((18, 700), (0, 60, 0.02), road, 'road')
     for sx in (-1, 1):   # snow banks along the curb
@@ -240,7 +240,7 @@ def frozen_lake(look='winter_night', opts=None):
     bulbs((-18, -134, 13), (14, -134, 13), n=20, sag=2.5)
     drifts((0, 0), 122, 146, 70, 4, avoid=((0, -128, 8), (-2, -130, 4)))
     footprints((-2, -148), (0, -121)); footprints((6, -146), (6, -119), seed=2)
-    sled((-9, -128), 30)
+    sled((-13, -123), 30)
     snow_cover()
 
 def max_room(look='winter_night', opts=None):
@@ -312,11 +312,11 @@ def drifts(center, r0, r1, n=40, seed=3, avoid=()):
             bpy.ops.mesh.primitive_cylinder_add(radius=0.06, depth=rnd.uniform(1.2, 2.6), location=(x+1, y, 0.25), rotation=(math.radians(85), 0, rnd.uniform(0, 3))); t = bpy.context.object; t.data.materials.append(twig); t['world'] = 1
 def footprints(p0, p1, step=1.3, seed=1):
     """a trail of dark boot prints in the snow from p0 to p1"""
-    m = bpy.data.materials.get('print') or mat('print', '#9aa8bc', 0.9); p0, p1 = Vector((*p0, 0)), Vector((*p1, 0)); d = p1-p0; n = int(d.length/step); side = Vector((-d.y, d.x, 0)).normalized()*0.45
+    m = bpy.data.materials.get('print') or mat('print', '#aeb9cb', 0.9); p0, p1 = Vector((*p0, 0)), Vector((*p1, 0)); d = p1-p0; n = int(d.length/step); side = Vector((-d.y, d.x, 0)).normalized()*0.45
     for i in range(n):
         p = p0+d*(i/max(1, n))+side*(1 if i % 2 else -1)
         bpy.ops.mesh.primitive_cylinder_add(radius=0.3, depth=0.04, location=(p.x, p.y, 0.05), vertices=12); o = bpy.context.object
-        o.scale = (0.5, 1.0, 1); o.rotation_euler = (0, 0, math.atan2(d.y, d.x)-math.pi/2); o.data.materials.append(m); o['world'] = 1
+        o.scale = (0.32, 0.75, 1); o.rotation_euler = (0, 0, math.atan2(d.y, d.x)-math.pi/2); o.data.materials.append(m); o['world'] = 1
 def sled(loc, rz=0):
     wood = mat('sledwood', '#8a4a22', 0.6); metal = mat('sledrun', '#b02020', 0.35, 0.6)
     for x in (-0.5, 0, 0.5): o = _cube((0.35, 3.6, 0.12), (loc[0]+x, loc[1], 0.55), wood); o['world'] = 1; o['snowy'] = 1
