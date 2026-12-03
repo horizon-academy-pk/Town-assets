@@ -1,0 +1,196 @@
+# bt_avatar.py - real Roblox avatars (avatars/<name>/avatar.obj from kaggle/roblox_avatar.py / roblox_outfit.py)
+# rigged as R15 in Blender and driven by Roblox emote animations (anims/raw/*_anim0.rbxm via rbxm.py).
+#   av = load('pinkgirl', loc=(0,0,0), rz=0, scale=1.0)   -> dict(arm=..., meshes=[...], J=joint positions)
+#   pose(av, anim, t, speed=1.0)                          -> sets every bone for time t (loops)
+#   anim = emote('floss_dance')                           -> parsed + cached CurveAnimation
+# Axes: Roblox (x right, y up, -z forward) -> Blender A(x,y,z) = (-x, z, y): character faces -Y like the rest
+# of the pipeline, character's LEFT = +X. Roblox joints (Motor6D C0/C1) have identity rotation in R15, so each
+# bone is a joint frame: F_child = F_parent * Offset(J_child - J_parent) * Transform(curve).
+import bpy, os, json, math, re
+import numpy as np
+from mathutils import Matrix, Vector
+import rbxm
+
+ROOT = os.environ.get('BT_ASSETS', os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+A = Matrix(((-1, 0, 0), (0, 0, 1), (0, 1, 0)))   # Roblox -> Blender (det +1)
+AT = A.transposed()
+PARENT = {'LowerTorso': None, 'UpperTorso': 'LowerTorso', 'Head': 'UpperTorso',
+          'LeftUpperArm': 'UpperTorso', 'LeftLowerArm': 'LeftUpperArm', 'LeftHand': 'LeftLowerArm',
+          'RightUpperArm': 'UpperTorso', 'RightLowerArm': 'RightUpperArm', 'RightHand': 'RightLowerArm',
+          'LeftUpperLeg': 'LowerTorso', 'LeftLowerLeg': 'LeftUpperLeg', 'LeftFoot': 'LeftLowerLeg',
+          'RightUpperLeg': 'LowerTorso', 'RightLowerLeg': 'RightUpperLeg', 'RightFoot': 'RightLowerLeg'}
+ORDER = list(PARENT)
+
+def _read_obj(path):
+    """own OBJ reader (keeps vertex order + groups): -> V (Roblox axes), faces [(vi..)], fuv [(ti..)], fmat, groups{g: set(vi)}, uv, mats, mtl"""
+    V, UV, F, FT, FM, G = [], [], [], [], [], {}; mats = []; cur_m = 0; g = None; mtl = None
+    for line in open(path, errors='replace'):
+        if line.startswith('v '): V.append([float(x) for x in line.split()[1:4]])
+        elif line.startswith('vt '): UV.append([float(x) for x in line.split()[1:3]])
+        elif line.startswith('f '):
+            vs, ts = [], []
+            for tok in line.split()[1:]:
+                pr = tok.split('/'); vi = int(pr[0]); vi = vi-1 if vi > 0 else len(V)+vi; vs.append(vi)
+                ti = int(pr[1]) if len(pr) > 1 and pr[1] else 0; ts.append((ti-1 if ti > 0 else len(UV)+ti) if ti else -1)
+            F.append(vs); FT.append(ts); FM.append(cur_m)
+            if g: G.setdefault(g, set()).update(vs)
+        elif line.startswith('g '): g = line.split()[1]
+        elif line.startswith('usemtl '):
+            m = line.split()[1]
+            if m not in mats: mats.append(m)
+            cur_m = mats.index(m)
+        elif line.startswith('mtllib '): mtl = line.split(None, 1)[1].strip()
+    return np.array(V), F, FT, FM, G, UV, mats, mtl or 'avatar.mtl'   # Roblox OBJs have no mtllib line
+
+def _materials(d, mtl, names):
+    """Principled materials from the MTL (map_Kd textures, Kd colours)"""
+    spec = {}; cur = None
+    if mtl and os.path.exists(f'{d}/{mtl}'):
+        for line in open(f'{d}/{mtl}', errors='replace'):
+            t = line.split()
+            if not t: continue
+            if t[0] == 'newmtl': cur = t[1]; spec[cur] = {}
+            elif cur and t[0] == 'Kd': spec[cur]['Kd'] = [float(x) for x in t[1:4]]
+            elif cur and t[0] == 'map_Kd': spec[cur]['tex'] = t[1]
+            elif cur and t[0] == 'd': spec[cur]['d'] = float(t[1])
+    out = []
+    for n in names:
+        m = bpy.data.materials.new(n); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']
+        sp = spec.get(n, {}); kd = sp.get('Kd', [1, 1, 1]); bs.inputs['Base Color'].default_value = (*kd, 1); bs.inputs['Roughness'].default_value = 0.55
+        if sp.get('tex') and os.path.exists(f"{d}/{sp['tex']}"):
+            tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = bpy.data.images.load(f"{d}/{sp['tex']}", check_existing=True)
+            nt.links.new(tx.outputs['Color'], bs.inputs['Base Color']); nt.links.new(tx.outputs['Alpha'], bs.inputs['Alpha'])
+            try: m.blend_method = 'HASHED'
+            except Exception: pass
+        out.append(m)
+    return out
+
+def _build_mesh(name, d, path):
+    V, F, FT, FM, G, UV, mats, mtl = _read_obj(path)
+    VB = np.stack([-V[:, 0], V[:, 2], V[:, 1]], 1)   # Roblox -> Blender (A)
+    me = bpy.data.meshes.new(name); me.from_pydata(VB.tolist(), [], F)
+    if UV:
+        uvl = me.uv_layers.new(name='UV'); flat = [UV[t] if t >= 0 else (0, 0) for ts in FT for t in ts]
+        uvl.data.foreach_set('uv', [c for uv in flat for c in uv])
+    for m in _materials(d, mtl, mats): me.materials.append(m)
+    me.polygons.foreach_set('material_index', FM); me.update()
+    for p in me.polygons: p.use_smooth = False
+    ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
+    return ob, VB, G
+
+def _bounds(P):
+    return P.min(0), P.max(0), P.mean(0)
+
+def _estimate_joints(groups, V):
+    """joint positions (Blender axes, model units) from the body part groups"""
+    body = {g: V[sorted(ix)] for g, ix in groups.items() if g.startswith('Player') and ix}
+    allb = np.concatenate(list(body.values())) if body else V
+    zf = float(V[:, 2].min())   # feet: lowest point of everything (legs may be hidden under clothing)
+    heads = {g: b for g, b in body.items() if abs(b[:, 0].mean()) < 0.6}
+    head_g = max(heads, key=lambda g: heads[g][:, 2].mean()) if heads else None
+    zn = float(body[head_g][:, 2].min()) if head_g else zf+0.77*(V[:, 2].max()-zf); zt = float(body[head_g][:, 2].max()) if head_g else float(V[:, 2].max())
+    Hn = zn-zf; cy = float(np.median(V[:, 1]))
+    band = V[(V[:, 2] > zf+0.55*Hn) & (V[:, 2] < zf+0.85*Hn)]; mx = float(np.abs(band[:, 0]).max()) if len(band) else 2.0
+    arms = [b for g, b in body.items() if abs(b[:, 0].mean()) > 0.55*mx and b[:, 2].mean() > zf+0.3*Hn and g != head_g]
+    arm_x = float(np.mean([abs(b[:, 0].mean()) for b in arms])) if arms else mx-0.125*Hn
+    arm_bot = float(min(b[:, 2].min() for b in arms)) if arms else zn-0.6*Hn
+    lb = V[(V[:, 2] > zf+0.08*Hn) & (V[:, 2] < zf+0.3*Hn)]
+    leg_x = float(np.abs(lb[:, 0]).mean()) if len(lb) else 0.35*arm_x
+    hip = zf+0.5*Hn; waist = zf+0.6*Hn; sh = zn-0.1*Hn; L = max(0.3, sh-arm_bot)
+    J = {'LowerTorso': (0, cy, hip), 'UpperTorso': (0, cy, waist), 'Head': (0, cy, zn),
+         'LeftUpperArm': (arm_x, cy, sh), 'LeftLowerArm': (arm_x, cy, sh-0.45*L), 'LeftHand': (arm_x, cy, sh-0.82*L),
+         'LeftUpperLeg': (leg_x, cy, hip), 'LeftLowerLeg': (leg_x, cy, zf+0.25*Hn), 'LeftFoot': (leg_x, cy, zf+0.07*Hn)}
+    for k in list(J):
+        if k.startswith('Left'): x, y, z = J[k]; J['Right'+k[4:]] = (-x, y, z)
+    tails = {'Head': (0, cy, zt), 'LeftHand': (arm_x, cy, sh-L), 'RightHand': (-arm_x, cy, sh-L),
+             'LeftFoot': (leg_x, cy-0.35, zf), 'RightFoot': (-leg_x, cy-0.35, zf)}
+    return {k: Vector(v) for k, v in J.items()}, {k: Vector(v) for k, v in tails.items()}, dict(zf=zf, zn=zn, zt=zt)
+
+def _seg_dist(P, a, b):
+    ab = b-a; t = np.clip(((P-a) @ ab)/max(1e-9, ab @ ab), 0, 1); return np.linalg.norm(P-(a+np.outer(t, ab)), axis=1)
+
+def load(name, loc=(0, 0, 0), rz=0.0, scale=1.0, tag=None):
+    d = f'{ROOT}/avatars/{name}'; path = f'{d}/avatar.obj'; tag = tag or name
+    me, V, groups = _build_mesh(f'{tag}_mesh', d, path)
+    zf0 = V[:, 2].min(); ctr = np.array([V[:, 0].mean(), np.median(V[:, 1]), zf0])
+    V -= ctr; me.data.transform(Matrix.Translation(Vector((-ctr[0], -ctr[1], -zf0))))
+    J, T, info = _estimate_joints(groups, V)
+    # armature: each bone = R15 part, head at its joint
+    ad = bpy.data.armatures.new(f'{tag}_rig'); arm = bpy.data.objects.new(f'{tag}_rig', ad); bpy.context.scene.collection.objects.link(arm)
+    bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode='EDIT')
+    for b in ORDER:
+        eb = ad.edit_bones.new(b); eb.head = J[b]
+        kids = [k for k, p in PARENT.items() if p == b and not k.startswith(('LeftU', 'RightU', 'Head'))] if b != 'LowerTorso' else ['UpperTorso']
+        tail = T.get(b) or (J[kids[0]] if kids else J[b]+Vector((0, 0, -0.4)))
+        if b == 'UpperTorso': tail = J['Head']
+        if (tail-eb.head).length < 1e-3: tail = eb.head+Vector((0, 0, 0.3))
+        eb.tail = tail
+    for b in ORDER:
+        if PARENT[b]: ad.edit_bones[b].parent = ad.edit_bones[PARENT[b]]
+    bpy.ops.object.mode_set(mode='OBJECT')
+    # weights: body parts rigid (nearest bone to the part centre), clothing smooth (distance to bone segments), hair/hats -> Head
+    segs = {b: (np.array(ad.bones[b].head_local), np.array(ad.bones[b].tail_local)) for b in ORDER}
+    W = np.zeros((len(V), len(ORDER)), dtype=np.float32)
+    H = info['zn']-info['zf']
+    for g, ix in groups.items():
+        ix = np.array(sorted(ix), dtype=int)
+        if not len(ix): continue
+        P = V[ix]; c = P.mean(0); zr = np.ptp(P[:, 2])
+        D = np.stack([_seg_dist(P, *segs[b]) for b in ORDER], 1)
+        if g.startswith('Player') or (zr < 0.22*H and c[2] < info['zn']):
+            k = int(np.argmin(np.stack([_seg_dist(c[None], *segs[b]) for b in ORDER], 1)[0])); W[ix, k] = 1.0
+        elif c[2] >= info['zn']-0.05*H and P[:, 2].min() > info['zn']-0.35*H:
+            W[ix, ORDER.index('Head')] = 1.0
+        else:   # layered clothing / long hair: smooth, 3 nearest bones
+            w = 1.0/np.power(D+0.06, 4); cut = np.sort(w, 1)[:, -3][:, None]; w[w < cut] = 0
+            W[ix] = w/np.maximum(w.sum(1, keepdims=True), 1e-9)
+    for k, b in enumerate(ORDER):
+        vg = me.vertex_groups.new(name=b); nz = np.nonzero(W[:, k] > 1e-3)[0]
+        for i in nz: vg.add([int(i)], float(W[i, k]), 'REPLACE')
+    me.parent = arm; md = me.modifiers.new('rig', 'ARMATURE'); md.object = arm
+    for m in me.data.materials:   # Roblox plastic look: soft, slightly glossy
+        if m and m.node_tree:
+            bs = m.node_tree.nodes.get('Principled BSDF')
+            if bs: bs.inputs['Roughness'].default_value = 0.55
+    arm.location = loc; arm.rotation_euler = (0, 0, math.radians(rz)); arm.scale = (scale,)*3
+    rest = {b: ad.bones[b].matrix_local.copy() for b in ORDER}
+    for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
+    return dict(name=name, arm=arm, mesh=me, J=J, rest=rest, info=info)
+
+_ANIMS = {}
+def emote(slug):
+    """CurveAnimation from anims/raw/<slug>_anim0.rbxm (cached as anims/<slug>.json)"""
+    if slug in _ANIMS: return _ANIMS[slug]
+    js = f'{ROOT}/anims/{slug}.json'
+    if os.path.exists(js): a = json.load(open(js))
+    else:
+        a = rbxm.curve_animation(f'{ROOT}/anims/raw/{slug}_anim0.rbxm')
+        try: json.dump(a, open(js, 'w'))
+        except OSError: pass
+    _ANIMS[slug] = a; return a
+
+def _rot(order, x, y, z):
+    Rx, Ry, Rz = Matrix.Rotation(x, 3, 'X'), Matrix.Rotation(y, 3, 'Y'), Matrix.Rotation(z, 3, 'Z')
+    seq = {0: (Rx, Ry, Rz), 1: (Rx, Rz, Ry), 2: (Ry, Rz, Rx), 3: (Ry, Rx, Rz), 4: (Rz, Rx, Ry), 5: (Rz, Ry, Rx)}.get(order, (Rx, Ry, Rz))
+    return seq[0] @ seq[1] @ seq[2]
+
+def pose(av, anim, t, speed=1.0, amount=1.0):
+    """drive every bone from the emote at time t (seconds, looping)"""
+    L = max(0.05, anim['length']); tt = (t*speed) % L if anim.get('loop', True) else min(t*speed, L)
+    J, rest, arm = av['J'], av['rest'], av['arm']; F = {}
+    for b in ORDER:
+        c = anim['bones'].get(b)
+        if c:
+            p = Vector([rbxm.sample(c['pos'][k], tt) for k in range(3)])*amount; r = [rbxm.sample(c['rot'][k], tt)*amount for k in range(3)]
+            R = A @ _rot(c.get('order', 0), *r) @ AT; P = A @ p
+        else: R = Matrix.Identity(3); P = Vector((0, 0, 0))
+        Tm = Matrix.Translation(P) @ R.to_4x4()
+        par = PARENT[b]
+        F[b] = (F[par] @ Matrix.Translation(J[b]-J[par]) if par else Matrix.Translation(J[b])) @ Tm
+    for b in ORDER:   # armature-space bone matrix -> pose basis
+        M = F[b] @ rest[b].to_3x3().to_4x4(); par = PARENT[b]
+        if par:
+            Mp = F[par] @ rest[par].to_3x3().to_4x4()
+            basis = rest[b].inverted() @ rest[par] @ Mp.inverted() @ M
+        else: basis = rest[b].inverted() @ M
+        pb = arm.pose.bones[b]; pb.matrix_basis = basis
