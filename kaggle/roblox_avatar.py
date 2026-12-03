@@ -27,10 +27,11 @@ def cdn(h):
     i = 31
     for c in h: i ^= ord(c)
     hosts = [i % 8] + [k for k in range(8) if k != i % 8]
-    for k in hosts:
-        try:
-            with urllib.request.urlopen(urllib.request.Request(f'https://t{k}.rbxcdn.com/{h}', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as r: return r.read()
-        except Exception: pass
+    for k in ['r']+hosts:
+        for hd in ({'User-Agent': 'Mozilla/5.0'}, {'User-Agent': 'Mozilla/5.0', 'Cookie': UA.get('Cookie', '')}):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(f'https://t{k}.rbxcdn.com/{h}', headers=hd), timeout=60) as r: print('  cdn ok t', k, h[:16]); return r.read()
+            except Exception as e: print('  cdn t', k, 'cookie' if 'Cookie' in hd else '', e)
     raise SystemExit(f'CDN refused {h} on t0..t7')
 def three_d(kind, ident):
     url = {'user': f'https://thumbnails.roblox.com/v1/users/avatar-3d?userId={ident}', 'outfit': f'https://thumbnails.roblox.com/v1/users/outfit-3d?outfitId={ident}',
