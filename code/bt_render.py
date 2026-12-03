@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bt_lib import *
 from bt_lib import _cube
 from bt_style import *   # v3 look: outfits, hair, shoes, look-at, rim light (overrides make_char)
-import bt_cast, bt_lib
+import bt_cast, bt_lib, bt_avatar
 import bt_orient   # computed facing / travel / poses (no more hand-guessed rz)
 import bt_scan    # in-scene director's check + auto camera/exposure fixes
 import bt_world   # photoreal sets from the 4K pack (elm_street, frozen_lake, max_room)
@@ -51,6 +51,14 @@ def crowd_list(cr):
         if 'to_dy' in cr or 'to_dx' in cr: o['to'] = [o['x']+cr.get('to_dx', 0), o['y']+cr.get('to_dy', 0)]
         if 'face' in cr: o['face'] = cr['face']
     return out
+
+def avatar_actor(spec, tag):
+    """a bt_avatar character dressed up as an actor dict (arm + a 'face' marker on the head for bt_scan/rim)"""
+    av = bt_avatar.load(spec['avatar'], tag=tag, scale=spec.get('scale', 1.0))
+    fm = bpy.data.objects.new(tag+'_face', None); bpy.context.scene.collection.objects.link(fm)
+    hb = av['arm'].data.bones['Head']; fm.parent = av['arm']
+    fm.location = (hb.head_local+hb.tail_local)/2+Vector((0, -0.45, 0))   # rest head centre, toward the face (-Y); close enough for rays + rim
+    return {'arm': av['arm'], 'av': av, 'face': fm}
 
 def shot(idx):
     sh = JS['shots'][idx]; base = setup(); s = bpy.context.scene; random.seed(idx)
@@ -96,6 +104,8 @@ def shot(idx):
             rnd = random.Random(k); f = lambda h, d: '#%02x%02x%02x' % tuple(max(0, min(255, int(h[i:i+2], 16)+rnd.randint(-d, d))) for i in (1, 3, 5))
             spec['skin'] = f(spec.get('skin', '#9aa88a'), 14); spec['shirt'] = f(spec.get('shirt', '#5a5048'), 30)
             if spec.get('faces'): spec['face'] = spec['faces'][k % len(spec['faces'])]
+        if spec.get('avatar'):   # real Roblox avatar (bt_avatar): acting comes from Roblox animations, faces are the avatar's own
+            ch = avatar_actor(spec, f'{cid}{k}'); ch['e'] = e; ch['ph'] = k*0.7; actors.append(ch); continue
         ch = make_char(base, f'{cid}{k}', spec, e.get('face'), light=many and k > 1); ch['e'] = e; ch['ph'] = k*0.7; actors.append(ch)
         if spec.get('variants') and k:
             sc = random.Random(k*7).uniform(0.9, 1.08); ch['arm'].scale = (sc, sc, sc)
@@ -139,6 +149,10 @@ def shot(idx):
             for at, fc in e.get('faceAt', []):
                 if t >= at: face = fc
             if ch.get('mouth'): face = ch['mouth'][1] if mouth_open(ch['env'], tr) else (face or ch['mouth'][0])
+            if ch.get('av'):   # Roblox avatar: pose name -> Roblox animation (acts.json), travel speed drives the walk cycle
+                av = ch['av']; av['arm'].location = (x, y, 0); av['arm'].rotation_euler = (0, 0, math.radians(rz))
+                slug = e.get('emote') or bt_avatar.act(st['pose']); bt_avatar.pose(av, bt_avatar.emote(slug), t*st['ts']+ch['ph'], speed=e.get('animSpeed', 1.0))
+                continue
             if face: set_face(ch, face)
             a = e.get('anim')
             if a:
@@ -182,7 +196,7 @@ def shot(idx):
         ids = {ch['e'].get('id'): ch for ch in actors if ch['e'].get('id')}
         for ch in actors:
             tg = ch['e'].get('look')
-            if not tg or ch['e'].get('anim'): continue
+            if not tg or ch['e'].get('anim') or ch.get('av'): continue
             if tg == 'cam': tp = p
             elif isinstance(tg, str) and tg in ids: tp = ids[tg]['arm'].location+Vector((0, 0, 4.4))
             elif isinstance(tg, (list, tuple)): tp = Vector((tg[0], tg[1], tg[2] if len(tg) > 2 else 4.4))

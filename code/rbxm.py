@@ -73,7 +73,37 @@ def _prop(t, d, n):
     if t == 0x0E:   # Vector3
         xs, ys, zs = (_deint(d[i*4*n:(i+1)*4*n], n) for i in range(3))
         return [(_rbxf(a), _rbxf(b_), _rbxf(c)) for a, b_, c in zip(xs, ys, zs)]
+    if t == 0x10:   # CFrame: n rotations (id byte, 9 floats when id==0), then interleaved positions
+        rots = []; p = 0; V = [(1, 0, 0), (0, 1, 0), (0, 0, 1), (-1, 0, 0), (0, -1, 0), (0, 0, -1)]
+        for _ in range(n):
+            i = d[p]; p += 1
+            if i == 0: rots.append(struct.unpack('<9f', d[p:p+36])); p += 36
+            else:
+                x = V[(i-1)//6]; y = V[(i-1) % 6]; z = (x[1]*y[2]-x[2]*y[1], x[2]*y[0]-x[0]*y[2], x[0]*y[1]-x[1]*y[0]); rots.append(x+y+z)
+        xs, ys, zs = (_deint(d[p+i*4*n:p+(i+1)*4*n], n) for i in range(3))
+        return [(r, (_rbxf(a), _rbxf(b_), _rbxf(c))) for r, a, b_, c in zip(rots, xs, ys, zs)]
     return None
+
+def keyframe_sequence(path):
+    """KeyframeSequence -> dict(name, loop, length, keys={PartName: [(time, rot9, pos, easing)]}, parent={PartName: parent})"""
+    roots, insts = read(path)
+    ks = next(i for i in insts.values() if i.cls == 'KeyframeSequence'); keys = {}; parent = {}; length = 0.0
+    def walk(pose, par, t):
+        for ch in pose.find('Pose'):
+            cf = ch.get('CFrame')
+            if cf and ch.get('Weight', 1) > 0: keys.setdefault(ch.name, []).append((t, cf[0], cf[1], ch.get('EasingStyle', 0)))
+            parent[ch.name] = par; walk(ch, ch.name, t)
+    for kf in ks.find('Keyframe'):
+        t = kf.get('Time', 0.0); length = max(length, t); walk(kf, None, t)
+    for v in keys.values(): v.sort(key=lambda k: k[0])
+    return dict(name=ks.name, loop=ks.get('Loop', True), length=length, keys=keys, parent=parent)
+
+def any_animation(path):
+    """CurveAnimation or KeyframeSequence, whichever the file holds"""
+    roots, insts = read(path)
+    if any(i.cls == 'CurveAnimation' for i in insts.values()): return dict(kind='curve', **curve_animation(path))
+    if any(i.cls == 'KeyframeSequence' for i in insts.values()): return dict(kind='kfs', **keyframe_sequence(path))
+    raise ValueError('no animation in ' + str(path))
 
 # ---------------- animation curves ----------------
 TICKS = 2400.0   # Roblox curve time unit (ticks per second)

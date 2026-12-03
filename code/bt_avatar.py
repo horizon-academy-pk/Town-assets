@@ -170,10 +170,22 @@ def emote(slug):
     js = f'{ROOT}/anims/{slug}.json'
     if os.path.exists(js): a = json.load(open(js))
     else:
-        a = rbxm.curve_animation(f'{ROOT}/anims/raw/{slug}_anim0.rbxm')
+        a = rbxm.any_animation(f'{ROOT}/anims/raw/{slug}_anim0.rbxm')
+        if a.get('kind') == 'kfs': a = _kfs_to_curves(a)
         try: json.dump(a, open(js, 'w'))
         except OSError: pass
     _ANIMS[slug] = a; return a
+
+def _kfs_to_curves(a):
+    """KeyframeSequence poses -> the same per-bone euler/position key lists as a CurveAnimation (linear keys)"""
+    bones = {}
+    for b, ks in a['keys'].items():
+        rot = [[], [], []]; pos = [[], [], []]; prev = None
+        for t, r9, p, _e in ks:
+            M3 = Matrix((r9[0:3], r9[3:6], r9[6:9])); e = M3.to_euler('ZYX', prev) if prev else M3.to_euler('ZYX'); prev = e   # 'ZYX' = Rx@Ry@Rz like _rot order 0
+            for k in range(3): rot[k].append((t, 1, e[k], 0, 0)); pos[k].append((t, 1, p[k], 0, 0))
+        bones[b] = {'parent': a['parent'].get(b), 'pos': pos, 'rot': rot, 'order': 0}
+    return dict(name=a['name'], loop=a['loop'], length=a['length'], bones=bones)
 
 def _rot(order, x, y, z):
     Rx, Ry, Rz = Matrix.Rotation(x, 3, 'X'), Matrix.Rotation(y, 3, 'Y'), Matrix.Rotation(z, 3, 'Z')
@@ -200,3 +212,15 @@ def pose(av, anim, t, speed=1.0, amount=1.0):
             basis = rest[b].inverted() @ rest[par] @ Mp.inverted() @ M
         else: basis = rest[b].inverted() @ M
         pb = arm.pose.bones[b]; pb.matrix_basis = basis
+
+# story acting: bt_orient pose names -> Roblox animation slugs (anims/acts.json; edit there, first existing wins)
+_ACTS = None
+def act(pose_name):
+    global _ACTS
+    if _ACTS is None:
+        try: _ACTS = json.load(open(f'{ROOT}/anims/acts.json'))
+        except Exception: _ACTS = {}
+    have = lambda s_: os.path.exists(f'{ROOT}/anims/raw/{s_}_anim0.rbxm') or os.path.exists(f'{ROOT}/anims/{s_}.json')
+    for s_ in _ACTS.get(pose_name, []) + _ACTS.get('idle', []):
+        if have(s_): return s_
+    return 'floss_dance'
