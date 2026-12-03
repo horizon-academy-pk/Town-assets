@@ -42,4 +42,4 @@ jobs:
           git config user.name "town-bot"; git config user.email "town-bot@users.noreply.github.com"
           git sparse-checkout add avatars anims || true
           git add avatars anims; git commit -m "avatars: ${{ github.event.inputs.list }} ${{ github.event.inputs.outfits }}" || exit 0
-          git pull --rebase -q || true; git push
+          for i in 1 2 3 4 5; do git pull --rebase -q -X theirs || true; git push && break; sleep 10; done
