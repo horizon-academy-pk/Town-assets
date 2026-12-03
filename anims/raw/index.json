@@ -126,5 +126,277 @@
    131588444009531
   ],
   "kw": "robot dance"
+ },
+ "stylish_idle": {
+  "emote": 619511648,
+  "name": "Stylish Idle",
+  "anims": [
+   10921272275
+  ],
+  "kw": "pack:stylish animation pack"
+ },
+ "stylish_walk": {
+  "emote": 619512767,
+  "name": "Stylish Walk",
+  "anims": [
+   10921283326
+  ],
+  "kw": "pack:stylish animation pack"
+ },
+ "stylish_run": {
+  "emote": 619512153,
+  "name": "Stylish Run",
+  "anims": [
+   10921276116
+  ],
+  "kw": "pack:stylish animation pack"
+ },
+ "stylish_jump": {
+  "emote": 619511974,
+  "name": "Stylish Jump",
+  "anims": [
+   10921279832
+  ],
+  "kw": "pack:stylish animation pack"
+ },
+ "stylish_fall": {
+  "emote": 619511417,
+  "name": "Stylish Fall",
+  "anims": [
+   10921278648
+  ],
+  "kw": "pack:stylish animation pack"
+ },
+ "stylish_climb": {
+  "emote": 619509955,
+  "name": "Stylish Climb",
+  "anims": [
+   10921271391
+  ],
+  "kw": "pack:stylish animation pack"
+ },
+ "stylish_swim": {
+  "emote": 619512450,
+  "name": "Stylish Swim",
+  "anims": [
+   10921281000
+  ],
+  "kw": "pack:stylish animation pack"
+ },
+ "toy_idle": {
+  "emote": 973771666,
+  "name": "Toy Idle",
+  "anims": [
+   10921301576
+  ],
+  "kw": "pack:toy animation pack"
+ },
+ "toy_walk": {
+  "emote": 973767371,
+  "name": "Toy Walk ",
+  "anims": [
+   10921312010
+  ],
+  "kw": "pack:toy animation pack"
+ },
+ "toy_run": {
+  "emote": 973766674,
+  "name": "Toy Run",
+  "anims": [
+   10921306285
+  ],
+  "kw": "pack:toy animation pack"
+ },
+ "toy_jump": {
+  "emote": 973770652,
+  "name": "Toy Jump",
+  "anims": [
+   10921308158
+  ],
+  "kw": "pack:toy animation pack"
+ },
+ "toy_fall": {
+  "emote": 973768058,
+  "name": "Toy Fall",
+  "anims": [
+   10921307241
+  ],
+  "kw": "pack:toy animation pack"
+ },
+ "toy_climb": {
+  "emote": 973773170,
+  "name": "Toy Climb",
+  "anims": [
+   10921300839
+  ],
+  "kw": "pack:toy animation pack"
+ },
+ "toy_swim": {
+  "emote": 973772659,
+  "name": "Toy Swim",
+  "anims": [
+   10921309319
+  ],
+  "kw": "pack:toy animation pack"
+ },
+ "wave": {
+  "emote": 93620702247417,
+  "name": "Wave",
+  "anims": [
+   139899523159896
+  ],
+  "kw": "wave"
+ },
+ "point": {
+  "emote": 130697779113271,
+  "name": "Point",
+  "anims": [
+   125227654393992
+  ],
+  "kw": "point"
+ },
+ "point2": {
+  "emote": 3576823880,
+  "name": "Point2",
+  "anims": [
+   10714395441
+  ],
+  "kw": "point"
+ },
+ "r6_point": {
+  "emote": 77690607166837,
+  "name": "R6 point",
+  "anims": [
+   82179945186939
+  ],
+  "kw": "point"
+ },
+ "cheer_you_up": {
+  "emote": 121499003751453,
+  "name": "\ud83c\udf70Cheer You Up",
+  "anims": [
+   103019930868624
+  ],
+  "kw": "cheer"
+ },
+ "jumping_cheer": {
+  "emote": 5895009708,
+  "name": "Jumping Cheer",
+  "anims": [
+   5895324424
+  ],
+  "kw": "cheer"
+ },
+ "cheer_up_twice": {
+  "emote": 103781338303759,
+  "name": "CHEER UP - TWICE",
+  "anims": [
+   95991430272551
+  ],
+  "kw": "cheer"
+ },
+ "shrug": {
+  "emote": 3576968026,
+  "name": "Shrug",
+  "anims": [
+   10714374484
+  ],
+  "kw": "shrug"
+ },
+ "dexter_shrug": {
+  "emote": 90822594524900,
+  "name": "Dexter Shrug",
+  "anims": [
+   82209738365802
+  ],
+  "kw": "shrug"
+ },
+ "scared": {
+  "emote": 82414695808858,
+  "name": "Scared",
+  "anims": [
+   117975753127392
+  ],
+  "kw": "scared"
+ },
+ "sad": {
+  "emote": 4849502101,
+  "name": "Sad",
+  "anims": [
+   10714392876
+  ],
+  "kw": "sad"
+ },
+ "applaud": {
+  "emote": 5915779043,
+  "name": "Applaud",
+  "anims": [
+   10713966026
+  ],
+  "kw": "applaud"
+ },
+ "clapping_applaud": {
+  "emote": 136987672643027,
+  "name": "Clapping Applaud",
+  "anims": [
+   109791756646780
+  ],
+  "kw": "applaud"
+ },
+ "surprised": {
+  "emote": 99833501060652,
+  "name": "Surprised",
+  "anims": [
+   139793920336684
+  ],
+  "kw": "surprised"
+ },
+ "surprised_emote": {
+  "emote": 116912168572273,
+  "name": "Surprised Emote",
+  "anims": [
+   97943039797064
+  ],
+  "kw": "surprised"
+ },
+ "laughing_it_up_emote": {
+  "emote": 122240620529815,
+  "name": "Laughing It Up Emote",
+  "anims": [
+   98974619620224
+  ],
+  "kw": "laugh"
+ },
+ "ff_lol_laugh": {
+  "emote": 129709531895539,
+  "name": "FF LOL (Laugh)",
+  "anims": [
+   98316145061745
+  ],
+  "kw": "laugh"
+ },
+ "laugh_it_up": {
+  "emote": 90599528248903,
+  "name": "Laugh It Up",
+  "anims": [
+   138170251812965
+  ],
+  "kw": "laugh"
+ },
+ "thinking": {
+  "emote": 111275559266429,
+  "name": "Thinking",
+  "anims": [
+   124700712437062
+  ],
+  "kw": "thinking"
+ },
+ "thinking_sit": {
+  "emote": 127957944982050,
+  "name": "Thinking Sit",
+  "anims": [
+   71356971583796
+  ],
+  "kw": "thinking"
  }
 }
