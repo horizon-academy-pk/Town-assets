@@ -37,7 +37,7 @@ def body(kw):
     for it in search(kw + ' bundle'):
         if it.get('itemType') == 'Bundle':
             d = RA.get(f"https://catalog.roblox.com/v1/bundles/{it['id']}/details")
-            ids = [i['id'] for i in d.get('items', []) if i.get('type') == 'Asset']
+            ids = [i['id'] for i in d.get('items', []) if i.get('type') == 'Asset' and not re.search(r'hair|hat|cap|helmet', i.get('name', ''), re.I)]   # body only: our own hair/hats
             print('  body', d.get('name'), ids); return ids
     return []
 def render(defn):
