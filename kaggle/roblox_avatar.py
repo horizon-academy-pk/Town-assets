@@ -77,6 +77,15 @@ def top_bundles(n):
     try: data = get(url).get('data', [])
     except SystemExit: data = get('https://catalog.roblox.com/v1/search/items?category=Bundles&sortType=1&limit=30').get('data', [])
     return [x['id'] for x in data if x.get('itemType') == 'Bundle'][:n]
+def fix_mtl(name):
+    """re-fetch the real MTL for an avatar saved with a generated one"""
+    d = f'{OUT}/{name}'; meta = json.load(open(f'{d}/meta.json')); mb = cdn(meta['mtl'], 30)
+    if not mb: print('  still no MTL for', name); return
+    mtl = mb.decode('utf-8', 'replace')
+    for h in meta.get('textures', []):
+        if f'{h}.png' not in mtl: mtl = mtl.replace(h, f'{h}.png')
+    open(f'{d}/avatar.mtl', 'w').write(mtl); print('  MTL fixed', name)
+
 if __name__ == '__main__':
     if sys.argv[1].startswith('fixmtl'):
         for n in sorted(os.listdir(OUT)):
@@ -102,11 +111,3 @@ if __name__ == '__main__':
         else: save(name, three_d(kind, ident))
 
 
-def fix_mtl(name):
-    """re-fetch the real MTL for an avatar saved with a generated one"""
-    d = f'{OUT}/{name}'; meta = json.load(open(f'{d}/meta.json')); mb = cdn(meta['mtl'], 30)
-    if not mb: print('  still no MTL for', name); return
-    mtl = mb.decode('utf-8', 'replace')
-    for h in meta.get('textures', []):
-        if f'{h}.png' not in mtl: mtl = mtl.replace(h, f'{h}.png')
-    open(f'{d}/avatar.mtl', 'w').write(mtl); print('  MTL fixed', name)
