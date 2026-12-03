@@ -5,6 +5,7 @@ name: roblox-avatar
 on:
   workflow_dispatch:
     inputs:
+      probe: {description: 'debug', required: false, default: ''}
       list: {description: 'e.g. noob=user:156, max=outfit:123456, me=outfits:MyRobloxName', required: false, default: ''}
       emotes: {description: 'emote keywords to download, e.g. dance,floss', required: false, default: ''}
       outfits: {description: 'names from avatars/outfits.json to build with Try On (all = *)', required: false, default: ''}
@@ -31,6 +32,7 @@ jobs:
               print('roblox login ok as', json.loads(r.read()).get('name'))
           except Exception as e: print('::warning::roblox login check failed:', e)
           PY
+          if [ -n "${{ github.event.inputs.probe }}" ]; then git sparse-checkout add avatars/pinkgirl; python3 kaggle/probe_mtl.py; fi
           if [ -n "${{ github.event.inputs.list }}" ]; then python3 kaggle/roblox_avatar.py "${{ github.event.inputs.list }}"; fi
           if [ -n "${{ github.event.inputs.emotes }}" ]; then python3 kaggle/roblox_emotes.py "${{ github.event.inputs.emotes }}"; fi
           if [ -n "${{ github.event.inputs.outfits }}" ]; then o="${{ github.event.inputs.outfits }}"; [ "$o" = "*" ] && o=""; python3 kaggle/roblox_outfit.py "$o"; fi
