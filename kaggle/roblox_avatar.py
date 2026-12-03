@@ -2,7 +2,7 @@
 """roblox_avatar.py "name=user:156, b=outfit:123, me=outfits:SomeName" -> avatars/<name>/{avatar.obj,avatar.mtl,<hash>.png,meta.json}
 Public Roblox thumbnail endpoints (avatar-3d / outfit-3d) give the avatar as a posed OBJ with layered clothing, hair and
 accessories baked in (default R15 pose). The thumbnail can be 'Pending' for a while: we retry."""
-import sys, os, json, time, re, urllib.request, urllib.parse
+import sys, os, json, time, re, urllib.request, urllib.parse, urllib.error
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f'{R}/avatars'
 UA = {'User-Agent': 'Mozilla/5.0 town-assets', 'Accept': 'application/json'}
 def get(url, raw=False, tries=4):
@@ -10,6 +10,8 @@ def get(url, raw=False, tries=4):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r: d = r.read()
             return d if raw else json.loads(d)
+        except urllib.error.HTTPError as e:
+            print('  retry', k, url[:90], e, e.read()[:300]); time.sleep(3+k*4)
         except Exception as e:
             print('  retry', k, url[:90], e); time.sleep(3+k*4)
     raise SystemExit(f'failed {url}')
