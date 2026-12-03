@@ -9,6 +9,10 @@ STATUS = {'job': JOB_SLUG, 'state': 'starting', 'started': time.strftime('%Y-%m-
 
 def log(*a):
     s = time.strftime('%H:%M:%S ') + ' '.join(str(x) for x in a); print(s, flush=True); LOG.write(s + '\n'); LOG.flush()
+def scan_result():
+    """first line of the in-scene director's check: '<n> unresolved ERROR, <m> shots auto-fixed'"""
+    try: return open(f'{OUTD}/scan/scan.txt').readline().strip()
+    except Exception: return 'no scan report'
 def save_status(**k):
     STATUS.update(k); STATUS['elapsed_min'] = round((time.time()-T_START)/60, 1)
     json.dump(STATUS, open(f'{OUTD}/status.json', 'w'), indent=1)
@@ -120,7 +124,7 @@ try:
     fps = S.get('fps', 24); sel = [int(x) for x in str(J['shots']).split(',')] if J.get('shots') else range(len(durs))
     need = sum(max(1, round(durs[i]*fps)) for i in sel)   # only the shots this job renders
     ngpu = max(1, len([l for l in sh('nvidia-smi -L', check=False).splitlines() if l.startswith('GPU')]))
-    ENV = dict(os.environ, BT_ASSETS=TA, BT_GPU='1', BT_SIZE=SIZE, BT_EXT='jpg', PYTHONUNBUFFERED='1')
+    ENV = dict(os.environ, BT_ASSETS=TA, BT_GPU='1', BT_SIZE=SIZE, BT_EXT='jpg', PYTHONUNBUFFERED='1', SCAN_OUT=f'{OUTD}/scan')   # bt_scan reports + per-shot fixes land in the output
     extra = ['--shots', J['shots']] if J.get('shots') else []
     save_status(state='rendering', mode=MODE, frames_needed=need, gpus=ngpu, devices=devs[0])
 
@@ -129,7 +133,8 @@ try:
         shutil.copy(f'{W}/stills/sheet.jpg', f'{OUTD}/sheet.jpg')
         os.makedirs(f'{OUTD}/stills', exist_ok=True)
         for f in sorted(glob.glob(f'{W}/stills/s*.jpg')): shutil.copy(f, f'{OUTD}/stills/')
-        save_status(state='done', mode=MODE); raise SystemExit(0)
+        if os.path.exists(f'{OUTD}/scan/scan.txt'): shutil.copy(f'{OUTD}/scan/scan.txt', f'{OUTD}/scan.txt')
+        save_status(state='done', mode=MODE, scan=scan_result()); raise SystemExit(0)
 
     # ---- full render: one Blender process per GPU, restart crashed ones, stop before the 12 h limit
     BUDGET = J.get('budget_h', 10.8)*3600; FR = f'{OUTD}/fr'; os.makedirs(FR, exist_ok=True)   # frames live in the output: a run cut by the time limit keeps them
@@ -175,7 +180,8 @@ try:
         sh([VPY, '-I', f'{TA}/code/bt_post.py', SP, '--final'], env=ENV, cwd=W)
         for f in (f'{W}/{S.get("slug", JOB_SLUG)}.mp4', f'{W}/chk.jpg'): shutil.copy(f, OUTD)
         shutil.rmtree(FR, ignore_errors=True)   # done: frames not needed in the output
-    save_status(state='done', frames_done=have())
+    if os.path.exists(f'{OUTD}/scan/scan.txt'): shutil.copy(f'{OUTD}/scan/scan.txt', f'{OUTD}/scan.txt')
+    save_status(state='done', frames_done=have(), scan=scan_result())
     log('DONE')
 except SystemExit: pass
 except Exception as e:

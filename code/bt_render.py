@@ -10,6 +10,7 @@ from bt_lib import _cube
 from bt_style import *   # v3 look: outfits, hair, shoes, look-at, rim light (overrides make_char)
 import bt_cast, bt_lib
 import bt_orient   # computed facing / travel / poses (no more hand-guessed rz)
+import bt_scan    # in-scene director's check + auto camera/exposure fixes
 import bt_world   # photoreal sets from the 4K pack (elm_street, frozen_lake, max_room)
 
 argv = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
@@ -21,6 +22,7 @@ EXT = 'jpg' if os.environ.get('BT_EXT') == 'jpg' else 'png'
 FPS = JS.get('fps', 12); OUT = os.environ.get('OUT') or os.path.join(WORK, 'stills' if STILL else 'fr'); os.makedirs(OUT, exist_ok=True)
 DP = os.path.join(WORK, 'durs.json'); DURS = json.load(open(DP)) if os.path.exists(DP) else [2.5]*len(JS['shots'])
 CLOSE = 1.15; WIDE = 1.8
+SCAN = os.environ.get('BT_SCAN', '1') != '0' and not JS.get('noScan'); SCAN_OUT = os.environ.get('SCAN_OUT') or os.path.join(WORK, 'scan')
 
 def envelope(idx):
     p = os.path.join(WORK, 'audio', f's{idx:02d}.wav')
@@ -63,6 +65,7 @@ def shot(idx):
     MOVERS = []   # props that drive: (obj, start, end, dur, t0)
     SNOWMEN = []  # (root, parts, spec): spec may have to/toDur/toAt, turn [t, deg], sink [t, dur], wobble
     RIMO = rim_light(look) if sh.get('rim', JS.get('rim', True)) else None
+    if RIMO: RIMO.visible_glossy = False   # the rim area light showed as white squares mirrored in ice/wet floors
     for p in sh.get('props', []):
         if p.get('type') == 'speakers': speakers(p.get('y', 3), p.get('x', 4.5))
         elif p.get('type') == 'rule_board': rule_board(p.get('text', 'NEW RULE'), p.get('num', 'RULE #01'), (p.get('x', 3), p.get('y', 2), 0), p.get('rz', -20), p.get('s', 1))
@@ -102,6 +105,8 @@ def shot(idx):
     if sh.get('watcher'):
         w = sh['watcher']; ch = make_char(base, 'watcher', cast['watcher'], light=True); ch['e'] = dict(x=w[0], y=w[1], rz=w[2] if len(w) > 2 else 0, pose='idle', back=True); ch['ph'] = 0; actors.append(ch)
     cam = sh['cam']; C = render_setup(JS)
+    for o in bpy.data.objects:   # helper fill/rim lights light the actors but never appear as reflections
+        if o.type == 'LIGHT' and o.name.startswith(('rimcam', 'Spot')): o.visible_glossy = False
     if SET: C.data.dof.aperture_fstop = cam.get('fstop', 5.6); C.data.clip_end = 1500
     C.data.lens = cam.get('lens', 30)
     K = cam.get('dist', CLOSE if cam.get('lens', 30) >= 34 else WIDE)
@@ -112,9 +117,8 @@ def shot(idx):
     for o in lamps[sh.get('maxLamps', 24 if GPU else 6):]: bpy.data.objects.remove(o)   # EEVEE cost grows with every light (Cycles copes with many)
     D = DURS[idx]; n = max(1, round(D*FPS))
     frames = [int(n*0.6)] if STILL else [f for f in range(n) if f % PART[1] == PART[0]]; T0 = time.time(); done = 0
-    for f in frames:
-        fn = f'{OUT}/s{idx:02d}_{f:04d}.{EXT}'
-        if os.path.exists(fn) and not STILL: continue
+    def state(f, extras=True):
+        """put the whole scene (camera, actors, snowmen, cars, fx) at frame f; returns camera position + look point"""
         tr = f/FPS; t = tr*sh.get('slow', 1.0); u = f/max(1, n-1); e_ = u*u*(3-2*u); clear_fx()
         p = lerp(P[0], P[1], e_); l = lerp(cam['l0'], cam['l1'], e_)
         if cam.get('orbit'):
@@ -163,7 +167,7 @@ def shot(idx):
             if not sp.get('turn') and not sp.get('still'): parts['head'].rotation_euler = (0, math.radians(math.sin(t*1.7+x0)*4), math.radians(math.sin(t*0.9+y0)*8))   # alive: slow head sway
         for o, a0, a1, dd, t0 in MOVERS:   # cars ease out to a stop at 'to'
             k = max(0, min(1, (t-t0)/max(0.1, dd))); k = 1-(1-k)**2; o.location = a0.lerp(a1, k)
-        for fx in sh.get('fx', []):
+        for fx in (sh.get('fx', []) if extras else []):
             if fx['type'] == 'sparks': sparks(fx['t'], fx['pos'], t)
             if fx['type'] == 'flicker': lamp_state(1, tr, fx.get('t0', 0) <= tr <= fx.get('t1', 99))
             if fx['type'] == 'lightsout': lamp_state(1-max(0, min(1, (tr-fx.get('t', 0))/fx.get('dur', 1.0))))
@@ -186,13 +190,21 @@ def shot(idx):
             look_at(ch, tp, ch['e'].get('lookAmt', 1.0))
         if RIMO and actors:
             grp = actors[:3]; cen = sum((c['arm'].location for c in grp), Vector((0, 0, 0)))/len(grp); place_rim(RIMO, cen, p)
-        if sh.get('dust', JS.get('dust')): dust(p, tr)
-        if sh.get('snow', JS.get('snow')): bt_world.snowfall(p, tr+idx*3.1, sh.get('snowN', JS.get('snowN', 160)))
+        if extras and sh.get('dust', JS.get('dust')): dust(p, tr)
+        if extras and sh.get('snow', JS.get('snow')): bt_world.snowfall(p, tr+idx*3.1, sh.get('snowN', JS.get('snowN', 160)))
         if actors: C.data.dof.focus_distance = max(1, (actors[0]['arm'].location+Vector((0, 0, 3))-p).length)
+        return p, l
+    if SCAN: bt_scan.scan_shot(idx, sh, JS, lambda f: state(f, extras=False), actors, SNOWMEN, C, n, P, cam, look, SCAN_OUT)
+    for f in frames:
+        fn = f'{OUT}/s{idx:02d}_{f:04d}.{EXT}'
+        if os.path.exists(fn) and not STILL: continue
+        state(f)
         bpy.context.view_layer.update(); s.render.filepath = fn; bpy.ops.render.render(write_still=True); done += 1
     if done: print(f'shot {idx}: {done} frames, {(time.time()-T0)/done:.1f}s/frame', flush=True)
 
 for i in (ONLY if ONLY is not None else range(len(JS['shots']))): shot(i)
+if SCAN and (ONLY is None) and PART[0] == 0:
+    ne, txt = bt_scan.summary(SCAN_OUT, len(JS['shots'])); print('SCAN SUMMARY\n' + txt, flush=True)
 if STILL:
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-pattern_type', 'glob', '-i', f'{OUT}/s*.{EXT}', '-vf',
                     f"scale=216:-1,drawtext=text='%{{n}}':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=5x{-(-len(JS['shots'])//5)}", f'{OUT}/sheet.jpg'])
