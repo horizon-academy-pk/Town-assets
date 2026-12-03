@@ -77,22 +77,23 @@ def top_bundles(n):
     try: data = get(url).get('data', [])
     except SystemExit: data = get('https://catalog.roblox.com/v1/search/items?category=Bundles&sortType=1&limit=30').get('data', [])
     return [x['id'] for x in data if x.get('itemType') == 'Bundle'][:n]
-for item in [x.strip() for x in sys.argv[1].split(',') if x.strip()]:
-    name, spec = item.split('=', 1); kind, ident = spec.split(':', 1); name = re.sub(r'[^a-z0-9_-]', '_', name.lower())
-    print('==', name, kind, ident)
-    if kind == 'username': save(name, three_d('user', user_id(ident)))
-    elif kind == 'outfits':
-        uid = user_id(ident); data = get(f'https://avatar.roblox.com/v1/users/{uid}/outfits?page=1&itemsPerPage=50&isEditable=true').get('data', [])
-        print('  outfits:', [o['name'] for o in data])
-        for o in data: save(f"{name}_{re.sub(r'[^a-z0-9]+', '_', o['name'].lower()).strip('_')}", three_d('outfit', o['id']))
-    elif kind == 'bundle':
-        bn, oid = bundle_outfit(ident); print('  bundle', bn, 'outfit', oid)
-        if oid: save(name, three_d('outfit', oid))
-    elif kind == 'topbundles':
-        for bid in top_bundles(int(ident)):
-            try:
-                bn, oid = bundle_outfit(bid); print('  bundle', bid, bn, 'outfit', oid)
-                if oid: save(f"{name}_{re.sub(r'[^a-z0-9]+', '_', bn.lower()).strip('_')[:30]}", three_d('outfit', oid))
-            except SystemExit as e: print('  skip', bid, e)
-    else: save(name, three_d(kind, ident))
+if __name__ == '__main__':
+    for item in [x.strip() for x in sys.argv[1].split(',') if x.strip()]:
+        name, spec = item.split('=', 1); kind, ident = spec.split(':', 1); name = re.sub(r'[^a-z0-9_-]', '_', name.lower())
+        print('==', name, kind, ident)
+        if kind == 'username': save(name, three_d('user', user_id(ident)))
+        elif kind == 'outfits':
+            uid = user_id(ident); data = get(f'https://avatar.roblox.com/v1/users/{uid}/outfits?page=1&itemsPerPage=50&isEditable=true').get('data', [])
+            print('  outfits:', [o['name'] for o in data])
+            for o in data: save(f"{name}_{re.sub(r'[^a-z0-9]+', '_', o['name'].lower()).strip('_')}", three_d('outfit', o['id']))
+        elif kind == 'bundle':
+            bn, oid = bundle_outfit(ident); print('  bundle', bn, 'outfit', oid)
+            if oid: save(name, three_d('outfit', oid))
+        elif kind == 'topbundles':
+            for bid in top_bundles(int(ident)):
+                try:
+                    bn, oid = bundle_outfit(bid); print('  bundle', bid, bn, 'outfit', oid)
+                    if oid: save(f"{name}_{re.sub(r'[^a-z0-9]+', '_', bn.lower()).strip('_')[:30]}", three_d('outfit', oid))
+                except SystemExit as e: print('  skip', bid, e)
+        else: save(name, three_d(kind, ident))
 

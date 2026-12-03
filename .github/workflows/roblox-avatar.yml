@@ -5,7 +5,8 @@ name: roblox-avatar
 on:
   workflow_dispatch:
     inputs:
-      list: {description: 'e.g. noob=user:156, max=outfit:123456, me=outfits:MyRobloxName', required: true}
+      list: {description: 'e.g. noob=user:156, max=outfit:123456, me=outfits:MyRobloxName', required: false, default: ''}
+      outfits: {description: 'names from avatars/outfits.json to build with Try On (all = *)', required: false, default: ''}
 permissions: {contents: write}
 concurrency: {group: town-avatars, cancel-in-progress: false}
 jobs:
@@ -14,7 +15,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: kaggle}
+        with:
+          sparse-checkout: |
+            kaggle
+            avatars/outfits.json
       - env: {ROBLOX_COOKIE: "${{ secrets.ROBLOX_COOKIE }}"}
         run: |
           python3 - <<'PY'
@@ -25,10 +29,11 @@ jobs:
               print('roblox login ok as', json.loads(r.read()).get('name'))
           except Exception as e: print('::warning::roblox login check failed:', e)
           PY
-          python3 kaggle/roblox_avatar.py "${{ github.event.inputs.list }}"
+          if [ -n "${{ github.event.inputs.list }}" ]; then python3 kaggle/roblox_avatar.py "${{ github.event.inputs.list }}"; fi
+          if [ -n "${{ github.event.inputs.outfits }}" ]; then o="${{ github.event.inputs.outfits }}"; [ "$o" = "*" ] && o=""; python3 kaggle/roblox_outfit.py "$o"; fi
       - name: Save
         run: |
           git config user.name "town-bot"; git config user.email "town-bot@users.noreply.github.com"
           git sparse-checkout add avatars || true
-          git add avatars; git commit -m "avatars: ${{ github.event.inputs.list }}" || exit 0
+          git add avatars; git commit -m "avatars: ${{ github.event.inputs.list }} ${{ github.event.inputs.outfits }}" || exit 0
           git pull --rebase -q || true; git push
