@@ -1,0 +1,79 @@
+{
+ "items": [
+  [
+   "black messy hair",
+   139952763739095,
+   41,
+   "Black Messy Hair"
+  ],
+  [
+   "purple hoodie",
+   80037955411449,
+   43,
+   "Purple Hoodie"
+  ],
+  [
+   "ripped black jeans",
+   130550051495386,
+   66,
+   "Ripped Black Jeans \u2764\ufe0f"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 14618207727
+   },
+   {
+    "id": 108239519605755
+   },
+   {
+    "id": 108001756989687
+   },
+   {
+    "id": 75554380965365
+   },
+   {
+    "id": 76526825205464
+   },
+   {
+    "id": 71283769148497
+   },
+   {
+    "id": 102083900112903
+   },
+   {
+    "id": 139952763739095
+   },
+   {
+    "id": 80037955411449
+   },
+   {
+    "id": 130550051495386,
+    "meta": {
+     "order": 5,
+     "version": 1
+    }
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#EAB892",
+   "torsoColor": "#EAB892",
+   "leftArmColor": "#EAB892",
+   "rightArmColor": "#EAB892",
+   "leftLegColor": "#EAB892",
+   "rightLegColor": "#EAB892"
+  },
+  "scales": {
+   "height": 1,
+   "width": 1,
+   "head": 1,
+   "depth": 1,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

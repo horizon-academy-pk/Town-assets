@@ -1,0 +1,92 @@
+{
+ "items": [
+  [
+   "top hat",
+   70438438241040,
+   8,
+   "Top Hat"
+  ],
+  [
+   "black suit jacket",
+   11430447863,
+   67,
+   "Black Suit Jacket (1.0)"
+  ],
+  [
+   "black dress pants",
+   95314484998181,
+   66,
+   "Black Dress Pants"
+  ],
+  [
+   "monocle",
+   70728297495475,
+   42,
+   "Monocle Mustache"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 14618207727
+   },
+   {
+    "id": 108239519605755
+   },
+   {
+    "id": 108001756989687
+   },
+   {
+    "id": 75554380965365
+   },
+   {
+    "id": 76526825205464
+   },
+   {
+    "id": 71283769148497
+   },
+   {
+    "id": 102083900112903
+   },
+   {
+    "id": 70438438241040
+   },
+   {
+    "id": 11430447863,
+    "meta": {
+     "order": 4,
+     "version": 1
+    }
+   },
+   {
+    "id": 95314484998181,
+    "meta": {
+     "order": 5,
+     "version": 1
+    }
+   },
+   {
+    "id": 70728297495475
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#EAB892",
+   "torsoColor": "#EAB892",
+   "leftArmColor": "#EAB892",
+   "rightArmColor": "#EAB892",
+   "leftLegColor": "#EAB892",
+   "rightLegColor": "#EAB892"
+  },
+  "scales": {
+   "height": 1,
+   "width": 1,
+   "head": 1,
+   "depth": 1,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
