@@ -28,11 +28,13 @@ def cdn(h):
     i = 31
     for c in h: i ^= ord(c)
     hosts = [i % 8] + [k for k in range(8) if k != i % 8]
-    for k in ['r']+hosts:
-        for hd in ({'User-Agent': 'Mozilla/5.0'}, {'User-Agent': 'Mozilla/5.0', 'Cookie': UA.get('Cookie', '')}):
+    for rnd in range(8):   # files appear on the CDN a little after the thumbnail says Completed (S3 answers 403 until then)
+        for k in hosts:
             try:
-                with urllib.request.urlopen(urllib.request.Request(f'https://t{k}.rbxcdn.com/{h}', headers=hd), timeout=60) as r: print('  cdn ok t', k, h[:16]); d = r.read(); return gzip.decompress(d) if d[:2] == b'\x1f\x8b' else d
-            except Exception as e: print('  cdn t', k, 'cookie' if 'Cookie' in hd else '', e)
+                with urllib.request.urlopen(urllib.request.Request(f'https://t{k}.rbxcdn.com/{h}', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as r:
+                    d = r.read(); print('  cdn ok t', k, h[:20], 'round', rnd); return gzip.decompress(d) if d[:2] == b'\x1f\x8b' else d
+            except Exception: pass
+        time.sleep(8)
     raise SystemExit(f'CDN refused {h} on t0..t7')
 def three_d(kind, ident):
     url = {'user': f'https://thumbnails.roblox.com/v1/users/avatar-3d?userId={ident}', 'outfit': f'https://thumbnails.roblox.com/v1/users/outfit-3d?outfitId={ident}',
