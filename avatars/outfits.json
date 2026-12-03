@@ -1,11 +1,179 @@
 {
- "noob":    {"body": "", "colors": {"head": "#F5CD30", "torso": "#0D69AC", "leftArm": "#F5CD30", "rightArm": "#F5CD30", "leftLeg": "#A4BD47", "rightLeg": "#A4BD47"},
-             "items": ["blue jacket", "black baggy jeans", "smug face"]},
- "pinkgirl":{"body": "Woman", "colors": {"all": "#EAB892"}, "items": ["pink long hair", "crop top", "red shorts", "white sneakers"]},
- "buff":    {"body": "muscle", "colors": {"all": "#A0734B"}, "items": ["red tank top", "black shorts", "black boots", "buzz cut"]},
- "grandma": {"body": "Woman", "colors": {"all": "#F2E0C8"}, "items": ["white hair bun", "cardigan", "light jeans", "glasses"]},
- "police":  {"body": "Man", "colors": {"all": "#C69A75"}, "items": ["police hat", "police uniform", "black pants"]},
- "gentleman":{"body": "Man", "colors": {"all": "#EAB892"}, "items": ["top hat", "black suit jacket", "black dress pants", "monocle"]},
- "emo":     {"body": "Man", "colors": {"all": "#EAB892"}, "items": ["black messy hair", "purple hoodie", "ripped black jeans"]},
- "streetboy":{"body": "Man", "colors": {"all": "#7C5A3E"}, "items": ["curly hair", "yellow puffer jacket", "cargo pants", "sneakers"]}
+ "noob": {
+  "body": "",
+  "colors": {
+   "head": "#F5CD30",
+   "torso": "#0D69AC",
+   "leftArm": "#F5CD30",
+   "rightArm": "#F5CD30",
+   "leftLeg": "#A4BD47",
+   "rightLeg": "#A4BD47"
+  },
+  "items": [
+   "blue jacket",
+   "black baggy jeans",
+   "smug face"
+  ]
+ },
+ "pinkgirl": {
+  "body": "Woman",
+  "colors": {
+   "all": "#EAB892"
+  },
+  "items": [
+   "pink long hair",
+   "crop top",
+   "red shorts",
+   "white sneakers"
+  ]
+ },
+ "buff": {
+  "body": "muscle",
+  "colors": {
+   "all": "#A0734B"
+  },
+  "items": [
+   "red tank top",
+   "black shorts",
+   "black boots",
+   "buzz cut"
+  ]
+ },
+ "grandma": {
+  "body": "Woman",
+  "colors": {
+   "all": "#F2E0C8"
+  },
+  "items": [
+   "white hair bun",
+   "cardigan",
+   "light jeans",
+   "glasses"
+  ]
+ },
+ "police": {
+  "body": "Man",
+  "colors": {
+   "all": "#C69A75"
+  },
+  "items": [
+   "police hat",
+   "police uniform",
+   "black pants"
+  ]
+ },
+ "gentleman": {
+  "body": "Man",
+  "colors": {
+   "all": "#EAB892"
+  },
+  "items": [
+   "top hat",
+   "black suit jacket",
+   "black dress pants",
+   "monocle"
+  ]
+ },
+ "emo": {
+  "body": "Man",
+  "colors": {
+   "all": "#EAB892"
+  },
+  "items": [
+   "black messy hair",
+   "purple hoodie",
+   "ripped black jeans"
+  ]
+ },
+ "streetboy": {
+  "body": "Man",
+  "colors": {
+   "all": "#7C5A3E"
+  },
+  "items": [
+   "curly hair",
+   "yellow puffer jacket",
+   "cargo pants",
+   "sneakers"
+  ]
+ },
+ "max": {
+  "body": "Man",
+  "colors": {
+   "all": "#EAB892"
+  },
+  "items": [
+   "blue puffer jacket",
+   "jeans",
+   "brown spiky hair",
+   "ski goggles",
+   "yellow scarf",
+   "winter boots"
+  ],
+  "scales": {
+   "height": 0.9
+  }
+ },
+ "lily": {
+  "body": "Woman",
+  "colors": {
+   "all": "#F2C9A0"
+  },
+  "items": [
+   "red puffer jacket",
+   "white beanie",
+   "brown hair",
+   "black leggings",
+   "winter boots"
+  ],
+  "scales": {
+   "height": 0.88
+  }
+ },
+ "twin_a": {
+  "body": "Man",
+  "colors": {
+   "all": "#C69A75"
+  },
+  "items": [
+   "green puffer jacket",
+   "orange beanie",
+   "cargo pants",
+   "sneakers"
+  ],
+  "scales": {
+   "height": 0.85
+  }
+ },
+ "twin_b": {
+  "body": "Man",
+  "colors": {
+   "all": "#C69A75"
+  },
+  "items": [
+   "yellow puffer jacket",
+   "blue beanie",
+   "jeans",
+   "sneakers"
+  ],
+  "scales": {
+   "height": 0.85
+  }
+ },
+ "danny": {
+  "body": "Man",
+  "colors": {
+   "all": "#F0D2B8"
+  },
+  "items": [
+   "brown puffer jacket",
+   "red scarf",
+   "green beanie",
+   "brown pants",
+   "winter boots"
+  ],
+  "scales": {
+   "height": 0.88
+  }
+ }
 }
