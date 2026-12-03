@@ -18,7 +18,7 @@ def post(url, body):
         except urllib.error.HTTPError as e:
             t = e.headers.get('x-csrf-token')
             if e.code == 403 and t and t != CSRF['t']: CSRF['t'] = t; continue
-            body = e.read()[:400]; print('  post', e.code, body)
+            err = e.read()[:400]; print('  post', e.code, err)
             if e.code == 400: break   # bad definition: retrying will not help
             time.sleep(45*(k+1) if e.code == 429 else 10)
     raise SystemExit('render request failed')
@@ -65,6 +65,8 @@ for name in names:
     defn = {'assets': assets, 'bodyColors': cols, 'scales': dict({'height': 1, 'width': 1, 'head': 1, 'depth': 1, 'proportion': 0, 'bodyType': 0}, **s.get('scales', {})),
             'playerAvatarType': {'playerAvatarType': 'R15'}}
     try:
+        if os.path.exists(f'{R}/avatars/{name}/outfit.json') and os.environ.get('SKIP_DONE', '1') == '1' and json.load(open(f'{R}/avatars/{name}/outfit.json')).get('definition') == defn:
+            print('  already built'); continue
         meta = render(defn); RA.save(name, meta)
         json.dump({'items': chosen, 'definition': defn}, open(f'{R}/avatars/{name}/outfit.json', 'w'), indent=1)
-    except SystemExit as e: print('  FAILED', name, e)
+    except (SystemExit, Exception) as e: print('  FAILED', name, e)

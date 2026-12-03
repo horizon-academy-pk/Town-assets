@@ -1,0 +1,11 @@
+{
+ "slug": "snowman2",
+ "story": "snowman2.json",
+ "mode": "stills",
+ "size": "864x1536",
+ "shots": "2,12,13,15,24,27,30,36,43",
+ "extra": [
+  "avatars",
+  "anims"
+ ]
+}
