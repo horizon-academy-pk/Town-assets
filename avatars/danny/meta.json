@@ -1,9 +1,9 @@
 {
  "camera": {
   "position": {
-   "x": -2.84238,
-   "y": 106.576,
-   "z": -6.0011
+   "x": -2.73829,
+   "y": 105.971,
+   "z": -5.54499
   },
   "direction": {
    "x": -0.405579,
@@ -14,41 +14,29 @@
  },
  "aabb": {
   "min": {
-   "x": -1.43406,
-   "y": 100.01,
-   "z": -1.09946
+   "x": -2.29392,
+   "y": 100.685,
+   "z": -0.84157
   },
   "max": {
-   "x": 1.50953,
-   "y": 107.352,
-   "z": 0.731138
+   "x": 2.18323,
+   "y": 106.455,
+   "z": 0.879432
   }
  },
- "mtl": "1DAY-4daedae5c3ca8078e1a55b0860793699",
- "obj": "1DAY-d06bc2bfe54d11a7684f45146d37112a",
+ "mtl": "1DAY-7230871bb00b56f2e840316ab767e4bc",
+ "obj": "1DAY-b33dac0dee106a8f1ac1dd872006315b",
  "textures": [
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-d754dc92f569a6a5bf58ac59ea961318",
-  "1DAY-bc3176bee14be6b8612bfee4901999cf",
+  "1DAY-37299f4cf35c0873b4d49679031af8af",
   "1DAY-a5e0300bf68b74b1f84630641a353c6c",
-  "1DAY-8d50df29fb14d0ca28499f4346a78a74",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
   "1DAY-14fbd7adec9744acd1cbe891d51dacd6",
-  "1DAY-5d65f9df1df0cd6f439991a740b9f77e",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
   "1DAY-51c70c708d0dd92c9323fe541895f462",
-  "1DAY-462e14b387d05c84f5e26979d5c03cc1",
-  "1DAY-c1724b434f19c77636295a4b2f1d14b0"
+  "1DAY-8d50df29fb14d0ca28499f4346a78a74",
+  "1DAY-9831ac292bcc2800e639c2d1892295ba",
+  "1DAY-c1724b434f19c77636295a4b2f1d14b0",
+  "1DAY-d754dc92f569a6a5bf58ac59ea961318",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-f5672d948f3d7d25b9d4cd6f8536f19f",
+  "1DAY-396edc58faabc342c362accf899770ae"
  ]
 }

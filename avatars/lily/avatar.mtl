@@ -1,16 +1,16 @@
-newmtl Handle5Mtl
+newmtl Player4Mtl
 Material Color
-Ka 0.639216 0.635294 0.647059
-Kd 0.639216 0.635294 0.647059
-Ks 0.0401077 0.0398616 0.0405998 
+Ka 0.768627 0.168627 0.227451
+Kd 0.768627 0.168627 0.227451
+Ks 0.0482276 0.0105805 0.0142714 
 
 d 1
 
 Ns 0
 
-map_Ka 1DAY-595d1b08a13291f93fba418bcbb8c896.png
-map_Kd 1DAY-595d1b08a13291f93fba418bcbb8c896.png
-map_d 1DAY-595d1b08a13291f93fba418bcbb8c896.png
+map_Ka 1DAY-ce4c7475c01258e4ec4c2ccda2050b0e.png
+map_Kd 1DAY-ce4c7475c01258e4ec4c2ccda2050b0e.png
+map_d 1DAY-ce4c7475c01258e4ec4c2ccda2050b0e.png
 
 newmtl Player1Mtl
 Material Color
@@ -22,9 +22,37 @@ d 1
 
 Ns 0
 
-map_Ka 1DAY-7c0af6bcb861b8938e3f437503d789ce.png
-map_Kd 1DAY-7c0af6bcb861b8938e3f437503d789ce.png
-map_d 1DAY-7c0af6bcb861b8938e3f437503d789ce.png
+map_Ka 1DAY-ce4c7475c01258e4ec4c2ccda2050b0e.png
+map_Kd 1DAY-ce4c7475c01258e4ec4c2ccda2050b0e.png
+map_d 1DAY-ce4c7475c01258e4ec4c2ccda2050b0e.png
+
+newmtl Handle4Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-aa6cb166f118fce68c4176b1c2b1d7d0.png
+map_Kd 1DAY-aa6cb166f118fce68c4176b1c2b1d7d0.png
+map_d 1DAY-aa6cb166f118fce68c4176b1c2b1d7d0.png
+
+newmtl Player2Mtl
+Material Color
+Ka 0.117647 0.117647 0.14902
+Kd 0.117647 0.117647 0.14902
+Ks 0.00738178 0.00738178 0.00935025 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-ce4c7475c01258e4ec4c2ccda2050b0e.png
+map_Kd 1DAY-ce4c7475c01258e4ec4c2ccda2050b0e.png
+map_d 1DAY-ce4c7475c01258e4ec4c2ccda2050b0e.png
 
 newmtl Handle3Mtl
 Material Color
@@ -39,20 +67,6 @@ Ns 0
 map_Ka 1DAY-59c15ea4c0f27435da2a170c98b0ddd7.png
 map_Kd 1DAY-59c15ea4c0f27435da2a170c98b0ddd7.png
 map_d 1DAY-59c15ea4c0f27435da2a170c98b0ddd7.png
-
-newmtl Handle4Mtl
-Material Color
-Ka 0.639216 0.635294 0.647059
-Kd 0.639216 0.635294 0.647059
-Ks 0.0401077 0.0398616 0.0405998 
-
-d 1
-
-Ns 0
-
-map_Ka 1DAY-36598d29517d7982bbf656aea8c13c3b.png
-map_Kd 1DAY-36598d29517d7982bbf656aea8c13c3b.png
-map_d 1DAY-36598d29517d7982bbf656aea8c13c3b.png
 
 newmtl Handle2Mtl
 Material Color

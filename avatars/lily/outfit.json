@@ -1,25 +1,25 @@
 {
  "items": [
   [
-   "red puffer jacket",
+   "red puffer jacket@67",
    116404020866300,
    67,
    "Red Puffer Jacket"
   ],
   [
-   "white beanie",
+   "white beanie@8|41",
    120552877364921,
    8,
    "white beanie"
   ],
   [
-   "brown hair",
-   118855931034161,
+   "long brown hair@41",
+   116270330631427,
    41,
-   "brown hair"
+   "long brown hair"
   ],
   [
-   "black leggings",
+   "black leggings@66|69",
    15824475572,
    66,
    "black leggings"
@@ -27,30 +27,6 @@
  ],
  "definition": {
   "assets": [
-   {
-    "id": 86499666
-   },
-   {
-    "id": 86499698
-   },
-   {
-    "id": 86499716
-   },
-   {
-    "id": 86499753
-   },
-   {
-    "id": 86499793
-   },
-   {
-    "id": 62724852
-   },
-   {
-    "id": 10725638029
-   },
-   {
-    "id": 10725626210
-   },
    {
     "id": 116404020866300,
     "meta": {
@@ -62,7 +38,7 @@
     "id": 120552877364921
    },
    {
-    "id": 118855931034161
+    "id": 116270330631427
    },
    {
     "id": 15824475572,
@@ -74,17 +50,17 @@
   ],
   "bodyColors": {
    "headColor": "#F2C9A0",
-   "torsoColor": "#F2C9A0",
+   "torsoColor": "#C42B3A",
    "leftArmColor": "#F2C9A0",
    "rightArmColor": "#F2C9A0",
-   "leftLegColor": "#F2C9A0",
-   "rightLegColor": "#F2C9A0"
+   "leftLegColor": "#1E1E26",
+   "rightLegColor": "#1E1E26"
   },
   "scales": {
-   "height": 0.9,
-   "width": 0.85,
-   "head": 1,
-   "depth": 1,
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
    "proportion": 0,
    "bodyType": 0
   },

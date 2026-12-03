@@ -1,31 +1,31 @@
 {
  "items": [
   [
-   "blue puffer jacket",
+   "blue puffer jacket@67",
    128468374029071,
    67,
    "Blue Puffer Jacket"
   ],
   [
-   "jeans",
+   "jeans@66",
    82935835255895,
    66,
    "Jeans"
   ],
   [
-   "brown spiky hair",
+   "brown spiky hair@41",
    79875972042399,
    41,
    "Brown Spiky Hair"
   ],
   [
-   "ski goggles",
-   14142725484,
+   "goggles@41|8|42",
+   12624221892,
    42,
-   "Ski Goggles"
+   "goggles"
   ],
   [
-   "yellow scarf",
+   "yellow scarf@43|41",
    105457262345822,
    43,
    "Yellow Scarf"
@@ -33,27 +33,6 @@
  ],
  "definition": {
   "assets": [
-   {
-    "id": 14618207727
-   },
-   {
-    "id": 108239519605755
-   },
-   {
-    "id": 108001756989687
-   },
-   {
-    "id": 75554380965365
-   },
-   {
-    "id": 76526825205464
-   },
-   {
-    "id": 71283769148497
-   },
-   {
-    "id": 102083900112903
-   },
    {
     "id": 128468374029071,
     "meta": {
@@ -72,7 +51,7 @@
     "id": 79875972042399
    },
    {
-    "id": 14142725484
+    "id": 12624221892
    },
    {
     "id": 105457262345822
@@ -80,17 +59,17 @@
   ],
   "bodyColors": {
    "headColor": "#EAB892",
-   "torsoColor": "#EAB892",
+   "torsoColor": "#2B6CC4",
    "leftArmColor": "#EAB892",
    "rightArmColor": "#EAB892",
-   "leftLegColor": "#EAB892",
-   "rightLegColor": "#EAB892"
+   "leftLegColor": "#22314F",
+   "rightLegColor": "#22314F"
   },
   "scales": {
-   "height": 0.9,
-   "width": 0.85,
-   "head": 1,
-   "depth": 1,
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
    "proportion": 0,
    "bodyType": 0
   },

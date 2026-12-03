@@ -1,25 +1,25 @@
 {
  "items": [
   [
-   "brown puffer jacket",
-   15786608879,
-   45,
-   "\u2661 brown puffer jacket 3.0"
+   "brown puffer jacket@67",
+   11651945671,
+   67,
+   "Brown Puffer Jacket"
   ],
   [
-   "red scarf",
+   "red scarf@43|41",
    74513963368621,
    43,
    "red scarf"
   ],
   [
-   "green beanie",
+   "green beanie@8|41",
    93445884632966,
    8,
    "Green Beanie"
   ],
   [
-   "brown pants",
+   "brown pants@66",
    8721985925,
    66,
    "Motorcycle Pants - Brown"
@@ -28,28 +28,11 @@
  "definition": {
   "assets": [
    {
-    "id": 14618207727
-   },
-   {
-    "id": 108239519605755
-   },
-   {
-    "id": 108001756989687
-   },
-   {
-    "id": 75554380965365
-   },
-   {
-    "id": 76526825205464
-   },
-   {
-    "id": 71283769148497
-   },
-   {
-    "id": 102083900112903
-   },
-   {
-    "id": 15786608879
+    "id": 11651945671,
+    "meta": {
+     "order": 3,
+     "version": 1
+    }
    },
    {
     "id": 74513963368621
@@ -67,17 +50,17 @@
   ],
   "bodyColors": {
    "headColor": "#F0D2B8",
-   "torsoColor": "#F0D2B8",
+   "torsoColor": "#6B4A2E",
    "leftArmColor": "#F0D2B8",
    "rightArmColor": "#F0D2B8",
-   "leftLegColor": "#F0D2B8",
-   "rightLegColor": "#F0D2B8"
+   "leftLegColor": "#4A3A2A",
+   "rightLegColor": "#4A3A2A"
   },
   "scales": {
-   "height": 0.9,
-   "width": 0.85,
-   "head": 1,
-   "depth": 1,
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
    "proportion": 0,
    "bodyType": 0
   },

@@ -1,19 +1,19 @@
 {
  "items": [
   [
-   "green puffer jacket",
-   99851763454404,
-   45,
-   "Green Puffer Jacket 1.0"
+   "green puffer jacket@67",
+   133319676267856,
+   67,
+   "Green Puffer Jacket"
   ],
   [
-   "orange beanie",
+   "orange beanie@8|41",
    1103003368,
    41,
    "Orange Beanie with Black Hair"
   ],
   [
-   "cargo pants",
+   "cargo pants@66",
    6984740059,
    66,
    "Cargo Pants - Brown"
@@ -22,28 +22,11 @@
  "definition": {
   "assets": [
    {
-    "id": 14618207727
-   },
-   {
-    "id": 108239519605755
-   },
-   {
-    "id": 108001756989687
-   },
-   {
-    "id": 75554380965365
-   },
-   {
-    "id": 76526825205464
-   },
-   {
-    "id": 71283769148497
-   },
-   {
-    "id": 102083900112903
-   },
-   {
-    "id": 99851763454404
+    "id": 133319676267856,
+    "meta": {
+     "order": 3,
+     "version": 1
+    }
    },
    {
     "id": 1103003368
@@ -58,17 +41,17 @@
   ],
   "bodyColors": {
    "headColor": "#C69A75",
-   "torsoColor": "#C69A75",
+   "torsoColor": "#3E9A4A",
    "leftArmColor": "#C69A75",
    "rightArmColor": "#C69A75",
-   "leftLegColor": "#C69A75",
-   "rightLegColor": "#C69A75"
+   "leftLegColor": "#5A4632",
+   "rightLegColor": "#5A4632"
   },
   "scales": {
-   "height": 0.9,
-   "width": 0.85,
-   "head": 1,
-   "depth": 1,
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
    "proportion": 0,
    "bodyType": 0
   },

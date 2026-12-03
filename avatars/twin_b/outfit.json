@@ -1,19 +1,19 @@
 {
  "items": [
   [
-   "yellow puffer jacket",
-   136941211300653,
-   45,
-   "Bright Yellow Puffer Vest 1.0"
+   "yellow puffer jacket@67",
+   12957559796,
+   67,
+   "Yellow Puffer Jacket 1.0"
   ],
   [
-   "blue beanie",
+   "blue beanie@8|41",
    126333880290852,
    8,
    "Blue Beanie"
   ],
   [
-   "jeans",
+   "jeans@66",
    82935835255895,
    66,
    "Jeans"
@@ -22,28 +22,11 @@
  "definition": {
   "assets": [
    {
-    "id": 14618207727
-   },
-   {
-    "id": 108239519605755
-   },
-   {
-    "id": 108001756989687
-   },
-   {
-    "id": 75554380965365
-   },
-   {
-    "id": 76526825205464
-   },
-   {
-    "id": 71283769148497
-   },
-   {
-    "id": 102083900112903
-   },
-   {
-    "id": 136941211300653
+    "id": 12957559796,
+    "meta": {
+     "order": 3,
+     "version": 1
+    }
    },
    {
     "id": 126333880290852
@@ -58,17 +41,17 @@
   ],
   "bodyColors": {
    "headColor": "#C69A75",
-   "torsoColor": "#C69A75",
+   "torsoColor": "#E2B62A",
    "leftArmColor": "#C69A75",
    "rightArmColor": "#C69A75",
-   "leftLegColor": "#C69A75",
-   "rightLegColor": "#C69A75"
+   "leftLegColor": "#22314F",
+   "rightLegColor": "#22314F"
   },
   "scales": {
-   "height": 0.9,
-   "width": 0.85,
-   "head": 1,
-   "depth": 1,
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
    "proportion": 0,
    "bodyType": 0
   },
