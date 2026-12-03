@@ -1,0 +1,130 @@
+{
+ "floss_dance": {
+  "emote": 118300332895335,
+  "name": "Floss Dance",
+  "anims": [
+   91706258250061
+  ],
+  "kw": "floss"
+ },
+ "the_floss": {
+  "emote": 124518659792899,
+  "name": "The Floss",
+  "anims": [
+   135049988010750
+  ],
+  "kw": "floss"
+ },
+ "hype_dance": {
+  "emote": 81224179573920,
+  "name": "Hype dance \u10e6",
+  "anims": [
+   129200076968240
+  ],
+  "kw": "hype dance"
+ },
+ "hype_dance_cheap": {
+  "emote": 92440836933249,
+  "name": "Hype Dance [CHEAP]",
+  "anims": [
+   100978083478049
+  ],
+  "kw": "hype dance"
+ },
+ "shuffle": {
+  "emote": 75062106548189,
+  "name": "Shuffle",
+  "anims": [
+   131479138454528
+  ],
+  "kw": "shuffle"
+ },
+ "late_night_shuffle": {
+  "emote": 86842025829758,
+  "name": "Late Night Shuffle",
+  "anims": [
+   127744968066540
+  ],
+  "kw": "shuffle"
+ },
+ "electro_shuffle": {
+  "emote": 96426537876059,
+  "name": "Electro Shuffle",
+  "anims": [
+   103948800984170
+  ],
+  "kw": "shuffle"
+ },
+ "breakdance": {
+  "emote": 103524753640993,
+  "name": "Breakdance",
+  "anims": [
+   102242569943827
+  ],
+  "kw": "breakdance"
+ },
+ "breakdancing": {
+  "emote": 114115290521271,
+  "name": "Breakdancing",
+  "anims": [
+   107853684946252
+  ],
+  "kw": "breakdance"
+ },
+ "breakdance_flare": {
+  "emote": 102127559892850,
+  "name": "Breakdance Flare",
+  "anims": [
+   110202265447737
+  ],
+  "kw": "breakdance"
+ },
+ "best_it_s_gangnam_style": {
+  "emote": 104142334418357,
+  "name": "[BEST] It's Gangnam Style!",
+  "anims": [
+   129764254213842
+  ],
+  "kw": "gangnam"
+ },
+ "gangnam_style": {
+  "emote": 80923445784018,
+  "name": "Gangnam style",
+  "anims": [
+   131104967711844
+  ],
+  "kw": "gangnam"
+ },
+ "original_gangnam_style": {
+  "emote": 116468071022853,
+  "name": "(Original) Gangnam Style",
+  "anims": [
+   118644064755644
+  ],
+  "kw": "gangnam"
+ },
+ "the_robot": {
+  "emote": 76171801124930,
+  "name": "The Robot",
+  "anims": [
+   108406776582088
+  ],
+  "kw": "robot dance"
+ },
+ "robot_dance": {
+  "emote": 88444593539104,
+  "name": "Robot Dance",
+  "anims": [
+   81886976979956
+  ],
+  "kw": "robot dance"
+ },
+ "mech_robot_emote": {
+  "emote": 128593534231098,
+  "name": "MECH ROBOT EMOTE",
+  "anims": [
+   131588444009531
+  ],
+  "kw": "robot dance"
+ }
+}
