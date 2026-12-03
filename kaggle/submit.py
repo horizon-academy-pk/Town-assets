@@ -4,8 +4,27 @@ then pushes the town-render GPU kernel for it. Writes jobs/<slug>/STATUS (the wo
 If the kernel is busy with another job, the job waits (STATUS=waiting) and collect.py submits it later.
 Needs env KAGGLE_USERNAME + KAGGLE_KEY (repo secrets)."""
 import os, sys, json, shutil, subprocess, time
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); U = os.environ['KAGGLE_USERNAME']
-KERNEL = f'{U}/town-render'; JOBDS = f'{U}/town-job'; ASSETDS = f'{U}/town-assets-4k'
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = {v: os.environ.get(v) for v in ('KAGGLE_USERNAME', 'KAGGLE_API_TOKEN', 'KAGGLE_KEY', 'KAGGLE_CONFIG_DIR')}
+def accounts():
+    """logged-in accounts: 1 = main (KAGGLE_*), 2 = wife's account (KAGGLE_*2), each with its own kernel/datasets/GPU quota"""
+    return [1] + ([2] if os.environ.get('KAGGLE_USERNAME2') else [])
+def use(acct):
+    """point the kaggle CLI + KERNEL/JOBDS/ASSETDS at account 1 or 2"""
+    global U, KERNEL, JOBDS, ASSETDS, ACCT
+    sfx = '' if int(acct) == 1 else str(acct)
+    for v in BASE:
+        val = BASE[v] if not sfx else os.environ.get(v + sfx)
+        if val: os.environ[v] = val
+        else: os.environ.pop(v, None)
+    ACCT = int(acct); U = os.environ['KAGGLE_USERNAME']
+    KERNEL = f'{U}/town-render'; JOBDS = f'{U}/town-job'; ASSETDS = f'{U}/town-assets-4k'
+    print(f'-- account {ACCT}: {U}', flush=True)
+use(1)
+def acct_of(slug):
+    try: t = open(f'{R}/jobs/{slug}/STATUS').read()
+    except Exception: return 1
+    import re as _re; m = _re.search(r'acct=(\d)', t); return int(m.group(1)) if m else 1
 
 def k(*a, check=True):
     r = subprocess.run(['kaggle', *a], capture_output=True, text=True); out = (r.stdout + r.stderr).strip()
@@ -19,11 +38,19 @@ def kernel_state():
         if f'"{s}' in o or f'status {s}' in o or f'kernelworkerstatus.{s}' in o: return s
     return 'none'   # never pushed yet
 
-def submit(slug, force=False):
+def submit(slug, force=False, acct=None):
+    """acct None: first account whose kernel is free (job.json "account" pins one). force: cancel/replace on that account."""
     jd = f'{R}/jobs/{slug}'; job = json.load(open(f'{jd}/job.json')); job['slug'] = slug
-    st = kernel_state()
+    acct = acct or job.get('account')
+    if acct: use(acct); st = kernel_state()
+    else:
+        for a in accounts():
+            use(a); st = kernel_state()
+            if st not in ('running', 'queued'): break
+        else:
+            if force: use(acct_of(slug)); st = kernel_state()
     if st in ('running', 'queued') and not force:
-        status_file(slug, f'waiting {time.strftime("%Y-%m-%d %H:%M")} (kernel busy)'); print('kernel busy -> waiting'); return 'waiting'
+        status_file(slug, f'waiting {time.strftime("%Y-%m-%d %H:%M")} (kernel busy)'); print('all kernels busy -> waiting'); return 'waiting'
     # 1) job dataset
     D = '/tmp/town-job'; shutil.rmtree(D, ignore_errors=True); os.makedirs(D)
     shutil.copytree(f'{R}/code', f'{D}/code', ignore=shutil.ignore_patterns('__pycache__', '*.blend1'))
@@ -58,7 +85,9 @@ def submit(slug, force=False):
     # 2) kernel
     KD = '/tmp/town-kernel'; shutil.rmtree(KD, ignore_errors=True); os.makedirs(KD)
     open(f'{KD}/town_render.py', 'w').write(open(f'{R}/kaggle/town_render.py').read().replace('__JOB_SLUG__', slug).replace('__NONCE__', nonce))
-    src = [JOBDS] + ([ASSETDS] if 'ready' in k('datasets', 'status', ASSETDS, check=False).lower() else [])
+    src = [JOBDS]
+    for ds in dict.fromkeys([ASSETDS, f"{BASE['KAGGLE_USERNAME']}/town-assets-4k"]):   # own 4K pack, else the main account's pack shared with this account
+        if 'ready' in k('datasets', 'status', ds, check=False).lower(): src.append(ds); break
     meta = {'id': KERNEL, 'title': 'town-render', 'code_file': 'town_render.py', 'language': 'python', 'kernel_type': 'script',
             'is_private': True, 'enable_gpu': True, 'enable_tpu': False, 'enable_internet': True,
             'dataset_sources': src, 'competition_sources': [], 'kernel_sources': [], 'model_sources': [],
@@ -69,8 +98,9 @@ def submit(slug, force=False):
     if 'error' in out.lower() and 'machine_shape' in out.lower():   # older CLI / API without machine_shape
         meta.pop('machine_shape'); json.dump(meta, open(f'{KD}/kernel-metadata.json', 'w'), indent=1); out = k('kernels', 'push', '-p', KD)
     elif any(w in out.lower() for w in ('error', 'invalid', 'not valid', 'denied')): raise SystemExit('kernel push failed: ' + out)
-    status_file(slug, f'rendering {time.strftime("%Y-%m-%d %H:%M")} mode={job.get("mode", "final")} 4k={"yes" if len(src) > 1 else "no"}')
+    status_file(slug, f'rendering {time.strftime("%Y-%m-%d %H:%M")} mode={job.get("mode", "final")} 4k={"yes" if len(src) > 1 else "no"} acct={ACCT}')
     return 'rendering'
 
 if __name__ == '__main__':
-    print(submit(sys.argv[1], '--force' in sys.argv))
+    a = next((x.split('=')[1] for x in sys.argv if x.startswith('--account=')), '') 
+    print(submit(sys.argv[1], '--force' in sys.argv, int(a) if a else None))

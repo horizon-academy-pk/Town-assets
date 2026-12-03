@@ -37,6 +37,13 @@ jobs:
           S_KEY: ${{ secrets.KAGGLE_KEY }}
           S_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: pip install -q -U kaggle && python3 kaggle/auth.py
+      - name: Kaggle login (account 2)
+        if: steps.q.outputs.go == '1'
+        env:
+          S_USER: ${{ secrets.KAGGLE_USERNAME2 }}
+          S_KEY: ${{ secrets.KAGGLE_KEY2 }}
+          S_TOKEN: ${{ secrets.KAGGLE_API_TOKEN2 }}
+        run: pip install -q -U kaggle && AUTH_SUFFIX=2 python3 kaggle/auth.py
       - if: steps.q.outputs.go == '1'
         run: python3 kaggle/collect.py
       - if: steps.q.outputs.go == '1'

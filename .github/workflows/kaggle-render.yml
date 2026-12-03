@@ -8,6 +8,7 @@ on:
     inputs:
       job: {description: 'job folder name under jobs/', required: true}
       force: {description: 'push even if the kernel is busy (cancels it)', type: boolean, default: false}
+      account: {description: 'Kaggle account 1 or 2 (empty = first free)', required: false, default: ''}
 permissions: {contents: write}
 concurrency: {group: town-kaggle, cancel-in-progress: false}
 jobs:
@@ -38,10 +39,16 @@ jobs:
           S_KEY: ${{ secrets.KAGGLE_KEY }}
           S_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: pip install -q -U kaggle && python3 kaggle/auth.py
+      - name: Kaggle login (account 2)
+        env:
+          S_USER: ${{ secrets.KAGGLE_USERNAME2 }}
+          S_KEY: ${{ secrets.KAGGLE_KEY2 }}
+          S_TOKEN: ${{ secrets.KAGGLE_API_TOKEN2 }}
+        run: pip install -q -U kaggle && AUTH_SUFFIX=2 python3 kaggle/auth.py
       - name: Submit queued jobs
         run: |
           if [ -n "${{ github.event.inputs.job }}" ]; then
-            python3 kaggle/submit.py "${{ github.event.inputs.job }}" ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+            python3 kaggle/submit.py "${{ github.event.inputs.job }}" ${{ github.event.inputs.force == 'true' && '--force' || '' }} ${{ github.event.inputs.account && format('--account={0}', github.event.inputs.account) || '' }}
           else
             for s in jobs/*/STATUS; do
               d=$(dirname "$s"); j=$(basename "$d")

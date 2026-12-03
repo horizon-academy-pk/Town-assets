@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       only: {description: 'parts to download (hdri textures models sketchfab), empty = all', required: false, default: ''}
+      account: {description: 'Kaggle account to upload the pack to (1 or 2)', required: false, default: '1'}
   push:
     branches: [main, master]
     paths: ['assets/manifest.json']
@@ -41,7 +42,19 @@ jobs:
           S_KEY: ${{ secrets.KAGGLE_KEY }}
           S_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: pip install -q -U kaggle && python3 kaggle/auth.py
+      - name: Kaggle login (account 2)
+        if: github.event.inputs.account == '2'
+        env:
+          S_USER: ${{ secrets.KAGGLE_USERNAME2 }}
+          S_KEY: ${{ secrets.KAGGLE_KEY2 }}
+          S_TOKEN: ${{ secrets.KAGGLE_API_TOKEN2 }}
+        run: pip install -q -U kaggle && AUTH_SUFFIX=2 python3 kaggle/auth.py
       - run: pip install -q pillow
+      - name: Use account 2
+        if: github.event.inputs.account == '2'
+        run: |
+          echo "KAGGLE_USERNAME=$KAGGLE_USERNAME2" >> $GITHUB_ENV; echo "KAGGLE_CONFIG_DIR=$KAGGLE_CONFIG_DIR2" >> $GITHUB_ENV
+          [ -n "$KAGGLE_API_TOKEN2" ] && echo "KAGGLE_API_TOKEN=$KAGGLE_API_TOKEN2" >> $GITHUB_ENV || echo "KAGGLE_KEY=$KAGGLE_KEY2" >> $GITHUB_ENV
       - run: python3 kaggle/build_assets.py ${{ github.event.inputs.only }}
       - name: Save catalog
         if: always()

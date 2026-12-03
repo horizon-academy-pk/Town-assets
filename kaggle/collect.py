@@ -4,7 +4,8 @@ output and publishes it as the GitHub release render-<slug>-<n>, marks jobs/<slu
 the next waiting job. Needs KAGGLE_USERNAME, KAGGLE_KEY, GH_TOKEN (the workflow's GITHUB_TOKEN)."""
 import os, glob, json, subprocess, time, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from submit import k, kernel_state, status_file, submit, KERNEL, R
+import submit as SM
+from submit import k, kernel_state, status_file, submit, R
 
 def jobs_with(word):
     out = []
@@ -12,18 +13,18 @@ def jobs_with(word):
         if open(p).read().startswith(word): out.append(os.path.basename(os.path.dirname(p)))
     return out
 
-running = jobs_with('rendering')
-st = kernel_state(); print('kernel state', st, 'rendering jobs', running)
-if running and st in ('complete', 'error', 'cancel'):
-    slug = running[-1]; O = f'/tmp/out-{slug}'; os.makedirs(O, exist_ok=True)
-    k('kernels', 'output', KERNEL, '-p', O, '-o', check=False)
+def collect_one(slug):
+    SM.use(SM.acct_of(slug)); st = kernel_state(); print('job', slug, 'account', SM.ACCT, 'kernel state', st)
+    if st not in ('complete', 'error', 'cancel'): return
+    O = f'/tmp/out-{slug}'; os.makedirs(O, exist_ok=True)
+    k('kernels', 'output', SM.KERNEL, '-p', O, '-o', check=False)
     files = [f for f in glob.glob(f'{O}/**/*', recursive=True) if os.path.isfile(f)]
     print('output files', [os.path.relpath(f, O) for f in files])
     S = json.load(open(f'{O}/status.json')) if os.path.exists(f'{O}/status.json') else {'state': 'failed', 'error': f'kernel {st}, no status.json'}
     try: age_h = (time.time()-time.mktime(time.strptime(' '.join(open(f'{R}/jobs/{slug}/STATUS').read().split()[1:3]), '%Y-%m-%d %H:%M')))/3600   # STATUS times are UTC on the runner
     except Exception: age_h = 99
     if S.get('job') not in (slug, None) and age_h < 13:   # output of the previous run: this job has not started yet
-        print('stale output from', S.get('job'), '- job', slug, 'not finished yet'); sys.exit(0)
+        print('stale output from', S.get('job'), '- job', slug, 'not finished yet'); return
     ok = S.get('state') == 'done'; partial = S.get('state') == 'partial'
     tag = f'render-{slug}-{time.strftime("%m%d-%H%M")}'
     notes = json.dumps(S, indent=1)
@@ -35,7 +36,10 @@ if running and st in ('complete', 'error', 'cancel'):
     subprocess.run(['gh', 'release', 'create', tag, *up, '--title', f'{slug} ({"done" if ok else "FAILED"})', '--notes', notes[:12000],
                     '--prerelease'], check=True)
     status_file(slug, f'{"done" if ok else "partial" if partial else "failed"} {time.strftime("%Y-%m-%d %H:%M")} release={tag}')
-    st = 'free'
-if st not in ('running', 'queued'):
+
+for slug in jobs_with('rendering'): collect_one(slug)
+for a in SM.accounts():   # free kernel on any account -> next waiting job
     waiting = jobs_with('waiting')
-    if waiting: print('submitting waiting job', waiting[0], submit(waiting[0]))
+    if not waiting: break
+    SM.use(a)
+    if kernel_state() not in ('running', 'queued'): print('submitting waiting job', waiting[0], 'on account', a, submit(waiting[0], acct=a))
