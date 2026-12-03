@@ -18,14 +18,20 @@ def get(url, raw=False, tries=4):
             return d if raw else json.loads(d)
         except urllib.error.HTTPError as e:
             body = e.read()[:300]; print('  retry', k, url[:90], e, body); time.sleep(3+k*4)
-            if e.code in (401, 403) and k >= 1: raise SystemExit('Roblox refused the login: check the ROBLOX_COOKIE secret (copy the whole .ROBLOSECURITY value again)')
+            if e.code in (401, 403) and k >= 1 and 'roblox.com' in url: raise SystemExit('Roblox refused the login: check the ROBLOX_COOKIE secret (copy the whole .ROBLOSECURITY value again)')
         except Exception as e:
             print('  retry', k, url[:90], e); time.sleep(3+k*4)
     raise SystemExit(f'failed {url}')
 def cdn(h):
+    """CDN file for a hash: the t0..t7 host comes from the hash (old 32-char and new '30DAY-...' hashes); try them all"""
     i = 31
-    for c in h[:32]: i ^= ord(c)
-    return f'https://t{i % 8}.rbxcdn.com/{h}'
+    for c in h: i ^= ord(c)
+    hosts = [i % 8] + [k for k in range(8) if k != i % 8]
+    for k in hosts:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f'https://t{k}.rbxcdn.com/{h}', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as r: return r.read()
+        except Exception: pass
+    raise SystemExit(f'CDN refused {h} on t0..t7')
 def three_d(kind, ident):
     url = {'user': f'https://thumbnails.roblox.com/v1/users/avatar-3d?userId={ident}', 'outfit': f'https://thumbnails.roblox.com/v1/users/outfit-3d?outfitId={ident}',
            'asset': f'https://thumbnails.roblox.com/v1/assets-thumbnail-3d?assetId={ident}'}[kind]
@@ -36,8 +42,8 @@ def three_d(kind, ident):
     raise SystemExit(f'3d thumbnail never completed for {kind} {ident}: {j}')
 def save(name, meta):
     d = f'{OUT}/{name}'; os.makedirs(d, exist_ok=True)
-    obj = get(cdn(meta['obj']), raw=True).decode('utf-8', 'replace'); mtl = get(cdn(meta['mtl']), raw=True).decode('utf-8', 'replace')
-    for h in meta.get('textures', []): open(f'{d}/{h}.png', 'wb').write(get(cdn(h), raw=True))
+    obj = cdn(meta['obj']).decode('utf-8', 'replace'); mtl = cdn(meta['mtl']).decode('utf-8', 'replace')
+    for h in meta.get('textures', []): open(f'{d}/{h}.png', 'wb').write(cdn(h))
     for h in meta.get('textures', []): mtl = mtl.replace(h, f'{h}.png') if f'{h}.png' not in mtl else mtl
     obj = re.sub(r'^mtllib .*$', 'mtllib avatar.mtl', obj, flags=re.M)
     open(f'{d}/avatar.obj', 'w').write(obj); open(f'{d}/avatar.mtl', 'w').write(mtl); json.dump(meta, open(f'{d}/meta.json', 'w'), indent=1)
