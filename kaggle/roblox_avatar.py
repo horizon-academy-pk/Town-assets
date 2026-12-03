@@ -2,7 +2,7 @@
 """roblox_avatar.py "name=user:156, b=outfit:123, me=outfits:SomeName" -> avatars/<name>/{avatar.obj,avatar.mtl,<hash>.png,meta.json}
 Public Roblox thumbnail endpoints (avatar-3d / outfit-3d) give the avatar as a posed OBJ with layered clothing, hair and
 accessories baked in (default R15 pose). The thumbnail can be 'Pending' for a while: we retry."""
-import sys, os, json, time, re, urllib.request, urllib.parse, urllib.error
+import sys, os, json, time, re, gzip, urllib.request, urllib.parse, urllib.error
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f'{R}/avatars'
 UA = {'User-Agent': 'Mozilla/5.0 town-assets', 'Accept': 'application/json'}
 CK = os.environ.get('ROBLOX_COOKIE', '').strip()
@@ -15,6 +15,7 @@ def get(url, raw=False, tries=4):
         try:
             h = UA if 'roblox.com' in url else {'User-Agent': UA['User-Agent']}   # never send the cookie to the CDN
             with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r: d = r.read()
+            if d[:2] == b'\x1f\x8b': d = gzip.decompress(d)
             return d if raw else json.loads(d)
         except urllib.error.HTTPError as e:
             body = e.read()[:300]; print('  retry', k, url[:90], e, body); time.sleep(3+k*4)
@@ -30,7 +31,7 @@ def cdn(h):
     for k in ['r']+hosts:
         for hd in ({'User-Agent': 'Mozilla/5.0'}, {'User-Agent': 'Mozilla/5.0', 'Cookie': UA.get('Cookie', '')}):
             try:
-                with urllib.request.urlopen(urllib.request.Request(f'https://t{k}.rbxcdn.com/{h}', headers=hd), timeout=60) as r: print('  cdn ok t', k, h[:16]); return r.read()
+                with urllib.request.urlopen(urllib.request.Request(f'https://t{k}.rbxcdn.com/{h}', headers=hd), timeout=60) as r: print('  cdn ok t', k, h[:16]); d = r.read(); return gzip.decompress(d) if d[:2] == b'\x1f\x8b' else d
             except Exception as e: print('  cdn t', k, 'cookie' if 'Cookie' in hd else '', e)
     raise SystemExit(f'CDN refused {h} on t0..t7')
 def three_d(kind, ident):
