@@ -1,11 +1,12 @@
 {
  "slug": "mailbox01",
  "story": "mailbox01.json",
- "mode": "stills",
+ "mode": "final",
  "size": "864x1536",
  "extra": [
   "avatars",
   "anims",
   "glb"
- ]
+ ],
+ "account": "1"
 }
