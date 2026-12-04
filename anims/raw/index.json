@@ -398,5 +398,309 @@
    71356971583796
   ],
   "kw": "thinking"
+ },
+ "agree": {
+  "emote": 4849487550,
+  "name": "Agree",
+  "anims": [
+   10713954623
+  ],
+  "kw": "agree"
+ },
+ "agreeing_handshake": {
+  "emote": 105310031904347,
+  "name": "Agreeing Handshake",
+  "anims": [
+   110410186920325
+  ],
+  "kw": "agree"
+ },
+ "agreeing": {
+  "emote": 138340039708408,
+  "name": "Agreeing",
+  "anims": [
+   81047684508618
+  ],
+  "kw": "agree"
+ },
+ "disagree": {
+  "emote": 4849495710,
+  "name": "Disagree",
+  "anims": [
+   10714065135
+  ],
+  "kw": "disagree"
+ },
+ "disagree_face": {
+  "emote": 10724124755,
+  "name": "Disagree Face",
+  "anims": [
+   10714065135
+  ],
+  "kw": "disagree"
+ },
+ "hello": {
+  "emote": 3576686446,
+  "name": "Hello",
+  "anims": [
+   10714359093
+  ],
+  "kw": "hello"
+ },
+ "hello_this_is_nana": {
+  "emote": 131540834361453,
+  "name": "hello this is nana!",
+  "anims": [
+   84102862491693
+  ],
+  "kw": "hello"
+ },
+ "salute": {
+  "emote": 108307316311180,
+  "name": "Salute",
+  "anims": [
+   89535786163628
+  ],
+  "kw": "salute"
+ },
+ "tilt": {
+  "emote": 3360692915,
+  "name": "Tilt",
+  "anims": [
+   10714338461
+  ],
+  "kw": "tilt"
+ },
+ "head_tilt": {
+  "emote": 129640952364585,
+  "name": "Head Tilt",
+  "anims": [
+   95423461594514
+  ],
+  "kw": "tilt"
+ },
+ "fall_tilt": {
+  "emote": 96518368146376,
+  "name": "fall tilt ",
+  "anims": [
+   101014264001148
+  ],
+  "kw": "tilt"
+ },
+ "shy": {
+  "emote": 3576717965,
+  "name": "Shy",
+  "anims": [
+   10714369325
+  ],
+  "kw": "shy"
+ },
+ "happy": {
+  "emote": 94454346043409,
+  "name": "Happy",
+  "anims": [
+   125082837426206
+  ],
+  "kw": "happy"
+ },
+ "confused": {
+  "emote": 4940592718,
+  "name": "Confused",
+  "anims": [
+   4940561610
+  ],
+  "kw": "confused"
+ },
+ "confused_travolta": {
+  "emote": 120533112692251,
+  "name": "Confused Travolta",
+  "anims": [
+   90904820352592
+  ],
+  "kw": "confused"
+ },
+ "confused_idle_y27": {
+  "emote": 134933318114069,
+  "name": "Confused Idle Y27",
+  "anims": [
+   136309766835225
+  ],
+  "kw": "confused"
+ },
+ "sleep": {
+  "emote": 4689362868,
+  "name": "Sleep",
+  "anims": [
+   10714360343
+  ],
+  "kw": "sleep"
+ },
+ "side_sleep": {
+  "emote": 138241677703248,
+  "name": "Side sleep",
+  "anims": [
+   120071905410216
+  ],
+  "kw": "sleep"
+ },
+ "sleep_mode": {
+  "emote": 88259736234287,
+  "name": "Sleep Mode",
+  "anims": [
+   107588338088838
+  ],
+  "kw": "sleep"
+ },
+ "cower": {
+  "emote": 4940597758,
+  "name": "Cower",
+  "anims": [
+   4940563117
+  ],
+  "kw": "cower"
+ },
+ "cowering_heart_hands_pose_3_0": {
+  "emote": 131997081987699,
+  "name": "Cowering Heart Hands Pose 3.0",
+  "anims": [
+   90453976980077
+  ],
+  "kw": "cower"
+ },
+ "curtsy": {
+  "emote": 4646306583,
+  "name": "Curtsy",
+  "anims": [
+   10714061912
+  ],
+  "kw": "curtsy"
+ },
+ "shy_curtsy": {
+  "emote": 129977591707994,
+  "name": "Shy Curtsy",
+  "anims": [
+   133034589324079
+  ],
+  "kw": "curtsy"
+ },
+ "high_wave": {
+  "emote": 5915776835,
+  "name": "High Wave",
+  "anims": [
+   10714362852
+  ],
+  "kw": "high wave"
+ },
+ "big_wave": {
+  "emote": 137416375136356,
+  "name": "Big Wave",
+  "anims": [
+   91761474751966
+  ],
+  "kw": "high wave"
+ },
+ "high_five": {
+  "emote": 139653479975663,
+  "name": "High Five",
+  "anims": [
+   105443899085168
+  ],
+  "kw": "high wave"
+ },
+ "stadium": {
+  "emote": 3360686498,
+  "name": "Stadium",
+  "anims": [
+   10714356920
+  ],
+  "kw": "stadium"
+ },
+ "sneaky": {
+  "emote": 115403392599319,
+  "name": "Sneaky",
+  "anims": [
+   133177620571559
+  ],
+  "kw": "sneaky"
+ },
+ "sneaky_walk": {
+  "emote": 125085201696065,
+  "name": "Sneaky Walk",
+  "anims": [
+   103228046360208
+  ],
+  "kw": "sneaky"
+ },
+ "heart": {
+  "emote": 98325765472395,
+  "name": "Heart",
+  "anims": [
+   79889072874248
+  ],
+  "kw": "heart"
+ },
+ "celebrate": {
+  "emote": 3994127840,
+  "name": "Celebrate",
+  "anims": [
+   10714016223
+  ],
+  "kw": "celebrate"
+ },
+ "celebrate_me": {
+  "emote": 77610411060444,
+  "name": "Celebrate Me",
+  "anims": [
+   138605458431827
+  ],
+  "kw": "celebrate"
+ },
+ "victory_dance": {
+  "emote": 77727141076962,
+  "name": "Victory Dance",
+  "anims": [
+   81063857731142
+  ],
+  "kw": "victory"
+ },
+ "subaru_victory_pose_aura_monster": {
+  "emote": 84408789003040,
+  "name": "Subaru Victory Pose! | Aura Monster",
+  "anims": [
+   101013183214343
+  ],
+  "kw": "victory"
+ },
+ "sigh": {
+  "emote": 100905969526614,
+  "name": "\u2661:  Sigh",
+  "anims": [
+   105370815549954
+  ],
+  "kw": "sigh"
+ },
+ "nervous_and_bashful": {
+  "emote": 131398608798104,
+  "name": "Nervous And Bashful ",
+  "anims": [
+   129002701285279
+  ],
+  "kw": "nervous"
+ },
+ "nervous": {
+  "emote": 73409522372867,
+  "name": "nervous",
+  "anims": [
+   108966681277504
+  ],
+  "kw": "nervous"
+ },
+ "dizzy": {
+  "emote": 74797288510399,
+  "name": "Dizzy",
+  "anims": [
+   133163468179261
+  ],
+  "kw": "dizzy"
  }
 }
