@@ -19,9 +19,14 @@ jobs:
         run: |
           mkdir -p /tmp/k && cd /tmp/k
           grep -v '^#' $GITHUB_WORKSPACE/assets/kenney.txt | grep . | while read s; do
-            u=$(curl -fsSL -A 'Mozilla/5.0' "https://kenney.nl/assets/$s" | grep -oE 'https://kenney\.nl/media/pages/assets/[^"]+\.zip' | head -1)
-            echo "$s -> $u"
-            [ -n "$u" ] && curl -fsSL --retry 3 -A 'Mozilla/5.0' -o "kenney_$s.zip" "$u" || echo "FAILED $s"
+            curl -fsSL -A 'Mozilla/5.0' "https://kenney.nl/assets/$s" -o page.html || true
+            u=$(sed 's#\\/#/#g' page.html | grep -oE '(https?:)?//[^"'"'"' <>]+\.zip' | head -1)
+            [ -z "$u" ] && u=$(sed 's#\\/#/#g' page.html | grep -oE '/media/[^"'"'"' <>]+\.zip' | head -1) && [ -n "$u" ] && u="https://kenney.nl$u"
+            case "$u" in //*) u="https:$u";; esac
+            echo "$s -> $u"; [ -z "$u" ] && grep -oiE '.{80}download.{120}' page.html | head -5
+            ok=0; [ -n "$u" ] && curl -fsSL --retry 3 -A 'Mozilla/5.0' -o "kenney_$s.zip" "$u" && ok=1
+            if [ $ok = 0 ]; then for v in 2.0 1.0; do curl -fsSL -A 'Mozilla/5.0' -o "kenney_$s.zip" "https://opengameart.org/sites/default/files/kenney_${s}_$v.zip" && ok=1 && echo "OGA $s $v" && break; done; fi
+            [ $ok = 0 ] && echo "FAILED $s" && rm -f "kenney_$s.zip"
           done
           ls -la
       - name: Publish release kenney-assets
