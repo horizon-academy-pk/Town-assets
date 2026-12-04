@@ -1,42 +1,16 @@
 {
  "items": [
   [
-   "yellow puffer jacket@67",
-   12957559796,
-   67,
-   "Yellow Puffer Jacket 1.0"
-  ],
-  [
    "blue beanie@8|41",
    126333880290852,
    8,
    "Blue Beanie"
-  ],
-  [
-   "jeans@66",
-   82935835255895,
-   66,
-   "Jeans"
   ]
  ],
  "definition": {
   "assets": [
    {
-    "id": 12957559796,
-    "meta": {
-     "order": 3,
-     "version": 1
-    }
-   },
-   {
     "id": 126333880290852
-   },
-   {
-    "id": 82935835255895,
-    "meta": {
-     "order": 5,
-     "version": 1
-    }
    }
   ],
   "bodyColors": {
