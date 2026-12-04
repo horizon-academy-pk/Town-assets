@@ -1,0 +1,95 @@
+{
+ "items": [
+  [
+   "gray hair bun@41",
+   71609035384908,
+   41,
+   "Messy Bun With Hair Clips (Black and Gray)"
+  ],
+  [
+   "red cardigan@67",
+   74193042383031,
+   67,
+   "Red Fringe Cardigan"
+  ],
+  [
+   "long brown skirt",
+   12788744268,
+   72,
+   "Long Flowy Skirt - Brown"
+  ],
+  [
+   "round glasses@41|42",
+   116791714841759,
+   42,
+   "Round Glasses"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 86499666
+   },
+   {
+    "id": 86499698
+   },
+   {
+    "id": 86499716
+   },
+   {
+    "id": 86499753
+   },
+   {
+    "id": 86499793
+   },
+   {
+    "id": 62724852
+   },
+   {
+    "id": 10725638029
+   },
+   {
+    "id": 10725626210
+   },
+   {
+    "id": 71609035384908
+   },
+   {
+    "id": 74193042383031,
+    "meta": {
+     "order": 4,
+     "version": 1
+    }
+   },
+   {
+    "id": 12788744268,
+    "meta": {
+     "order": 5,
+     "version": 1
+    }
+   },
+   {
+    "id": 116791714841759
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#F0D8C0",
+   "torsoColor": "#F0D8C0",
+   "leftArmColor": "#F0D8C0",
+   "rightArmColor": "#F0D8C0",
+   "leftLegColor": "#F0D8C0",
+   "rightLegColor": "#F0D8C0"
+  },
+  "scales": {
+   "height": 1,
+   "width": 1,
+   "head": 1,
+   "depth": 1,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

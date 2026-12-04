@@ -1,0 +1,53 @@
+{
+ "camera": {
+  "position": {
+   "x": -3.41838,
+   "y": 107.441,
+   "z": -6.96633
+  },
+  "direction": {
+   "x": -0.405579,
+   "y": 0.40558,
+   "z": -0.819152
+  },
+  "fov": 70.0
+ },
+ "aabb": {
+  "min": {
+   "x": -1.99359,
+   "y": 100.011,
+   "z": -1.387
+  },
+  "max": {
+   "x": 1.77591,
+   "y": 108.206,
+   "z": 0.888824
+  }
+ },
+ "mtl": "1DAY-d350610799e60fa6797a65c42f8b1625",
+ "obj": "1DAY-d62e73d92cedfe534ab9ecb3dfa36c37",
+ "textures": [
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-9d0e61d97e3fb882ade96e9ea292341e",
+  "1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e",
+  "1DAY-36f55e3d038898cf0b50089d2e470776",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-5d65f9df1df0cd6f439991a740b9f77e",
+  "1DAY-bc3176bee14be6b8612bfee4901999cf",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-13b750435612b87d93b3babbf7366226",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-c5845e922fcdb78a1871556402ecb0e4",
+  "1DAY-6dfeaf8bd1e997b38de352d2f8aff611",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-95f3f293e9eeea9f57b8d504bcd4dc70"
+ ]
+}

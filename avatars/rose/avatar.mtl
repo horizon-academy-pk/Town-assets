@@ -1,0 +1,102 @@
+newmtl Handle5Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-595d1b08a13291f93fba418bcbb8c896.png
+map_Kd 1DAY-595d1b08a13291f93fba418bcbb8c896.png
+map_d 1DAY-595d1b08a13291f93fba418bcbb8c896.png
+
+newmtl Handle4Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-ad572f6fe85e4b8b853ce74e58d5fad5.png
+map_Kd 1DAY-ad572f6fe85e4b8b853ce74e58d5fad5.png
+map_d 1DAY-ad572f6fe85e4b8b853ce74e58d5fad5.png
+
+newmtl Handle3Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-e9ed5b0c2eb80470c2c57a0c9eed4600.png
+map_Kd 1DAY-e9ed5b0c2eb80470c2c57a0c9eed4600.png
+map_d 1DAY-e9ed5b0c2eb80470c2c57a0c9eed4600.png
+
+newmtl Handle2Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ke 1 1 1
+Ks 0.055148 0.0548097 0.0558247 
+
+d 1
+
+Ns 255
+
+map_Ka 1DAY-de6bc6f5ad0158a8017d01961f36bbf8.png
+map_Kd 1DAY-de6bc6f5ad0158a8017d01961f36bbf8.png
+map_d 1DAY-de6bc6f5ad0158a8017d01961f36bbf8.png
+
+map_Bump 1DAY-d5de583ef1f53b2da005e75df9264aff.png
+
+map_Ns 1DAY-d6aaff3eac74bf8c90b1eef06ca630c6.png
+
+map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
+
+rbx_alphamode overlay
+
+newmtl Player1Mtl
+Material Color
+Ka 0.941176 0.847059 0.752941
+Kd 0.941176 0.847059 0.752941
+Ks 0.0590542 0.0531488 0.0472434 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-d2b5fa8551f0945f36607b87a526d5b7.png
+map_Kd 1DAY-d2b5fa8551f0945f36607b87a526d5b7.png
+map_d 1DAY-d2b5fa8551f0945f36607b87a526d5b7.png
+
+newmtl Handle1Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ke 1 1 1
+Ks 0.055148 0.0548097 0.0558247 
+
+d 1
+
+Ns 255
+
+map_Ka 1DAY-b76ff6ba4ba807d0ba633d95b1082451.png
+map_Kd 1DAY-b76ff6ba4ba807d0ba633d95b1082451.png
+map_d 1DAY-b76ff6ba4ba807d0ba633d95b1082451.png
+
+map_Bump 1DAY-509070417960c3c0a4e070bd8a6caec4.png
+
+map_Ns 1DAY-dd83b134aba364e3a436d2a5068ca9f5.png
+
+map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
+
+rbx_alphamode overlay
+

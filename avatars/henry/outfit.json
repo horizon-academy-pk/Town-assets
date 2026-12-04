@@ -1,0 +1,88 @@
+{
+ "items": [
+  [
+   "mailman hat@8",
+   18301881608,
+   8,
+   "pastel kawaii kitty mailman hat"
+  ],
+  [
+   "blue postal uniform",
+   131897929253955,
+   8,
+   "Postal Bucket Hat in Blue"
+  ],
+  [
+   "blue pants",
+   83439867402199,
+   66,
+   "Blue pants"
+  ],
+  [
+   "mail bag@41|46",
+   87486510646961,
+   46,
+   "Brown Nylon Bag"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 14618207727
+   },
+   {
+    "id": 108239519605755
+   },
+   {
+    "id": 108001756989687
+   },
+   {
+    "id": 75554380965365
+   },
+   {
+    "id": 76526825205464
+   },
+   {
+    "id": 71283769148497
+   },
+   {
+    "id": 102083900112903
+   },
+   {
+    "id": 18301881608
+   },
+   {
+    "id": 131897929253955
+   },
+   {
+    "id": 83439867402199,
+    "meta": {
+     "order": 5,
+     "version": 1
+    }
+   },
+   {
+    "id": 87486510646961
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#E8C0A0",
+   "torsoColor": "#E8C0A0",
+   "leftArmColor": "#E8C0A0",
+   "rightArmColor": "#E8C0A0",
+   "leftLegColor": "#E8C0A0",
+   "rightLegColor": "#E8C0A0"
+  },
+  "scales": {
+   "height": 1,
+   "width": 1,
+   "head": 1,
+   "depth": 1,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
