@@ -1,83 +1,75 @@
 {
  "items": [
   [
-   "mailman hat@8",
-   18301881608,
-   8,
-   "pastel kawaii kitty mailman hat"
+   "navy blue coat@67",
+   12659300838,
+   67,
+   "[1.0] Blue Detailed Coat"
   ],
   [
-   "blue postal uniform",
-   131897929253955,
-   8,
-   "Postal Bucket Hat in Blue"
-  ],
-  [
-   "blue pants",
-   83439867402199,
+   "navy pants@66",
+   77339091117385,
    66,
-   "Blue pants"
+   "Baggy Pants Navy"
   ],
   [
-   "mail bag@41|46",
-   87486510646961,
+   "navy blue cap@8",
+   105570882916217,
+   8,
+   "Navy Blue Cap"
+  ],
+  [
+   "mustache@42|41|43",
+   115374816901756,
+   42,
+   "Mustache"
+  ],
+  [
+   "brown messenger bag@46|41",
+   14654214152,
    46,
-   "Brown Nylon Bag"
+   "Retro Brown Messenger Bag"
   ]
  ],
  "definition": {
   "assets": [
    {
-    "id": 14618207727
-   },
-   {
-    "id": 108239519605755
-   },
-   {
-    "id": 108001756989687
-   },
-   {
-    "id": 75554380965365
-   },
-   {
-    "id": 76526825205464
-   },
-   {
-    "id": 71283769148497
-   },
-   {
-    "id": 102083900112903
-   },
-   {
-    "id": 18301881608
-   },
-   {
-    "id": 131897929253955
-   },
-   {
-    "id": 83439867402199,
+    "id": 12659300838,
     "meta": {
-     "order": 5,
+     "order": 3,
      "version": 1
     }
    },
    {
-    "id": 87486510646961
+    "id": 77339091117385,
+    "meta": {
+     "order": 4,
+     "version": 1
+    }
+   },
+   {
+    "id": 105570882916217
+   },
+   {
+    "id": 115374816901756
+   },
+   {
+    "id": 14654214152
    }
   ],
   "bodyColors": {
    "headColor": "#E8C0A0",
-   "torsoColor": "#E8C0A0",
+   "torsoColor": "#1F3F7A",
    "leftArmColor": "#E8C0A0",
    "rightArmColor": "#E8C0A0",
-   "leftLegColor": "#E8C0A0",
-   "rightLegColor": "#E8C0A0"
+   "leftLegColor": "#1A2A4A",
+   "rightLegColor": "#1A2A4A"
   },
   "scales": {
-   "height": 1,
-   "width": 1,
-   "head": 1,
-   "depth": 1,
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
    "proportion": 0,
    "bodyType": 0
   },

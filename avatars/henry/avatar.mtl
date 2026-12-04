@@ -1,202 +1,32 @@
-newmtl Player11Mtl
+newmtl Player3Mtl
 Material Color
-Ka 0.909804 0.752941 0.627451
-Kd 0.909804 0.752941 0.627451
-Ke 1 1 1
-Ks 0.0784929 0.0649596 0.054133 
-
-d 1
-
-Ns 255
-
-map_Ka 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_Kd 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_d 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-
-map_Bump 1DAY-5d65f9df1df0cd6f439991a740b9f77e.png
-
-map_Ns 1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e.png
-
-map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
-
-rbx_alphamode overlay
-
-newmtl Player10Mtl
-Material Color
-Ka 0.909804 0.752941 0.627451
-Kd 0.909804 0.752941 0.627451
-Ke 1 1 1
-Ks 0.0784929 0.0649596 0.054133 
-
-d 1
-
-Ns 255
-
-map_Ka 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_Kd 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_d 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-
-map_Bump 1DAY-5d65f9df1df0cd6f439991a740b9f77e.png
-
-map_Ns 1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e.png
-
-map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
-
-rbx_alphamode overlay
-
-newmtl Player9Mtl
-Material Color
-Ka 0.909804 0.752941 0.627451
-Kd 0.909804 0.752941 0.627451
-Ke 1 1 1
-Ks 0.0784929 0.0649596 0.054133 
-
-d 1
-
-Ns 255
-
-map_Ka 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_Kd 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_d 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-
-map_Bump 1DAY-5d65f9df1df0cd6f439991a740b9f77e.png
-
-map_Ns 1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e.png
-
-map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
-
-rbx_alphamode overlay
-
-newmtl Player8Mtl
-Material Color
-Ka 0.909804 0.752941 0.627451
-Kd 0.909804 0.752941 0.627451
-Ke 1 1 1
-Ks 0.0784929 0.0649596 0.054133 
-
-d 1
-
-Ns 255
-
-map_Ka 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_Kd 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_d 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-
-map_Bump 1DAY-5d65f9df1df0cd6f439991a740b9f77e.png
-
-map_Ns 1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e.png
-
-map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
-
-rbx_alphamode overlay
-
-newmtl Player7Mtl
-Material Color
-Ka 0.909804 0.752941 0.627451
-Kd 0.909804 0.752941 0.627451
-Ke 1 1 1
-Ks 0.0784929 0.0649596 0.054133 
-
-d 1
-
-Ns 255
-
-map_Ka 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_Kd 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_d 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-
-map_Bump 1DAY-5d65f9df1df0cd6f439991a740b9f77e.png
-
-map_Ns 1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e.png
-
-map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
-
-rbx_alphamode overlay
-
-newmtl Handle2Mtl
-Material Color
-Ka 0.639216 0.635294 0.647059
-Kd 0.639216 0.635294 0.647059
-Ks 0.0401077 0.0398616 0.0405998 
+Ka 0.101961 0.164706 0.290196
+Kd 0.101961 0.164706 0.290196
+Ks 0.00639754 0.0103345 0.0182084 
 
 d 1
 
 Ns 0
 
-map_Ka 1DAY-9d0e61d97e3fb882ade96e9ea292341e.png
-map_Kd 1DAY-9d0e61d97e3fb882ade96e9ea292341e.png
-map_d 1DAY-9d0e61d97e3fb882ade96e9ea292341e.png
-
-newmtl Player4Mtl
-Material Color
-Ka 0.909804 0.752941 0.627451
-Kd 0.909804 0.752941 0.627451
-Ke 1 1 1
-Ks 0.0784929 0.0649596 0.054133 
-
-d 1
-
-Ns 255
-
-map_Ka 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_Kd 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_d 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-
-map_Bump 1DAY-5d65f9df1df0cd6f439991a740b9f77e.png
-
-map_Ns 1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e.png
-
-map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
-
-rbx_alphamode overlay
-
-newmtl Player3Mtl
-Material Color
-Ka 0.909804 0.752941 0.627451
-Kd 0.909804 0.752941 0.627451
-Ke 1 1 1
-Ks 0.0784929 0.0649596 0.054133 
-
-d 1
-
-Ns 255
-
-map_Ka 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_Kd 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_d 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-
-map_Bump 1DAY-5d65f9df1df0cd6f439991a740b9f77e.png
-
-map_Ns 1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e.png
-
-map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
-
-rbx_alphamode overlay
+map_Ka 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
+map_Kd 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
+map_d 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
 
 newmtl Player2Mtl
 Material Color
-Ka 0.909804 0.752941 0.627451
-Kd 0.909804 0.752941 0.627451
-Ke 1 1 1
-Ks 0.0784929 0.0649596 0.054133 
+Ka 0.121569 0.247059 0.478431
+Kd 0.121569 0.247059 0.478431
+Ks 0.00762784 0.0155017 0.0300192 
 
 d 1
 
-Ns 255
+Ns 0
 
-map_Ka 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_Kd 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_d 1DAY-bc3176bee14be6b8612bfee4901999cf.png
+map_Ka 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
+map_Kd 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
+map_d 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
 
-map_Bump 1DAY-5d65f9df1df0cd6f439991a740b9f77e.png
-
-map_Ns 1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e.png
-
-map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
-
-rbx_alphamode overlay
-
-newmtl Handle3Mtl
+newmtl Handle5Mtl
 Material Color
 Ka 0.639216 0.635294 0.647059
 Kd 0.639216 0.635294 0.647059
@@ -206,51 +36,28 @@ d 1
 
 Ns 0
 
-map_Ka 1DAY-13b750435612b87d93b3babbf7366226.png
-map_Kd 1DAY-13b750435612b87d93b3babbf7366226.png
-map_d 1DAY-13b750435612b87d93b3babbf7366226.png
+map_Ka 1DAY-5b3936f9444a322f924864b3c0ee3caf.png
+map_Kd 1DAY-5b3936f9444a322f924864b3c0ee3caf.png
+map_d 1DAY-5b3936f9444a322f924864b3c0ee3caf.png
 
-newmtl Player12Mtl
+newmtl Handle1Mtl
 Material Color
-Ka 0.909804 0.752941 0.627451
-Kd 0.909804 0.752941 0.627451
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
 Ke 1 1 1
-Ks 0.0784929 0.0649596 0.054133 
+Ks 0.055148 0.0548097 0.0558247 
 
 d 1
 
 Ns 255
 
-map_Ka 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_Kd 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_d 1DAY-bc3176bee14be6b8612bfee4901999cf.png
+map_Ka 1DAY-6f090d1bf34b805677013e1c1c18c8da.png
+map_Kd 1DAY-6f090d1bf34b805677013e1c1c18c8da.png
+map_d 1DAY-6f090d1bf34b805677013e1c1c18c8da.png
 
-map_Bump 1DAY-5d65f9df1df0cd6f439991a740b9f77e.png
+map_Bump 1DAY-962a02531bf06013f8db27a63302c43e.png
 
-map_Ns 1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e.png
-
-map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
-
-rbx_alphamode overlay
-
-newmtl Player5Mtl
-Material Color
-Ka 0.909804 0.752941 0.627451
-Kd 0.909804 0.752941 0.627451
-Ke 1 1 1
-Ks 0.0784929 0.0649596 0.054133 
-
-d 1
-
-Ns 255
-
-map_Ka 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_Kd 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_d 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-
-map_Bump 1DAY-5d65f9df1df0cd6f439991a740b9f77e.png
-
-map_Ns 1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e.png
+map_Ns 1DAY-eca12a02cb3c0fae17128a6176c67c77.png
 
 map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
 
@@ -266,57 +73,25 @@ d 1
 
 Ns 0
 
-map_Ka 1DAY-36f55e3d038898cf0b50089d2e470776.png
-map_Kd 1DAY-36f55e3d038898cf0b50089d2e470776.png
-map_d 1DAY-36f55e3d038898cf0b50089d2e470776.png
+map_Ka 1DAY-a29b5c206b198aeaf4974a426ab6eec7.png
+map_Kd 1DAY-a29b5c206b198aeaf4974a426ab6eec7.png
+map_d 1DAY-a29b5c206b198aeaf4974a426ab6eec7.png
 
 newmtl Player1Mtl
 Material Color
 Ka 0.909804 0.752941 0.627451
 Kd 0.909804 0.752941 0.627451
-Ke 1 1 1
-Ks 0.0784929 0.0649596 0.054133 
+Ks 0.0570857 0.0472434 0.0393695 
 
 d 1
 
-Ns 255
+Ns 0
 
-map_Ka 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_Kd 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_d 1DAY-bc3176bee14be6b8612bfee4901999cf.png
+map_Ka 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
+map_Kd 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
+map_d 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
 
-map_Bump 1DAY-5d65f9df1df0cd6f439991a740b9f77e.png
-
-map_Ns 1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e.png
-
-map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
-
-rbx_alphamode overlay
-
-newmtl Player6Mtl
-Material Color
-Ka 0.909804 0.752941 0.627451
-Kd 0.909804 0.752941 0.627451
-Ke 1 1 1
-Ks 0.0784929 0.0649596 0.054133 
-
-d 1
-
-Ns 255
-
-map_Ka 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_Kd 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-map_d 1DAY-bc3176bee14be6b8612bfee4901999cf.png
-
-map_Bump 1DAY-5d65f9df1df0cd6f439991a740b9f77e.png
-
-map_Ns 1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e.png
-
-map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
-
-rbx_alphamode overlay
-
-newmtl Handle1Mtl
+newmtl Handle2Mtl
 Material Color
 Ka 0.639216 0.635294 0.647059
 Kd 0.639216 0.635294 0.647059
@@ -327,15 +102,29 @@ d 1
 
 Ns 255
 
-map_Ka 1DAY-c5845e922fcdb78a1871556402ecb0e4.png
-map_Kd 1DAY-c5845e922fcdb78a1871556402ecb0e4.png
-map_d 1DAY-c5845e922fcdb78a1871556402ecb0e4.png
+map_Ka 1DAY-b35ab9560cc3a0e2a30a18fb94b3fce0.png
+map_Kd 1DAY-b35ab9560cc3a0e2a30a18fb94b3fce0.png
+map_d 1DAY-b35ab9560cc3a0e2a30a18fb94b3fce0.png
 
-map_Bump 1DAY-95f3f293e9eeea9f57b8d504bcd4dc70.png
+map_Bump 1DAY-b271891b08a7d21377a250da1eb6f3d9.png
 
-map_Ns 1DAY-6dfeaf8bd1e997b38de352d2f8aff611.png
+map_Ns 1DAY-451b98ac64dacea1908a9ba66f202d4c.png
 
 map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
 
 rbx_alphamode overlay
+
+newmtl Handle3Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-1dcd3adc03adda6e1116d248edbd2364.png
+map_Kd 1DAY-1dcd3adc03adda6e1116d248edbd2364.png
+map_d 1DAY-1dcd3adc03adda6e1116d248edbd2364.png
 

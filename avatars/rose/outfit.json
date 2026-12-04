@@ -1,25 +1,25 @@
 {
  "items": [
   [
-   "gray hair bun@41",
-   71609035384908,
+   "grandma hair@41",
+   134988931540034,
    41,
-   "Messy Bun With Hair Clips (Black and Gray)"
+   "Cute Grandma Bun White"
   ],
   [
-   "red cardigan@67",
-   74193042383031,
-   67,
-   "Red Fringe Cardigan"
+   "red cardigan@67|68",
+   73512861440161,
+   68,
+   "Cardigan - Red"
   ],
   [
-   "long brown skirt",
+   "long brown skirt@72",
    12788744268,
    72,
    "Long Flowy Skirt - Brown"
   ],
   [
-   "round glasses@41|42",
+   "round glasses@42|41",
    116791714841759,
    42,
    "Round Glasses"
@@ -28,34 +28,10 @@
  "definition": {
   "assets": [
    {
-    "id": 86499666
+    "id": 134988931540034
    },
    {
-    "id": 86499698
-   },
-   {
-    "id": 86499716
-   },
-   {
-    "id": 86499753
-   },
-   {
-    "id": 86499793
-   },
-   {
-    "id": 62724852
-   },
-   {
-    "id": 10725638029
-   },
-   {
-    "id": 10725626210
-   },
-   {
-    "id": 71609035384908
-   },
-   {
-    "id": 74193042383031,
+    "id": 73512861440161,
     "meta": {
      "order": 4,
      "version": 1
@@ -74,17 +50,17 @@
   ],
   "bodyColors": {
    "headColor": "#F0D8C0",
-   "torsoColor": "#F0D8C0",
+   "torsoColor": "#8A2A2A",
    "leftArmColor": "#F0D8C0",
    "rightArmColor": "#F0D8C0",
-   "leftLegColor": "#F0D8C0",
-   "rightLegColor": "#F0D8C0"
+   "leftLegColor": "#5A3A28",
+   "rightLegColor": "#5A3A28"
   },
   "scales": {
-   "height": 1,
-   "width": 1,
-   "head": 1,
-   "depth": 1,
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
    "proportion": 0,
    "bodyType": 0
   },

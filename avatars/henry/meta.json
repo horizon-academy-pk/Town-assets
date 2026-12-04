@@ -1,9 +1,9 @@
 {
  "camera": {
   "position": {
-   "x": -3.41838,
-   "y": 107.441,
-   "z": -6.96633
+   "x": -3.51425,
+   "y": 107.183,
+   "z": -7.28246
   },
   "direction": {
    "x": -0.405579,
@@ -14,40 +14,30 @@
  },
  "aabb": {
   "min": {
-   "x": -1.99359,
-   "y": 100.011,
-   "z": -1.387
+   "x": -2.11156,
+   "y": 100.777,
+   "z": -1.4255
   },
   "max": {
-   "x": 1.77591,
-   "y": 108.206,
-   "z": 0.888824
+   "x": 2.09778,
+   "y": 107.004,
+   "z": 1.07052
   }
  },
- "mtl": "1DAY-d350610799e60fa6797a65c42f8b1625",
- "obj": "1DAY-d62e73d92cedfe534ab9ecb3dfa36c37",
+ "mtl": "1DAY-6a69d07903aa07040bd6eff8e49ec291",
+ "obj": "1DAY-4a1f064ee8d15e157daa22a53348f364",
  "textures": [
+  "1DAY-ec7e2738d449ae17de919d7328ea44b3",
+  "1DAY-5b3936f9444a322f924864b3c0ee3caf",
+  "1DAY-b271891b08a7d21377a250da1eb6f3d9",
+  "1DAY-a29b5c206b198aeaf4974a426ab6eec7",
+  "1DAY-1dcd3adc03adda6e1116d248edbd2364",
   "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-451b98ac64dacea1908a9ba66f202d4c",
   "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-9d0e61d97e3fb882ade96e9ea292341e",
-  "1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e",
-  "1DAY-36f55e3d038898cf0b50089d2e470776",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-5d65f9df1df0cd6f439991a740b9f77e",
-  "1DAY-bc3176bee14be6b8612bfee4901999cf",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-13b750435612b87d93b3babbf7366226",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-c5845e922fcdb78a1871556402ecb0e4",
-  "1DAY-6dfeaf8bd1e997b38de352d2f8aff611",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-95f3f293e9eeea9f57b8d504bcd4dc70"
+  "1DAY-962a02531bf06013f8db27a63302c43e",
+  "1DAY-b35ab9560cc3a0e2a30a18fb94b3fce0",
+  "1DAY-eca12a02cb3c0fae17128a6176c67c77",
+  "1DAY-6f090d1bf34b805677013e1c1c18c8da"
  ]
 }
