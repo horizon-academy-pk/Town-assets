@@ -68,7 +68,7 @@ def ghostify(me, col):
         g = m.copy(); g.name = m.name+'_ghost'; me.data.materials[i] = g
         bs = g.node_tree.nodes.get('Principled BSDF')
         if not bs: continue
-        bs.inputs['Emission Color'].default_value = (*bt_lib.hexc(col), 1); bs.inputs['Alpha'].default_value = 0.55; bs.inputs['Emission Strength'].default_value = 1.2
+        bs.inputs['Emission Color'].default_value = (*bt_lib.hexc(col), 1); bs.inputs['Alpha'].default_value = 0.82; bs.inputs['Emission Strength'].default_value = 0.35
         try: g.surface_render_method = 'BLENDED'
         except Exception: pass
         out.append(g)
@@ -213,8 +213,8 @@ def shot(idx):
             g = sp.get('glow'); kg = 0 if not g else max(0, min(1, (t-g[0])/max(0.05, g[1] if len(g) > 1 else 0.6)))
             if g: kg *= 0.85+0.15*math.sin(t*9)
             bs = parts['mat'].node_tree.nodes.get('Principled BSDF')
-            if bs: bs.inputs['Emission Strength'].default_value = 2.2*kg
-            parts['light'].data.energy = 900*kg
+            if bs: bs.inputs['Emission Strength'].default_value = 0.7*kg
+            parts['light'].data.energy = 450*kg
         for b, sp in BALLS:
             x0, y0 = sp.get('x', 0), sp.get('y', 0); h = sp.get('h', 2.2); rate = sp.get('rate', 2.6)
             sh_ = sp.get('shot'); tgt = Vector(sp.get('to', [19.9, -16, 12.2]))
@@ -239,7 +239,7 @@ def shot(idx):
             if e.get('fade'): a = min(a, 1-max(0, min(1, (t-e['fade'][0])/e['fade'][1])))
             for m in gm:
                 bs = m.node_tree.nodes.get('Principled BSDF')
-                bs.inputs['Alpha'].default_value = 0.55*a; bs.inputs['Emission Strength'].default_value = 1.2*a
+                bs.inputs['Alpha'].default_value = 0.82*a; bs.inputs['Emission Strength'].default_value = 0.35*a
         for o, a0, a1, dd, t0 in MOVERS:   # cars ease out to a stop at 'to'
             k = max(0, min(1, (t-t0)/max(0.1, dd))); k = 1-(1-k)**2; o.location = a0.lerp(a1, k)
         for fx in (sh.get('fx', []) if extras else []):

@@ -1,6 +1,9 @@
 {
  "title": "The Midnight Mailbox",
  "slug": "mailbox01",
+ "tempo": 1.12,
+ "pitch": 4.5,
+ "voice": "kokoro am_liam speed 1.1, pitch +4.5 (Squeaky Sidekick, a bit deeper)",
  "fps": 24,
  "size": [
   450,
@@ -28,7 +31,7 @@
    "music": "musicbox"
   }
  ],
- "pad": 0.15,
+ "pad": 0.35,
  "cast": {
   "max": {
    "avatar": "max"
@@ -1132,13 +1135,13 @@
      8
     ],
     "l0": [
-     -10,
-     0,
+     -2,
+     -2,
      4
     ],
     "l1": [
-     -10,
-     0,
+     -2,
+     -2,
      4
     ],
     "lens": 24,
@@ -1148,15 +1151,15 @@
     {
      "id": "max",
      "cast": "max",
-     "x": -12,
+     "x": -5,
      "y": 0,
      "pose": "cower"
     },
     {
      "id": "lily",
      "cast": "lily",
-     "x": -5,
-     "y": -6,
+     "x": 1,
+     "y": -5,
      "pose": "shrug"
     }
    ],
@@ -1174,23 +1177,23 @@
    "hdrStrength": 0.6,
    "cam": {
     "p0": [
-     -4,
-     -13,
+     2,
+     -11,
      5.8
     ],
     "p1": [
-     -4.5,
-     -11.5,
+     1.5,
+     -9.5,
      5.6
     ],
     "l0": [
-     -11,
-     -1,
+     -5,
+     0,
      5
     ],
     "l1": [
-     -11,
-     -1,
+     -5,
+     0,
      5
     ],
     "lens": 35,
@@ -1200,8 +1203,8 @@
     {
      "id": "max",
      "cast": "max",
-     "x": -11,
-     "y": -1,
+     "x": -5,
+     "y": 0,
      "pose": "scared"
     }
    ],
@@ -1907,24 +1910,24 @@
    "set": "elm_street",
    "cam": {
     "p0": [
-     5,
-     36,
-     5.8
+     2,
+     32,
+     6.5
     ],
     "p1": [
-     5.5,
-     37.5,
-     5.6
+     2.5,
+     33.5,
+     6.3
     ],
     "l0": [
      12,
      44,
-     5
+     5.5
     ],
     "l1": [
      12,
      44,
-     5
+     5.5
     ],
     "lens": 35,
     "dist": 1.0
@@ -2078,7 +2081,7 @@
    "set": "max_room",
    "snow": false,
    "hdr": "satara_night",
-   "hdrStrength": 0.3,
+   "hdrStrength": 0.7,
    "cam": {
     "p0": [
      10,
@@ -2130,7 +2133,7 @@
    "set": "max_room",
    "snow": false,
    "hdr": "satara_night",
-   "hdrStrength": 0.3,
+   "hdrStrength": 0.7,
    "cam": {
     "p0": [
      3,
@@ -2174,13 +2177,13 @@
    "set": "elm_street",
    "cam": {
     "p0": [
-     5,
-     -28,
+     10,
+     -30,
      5
     ],
     "p1": [
-     6,
-     -26,
+     11,
+     -28,
      5
     ],
     "l0": [
@@ -2225,15 +2228,15 @@
     {
      "id": "max",
      "cast": "max",
-     "x": 13,
-     "y": -14,
+     "x": 12,
+     "y": -15,
      "pose": "cheer"
     },
     {
      "id": "lily",
      "cast": "lily",
-     "x": 9,
-     "y": -16,
+     "x": 7.5,
+     "y": -18,
      "pose": "laugh"
     }
    ],
@@ -2247,24 +2250,24 @@
    "set": "elm_street",
    "cam": {
     "p0": [
-     10,
-     -23,
+     8,
+     -27,
      5.6
     ],
     "p1": [
-     11,
-     -21.5,
+     9,
+     -25.5,
      5.4
     ],
     "l0": [
      15,
      -12,
-     4.4
+     3.6
     ],
     "l1": [
      15,
      -12,
-     4.4
+     3.6
     ],
     "lens": 35,
     "dist": 1.0
@@ -2273,9 +2276,9 @@
     {
      "type": "model",
      "path": "4k/models/sf/shiba_faef9f.glb",
-     "x": 18,
+     "x": 17.5,
      "y": -11,
-     "height": 2.4,
+     "height": 2.8,
      "rz": 220
     }
    ],
@@ -2283,7 +2286,7 @@
     {
      "id": "max",
      "cast": "max",
-     "x": 14,
+     "x": 13,
      "y": -13,
      "pose": "laugh"
     }
@@ -2419,8 +2422,5 @@
    ],
    "line": "If you mailed a letter at midnight... what would you ask?"
   }
- ],
- "tempo": 1.12,
- "pitch": 4.5,
- "voice": "kokoro am_liam speed 1.1, pitch +4.5 (Squeaky Sidekick, a bit deeper)"
+ ]
 }

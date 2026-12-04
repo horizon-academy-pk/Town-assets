@@ -102,7 +102,9 @@ def snow_cover(amount=0.62):
             nt.links.new(mix.outputs[0], out.inputs['Surface'])
 
 def plane(size, loc, m, name='plane'):
-    bpy.ops.mesh.primitive_plane_add(size=1, location=loc); o = bpy.context.object; o.scale = (size[0], size[1], 1); o.name = name; o.data.materials.append(m); o['world'] = 1; return o
+    bpy.ops.mesh.primitive_plane_add(size=1, location=loc); o = bpy.context.object; o.scale = (size[0], size[1], 1); o.name = name; o.data.materials.append(m); o['world'] = 1
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)   # object-space textures in real units (the 18x700 road was stretched into streaks)
+    return o
 
 def ice_mat():
     m = bpy.data.materials.new('ice'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; L = nt.links; b = N['Principled BSDF']
