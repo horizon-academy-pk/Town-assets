@@ -2,7 +2,7 @@
  "title": "What Happens When You Swallow Gum",
  "slug": "gum01",
  "kind": "insideyou",
- "fps": 30,
+ "fps": 24,
  "size": [
   1080,
   1920
@@ -264,5 +264,5 @@
    "bones": 1.0
   }
  ],
- "gpuSamples": 48
+ "gpuSamples": 24
 }

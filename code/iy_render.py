@@ -33,7 +33,8 @@ def new_scene():
     sc.cycles.use_adaptive_sampling = True; sc.cycles.use_denoising = True
     try: sc.cycles.denoiser = 'OPENIMAGEDENOISE'
     except Exception: pass
-    sc.cycles.max_bounces = 8; sc.cycles.transparent_max_bounces = 32; sc.cycles.transmission_bounces = 8
+    sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 16; sc.cycles.transmission_bounces = 2
+    sc.cycles.adaptive_threshold = 0.05; sc.render.use_persistent_data = True
     sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False; sc.cycles.blur_glossy = 1.0
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
     sc.render.image_settings.file_format = 'JPEG' if EXT == 'jpg' else 'PNG'; sc.render.image_settings.quality = 92

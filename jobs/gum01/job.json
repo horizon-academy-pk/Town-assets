@@ -2,8 +2,8 @@
  "slug": "gum01",
  "story": "gum01.json",
  "mode": "final",
- "size": "1080x1920",
- "fps": 30,
+ "size": "864x1536",
+ "fps": 24,
  "extra": [
   "insideyou",
   "mixamo"
