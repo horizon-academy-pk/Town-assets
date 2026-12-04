@@ -245,9 +245,10 @@ def place_rim(o, hero_loc, cam_loc, dist=9, h=7):
 from bt_lib import ACC, attach, _cube as _c3, mat as _m3
 def acc_beanie(ch, a):
     m = cloth(a.get('beaniec', '#c8302a'), 'knit'); band = cloth(a.get('beanieb', '#f0ece4'), 'knit')
-    o = _c3((1.34, 1.3, 0.62), (0, 0, 5.1), m); soft(o, 0.22, 3); attach(ch, o)
-    o = _c3((1.38, 1.34, 0.22), (0, 0, 4.82), band); soft(o, 0.08, 2); attach(ch, o)
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.26, location=(0, 0, 5.55), segments=16, ring_count=8); o = bpy.context.object; o.data.materials.append(band); attach(ch, o)
+    dz = a.get('beanieZ', 0.0)   # lift it off the eyes (big toon faces)
+    o = _c3((1.34, 1.3, 0.62), (0, 0, 5.1+dz), m); soft(o, 0.22, 3); attach(ch, o)
+    o = _c3((1.38, 1.34, 0.22), (0, 0, 4.82+dz), band); soft(o, 0.08, 2); attach(ch, o)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.26, location=(0, 0, 5.55+dz), segments=16, ring_count=8); o = bpy.context.object; o.data.materials.append(band); attach(ch, o)
 def acc_scarf(ch, a):
     m = cloth(a.get('scarfc', '#d8a020'), 'knit')
     o = _c3((1.45, 1.4, 0.26), (0, 0, 4.0), m); soft(o, 0.12, 3); attach(ch, o)   # sits below the face
@@ -264,3 +265,13 @@ ACC.update(beanie=acc_beanie, scarf=acc_scarf, mittens=acc_mittens, earmuffs=acc
 
 # sample-pack characters (cyber, street, lava knight, banana, nerd, zombie, mafia, devil) + hold/carry poses
 import bt_cast
+
+# ---------------- party accessories (toon "In this town" look) ----------------
+def acc_partyhat(ch, a):
+    cols = [a.get('hatc', '#ff4a8a'), a.get('hatc2', '#ffd040')]
+    for k in range(4):   # striped cone
+        r1 = 0.55-k*0.13; r2 = max(0.02, 0.55-(k+1)*0.13)
+        bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=r1, radius2=r2, depth=0.42, location=(0.15, 0, 5.05+k*0.42)); o = bpy.context.object
+        o.rotation_euler = (0, math.radians(10), 0); o.data.materials.append(_m3(f'phat{k%2}{cols[k%2]}', cols[k % 2], 0.5)); attach(ch, o)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2, location=(0.45, 0, 6.75), segments=10, ring_count=6); o = bpy.context.object; o.data.materials.append(_m3('phat_pom', '#ffffff', 0.7)); attach(ch, o)
+ACC.update(partyhat=acc_partyhat)

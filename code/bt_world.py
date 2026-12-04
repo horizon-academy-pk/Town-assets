@@ -4,7 +4,7 @@ import bpy, math, os, random, json
 from mathutils import Vector
 from bt_lib import AS, mat, hexc, _cube, _cyl
 M = 3.4   # units per metre
-WORLDS = ('elm_street', 'frozen_lake', 'max_room')
+WORLDS = ('elm_street', 'frozen_lake', 'max_room', 'toon_street')
 SF = f'{AS}/4k/models/sf'; PH = f'{AS}/4k/models/ph'; TX = f'{AS}/4k/tex'
 _CACHE = {}
 
@@ -278,11 +278,14 @@ def max_room(look='winter_night', opts=None):
 
 def winter_lights(look):
     """moonlit night: cool sun + soft sky; warm practicals come from the sets"""
+    if look.startswith('toon'): return   # bt_toon lights its own sets
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(55), 0, math.radians(-35))); s = bpy.context.object; s.data.energy = 0.75 if 'night' in look else 3.5
     s.data.color = (0.72, 0.8, 1.0) if 'night' in look else (1, 0.96, 0.9); s.data.angle = 0.03
 
 def build(name, look='winter_night', opts=None):
     _CACHE.clear()   # setup() opened a new .blend: old materials/collections are gone
+    if name == 'toon_street':
+        import bt_toon; bt_toon.toon_street(look, opts); return
     {'elm_street': elm_street, 'frozen_lake': frozen_lake, 'max_room': max_room}[name](look, opts)
 
 def ice_hole(loc, r=4.5):

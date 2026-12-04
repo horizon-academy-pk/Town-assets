@@ -85,7 +85,7 @@ def shot(idx):
     else: ground(sh.get('ground', 'asphalt' if look in ('horror', 'night') else 'sand'))
     if not WSET: lights(look)
     MOVERS = []   # props that drive: (obj, start, end, dur, t0)
-    MAILBOXES = []; GSTEPS = []; PORCH = []
+    MAILBOXES = []; GSTEPS = []; PORCH = []; BALLS = []
     SNOWMEN = []  # (root, parts, spec): spec may have to/toDur/toAt, turn [t, deg], sink [t, dur], wobble
     RIMO = rim_light(look) if sh.get('rim', JS.get('rim', True)) else None
     if RIMO: RIMO.visible_glossy = False   # the rim area light showed as white squares mirrored in ice/wet floors
@@ -114,6 +114,8 @@ def shot(idx):
             GSTEPS.append((bt_world.ghost_steps(p['p0'], p['p1']), p))
         elif p.get('type') == 'porchlight':   # off: t when it switches off
             PORCH.append((bt_world.porch_light((p.get('x', 0), p.get('y', 0))), p))
+        elif p.get('type') == 'ball':   # basketball: dribble at (x,y) until 'shot' [t, dur] flies it into 'to' (rim), then drops
+            import bt_toon; BALLS.append((bt_toon.ball(), p))
         elif p.get('type') == 'boot': bt_world.boot((p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0), p.get('s', 1.0))
         elif p.get('type') == 'letter':
             o = bt_lib.envelope_prop(p.get('x', 0), p.get('y', 0), p.get('z', 0.02), p.get('rz', 0), p.get('glow', False), p.get('s', 1))
@@ -213,6 +215,16 @@ def shot(idx):
             bs = parts['mat'].node_tree.nodes.get('Principled BSDF')
             if bs: bs.inputs['Emission Strength'].default_value = 2.2*kg
             parts['light'].data.energy = 900*kg
+        for b, sp in BALLS:
+            x0, y0 = sp.get('x', 0), sp.get('y', 0); h = sp.get('h', 2.2); rate = sp.get('rate', 2.6)
+            sh_ = sp.get('shot'); tgt = Vector(sp.get('to', [19.9, -16, 12.2]))
+            if sh_ and t >= sh_[0]:
+                k = (t-sh_[0])/max(0.1, sh_[1]); a = Vector((x0, y0, 6.2))
+                if k <= 1: q = a.lerp(tgt, k); q.z += math.sin(k*math.pi)*sp.get('arc', 7)*(1 if sp.get('make', True) else 1.15); b.location = q; b.rotation_euler = (k*9, 0, 0)
+                else:
+                    u = min(1, (k-1)*sh_[1]/0.6); b.location = tgt+Vector((0, 0, -u*u*11.6)) if sp.get('make', True) else tgt+Vector((1.5*u, -2*u, -u*u*11.6)); b.location.z = max(0.62, b.location.z)
+            else:
+                ph = (t*rate) % 1.0; z = 0.62+(1-(2*ph-1)**2)*h; b.location = (x0, y0, z); b.rotation_euler = (t*6, 0, 0)
         for (bulb, L), sp in PORCH:
             k = 1.0 if 'off' not in sp else 1-max(0, min(1, (t-sp['off'])/0.35))
             L.data.energy = 900*k; bs = bulb.data.materials[0].node_tree.nodes.get('Principled BSDF')

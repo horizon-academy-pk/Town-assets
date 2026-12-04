@@ -1,0 +1,15 @@
+{
+ "slug": "party01",
+ "story": "party01.json",
+ "mode": "stills",
+ "size": "864x1536",
+ "extra": [
+  "kenney",
+  "rigs",
+  "faces",
+  "sets",
+  "bk",
+  "sfx",
+  "music"
+ ]
+}
