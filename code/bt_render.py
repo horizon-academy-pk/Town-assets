@@ -227,7 +227,7 @@ def shot(idx):
                 ph = (t*rate) % 1.0; z = 0.62+(1-(2*ph-1)**2)*h; b.location = (x0, y0, z); b.rotation_euler = (t*6, 0, 0)
         for (bulb, L), sp in PORCH:
             k = 1.0 if 'off' not in sp else 1-max(0, min(1, (t-sp['off'])/0.35))
-            L.data.energy = 900*k; bs = bulb.data.materials[0].node_tree.nodes.get('Principled BSDF')
+            L.data.energy = 900*k; bs = bulb.node_tree.nodes.get('Principled BSDF')   # bulb = its material
             if bs: bs.inputs['Emission Strength'].default_value = 6.0*k
         for steps, sp in GSTEPS:
             for i, o in enumerate(steps): o.scale = ((0.32, 0.75, 1) if t >= sp.get('t0', 0)+i/sp.get('rate', 2.5) else (0.001,)*3)
