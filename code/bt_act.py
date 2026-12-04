@@ -1,0 +1,205 @@
+# bt_act.py - acting plan for every character in a shot (pure python: used by bt_render AND bt_check).
+# Why (Dec 5 2026, mailbox01): avatars got ONE looping animation per shot and a fixed face, so nothing reacted
+# to the voice. The old Remotion pipelines acted well because every action was timed to a WORD. Same here:
+#   chars[].act  = [[when, action, face?, {opts}], ...]   when = seconds | "w:word" | "w:word#2" | "w:word-0.2" | "60%"
+#   chars[].face = starting expression (bt_face.EXPR), chars[].look = 'cam' | '<char id>' | [x,y,z]
+#   chars[].talk = true (whole line) | "q" (only the quoted part of the line) | [[t0,t1],...]  -> lip flap from the voice
+#   opts: look (new gaze target), amt (0..1 gesture size), hold (s) for one-shots
+# Life rules (auto, so nobody freezes): blinks every 2-4.5 s, a blink on every face change, gaze shifts to the
+# subject named in the line, a micro beat (look/nod/weight shift) wherever 2 s pass with nothing new.
+import os, re, json, math, random
+
+ACTIONS = {   # action -> (kind, default face, one-shot length s or None = holds until the next beat)
+    'idle': ('base', None, None), 'talk': ('base', None, None),
+    'gasp': ('g', 'shocked', None), 'handshead': ('g', 'shocked', None), 'facepalm': ('g', 'grumpy', None),
+    'think': ('g', 'thinking', None), 'shrug': ('g', 'confused', None), 'point': ('g', None, None),
+    'wave': ('g', 'happy', None), 'fistpump': ('g', 'excited', 0.9), 'hips': ('g', 'proud', None),
+    'cross': ('g', 'grumpy', None), 'nod': ('g', None, 0.8), 'shake': ('g', None, 0.9), 'shiver': ('g', 'cold', None),
+    'hold': ('g', None, None), 'present': ('g', 'happy', None), 'sneak': ('g', 'sneaky', None), 'slump': ('g', 'sad', None),
+    'cower': ('g', 'terrified', None), 'jump': ('g', 'excited', 0.75), 'flinch': ('g', 'shocked', 0.55), 'knock': ('g', None, None),
+    'post': ('g', None, 0.9), 'reach': ('g', None, None), 'lookaround': ('g', 'curious', None), 'clap': ('g', 'happy', None),
+    'tremble': ('g', 'scared', None), 'sigh': ('g', 'sad', 1.2), 'beckon': ('g', 'happy', None), 'stop': ('g', 'shocked', None),
+    'hug': ('g', 'love', None), 'laugh': ('g', 'laugh', None), 'cheer': ('g', 'excited', None), 'armsup': ('g', 'joy', None),
+    'read': ('g', None, None), 'tiphat': ('g', 'happy', 1.1), 'float': ('g', None, None), 'scratch': ('g', 'confused', None),
+    'peek': ('g', 'curious', None), 'proud': ('g', 'proud', None), 'cry': ('g', 'cry', None), 'hush': ('g', 'sneaky', None),
+    'dance': ('emote', 'excited', None), 'emote': ('emote', None, None),
+}
+OLD_POSE = {   # story pose names (old jsons) -> action
+    'idle': 'idle', 'stand': 'idle', 'cheer': 'cheer', 'laugh': 'laugh', 'sad': 'slump', 'scared': 'tremble', 'freeze': 'flinch',
+    'shrug': 'shrug', 'point': 'point', 'wave': 'wave', 'cower': 'cower', 'knock': 'knock', 'holdbreath': 'gasp', 'talk': 'talk',
+    'lookaround': 'lookaround', 'hold': 'hold', 'dance': 'dance', 'sing': 'talk', 'applaud': 'clap', 'clean': 'idle', 'crossed': 'cross',
+}
+WORD = re.compile(r"[A-Za-z0-9']+")
+
+def _syl(w):
+    w = w.lower(); n = len(re.findall(r'[aeiouy]+', w)) - (1 if w.endswith('e') and len(w) > 3 else 0)
+    if w.isdigit(): n = 2*len(w)          # "1979" is said as several syllables
+    return max(1, n)
+
+_WCACHE = {}
+def words(line, wav=None, dur=None):
+    """[(word_lower, t0, t1)] - words spread over the voiced part of the clip by syllables, with pauses at
+    punctuation; silences found in the clip are matched to the punctuation breaks."""
+    key = (line, wav)
+    if key in _WCACHE: return _WCACHE[key]
+    toks = []   # (word, syllables, pause_after)
+    for m in re.finditer(r"[A-Za-z0-9']+|[.,!?;:]+|\.\.\.", line):
+        s = m.group(0)
+        if WORD.fullmatch(s): toks.append([s.lower(), _syl(s), 0.0])
+        elif toks: toks[-1][2] = 0.55 if s in ('...', '.', '!', '?') else 0.35
+    if not toks: _WCACHE[key] = []; return []
+    v0, v1 = 0.05, (dur or 2.0)-0.1; gaps = []
+    if wav and os.path.exists(wav):
+        try:
+            import soundfile as sf, numpy as np
+            x, sr = sf.read(wav); x = x.mean(1) if x.ndim > 1 else x; hop = int(sr*0.01)
+            e = np.array([np.sqrt(np.mean(x[i:i+hop]**2)) for i in range(0, max(1, len(x)-hop), hop)]); th = 0.06*e.max()
+            on = np.nonzero(e > th)[0]
+            if len(on): v0, v1 = on[0]*0.01, (on[-1]+1)*0.01
+            q = e < th; k = 0
+            while k < len(q):   # silent gaps >= 50 ms inside the voiced part = pauses at punctuation
+                if q[k]:
+                    j = k
+                    while j < len(q) and q[j]: j += 1
+                    if j-k >= 5 and k*0.01 > v0+0.1 and j*0.01 < v1-0.1: gaps.append((k*0.01+j*0.01)/2)
+                    k = j
+                else: k += 1
+        except Exception: pass
+    units = sum(t[1] for t in toks) + sum(t[2] for t in toks[:-1])
+    k = (v1-v0)/max(1e-6, units); t = v0; out = []; pauses = []
+    for w, s, p in toks:
+        out.append((w, t, t+s*k)); t += s*k
+        if p: pauses.append(t+p*k/2)
+        t += p*k
+    if gaps and pauses:   # anchor the predicted punctuation pauses to the real silences, then remap every word
+        import numpy as np
+        anchors = [(v0, v0)]; used = set()
+        for g in gaps:
+            c = min((j for j in range(len(pauses)) if j not in used), key=lambda j: abs(pauses[j]-g), default=None)
+            if c is not None and abs(pauses[c]-g) < 0.6 and pauses[c] > anchors[-1][0]: anchors.append((pauses[c], g)); used.add(c)
+        anchors.append((v1, v1)); A = np.array(anchors)
+        f = lambda x: float(np.interp(x, A[:, 0], A[:, 1]))
+        out = [(w, f(a), f(b)) for w, a, b in out]
+    _WCACHE[key] = out; return out
+
+def when(spec, W, dur, default=0.0):
+    """time (s) of a beat spec"""
+    if spec is None: return default
+    if isinstance(spec, (int, float)): return float(spec)
+    s = str(spec).strip()
+    if s.endswith('%'): return dur*float(s[:-1])/100
+    if s.startswith('w:'):
+        m = re.match(r"w:([A-Za-z0-9']+)(?:#(\d+))?([+-][0-9.]+)?$", s)
+        if not m: return default
+        wd, occ, off = m.group(1).lower(), int(m.group(2) or 1), float(m.group(3) or 0)
+        hits = [w for w in W if w[0] == wd]
+        if not hits: hits = [w for w in W if w[0].startswith(wd)]
+        if not hits: return default
+        return max(0.0, hits[min(occ, len(hits))-1][1] + off - 0.12)   # land the action a little before the word (anticipation)
+    try: return float(s)
+    except ValueError: return default
+
+def quoted(line, W):
+    """[(t0, t1)] spans of the line inside quotes (a character speaking)"""
+    spans = []; pos = 0; idx = 0; inside = False; cur = None
+    for m in re.finditer(r'"|[A-Za-z0-9\']+', line):
+        if m.group(0) == '"':
+            inside = not inside
+            if inside: cur = idx
+            elif cur is not None and idx > cur and idx-1 < len(W): spans.append((W[cur][1], W[idx-1][2])); cur = None
+            continue
+        idx += 1
+    if inside and cur is not None and cur < len(W): spans.append((W[cur][1], W[-1][2]))
+    return spans
+
+NAMES = {'max': ['max', 'max\'s'], 'lily': ['lily'], 'twina': ['twins', 'twin'], 'twinb': ['twins', 'twin'], 'rose': ['rose', 'lady'],
+         'henry': ['henry', 'mailman', 'he', 'his'], 'henryg': ['henry', 'mailman']}
+
+def plan(e, sh, W, dur, ids, seed=0):
+    """-> dict(beats=[(t, action, face, opts)], faces=[(t, expr)], looks=[(t, target)], talk=[(t0,t1)], blinks=[t])"""
+    rnd = random.Random(seed)
+    first = OLD_POSE.get(e.get('pose', 'idle'), e.get('pose', 'idle'))
+    if first not in ACTIONS: first = 'idle'
+    beats = [(0.0, first, None, {})]
+    for b in e.get('act', []):
+        t = when(b[0], W, dur); a = b[1] if len(b) > 1 else 'idle'; f = b[2] if len(b) > 2 else None; o = b[3] if len(b) > 3 else {}
+        if a and a.startswith('emote:'): o = dict(o, slug=a[6:]); a = 'emote'
+        beats.append((max(0.0, min(dur, t)), a or 'keep', f, o))
+    beats.sort(key=lambda b: b[0])
+    # faces
+    f0 = e.get('face') or ACTIONS.get(first, ('', None))[1] or 'neutral'; faces = [(0.0, f0)]
+    for t, a, f, o in beats[1:]:
+        ff = f or (ACTIONS.get(a, ('', None, None))[1] if a != 'keep' else None)
+        if ff: faces.append((t+0.05, ff))
+    for t, ff in e.get('faceAt', []): faces.append((when(t, W, dur), ff))
+    faces.sort(key=lambda x: x[0])
+    # gaze
+    looks = [(0.0, e.get('look', 'cam'))]
+    for t, a, f, o in beats:
+        if o.get('look'): looks.append((t, o['look']))
+    named = []
+    me = (e.get('cast') or e.get('id') or '').lower()
+    for cid in ids:
+        if cid == e.get('id'): continue
+        keys = NAMES.get(cid.lower(), [cid.lower()])
+        for w in W:
+            if w[0] in keys and w[0] not in ('he', 'his'): named.append((w[1], cid)); break
+    if not e.get('lookLock'):
+        for t, cid in named:
+            if not any(abs(t-lt) < 0.6 for lt, _ in looks[1:]): looks.append((max(0, t-0.1), cid))
+    looks.sort(key=lambda x: x[0])
+    # talk windows
+    tk = e.get('talk'); talk = []
+    if tk is True: talk = [(W[0][1], W[-1][2])] if W else [(0, dur)]
+    elif tk == 'q': talk = quoted(sh.get('line', ''), W)
+    elif isinstance(tk, list): talk = [(when(a, W, dur), when(b, W, dur)) for a, b in tk]
+    # life: fill holes > 2.0 s with micro beats (look switch / nod / weight shift)
+    events = sorted([b[0] for b in beats] + [f[0] for f in faces] + [l[0] for l in looks])
+    micro = []; prev = 0.0
+    for t in events + [dur]:
+        while t-prev > 2.0:
+            prev += 1.3+rnd.random()*0.5; micro.append(prev)
+        prev = max(prev, t)
+    others = [i for i in ids if i != e.get('id')]
+    for t in micro:
+        if e.get('to') and t < e.get('toAt', 0)+e.get('toDur', 2): continue   # walking is already motion
+        k = rnd.random()
+        if k < 0.5 or not others: looks.append((t, 'cam' if looks[-1][1] != 'cam' or not others else rnd.choice(others)))
+        else: beats.append((t, '_shift', None, {}))
+    looks.sort(key=lambda x: x[0]); beats.sort(key=lambda b: b[0])
+    # blinks: random + one on every face change
+    bl = []; t = rnd.uniform(0.4, 1.6)
+    while t < dur: bl.append(t); t += rnd.uniform(2.0, 4.2)
+    bl += [f[0]-0.02 for f in faces[1:]]
+    return dict(beats=beats, faces=faces, looks=looks, talk=talk, blinks=sorted(bl))
+
+def at(seq, t):
+    """last entry of a time-sorted [(t, ...)] list that started at or before t, and the one before it"""
+    cur = seq[0]; prv = None
+    for s in seq:
+        if s[0] <= t: prv, cur = (cur if s is not seq[0] else None), s
+        else: break
+    return cur, prv
+
+def lint(e, pl, dur, visible=True):
+    """acting check for bt_check: -> list of problems (strings)"""
+    if not visible: return []
+    probs = []
+    ev = sorted([b[0] for b in pl['beats'] if b[1] != '_shift'] + [f[0] for f in pl['faces']])
+    real = [b for b in pl['beats'] if b[1] not in ('_shift',)]
+    if dur > 1.6 and len(real) < 2 and not e.get('to'): probs.append('only one action for the whole shot (add an act beat on a word)')
+    if dur > 1.4 and len(pl['faces']) < 2: probs.append('face never changes (add a face change on a word)')
+    gaps = [b-a for a, b in zip([0]+ev, ev+[dur])]
+    if gaps and max(gaps) > 2.6 and not e.get('to'): probs.append(f'{max(gaps):.1f}s with no new action or face')
+    return probs
+
+def unresolved(e, W):
+    """act/faceAt word specs that don't match any word of the line (the beat would silently land at 0 s)"""
+    bad = []
+    for b in list(e.get('act', [])) + list(e.get('faceAt', [])):
+        sp = b[0]
+        if isinstance(sp, str) and sp.startswith('w:'):
+            m = re.match(r"w:([A-Za-z0-9']+)", sp)
+            if not m or not any(w[0] == m.group(1).lower() or w[0].startswith(m.group(1).lower()) for w in W): bad.append(sp)
+        if len(b) > 1 and isinstance(b[1], str) and b[1] not in ACTIONS and b[1] != 'keep' and not b[1].startswith('emote:'): bad.append('action ' + b[1])
+    return bad

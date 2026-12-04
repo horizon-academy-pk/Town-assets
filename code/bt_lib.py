@@ -298,6 +298,9 @@ def cycles_gpu(s, js):
 def render_setup(js):
     s = bpy.context.scene
     if GPU: cycles_gpu(s, js)
+    elif os.environ.get('BT_ENGINE') == 'WORKBENCH':   # fast acting preview (motion + faces, no lighting)
+        s.render.engine = 'BLENDER_WORKBENCH'; sh = s.display.shading; sh.light = 'STUDIO'; sh.color_type = 'TEXTURE'
+        sh.show_shadows = True; sh.show_cavity = False; s.display.render_aa = 'FXAA'
     else: s.render.engine = 'BLENDER_EEVEE'; s.eevee.taa_render_samples = js.get('samples', 4)
     sz = os.environ.get('BT_SIZE')   # e.g. 1080x1920 for the final GPU render
     s.render.resolution_x, s.render.resolution_y = [int(v) for v in sz.split('x')] if sz else js.get('size', [540, 960])

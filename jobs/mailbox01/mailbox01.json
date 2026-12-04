@@ -34,27 +34,63 @@
  "pad": 0.35,
  "cast": {
   "max": {
-   "avatar": "max"
+   "avatar": "max",
+   "eyewear": "forehead",
+   "facekit": {
+    "freckles": true,
+    "brow": "#4a2a14",
+    "iris": "#3a2a1a"
+   }
   },
   "lily": {
-   "avatar": "lily"
+   "avatar": "lily",
+   "facekit": {
+    "lashes": true,
+    "iris": "#2f7a46",
+    "brow": "#7a4a1e"
+   }
   },
   "twinA": {
-   "avatar": "twin_a"
+   "avatar": "twin_a",
+   "facekit": {
+    "freckles": true,
+    "brow": "#2a1a10",
+    "iris": "#4a3020"
+   }
   },
   "twinB": {
-   "avatar": "twin_b"
+   "avatar": "twin_b",
+   "facekit": {
+    "freckles": true,
+    "brow": "#2a1a10",
+    "iris": "#4a3020"
+   }
   },
   "rose": {
-   "avatar": "rose"
+   "avatar": "rose",
+   "facekit": {
+    "lashes": true,
+    "brow": "#a8a8a2",
+    "iris": "#4a6aa0",
+    "blush": false
+   }
   },
   "henry": {
-   "avatar": "henry"
+   "avatar": "henry",
+   "facekit": {
+    "brow": "#5a4a3a",
+    "iris": "#3a4a6a"
+   }
   },
   "henryg": {
    "avatar": "henry",
    "ghost": true,
-   "ghostc": "#8fd0ff"
+   "ghostc": "#8fd0ff",
+   "facekit": {
+    "brow": "#5a4a3a",
+    "iris": "#3a4a6a",
+    "blush": false
+   }
   }
  },
  "shots": [
@@ -90,14 +126,52 @@
      "cast": "lily",
      "x": -3,
      "y": -8,
-     "pose": "cheer"
+     "pose": "idle",
+     "prop": "letter",
+     "face": "happy",
+     "look": "cam",
+     "act": [
+      [
+       "w:letter",
+       "hold",
+       "joy"
+      ],
+      [
+       "w:christmas",
+       "jump",
+       "excited"
+      ]
+     ]
     },
     {
      "id": "twinA",
      "cast": "twinA",
      "x": 2,
      "y": -10,
-     "pose": "laugh"
+     "pose": "idle",
+     "face": "curious",
+     "act": [
+      [
+       0.0,
+       "lookaround"
+      ],
+      [
+       "w:everybody",
+       "clap",
+       "happy",
+       {
+        "look": "lily"
+       }
+      ],
+      [
+       "w:christmas",
+       "cheer",
+       "excited",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
     }
    ],
    "text": "HOLLOWMERE",
@@ -140,7 +214,20 @@
      "cast": "max",
      "x": 16,
      "y": -6,
-     "pose": "sad"
+     "pose": "idle",
+     "face": "neutral",
+     "act": [
+      [
+       "w:except",
+       "sigh",
+       "sad"
+      ],
+      [
+       "w:max",
+       "slump",
+       "sad"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -180,21 +267,88 @@
      "cast": "lily",
      "x": -3,
      "y": -14,
-     "pose": "cheer"
+     "pose": "idle",
+     "prop": "letter",
+     "face": "curious",
+     "act": [
+      [
+       "w:lily",
+       "jump",
+       "excited"
+      ],
+      [
+       "w:twins",
+       "hold",
+       "joy",
+       {
+        "look": "twinA"
+       }
+      ],
+      [
+       "w:dog",
+       "laugh",
+       "laugh",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
     },
     {
      "id": "twinA",
      "cast": "twinA",
      "x": 1,
      "y": -14,
-     "pose": "cheer"
+     "pose": "idle",
+     "face": "neutral",
+     "look": "lily",
+     "act": [
+      [
+       "w:lily",
+       "clap",
+       "happy"
+      ],
+      [
+       "w:twins",
+       "fistpump",
+       "excited",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:dog",
+       "laugh",
+       "giggle",
+       {
+        "look": "twinB"
+       }
+      ]
+     ]
     },
     {
      "id": "twinB",
      "cast": "twinB",
      "x": 5,
      "y": -14,
-     "pose": "cheer"
+     "pose": "idle",
+     "face": "bored",
+     "look": "twinA",
+     "act": [
+      [
+       "w:twins",
+       "cheer",
+       "excited",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:dog",
+       "shrug",
+       "confused"
+      ]
+     ]
     }
    ],
    "props": [
@@ -256,16 +410,28 @@
      "cast": "max",
      "x": 15,
      "y": -8,
-     "pose": "shrug"
+     "pose": "idle",
+     "prop": "letter",
+     "face": "curious",
+     "act": [
+      [
+       0.0,
+       "read"
+      ],
+      [
+       "w:pizza",
+       "read",
+       "shocked"
+      ],
+      [
+       "w:coupon",
+       "facepalm",
+       "grumpy"
+      ]
+     ]
     }
    ],
-   "props": [
-    {
-     "type": "letter",
-     "x": 14,
-     "y": -11
-    }
-   ],
+   "props": [],
    "text": "PIZZA COUPON",
    "sfx": [
     "buzz@0.4"
@@ -309,7 +475,24 @@
       1.5,
       -36
      ],
-     "toDur": 2.4
+     "toDur": 2.4,
+     "face": "neutral",
+     "look": "lily",
+     "act": [
+      [
+       "w:weird",
+       "keep",
+       "curious"
+      ],
+      [
+       "w:rule",
+       "keep",
+       "worried",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
     },
     {
      "id": "lily",
@@ -321,7 +504,24 @@
       5,
       -35
      ],
-     "toDur": 2.4
+     "toDur": 2.4,
+     "face": "sneaky",
+     "look": "max",
+     "act": [
+      [
+       "w:town",
+       "hush",
+       "sneaky"
+      ],
+      [
+       "w:rule",
+       "keep",
+       "smug",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -368,14 +568,63 @@
      "cast": "lily",
      "x": 8.5,
      "y": -65,
-     "pose": "point"
+     "pose": "idle",
+     "face": "sneaky",
+     "look": "max",
+     "act": [
+      [
+       0.0,
+       "hush"
+      ],
+      [
+       "w:never",
+       "point",
+       "determined",
+       {
+        "look": [
+         13,
+         -60,
+         3.6
+        ]
+       }
+      ],
+      [
+       "w:midnight",
+       "keep",
+       "angry",
+       {
+        "look": "max"
+       }
+      ]
+     ]
     },
     {
      "id": "max",
      "cast": "max",
      "x": 4.5,
      "y": -63,
-     "pose": "scared"
+     "pose": "idle",
+     "face": "curious",
+     "look": "lily",
+     "act": [
+      [
+       "w:mail",
+       "keep",
+       "worried",
+       {
+        "look": [
+         13,
+         -60,
+         3.6
+        ]
+       }
+      ],
+      [
+       "w:midnight",
+       "gasp",
+       "shocked"
+      ]
+     ]
     }
    ],
    "text": "NEVER AFTER MIDNIGHT",
@@ -428,7 +677,32 @@
      "cast": "max",
      "x": 6,
      "y": -65,
-     "pose": "scared"
+     "pose": "idle",
+     "face": "worried",
+     "look": [
+      13,
+      -60,
+      3.6
+     ],
+     "act": [
+      [
+       0.0,
+       "tremble"
+      ],
+      [
+       "w:writes",
+       "flinch",
+       "shocked"
+      ],
+      [
+       "w:back",
+       "handshead",
+       "terrified",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -475,7 +749,25 @@
       0,
       -40
      ],
-     "toDur": 3.0
+     "toDur": 3.0,
+     "prop": "letter",
+     "face": "determined",
+     "act": [
+      [
+       0.0,
+       "hold"
+      ],
+      [
+       "w:henry",
+       "keep",
+       "proud"
+      ],
+      [
+       "w:snowstorm",
+       "shiver",
+       "cold"
+      ]
+     ]
     }
    ],
    "text": "1979",
@@ -518,18 +810,31 @@
      "cast": "henry",
      "x": 0,
      "y": -40,
-     "pose": "idle"
+     "pose": "idle",
+     "prop": "letter",
+     "face": "calm",
+     "act": [
+      [
+       0.0,
+       "read"
+      ],
+      [
+       "w:last",
+       "read",
+       "sad"
+      ],
+      [
+       "w:deliver",
+       "nod",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
     }
    ],
-   "props": [
-    {
-     "type": "letter",
-     "x": 0.6,
-     "y": -41.5,
-     "z": 0.05,
-     "glow": true
-    }
-   ],
+   "props": [],
    "text": "ONE LAST LETTER",
    "sfx": [
     "wind@0"
@@ -575,7 +880,15 @@
       -66
      ],
      "toDur": 1.6,
-     "back": true
+     "back": true,
+     "face": "determined",
+     "act": [
+      [
+       0.0,
+       "shiver",
+       "cold"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -633,7 +946,29 @@
      "cast": "twinA",
      "x": 8.5,
      "y": -66,
-     "pose": "freeze"
+     "pose": "idle",
+     "prop": "letter",
+     "face": "curious",
+     "look": "cam",
+     "act": [
+      [
+       0.0,
+       "read"
+      ],
+      [
+       "w:answers",
+       "flinch",
+       "shocked",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:shaky",
+       "tremble",
+       "scared"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -673,16 +1008,53 @@
      "cast": "max",
      "x": 15.5,
      "y": -6,
-     "pose": "laugh",
-     "rz": "3q:lily"
+     "pose": "idle",
+     "rz": "3q:lily",
+     "face": "smug",
+     "look": "lily",
+     "talk": "q",
+     "act": [
+      [
+       "w:that",
+       "hips",
+       "smug"
+      ],
+      [
+       "w:dumbest",
+       "laugh",
+       "laugh"
+      ],
+      [
+       "w:town",
+       "keep",
+       "smug",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
     },
     {
      "id": "lily",
      "cast": "lily",
      "x": 11,
      "y": -9,
-     "pose": "shrug",
-     "rz": "3q:max"
+     "pose": "idle",
+     "rz": "3q:max",
+     "face": "worried",
+     "look": "max",
+     "act": [
+      [
+       "w:dumbest",
+       "cross",
+       "grumpy"
+      ],
+      [
+       "w:town",
+       "shake",
+       "angry"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -727,7 +1099,20 @@
       4,
       -32
      ],
-     "toDur": 3.0
+     "toDur": 3.0,
+     "prop": "letter",
+     "face": "sneaky",
+     "act": [
+      [
+       0.0,
+       "hold"
+      ],
+      [
+       "w:snuck",
+       "hush",
+       "sneaky"
+      ]
+     ]
     }
    ],
    "text": "11:59",
@@ -768,12 +1153,6 @@
      "type": "mailbox",
      "x": 13,
      "y": -60
-    },
-    {
-     "type": "letter",
-     "x": 9.5,
-     "y": -63,
-     "z": 0.05
     }
    ],
    "chars": [
@@ -782,7 +1161,30 @@
      "cast": "max",
      "x": 8,
      "y": -63,
-     "pose": "idle"
+     "pose": "idle",
+     "prop": "letter",
+     "face": "curious",
+     "look": "cam",
+     "talk": "q",
+     "act": [
+      [
+       0.0,
+       "read"
+      ],
+      [
+       "w:prove",
+       "hips",
+       "smug",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:dog",
+       "present",
+       "joy"
+      ]
+     ]
     }
    ],
    "text": "I WANT A DOG",
@@ -834,6 +1236,32 @@
      "rz": [
       13,
       -60
+     ],
+     "prop": "letter",
+     "face": "determined",
+     "look": [
+      13,
+      -60,
+      3.6
+     ],
+     "act": [
+      [
+       "w:dropped",
+       "post"
+      ],
+      [
+       "w:nothing",
+       "lookaround",
+       "curious"
+      ],
+      [
+       "w:happened",
+       "hips",
+       "bored",
+       {
+        "look": "cam"
+       }
+      ]
      ]
     }
    ],
@@ -882,7 +1310,20 @@
      "cast": "max",
      "x": 8,
      "y": -64,
-     "pose": "shrug"
+     "pose": "idle",
+     "face": "smug",
+     "talk": "q",
+     "act": [
+      [
+       0.0,
+       "hips"
+      ],
+      [
+       "w:fake",
+       "shrug",
+       "smug"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -931,7 +1372,36 @@
      "cast": "max",
      "x": 8.5,
      "y": -64,
-     "pose": "freeze"
+     "pose": "idle",
+     "face": "smug",
+     "act": [
+      [
+       0.0,
+       "hips"
+      ],
+      [
+       "w:flag",
+       "keep",
+       "surprised",
+       {
+        "look": [
+         13,
+         -60,
+         3.6
+        ]
+       }
+      ],
+      [
+       "w:went",
+       "flinch",
+       "shocked"
+      ],
+      [
+       "w:itself",
+       "gasp",
+       "terrified"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -988,7 +1458,24 @@
      "cast": "max",
      "x": 8,
      "y": -64,
-     "pose": "scared"
+     "pose": "idle",
+     "face": "scared",
+     "look": [
+      13,
+      -60,
+      3.6
+     ],
+     "act": [
+      [
+       0.0,
+       "tremble"
+      ],
+      [
+       "w:glowed",
+       "handshead",
+       "terrified"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -1054,7 +1541,39 @@
      "cast": "max",
      "x": 6,
      "y": -68,
-     "pose": "scared"
+     "pose": "idle",
+     "face": "scared",
+     "look": [
+      11,
+      -59,
+      0.5
+     ],
+     "act": [
+      [
+       0.0,
+       "tremble"
+      ],
+      [
+       "w:walking",
+       "keep",
+       "terrified",
+       {
+        "look": [
+         10,
+         -62,
+         0.5
+        ]
+       }
+      ],
+      [
+       "w:nobody",
+       "cower",
+       "terrified",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -1107,7 +1626,20 @@
       4,
       -36
      ],
-     "toDur": 2.0
+     "toDur": 2.0,
+     "face": "terrified",
+     "act": [
+      [
+       0.0,
+       "armsup",
+       "terrified"
+      ],
+      [
+       "w:boot",
+       "keep",
+       "shocked"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -1153,14 +1685,44 @@
      "cast": "max",
      "x": -5,
      "y": 0,
-     "pose": "cower"
+     "pose": "idle",
+     "face": "terrified",
+     "look": "lily",
+     "act": [
+      [
+       0.0,
+       "cower"
+      ],
+      [
+       "w:blanket",
+       "keep",
+       "scared",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
     },
     {
      "id": "lily",
      "cast": "lily",
      "x": 1,
      "y": -5,
-     "pose": "shrug"
+     "pose": "idle",
+     "face": "curious",
+     "look": "max",
+     "act": [
+      [
+       "w:found",
+       "hips",
+       "confused"
+      ],
+      [
+       "w:blanket",
+       "scratch",
+       "confused"
+      ]
+     ]
     }
    ],
    "text": "NEXT MORNING",
@@ -1205,7 +1767,26 @@
      "cast": "max",
      "x": -5,
      "y": 0,
-     "pose": "scared"
+     "pose": "idle",
+     "face": "scared",
+     "talk": "q",
+     "act": [
+      [
+       "w:lily",
+       "stop",
+       "scared"
+      ],
+      [
+       "w:haunted",
+       "handshead",
+       "terrified"
+      ],
+      [
+       "w:boot",
+       "slump",
+       "teary"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -1261,7 +1842,20 @@
       7,
       -55
      ],
-     "toDur": 2.5
+     "toDur": 2.5,
+     "face": "nervous",
+     "look": [
+      13,
+      -60,
+      3.6
+     ],
+     "act": [
+      [
+       0.0,
+       "tremble",
+       "nervous"
+      ]
+     ]
     },
     {
      "id": "twinB",
@@ -1273,21 +1867,95 @@
       10.5,
       -54
      ],
-     "toDur": 2.5
+     "toDur": 2.5,
+     "face": "nervous",
+     "look": "twinA",
+     "act": [
+      [
+       0.0,
+       "hold",
+       "nervous"
+      ],
+      [
+       "w:okay",
+       "keep",
+       "scared",
+       {
+        "look": [
+         13,
+         -60,
+         3.6
+        ]
+       }
+      ]
+     ]
     },
     {
      "id": "max",
      "cast": "max",
-     "x": -1,
-     "y": -42,
-     "pose": "laugh"
+     "x": 3.4,
+     "y": -40,
+     "pose": "idle",
+     "face": "determined",
+     "look": [
+      13,
+      -60,
+      3.6
+     ],
+     "act": [
+      [
+       0.0,
+       "cross"
+      ],
+      [
+       "w:okay",
+       "keep",
+       "smug",
+       {
+        "look": "lily"
+       }
+      ],
+      [
+       "w:twins",
+       "laugh",
+       "giggle",
+       {
+        "look": "twinA"
+       }
+      ]
+     ]
     },
     {
      "id": "lily",
      "cast": "lily",
-     "x": -4.5,
-     "y": -43,
-     "pose": "laugh"
+     "x": 0.4,
+     "y": -41,
+     "pose": "idle",
+     "face": "determined",
+     "look": [
+      13,
+      -60,
+      3.6
+     ],
+     "act": [
+      [
+       0.0,
+       "hips"
+      ],
+      [
+       "w:sent",
+       "hush",
+       "giggle",
+       {
+        "look": "max"
+       }
+      ],
+      [
+       "w:first",
+       "laugh",
+       "laugh"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -1346,7 +2014,32 @@
      "cast": "max",
      "x": 7,
      "y": -64,
-     "pose": "point"
+     "pose": "idle",
+     "face": "curious",
+     "look": [
+      13,
+      -60,
+      3.6
+     ],
+     "act": [
+      [
+       0.0,
+       "peek"
+      ],
+      [
+       "w:letter",
+       "reach",
+       "surprised"
+      ],
+      [
+       "w:max",
+       "fistpump",
+       "excited",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -1397,15 +2090,56 @@
      "cast": "max",
      "x": 8.5,
      "y": -65,
-     "pose": "idle"
+     "pose": "idle",
+     "prop": "letter",
+     "face": "surprised",
+     "look": "cam",
+     "act": [
+      [
+       0.0,
+       "read"
+      ],
+      [
+       "w:real",
+       "read",
+       "shocked"
+      ],
+      [
+       "w:boot",
+       "read",
+       "giggle"
+      ],
+      [
+       "w:help",
+       "keep",
+       "curious",
+       {
+        "look": "lily"
+       }
+      ]
+     ]
     },
     {
      "id": "lily",
      "cast": "lily",
      "x": 4.8,
      "y": -66,
-     "pose": "freeze",
-     "rz": "3q:max"
+     "pose": "idle",
+     "rz": "3q:max",
+     "face": "curious",
+     "look": "max",
+     "act": [
+      [
+       "w:real",
+       "gasp",
+       "shocked"
+      ],
+      [
+       "w:help",
+       "hug",
+       "worried"
+      ]
+     ]
     }
    ],
    "text": "CAN YOU HELP ME?",
@@ -1447,7 +2181,25 @@
      "cast": "henry",
      "x": 2,
      "y": -20,
-     "pose": "sad"
+     "pose": "idle",
+     "face": "sad",
+     "talk": "q",
+     "act": [
+      [
+       0.0,
+       "hold"
+      ],
+      [
+       "w:finished",
+       "sigh",
+       "sad"
+      ],
+      [
+       "w:forty",
+       "slump",
+       "teary"
+      ]
+     ]
     }
    ],
    "text": "47 YEARS",
@@ -1492,13 +2244,6 @@
      "type": "mailbox",
      "x": 13,
      "y": -60
-    },
-    {
-     "type": "letter",
-     "x": 13,
-     "y": -61,
-     "z": 5.9,
-     "glow": true
     }
    ],
    "chars": [
@@ -1507,7 +2252,34 @@
      "cast": "max",
      "x": 9,
      "y": -64,
-     "pose": "idle"
+     "pose": "idle",
+     "prop": "letter",
+     "face": "curious",
+     "look": "cam",
+     "act": [
+      [
+       0.0,
+       "read"
+      ],
+      [
+       "w:yellow",
+       "read",
+       "surprised"
+      ],
+      [
+       "w:frozen",
+       "shiver",
+       "cold"
+      ],
+      [
+       "w:1979",
+       "read",
+       "awe",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
     }
    ],
    "text": "1979",
@@ -1555,14 +2327,66 @@
      "cast": "max",
      "x": 11,
      "y": 32,
-     "pose": "idle"
+     "pose": "idle",
+     "prop": "letter",
+     "face": "curious",
+     "act": [
+      [
+       0.0,
+       "read"
+      ],
+      [
+       "w:rose",
+       "keep",
+       "surprised",
+       {
+        "look": "lily"
+       }
+      ],
+      [
+       "w:street",
+       "nod",
+       "determined",
+       {
+        "look": [
+         20.5,
+         35,
+         6
+        ]
+       }
+      ]
+     ]
     },
     {
      "id": "lily",
      "cast": "lily",
      "x": 7.5,
      "y": 30,
-     "pose": "idle"
+     "pose": "idle",
+     "face": "curious",
+     "look": "max",
+     "act": [
+      [
+       "w:rose",
+       "keep",
+       "surprised",
+       {
+        "look": "max"
+       }
+      ],
+      [
+       "w:14",
+       "point",
+       "determined",
+       {
+        "look": [
+         20.5,
+         35,
+         6
+        ]
+       }
+      ]
+     ]
     }
    ],
    "text": "14 ELM STREET",
@@ -1610,7 +2434,25 @@
      "cast": "rose",
      "x": 19,
      "y": 40,
-     "pose": "sad"
+     "pose": "idle",
+     "face": "grumpy",
+     "act": [
+      [
+       "w:lady",
+       "cross",
+       "grumpy"
+      ],
+      [
+       "w:never",
+       "keep",
+       "bored"
+      ],
+      [
+       "w:smiles",
+       "slump",
+       "sad"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -1657,8 +2499,30 @@
      "cast": "max",
      "x": 16,
      "y": 38,
-     "pose": "knock",
-     "rz": "3q:rose"
+     "pose": "idle",
+     "rz": "3q:rose",
+     "face": "nervous",
+     "look": "rose",
+     "act": [
+      [
+       "w:knocked",
+       "knock",
+       "nervous"
+      ],
+      [
+       "w:shaking",
+       "tremble",
+       "scared",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:cold",
+       "shiver",
+       "cold"
+      ]
+     ]
     },
     {
      "id": "rose",
@@ -1666,7 +2530,21 @@
      "x": 19.5,
      "y": 41.5,
      "pose": "idle",
-     "rz": "3q:max"
+     "rz": "3q:max",
+     "face": "grumpy",
+     "look": "max",
+     "act": [
+      [
+       "w:shaking",
+       "cross",
+       "grumpy"
+      ],
+      [
+       "w:cold",
+       "keep",
+       "curious"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -1707,13 +2585,6 @@
      "type": "porchlight",
      "x": 20.5,
      "y": 35
-    },
-    {
-     "type": "letter",
-     "x": 18,
-     "y": 38,
-     "z": 0.05,
-     "glow": true
     }
    ],
    "chars": [
@@ -1722,14 +2593,45 @@
      "cast": "rose",
      "x": 19.5,
      "y": 40.5,
-     "pose": "freeze"
+     "pose": "idle",
+     "prop": "letter",
+     "face": "calm",
+     "act": [
+      [
+       0.0,
+       "read"
+      ],
+      [
+       "w:letter",
+       "read",
+       "curious"
+      ],
+      [
+       "w:wide",
+       "gasp",
+       "shocked"
+      ]
+     ]
     },
     {
      "id": "max",
      "cast": "max",
-     "x": 15,
-     "y": 37,
-     "pose": "idle"
+     "x": 14.3,
+     "y": 37.4,
+     "pose": "idle",
+     "face": "nervous",
+     "look": "rose",
+     "act": [
+      [
+       0.0,
+       "hold"
+      ],
+      [
+       "w:wide",
+       "keep",
+       "surprised"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -1776,7 +2678,26 @@
      "cast": "rose",
      "x": 19,
      "y": 40,
-     "pose": "sad"
+     "pose": "idle",
+     "prop": "letter",
+     "face": "teary",
+     "talk": "q",
+     "act": [
+      [
+       0.0,
+       "read"
+      ],
+      [
+       "w:home",
+       "read",
+       "cry"
+      ],
+      [
+       "w:porch",
+       "cry",
+       "cry"
+      ]
+     ]
     }
    ],
    "text": "KEEP THE LIGHT ON",
@@ -1824,7 +2745,32 @@
      "cast": "rose",
      "x": 19,
      "y": 40,
-     "pose": "idle"
+     "pose": "idle",
+     "face": "teary",
+     "look": [
+      20.5,
+      35,
+      6
+     ],
+     "act": [
+      [
+       0.0,
+       "hold"
+      ],
+      [
+       "w:every",
+       "hug",
+       "teary",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:forty",
+       "sigh",
+       "sad"
+      ]
+     ]
     }
    ],
    "text": "47 YEARS",
@@ -1876,6 +2822,18 @@
      "appear": [
       0.4,
       1.4
+     ],
+     "face": "calm",
+     "act": [
+      [
+       0.0,
+       "float"
+      ],
+      [
+       "w:appeared",
+       "float",
+       "happy"
+      ]
      ]
     },
     {
@@ -1883,21 +2841,71 @@
      "cast": "rose",
      "x": 19,
      "y": 41,
-     "pose": "freeze"
+     "pose": "idle",
+     "face": "teary",
+     "look": "cam",
+     "act": [
+      [
+       "w:mailman",
+       "keep",
+       "surprised",
+       {
+        "look": "henryg"
+       }
+      ],
+      [
+       "w:appeared",
+       "gasp",
+       "awe"
+      ]
+     ]
     },
     {
      "id": "max",
      "cast": "max",
      "x": 14,
      "y": 35,
-     "pose": "scared"
+     "pose": "idle",
+     "face": "scared",
+     "look": "henryg",
+     "act": [
+      [
+       "w:snow",
+       "tremble",
+       "scared"
+      ],
+      [
+       "w:mailman",
+       "flinch",
+       "shocked"
+      ],
+      [
+       "w:appeared",
+       "handshead",
+       "awe"
+      ]
+     ]
     },
     {
      "id": "lily",
      "cast": "lily",
      "x": 10.5,
      "y": 34,
-     "pose": "scared"
+     "pose": "idle",
+     "face": "scared",
+     "look": "henryg",
+     "act": [
+      [
+       "w:mailman",
+       "gasp",
+       "shocked"
+      ],
+      [
+       "w:appeared",
+       "hug",
+       "awe"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -1945,7 +2953,26 @@
      "cast": "henryg",
      "x": 12,
      "y": 44,
-     "pose": "wave"
+     "pose": "idle",
+     "face": "happy",
+     "talk": "q",
+     "act": [
+      [
+       "w:tipped",
+       "tiphat",
+       "happy"
+      ],
+      [
+       "w:delivery",
+       "float",
+       "proud"
+      ],
+      [
+       "w:complete",
+       "nod",
+       "love"
+      ]
+     ]
     }
    ],
    "text": "DELIVERY COMPLETE",
@@ -1993,8 +3020,22 @@
      "cast": "rose",
      "x": 19,
      "y": 41,
-     "pose": "wave",
-     "rz": "3q:henryg"
+     "pose": "idle",
+     "rz": "3q:henryg",
+     "face": "teary",
+     "look": "henryg",
+     "act": [
+      [
+       "w:smiled",
+       "hug",
+       "love"
+      ],
+      [
+       "w:remember",
+       "wave",
+       "joy"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -2042,10 +3083,43 @@
      "cast": "henryg",
      "x": 12,
      "y": 45,
-     "pose": "wave",
+     "pose": "idle",
      "fade": [
       0.6,
       1.6
+     ],
+     "face": "love",
+     "look": "rose",
+     "act": [
+      [
+       0.0,
+       "wave"
+      ],
+      [
+       "w:faded",
+       "keep",
+       "happy",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:snowflakes",
+       "float",
+       "love"
+      ],
+      [
+       "w:porch",
+       "keep",
+       "happy",
+       {
+        "look": [
+         20.5,
+         35,
+         6
+        ]
+       }
+      ]
      ]
     },
     {
@@ -2053,21 +3127,109 @@
      "cast": "rose",
      "x": 19,
      "y": 41,
-     "pose": "idle"
+     "pose": "idle",
+     "face": "love",
+     "look": "henryg",
+     "act": [
+      [
+       0.0,
+       "hug"
+      ],
+      [
+       "w:porch",
+       "keep",
+       "teary",
+       {
+        "look": [
+         20.5,
+         35,
+         6
+        ]
+       }
+      ],
+      [
+       "w:off",
+       "nod",
+       "love"
+      ]
+     ]
     },
     {
      "id": "max",
      "cast": "max",
      "x": 14,
      "y": 35,
-     "pose": "idle"
+     "pose": "idle",
+     "face": "awe",
+     "look": "henryg",
+     "act": [
+      [
+       "w:faded",
+       "keep",
+       "awe"
+      ],
+      [
+       "w:porch",
+       "keep",
+       "surprised",
+       {
+        "look": [
+         20.5,
+         35,
+         6
+        ]
+       }
+      ],
+      [
+       "w:off",
+       "hug",
+       "love",
+       {
+        "look": "rose"
+       }
+      ]
+     ]
     },
     {
      "id": "lily",
      "cast": "lily",
      "x": 10.5,
      "y": 33.5,
-     "pose": "idle"
+     "pose": "idle",
+     "face": "awe",
+     "look": "henryg",
+     "act": [
+      [
+       "w:faded",
+       "hug",
+       "teary"
+      ],
+      [
+       "w:snowflakes",
+       "keep",
+       "love"
+      ],
+      [
+       "w:porch",
+       "keep",
+       "surprised",
+       {
+        "look": [
+         20.5,
+         35,
+         6
+        ]
+       }
+      ],
+      [
+       "w:off",
+       "keep",
+       "love",
+       {
+        "look": "max"
+       }
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -2106,21 +3268,36 @@
     "lens": 24,
     "dist": 1.0
    },
-   "props": [
-    {
-     "type": "letter",
-     "x": 0.5,
-     "y": -1,
-     "glow": true
-    }
-   ],
+   "props": [],
    "chars": [
     {
      "id": "max",
      "cast": "max",
      "x": -3,
      "y": 2,
-     "pose": "cheer"
+     "pose": "idle",
+     "prop": "letter",
+     "face": "curious",
+     "look": "cam",
+     "act": [
+      [
+       0.0,
+       "read"
+      ],
+      [
+       "w:letter",
+       "jump",
+       "excited",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:christmas",
+       "cheer",
+       "joy"
+      ]
+     ]
     }
    ],
    "text": "CHRISTMAS EVE",
@@ -2164,7 +3341,31 @@
      "cast": "max",
      "x": -3,
      "y": 2,
-     "pose": "idle"
+     "pose": "idle",
+     "prop": "letter",
+     "face": "love",
+     "talk": "q",
+     "act": [
+      [
+       0.0,
+       "read"
+      ],
+      [
+       "w:max",
+       "read",
+       "happy"
+      ],
+      [
+       "w:check",
+       "lookaround",
+       "curious"
+      ],
+      [
+       "w:porch",
+       "flinch",
+       "surprised"
+      ]
+     ]
     }
    ],
    "text": "CHECK THE PORCH",
@@ -2228,16 +3429,68 @@
     {
      "id": "max",
      "cast": "max",
-     "x": 12,
-     "y": -15,
-     "pose": "cheer"
+     "x": 15.2,
+     "y": -15.3,
+     "pose": "idle",
+     "face": "surprised",
+     "look": [
+      18,
+      -12,
+      1.5
+     ],
+     "act": [
+      [
+       0.0,
+       "gasp",
+       "awe"
+      ],
+      [
+       "w:puppy",
+       "jump",
+       "excited"
+      ],
+      [
+       "w:boot",
+       "laugh",
+       "laugh",
+       {
+        "look": "lily"
+       }
+      ]
+     ]
     },
     {
      "id": "lily",
      "cast": "lily",
-     "x": 7.5,
-     "y": -18,
-     "pose": "laugh"
+     "x": 11.9,
+     "y": -15.9,
+     "pose": "idle",
+     "face": "surprised",
+     "look": [
+      18,
+      -12,
+      1.5
+     ],
+     "act": [
+      [
+       "w:puppy",
+       "clap",
+       "joy"
+      ],
+      [
+       "w:box",
+       "keep",
+       "happy",
+       {
+        "look": "max"
+       }
+      ],
+      [
+       "w:boot",
+       "laugh",
+       "laugh"
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -2288,7 +3541,32 @@
      "cast": "max",
      "x": 13,
      "y": -13,
-     "pose": "laugh"
+     "pose": "idle",
+     "face": "love",
+     "look": [
+      17.5,
+      -11,
+      1
+     ],
+     "act": [
+      [
+       0.0,
+       "hug"
+      ],
+      [
+       "w:named",
+       "keep",
+       "proud",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:henry",
+       "nod",
+       "joy"
+      ]
+     ]
     }
    ],
    "text": "HENRY",
@@ -2338,30 +3616,83 @@
     {
      "id": "max",
      "cast": "max",
-     "x": 8,
+     "x": 8.6,
      "y": -66,
-     "pose": "idle"
+     "pose": "idle",
+     "face": "curious",
+     "act": [
+      [
+       "w:here",
+       "present",
+       "happy"
+      ],
+      [
+       "w:question",
+       "keep",
+       "sneaky"
+      ]
+     ]
     },
     {
      "id": "lily",
      "cast": "lily",
-     "x": 4,
-     "y": -67,
-     "pose": "idle"
+     "x": 5.4,
+     "y": -66.8,
+     "pose": "idle",
+     "face": "happy",
+     "look": "max",
+     "act": [
+      [
+       "w:my",
+       "think",
+       "thinking",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
     },
     {
      "id": "twinA",
      "cast": "twinA",
-     "x": 0,
-     "y": -66,
-     "pose": "idle"
+     "x": 3.2,
+     "y": -62,
+     "pose": "idle",
+     "face": "curious",
+     "look": "twinB",
+     "act": [
+      [
+       "w:here",
+       "scratch",
+       "confused",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
     },
     {
      "id": "twinB",
      "cast": "twinB",
-     "x": -4,
-     "y": -67,
-     "pose": "idle"
+     "x": 10.6,
+     "y": -62.5,
+     "pose": "idle",
+     "face": "happy",
+     "act": [
+      [
+       0.0,
+       "hips",
+       "proud"
+      ],
+      [
+       "w:question",
+       "keep",
+       "curious",
+       {
+        "look": "twinA"
+       }
+      ]
+     ]
     }
    ],
    "sfx": [
@@ -2413,7 +3744,29 @@
      "cast": "max",
      "x": 7,
      "y": -66,
-     "pose": "point"
+     "pose": "idle",
+     "face": "curious",
+     "act": [
+      [
+       0.0,
+       "think"
+      ],
+      [
+       "w:midnight",
+       "keep",
+       "sneaky"
+      ],
+      [
+       "w:what",
+       "point",
+       "excited"
+      ],
+      [
+       "w:ask",
+       "keep",
+       "joy"
+      ]
+     ]
     }
    ],
    "sfx": [

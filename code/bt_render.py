@@ -12,6 +12,7 @@ import bt_cast, bt_lib, bt_avatar
 import bt_orient   # computed facing / travel / poses (no more hand-guessed rz)
 import bt_scan    # in-scene director's check + auto camera/exposure fixes
 import bt_world   # photoreal sets from the 4K pack (elm_street, frozen_lake, max_room)
+import bt_act, bt_perform, bt_face   # acting: word-timed beats, gestures, drawn faces (Dec 5 2026)
 
 argv = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 SP = os.path.abspath(argv[0]); WORK = os.path.dirname(SP); JS = json.load(open(SP))
@@ -52,13 +53,18 @@ def crowd_list(cr):
         if 'face' in cr: o['face'] = cr['face']
     return out
 
-def avatar_actor(spec, tag):
+FACES = bt_face.FaceCache(os.path.join(WORK, 'facecache'))
+def avatar_actor(spec, tag, cid):
     """a bt_avatar character dressed up as an actor dict (arm + a 'face' marker on the head for bt_scan/rim)"""
-    av = bt_avatar.load(spec['avatar'], tag=tag, scale=spec.get('scale', 1.0))
+    av = bt_avatar.load(spec['avatar'], tag=tag, scale=spec.get('scale', 1.0), eyewear=spec.get('eyewear'))
     fm = bpy.data.objects.new(tag+'_face', None); bpy.context.scene.collection.objects.link(fm)
     hb = av['arm'].data.bones['Head']; fm.parent = av['arm']
     fm.location = (hb.head_local+hb.tail_local)/2+Vector((0, -0.45, 0))   # rest head centre, toward the face (-Y); close enough for rays + rim
-    return {'arm': av['arm'], 'av': av, 'face': fm}
+    ch = {'arm': av['arm'], 'av': av, 'face': fm}
+    if spec.get('facekit', True) is not False:   # drawn expressive face replaces the avatar's fixed one
+        fk = spec.get('facekit') if isinstance(spec.get('facekit'), dict) else {}
+        bt_face.FACESTYLES[cid] = fk; ch['facedecal'] = bt_avatar.add_face(av, FACES.folder, cid)
+    return ch
 
 def ghostify(me, col):
     """see-through glowing ghost: every material gets alpha + a cool emission tint (Henry the mailman)"""
@@ -75,15 +81,20 @@ def ghostify(me, col):
     return out
 
 def shot(idx):
-    sh = JS['shots'][idx]; base = setup(); s = bpy.context.scene; random.seed(idx)
+    sh = JS['shots'][idx]; base = setup(); s = bpy.context.scene; random.seed(idx); FACES.imgs = {}   # new .blend per shot: old image datablocks are gone
     look = sh.get('look', JS.get('look', 'day'))
     look = {'mafia': 'night'}.get(look, look)   # 'mafia' = night set + warm noir grade in bt_post
     SET = sh.get('set', JS.get('set')); WSET = SET in bt_world.WORLDS
-    world(sh.get('hdr', JS.get('hdr') if WSET else None), sh.get('hdrRot', JS.get('hdrRot', 0)), sh.get('hdrStrength', JS.get('hdrStrength', {'horror': 0.65, 'night': 0.4, 'winter_night': 0.35}.get(look, 1.0))))
-    if WSET: bt_world.build(SET, look, sh); bt_world.winter_lights(look)
+    NOSET = os.environ.get('BT_NOSET')
+    if NOSET: world(None, 0, 1.0)
+    else: world(sh.get('hdr', JS.get('hdr') if WSET else None), sh.get('hdrRot', JS.get('hdrRot', 0)), sh.get('hdrStrength', JS.get('hdrStrength', {'horror': 0.65, 'night': 0.4, 'winter_night': 0.35}.get(look, 1.0))))
+    if NOSET:   # acting preview: characters + props only (the CPU can't raster the 4K set fast)
+        bpy.ops.mesh.primitive_plane_add(size=600, location=(0, 0, 0)); bpy.context.object.data.materials.append(mat('pvg', '#d8dce6', 0.9))
+        bpy.ops.object.light_add(type='SUN'); bpy.context.object.data.energy = 3.0; bpy.context.object.rotation_euler = (0.9, 0.15, 0.6)
+    elif WSET: bt_world.build(SET, look, sh); bt_world.winter_lights(look)
     elif SET: city(look, SET, sh.get('fog'))
     else: ground(sh.get('ground', 'asphalt' if look in ('horror', 'night') else 'sand'))
-    if not WSET: lights(look)
+    if not WSET and not NOSET: lights(look)
     MOVERS = []   # props that drive: (obj, start, end, dur, t0)
     MAILBOXES = []; GSTEPS = []; PORCH = []; BALLS = []
     SNOWMEN = []  # (root, parts, spec): spec may have to/toDur/toAt, turn [t, deg], sink [t, dur], wobble
@@ -131,8 +142,11 @@ def shot(idx):
             spec['skin'] = f(spec.get('skin', '#9aa88a'), 14); spec['shirt'] = f(spec.get('shirt', '#5a5048'), 30)
             if spec.get('faces'): spec['face'] = spec['faces'][k % len(spec['faces'])]
         if spec.get('avatar'):   # real Roblox avatar (bt_avatar): acting comes from Roblox animations, faces are the avatar's own
-            ch = avatar_actor(spec, f'{cid}{k}'); ch['e'] = e; ch['ph'] = k*0.7; actors.append(ch)
-            if spec.get('ghost'): ch['ghostmat'] = ghostify(ch['av']['mesh'], spec.get('ghostc', '#8fd0ff'))
+            ch = avatar_actor(spec, f'{cid}{k}', cid); ch['e'] = e; ch['ph'] = k*0.7; actors.append(ch)
+            if spec.get('ghost'):
+                ch['ghostmat'] = ghostify(ch['av']['mesh'], spec.get('ghostc', '#8fd0ff'))
+                fd = ch.get('facedecal')
+                if fd: fd['bsdf'].inputs['Emission Strength'].default_value = 0.35
             continue
         ch = make_char(base, f'{cid}{k}', spec, e.get('face'), light=many and k > 1); ch['e'] = e; ch['ph'] = k*0.7; actors.append(ch)
         if spec.get('variants') and k:
@@ -142,6 +156,12 @@ def shot(idx):
             mo = e.get('mouth', spec.get('mouth', ['Cheerful Grin', 'Happy D Face'])); ch['mouth'] = mo; ch['env'] = envelope(idx)
     if sh.get('watcher'):
         w = sh['watcher']; ch = make_char(base, 'watcher', cast['watcher'], light=True); ch['e'] = dict(x=w[0], y=w[1], rz=w[2] if len(w) > 2 else 0, pose='idle', back=True); ch['ph'] = 0; actors.append(ch)
+    D = DURS[idx]; WAV = os.path.join(WORK, 'audio', f's{idx:02d}.wav'); W = bt_act.words(sh.get('line', ''), WAV, D)
+    ids = [a['e'].get('id') for a in actors if a['e'].get('id')]; ENV = bt_perform.envelope(WAV, FPS)
+    for k, ch in enumerate(actors):
+        if ch.get('av'):
+            ch['perf'] = bt_perform.Performer({'av': ch['av'], 'face': ch.get('facedecal')}, ch['e'], sh, idx, W, D, ids, ENV, FACES,
+                                              ch['e'].get('cast', ch['e'].get('id', 'x')), seed=idx*31+k)
     cam = sh['cam']; C = render_setup(JS)
     for o in bpy.data.objects:   # helper fill/rim lights light the actors but never appear as reflections
         if o.type == 'LIGHT' and o.name.startswith(('rimcam', 'Spot')): o.visible_glossy = False
@@ -153,8 +173,9 @@ def shot(idx):
         L = Vector(cam['l%d' % j]); p = L+(Vector(cam['p%d' % j])-L)*K; p.z = max(0.7, p.z); P.append(p)
     lamps = sorted([o for o in bpy.data.objects if o.type == 'LIGHT' and o.name.startswith('lamp_')], key=lambda o: (o.location-P[0]).length)
     for o in lamps[sh.get('maxLamps', 24 if GPU else 6):]: bpy.data.objects.remove(o)   # EEVEE cost grows with every light (Cycles copes with many)
-    D = DURS[idx]; n = max(1, round(D*FPS))
-    frames = [int(n*0.6)] if STILL else [f for f in range(n) if f % PART[1] == PART[0]]; T0 = time.time(); done = 0
+    n = max(1, round(D*FPS))
+    STEP = int(os.environ.get('BT_STEP', '1'))   # acting preview: every STEP-th frame
+    frames = [int(n*0.6)] if STILL else [f for f in range(n) if f % PART[1] == PART[0] and f % STEP == 0]; T0 = time.time(); done = 0
     def state(f, extras=True):
         """put the whole scene (camera, actors, snowmen, cars, fx) at frame f; returns camera position + look point"""
         tr = f/FPS; t = tr*sh.get('slow', 1.0); u = f/max(1, n-1); e_ = u*u*(3-2*u); clear_fx()
@@ -177,9 +198,10 @@ def shot(idx):
             for at, fc in e.get('faceAt', []):
                 if t >= at: face = fc
             if ch.get('mouth'): face = ch['mouth'][1] if mouth_open(ch['env'], tr) else (face or ch['mouth'][0])
-            if ch.get('av'):   # Roblox avatar: pose name -> Roblox animation (acts.json), travel speed drives the walk cycle
+            if ch.get('av'):   # Roblox avatar: word-timed acting (bt_act plan -> bt_perform), drawn face, gaze, lip flap
                 av = ch['av']; av['arm'].location = (x, y, 0); av['arm'].rotation_euler = (0, 0, math.radians(rz))
-                slug = e.get('emote') or bt_avatar.act(st['pose']); bt_avatar.pose(av, bt_avatar.emote(slug), t*st['ts']+ch['ph'], speed=e.get('animSpeed', 1.0))
+                if e.get('emote'): bt_avatar.pose(av, bt_avatar.emote(e['emote']), t*st['ts']+ch['ph'], speed=e.get('animSpeed', 1.0))
+                else: ch['perf'].frame(t, st, list(p), others)
                 continue
             if face: set_face(ch, face)
             a = e.get('anim')
@@ -240,6 +262,8 @@ def shot(idx):
             for m in gm:
                 bs = m.node_tree.nodes.get('Principled BSDF')
                 bs.inputs['Alpha'].default_value = 0.82*a; bs.inputs['Emission Strength'].default_value = 0.35*a
+            fd = ch.get('facedecal')
+            if fd: fd['mul'].inputs[1].default_value = 0.9*a; fd['bsdf'].inputs['Emission Strength'].default_value = 0.35*a
         for o, a0, a1, dd, t0 in MOVERS:   # cars ease out to a stop at 'to'
             k = max(0, min(1, (t-t0)/max(0.1, dd))); k = 1-(1-k)**2; o.location = a0.lerp(a1, k)
         for fx in (sh.get('fx', []) if extras else []):
@@ -266,7 +290,7 @@ def shot(idx):
         if RIMO and actors:
             grp = actors[:3]; cen = sum((c['arm'].location for c in grp), Vector((0, 0, 0)))/len(grp); place_rim(RIMO, cen, p)
         if extras and sh.get('dust', JS.get('dust')): dust(p, tr)
-        if extras and sh.get('snow', JS.get('snow')): bt_world.snowfall(p, tr+idx*3.1, sh.get('snowN', JS.get('snowN', 160)))
+        if extras and not NOSET and sh.get('snow', JS.get('snow')): bt_world.snowfall(p, tr+idx*3.1, sh.get('snowN', JS.get('snowN', 160)))
         if actors: C.data.dof.focus_distance = max(1, (actors[0]['arm'].location+Vector((0, 0, 3))-p).length)
         return p, l
     if SCAN: bt_scan.scan_shot(idx, sh, JS, lambda f: state(f, extras=False), actors, SNOWMEN, C, n, P, cam, look, SCAN_OUT)

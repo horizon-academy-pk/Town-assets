@@ -4,9 +4,10 @@
  "mode": "final",
  "size": "864x1536",
  "extra": [
-  "avatars",
   "anims",
+  "avatars",
   "glb"
  ],
- "account": "1"
+ "account": "1",
+ "shots": "5,21,33"
 }

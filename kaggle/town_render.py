@@ -181,7 +181,15 @@ try:
 
     # ---- post: grade, captions, audio mix, encode
     if extra:   # test of a few shots: plain clip of what was rendered, no audio
-        sh(f'ffmpeg -v error -y -framerate {fps} -pattern_type glob -i "{FR}/*.jpg" -c:v libx264 -crf 20 -pix_fmt yuv420p {OUTD}/{JOB_SLUG}_test.mp4')
+        sh(f'ffmpeg -v error -y -framerate {fps} -pattern_type glob -i "{FR}/*.jpg" -c:v libx264 -crf 20 -pix_fmt yuv420p {W}/_test_v.mp4')
+        # the shots' voice clips under the test clip, so acting can be judged against the voice (Dec 5 2026)
+        wavs = [(i, f'{W}/audio/s{i:02d}.wav') for i in sel]; ins = ''.join(f' -i {w}' for _, w in wavs if os.path.exists(w))
+        okw = [(i, w) for i, w in wavs if os.path.exists(w)]
+        if okw and len(okw) == len(wavs):
+            fc = ''.join(f'[{k+1}:a]aresample=48000,apad=pad_dur={round(durs[i]*fps)/fps:.3f},atrim=end={round(durs[i]*fps)/fps:.3f}[a{k}];' for k, (i, _) in enumerate(okw))
+            fc += ''.join(f'[a{k}]' for k in range(len(okw))) + f'concat=n={len(okw)}:v=0:a=1[aout]'
+            r = sh(f'ffmpeg -v error -y -i {W}/_test_v.mp4{ins} -filter_complex "{fc}" -map 0:v -map "[aout]" -c:v copy -c:a aac -b:a 160k -shortest {OUTD}/{JOB_SLUG}_test.mp4', check=False)
+        if not os.path.exists(f'{OUTD}/{JOB_SLUG}_test.mp4'): shutil.copy(f'{W}/_test_v.mp4', f'{OUTD}/{JOB_SLUG}_test.mp4')
     else:
         if DANCE:
             sh([VPY, '-I', RS, SP, '--encode'], env=ENV, cwd=W)

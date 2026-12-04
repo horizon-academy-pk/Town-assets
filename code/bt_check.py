@@ -12,6 +12,7 @@
 import sys, os, json, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bt_orient as O
+import bt_act   # acting plan + lint (shared with bt_render)
 
 SPREAD = ('cheer', 'scared', 'holdbreath', 'cower', 'shrug', 'point', 'dance')
 CHAR_H = 5.1
@@ -157,6 +158,15 @@ def check(js, durs, only=None):
         if A and not seen and not sh.get('insert'): M('WARN', 'nobody in frame (empty shot)')
         if not A and not sh.get('insert'): M('WARN', 'no character in this shot (reference rule: every shot has a character)')
         if cam.get('p0') == cam.get('p1') and cam.get('l0') == cam.get('l1') and not cam.get('orbit'): M('WARN', 'camera does not move')
+        # acting check (Dec 5 2026, mailbox01: avatars stood in one loop with a fixed face for whole shots)
+        W = bt_act.words(sh.get('line', ''), os.path.join(js.get('_work', '.'), 'audio', f's{i:02d}.wav'), D)
+        ids = [c.get('id') for c in sh.get('chars', []) if c.get('id')]
+        for k, c in enumerate(sh.get('chars', [])):
+            spec = js.get('cast', {}).get(c.get('cast', c.get('id')), {})
+            if not spec.get('avatar') or c.get('emote'): continue
+            for b in bt_act.unresolved(c, W): M('ERROR', f"{c.get('id')}: act '{b}' not found in the line/actions")
+            for pr in bt_act.lint(c, bt_act.plan(c, sh, W, D, ids, seed=i*31+k), D, visible=c.get('id') in seen):
+                M('ERROR', f"{c.get('id')}: acting - {pr}")
         nerr += sum(1 for lv, _ in msgs if lv == 'ERROR')
         rep.append((i, sh.get('line', '')[:48], msgs)); frames.append((i, SET, ob, snaps, msgs))
     return rep, nerr, frames
@@ -188,7 +198,7 @@ def draw_map(frames, path, cols=6, W=300):
     img.save(path, quality=88)
 
 if __name__ == '__main__':
-    argv = sys.argv[1:]; sp = argv[0]; js = json.load(open(sp))
+    argv = sys.argv[1:]; sp = argv[0]; js = json.load(open(sp)); js['_work'] = os.path.dirname(os.path.abspath(sp))
     dp = os.path.join(os.path.dirname(os.path.abspath(sp)), 'durs.json'); durs = json.load(open(dp)) if os.path.exists(dp) else [2.5]*len(js['shots'])
     only = [int(x) for x in argv[argv.index('--shots')+1].split(',')] if '--shots' in argv else None
     rep, nerr, frames = check(js, durs, only)

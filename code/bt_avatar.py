@@ -117,12 +117,27 @@ def _seg_weights(P, segs, side, H):
     w = np.exp(-(D-D.min(1, keepdims=True))/(0.015*H)); cut = np.sort(w, 1)[:, -2][:, None]; w[w < cut] = 0
     return w/np.maximum(w.sum(1, keepdims=True), 1e-9)
 
-def load(name, loc=(0, 0, 0), rz=0.0, scale=1.0, tag=None):
+def load(name, loc=(0, 0, 0), rz=0.0, scale=1.0, tag=None, eyewear=None):
     d = f'{ROOT}/avatars/{name}'; path = f'{d}/avatar.obj'; tag = tag or name
     me, V, groups = _build_mesh(f'{tag}_mesh', d, path)
     zf0 = V[:, 2].min(); ctr = np.array([V[:, 0].mean(), np.median(V[:, 1]), zf0])
     V -= ctr; me.data.transform(Matrix.Translation(Vector((-ctr[0], -ctr[1], -zf0))))
     J, T, info = _estimate_joints(groups, V)
+    body = {g: V[sorted(ix)] for g, ix in groups.items() if g.startswith('Player') and ix}
+    heads = {g: b for g, b in body.items() if abs(b[:, 0].mean()) < 0.6}
+    head_g = max(heads, key=lambda g: heads[g][:, 2].mean()) if heads else None
+    if eyewear == 'forehead' and head_g:   # goggles/shades over the eyes hide every expression: move them up onto the forehead/hair
+        Hh = info['zt']-info['zn']; ez = info['zn']+0.555*Hh
+        for g, ix in groups.items():
+            if g.startswith('Player') or not ix: continue
+            P = V[sorted(ix)]
+            if P[:, 2].min() > info['zn']-0.1 and P[:, 2].max() < info['zt']+0.1 and P[:, 2].min() < ez+0.1 < P[:, 2].max() and np.ptp(P[:, 2]) < 0.7*Hh:
+                ixs = np.array(sorted(ix)); dz = (info['zn']+0.80*Hh)-P[:, 2].min()
+                c = np.array([0.0, float(np.median(V[:, 1])), 0.0])
+                Q = V[ixs].copy(); Q[:, 0] = (Q[:, 0]-c[0])*1.07+c[0]; Q[:, 1] = (Q[:, 1]-c[1])*1.07+c[1]; Q[:, 2] += dz
+                V[ixs] = Q
+                for i in ixs: me.data.vertices[int(i)].co = Vector(V[int(i)])
+                print('eyewear', name, g, 'lifted', round(float(dz), 2))
     # armature: each bone = R15 part, head at its joint
     ad = bpy.data.armatures.new(f'{tag}_rig'); arm = bpy.data.objects.new(f'{tag}_rig', ad); bpy.context.scene.collection.objects.link(arm)
     bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode='EDIT')
@@ -192,7 +207,7 @@ def load(name, loc=(0, 0, 0), rz=0.0, scale=1.0, tag=None):
     arm.location = loc; arm.rotation_euler = (0, 0, math.radians(rz)); arm.scale = (scale,)*3
     rest = {b: ad.bones[b].matrix_local.copy() for b in ORDER}
     for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
-    return dict(name=name, arm=arm, mesh=me, J=J, rest=rest, info=info)
+    return dict(name=name, arm=arm, mesh=me, J=J, rest=rest, info=info, head_ix=set(groups.get(head_g, ())), V=V)
 
 _ANIMS = {}
 def emote(slug):
@@ -223,17 +238,23 @@ def _rot(order, x, y, z):
     seq = {0: (Rx, Ry, Rz), 1: (Rx, Rz, Ry), 2: (Ry, Rz, Rx), 3: (Ry, Rx, Rz), 4: (Rz, Rx, Ry), 5: (Rz, Ry, Rx)}.get(order, (Rx, Ry, Rz))
     return seq[0] @ seq[1] @ seq[2]
 
-def pose(av, anim, t, speed=1.0, amount=1.0):
-    """drive every bone from the emote at time t (seconds, looping)"""
-    L = max(0.05, anim['length']); tt = (t*speed) % L if anim.get('loop', True) else min(t*speed, L)
-    J, rest, arm = av['J'], av['rest'], av['arm']; F = {}
+def sample(anim, t, speed=1.0, amount=1.0):
+    """local joint transforms of an emote at time t: {bone: (R 3x3, P)} in ROBLOX axes (looping unless loop=False)"""
+    L = max(0.05, anim['length']); tt = (t*speed) % L if anim.get('loop', True) else min(t*speed, L); out = {}
     for b in ORDER:
         c = anim['bones'].get(b)
         if c:
             p = Vector([rbxm.sample(c['pos'][k], tt) for k in range(3)])*amount; r = [rbxm.sample(c['rot'][k], tt)*amount for k in range(3)]
-            R = A @ _rot(c.get('order', 0), *r) @ AT; P = A @ p
-        else: R = Matrix.Identity(3); P = Vector((0, 0, 0))
-        Tm = Matrix.Translation(P) @ R.to_4x4()
+            out[b] = (_rot(c.get('order', 0), *r), p)
+        else: out[b] = (Matrix.Identity(3), Vector((0, 0, 0)))
+    return out
+
+def apply(av, Lc):
+    """set the pose bones from local joint transforms {bone: (R roblox 3x3, P roblox)}"""
+    J, rest, arm = av['J'], av['rest'], av['arm']; F = {}
+    for b in ORDER:
+        R, p = Lc.get(b, (Matrix.Identity(3), Vector((0, 0, 0))))
+        Tm = Matrix.Translation(A @ p) @ (A @ R @ AT).to_4x4()
         par = PARENT[b]
         F[b] = (F[par] @ Matrix.Translation(J[b]-J[par]) if par else Matrix.Translation(J[b])) @ Tm
     for b in ORDER:   # armature-space bone matrix -> pose basis
@@ -242,7 +263,11 @@ def pose(av, anim, t, speed=1.0, amount=1.0):
             Mp = F[par] @ rest[par].to_3x3().to_4x4()
             basis = rest[b].inverted() @ rest[par] @ Mp.inverted() @ M
         else: basis = rest[b].inverted() @ M
-        pb = arm.pose.bones[b]; pb.matrix_basis = basis
+        arm.pose.bones[b].matrix_basis = basis
+
+def pose(av, anim, t, speed=1.0, amount=1.0):
+    """drive every bone from the emote at time t (seconds, looping)"""
+    apply(av, sample(anim, t, speed, amount))
 
 # story acting: bt_orient pose names -> Roblox animation slugs (anims/acts.json; edit there, first existing wins)
 _ACTS = None
@@ -255,3 +280,50 @@ def act(pose_name):
     for s_ in _ACTS.get(pose_name, []) + _ACTS.get('idle', []):
         if have(s_): return s_
     return 'floss_dance'
+
+def add_face(av, folder, style_key='default'):
+    """wipe the avatar's own face (head -> plain skin) and put a drawn-face decal on the head front.
+    -> dict(obj, tex, mul, emi, skin) ; per frame: tex.image = FaceCache.get(...)"""
+    me = av['mesh']; mesh = me.data; H = av['head_ix']
+    if not H: return None
+    hp = [p for p in mesh.polygons if all(v in H for v in p.vertices)]
+    if not hp: return None
+    m0 = mesh.materials[hp[0].material_index]; bs0 = m0.node_tree.nodes.get('Principled BSDF') if m0 and m0.node_tree else None
+    col = tuple(c**2.2 for c in bs0.inputs['Base Color'].default_value[:3]) if bs0 else (0.78, 0.48, 0.3)   # MTL Kd is sRGB
+    sk = bpy.data.materials.new(av['arm'].name+'_skin'); sk.use_nodes = True; b = sk.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = 0.55
+    mesh.materials.append(sk); si = len(mesh.materials)-1
+    for p in hp: p.material_index = si
+    # decal = the forward-facing head polygons, pushed out a little, planar UVs over the head box
+    V = av['V']; hv = np.array(sorted(H)); P = V[hv]
+    x0, x1 = float(P[:, 0].min()), float(P[:, 0].max()); z0, z1 = float(P[:, 2].min()), float(P[:, 2].max())
+    S = max(x1-x0, z1-z0); xc = (x0+x1)/2
+    front = [p for p in hp if p.normal.y < -0.15]
+    vmap = {}; verts = []; faces = []
+    for p in front:
+        f = []
+        for vi in p.vertices:
+            if vi not in vmap:
+                v = mesh.vertices[vi]; vmap[vi] = len(verts); verts.append(v.co+v.normal*0.012*S)
+            f.append(vmap[vi])
+        faces.append(f)
+    dm = bpy.data.meshes.new(av['arm'].name+'_facedecal'); dm.from_pydata([tuple(v) for v in verts], [], faces)
+    uvl = dm.uv_layers.new(name='UV'); uv = []
+    for p in dm.polygons:
+        for li in p.loop_indices:
+            co = dm.vertices[dm.loops[li].vertex_index].co; uv += [(co.x-xc)/S+0.5, (co.z-z0)/S]
+    uvl.data.foreach_set('uv', uv)
+    for p in dm.polygons: p.use_smooth = True
+    ob = bpy.data.objects.new(av['arm'].name+'_face', dm); bpy.context.scene.collection.objects.link(ob)
+    vg = ob.vertex_groups.new(name='Head'); vg.add(list(range(len(verts))), 1.0, 'REPLACE')
+    ob.parent = av['arm']; md = ob.modifiers.new('rig', 'ARMATURE'); md.object = av['arm']
+    fm = bpy.data.materials.new(av['arm'].name+'_facemat'); fm.use_nodes = True; nt = fm.node_tree; bs = nt.nodes['Principled BSDF']
+    tx = nt.nodes.new('ShaderNodeTexImage'); tx.interpolation = 'Linear'; tx.extension = 'CLIP'
+    mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 1.0
+    nt.links.new(tx.outputs['Color'], bs.inputs['Base Color']); nt.links.new(tx.outputs['Alpha'], mul.inputs[0]); nt.links.new(mul.outputs[0], bs.inputs['Alpha'])
+    nt.links.new(tx.outputs['Color'], bs.inputs['Emission Color']); bs.inputs['Emission Strength'].default_value = 0.0
+    bs.inputs['Roughness'].default_value = 0.5
+    try: fm.surface_render_method = 'BLENDED'
+    except Exception: pass
+    dm.materials.append(fm)
+    return dict(obj=ob, tex=tx, mul=mul, bsdf=bs, skin=sk, skincol='#%02x%02x%02x' % tuple(min(255, int(255*(c**(1/2.2)))) for c in col))
