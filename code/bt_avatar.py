@@ -109,6 +109,14 @@ def _estimate_joints(groups, V):
 def _seg_dist(P, a, b):
     ab = b-a; t = np.clip(((P-a) @ ab)/max(1e-9, ab @ ab), 0, 1); return np.linalg.norm(P-(a+np.outer(t, ab)), axis=1)
 
+def _seg_weights(P, segs, side, H):
+    """rigid-ish: the nearest bone segment wins; blend with the 2nd only within 0.04*H of it (no balloon between bones)"""
+    D = np.stack([_seg_dist(P, *segs[b]) for b in ORDER], 1); mid = 0.12*H
+    bad = ((side[None, :] > 0) & (P[:, 0:1] < -mid*0.3)) | ((side[None, :] < 0) & (P[:, 0:1] > mid*0.3))
+    D = np.where(bad, 1e6, D)
+    w = np.exp(-(D-D.min(1, keepdims=True))/(0.015*H)); cut = np.sort(w, 1)[:, -2][:, None]; w[w < cut] = 0
+    return w/np.maximum(w.sum(1, keepdims=True), 1e-9)
+
 def load(name, loc=(0, 0, 0), rz=0.0, scale=1.0, tag=None):
     d = f'{ROOT}/avatars/{name}'; path = f'{d}/avatar.obj'; tag = tag or name
     me, V, groups = _build_mesh(f'{tag}_mesh', d, path)
@@ -132,24 +140,47 @@ def load(name, loc=(0, 0, 0), rz=0.0, scale=1.0, tag=None):
     segs = {b: (np.array(ad.bones[b].head_local), np.array(ad.bones[b].tail_local)) for b in ORDER}
     W = np.zeros((len(V), len(ORDER)), dtype=np.float32)
     H = info['zn']-info['zf']; J0 = J
+    side = np.array([1 if b.startswith('Left') else -1 if b.startswith('Right') else 0 for b in ORDER])
+    cloth = []; bodyP = []; bodyB = []
     for g, ix in groups.items():
         ix = np.array(sorted(ix), dtype=int)
         if not len(ix): continue
         P = V[ix]; c = P.mean(0); zr = np.ptp(P[:, 2])
-        D = np.stack([_seg_dist(P, *segs[b]) for b in ORDER], 1)
         if g.startswith('Player') or (zr < 0.22*H and c[2] < info['zn']):
             k = int(np.argmin(np.stack([_seg_dist(c[None], *segs[b]) for b in ORDER], 1)[0])); W[ix, k] = 1.0
+            bodyP.append(P); bodyB.append(np.full(len(ix), k))
         elif c[2] >= info['zn']-0.05*H and P[:, 2].min() > info['zn']-0.35*H:
             W[ix, ORDER.index('Head')] = 1.0
-        else:   # layered clothing / long hair: smooth, but a vertex never follows the other side's limb
-            side = np.array([1 if b.startswith('Left') else -1 if b.startswith('Right') else 0 for b in ORDER])
-            xs = P[:, 0][:, None]; mid = 0.12*H
-            bad = ((side[None, :] > 0) & (xs < -mid*0.3)) | ((side[None, :] < 0) & (xs > mid*0.3))
-            D = np.where(bad, 1e6, D)
-            crotch = (np.abs(P[:, 0]) < mid) & (P[:, 2] < J0['LowerTorso'].z+0.05*H) & (P[:, 2] > J0['LowerTorso'].z-0.25*H)
-            w = 1.0/np.power(D+0.03, 6); cut = np.sort(w, 1)[:, -2][:, None]; w[w < cut] = 0   # 2 nearest: blend only across one joint
-            w[crotch] = 0; w[crotch, ORDER.index('LowerTorso')] = 1.0   # the middle of trousers/skirts stays with the hips (no balloon)
+        else: cloth.append(ix)
+    # layered clothing / long hair: copy weights from the body under it (skin-transfer), so cloth moves
+    # exactly like the limb it covers instead of ballooning between bone segments (dance01 feedback, Dec 4)
+    if cloth and bodyP:
+        from scipy.spatial import cKDTree
+        BP = np.concatenate(bodyP); BB = np.concatenate(bodyB); tree = cKDTree(BP); mid = 0.12*H
+        for ix in cloth:
+            P = V[ix]; d, nn = tree.query(P, k=12)
+            w = np.zeros((len(ix), len(ORDER)), dtype=np.float32)
+            wd = 1.0/np.power(d+0.02, 4)
+            bad = ((side[BB[nn]] > 0) & (P[:, 0:1] < -mid*0.3)) | ((side[BB[nn]] < 0) & (P[:, 0:1] > mid*0.3))
+            wd[bad] = 0
+            for j in range(nn.shape[1]): np.add.at(w, (np.arange(len(ix)), BB[nn[:, j]]), wd[:, j])
+            # no body under the cloth here (bundles export only the clothing, e.g. police legs): bone segments, sharp falloff
+            empty = (w.sum(1) < 1e-9) | (d[:, 0] > 0.06*H)
+            if empty.any(): w[empty] = _seg_weights(P[empty], segs, side, H)
+            cut = np.sort(w, 1)[:, -2][:, None]; w[w < cut] = 0   # max 2 bones per vertex
             W[ix] = w/np.maximum(w.sum(1, keepdims=True), 1e-9)
+    elif cloth:
+        for ix in cloth: W[ix] = _seg_weights(V[ix], segs, side, H)
+    if cloth:   # smooth cloth weights over mesh edges: removes single stray vertices (spikes/sheets in dance01)
+        cix = np.concatenate(cloth); isc = np.zeros(len(V), bool); isc[cix] = True
+        E = np.zeros(len(me.data.edges)*2, dtype=np.int64); me.data.edges.foreach_get('vertices', E); E = E.reshape(-1, 2)
+        E = E[isc[E[:, 0]] & isc[E[:, 1]]]
+        for _ in range(4):
+            S = W.copy(); cnt = np.ones(len(V))
+            np.add.at(S, E[:, 0], W[E[:, 1]]); np.add.at(S, E[:, 1], W[E[:, 0]])
+            np.add.at(cnt, E[:, 0], 1); np.add.at(cnt, E[:, 1], 1)
+            W[cix] = (S[cix]/cnt[cix, None])
+        w = W[cix]; cut = np.sort(w, 1)[:, -2][:, None]; w[w < cut] = 0; W[cix] = w/np.maximum(w.sum(1, keepdims=True), 1e-9)
     for k, b in enumerate(ORDER):
         vg = me.vertex_groups.new(name=b); nz = np.nonzero(W[:, k] > 1e-3)[0]
         for i in nz: vg.add([int(i)], float(W[i, k]), 'REPLACE')
