@@ -356,3 +356,12 @@ def boot(loc, rz=0, s=1.0):
     br = mat('bootbr', '#5a3418', 0.7); so = mat('bootsole', '#1a1a1a', 0.8)
     a = _cube((0.9*s, 1.0*s, 1.5*s), (loc[0], loc[1], loc[2]+0.85*s), br); b = _cube((0.95*s, 1.9*s, 0.45*s), (loc[0], loc[1]-0.45*s, loc[2]+0.22*s), br); c = _cube((1.0*s, 2.0*s, 0.12*s), (loc[0], loc[1]-0.45*s, loc[2]+0.06*s), so)
     for o in (a, b, c): o['world'] = 1; o.rotation_euler = (0, 0, math.radians(rz))
+
+def porch_light(loc, name='porchlight'):
+    """Rose's porch light: wooden post + glowing lantern + warm light (can switch off)"""
+    wood = mat('postwood', '#4a3424', 0.7); o = _cube((0.35, 0.35, 6.4), (loc[0], loc[1], 3.2), wood); o['world'] = 1; o['snowy'] = 1
+    bulb = mat(name+'_bulb', '#ffd890', 0.3, 0, '#ffb050', 6.0)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.42, location=(loc[0], loc[1], 6.9), segments=16, ring_count=8); b = bpy.context.object; b.data.materials.append(bulb); b['world'] = 1
+    cap = _cube((1.0, 1.0, 0.18), (loc[0], loc[1], 7.45), mat('lampcap', '#1a1a1a', 0.5)); cap['world'] = 1
+    L = warm_light((loc[0], loc[1]-0.8, 6.6), 900, (1, 0.62, 0.3), 0.6, True, name+'_L')
+    return bulb, L

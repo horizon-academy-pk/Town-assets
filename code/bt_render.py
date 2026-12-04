@@ -85,7 +85,7 @@ def shot(idx):
     else: ground(sh.get('ground', 'asphalt' if look in ('horror', 'night') else 'sand'))
     if not WSET: lights(look)
     MOVERS = []   # props that drive: (obj, start, end, dur, t0)
-    MAILBOXES = []; GSTEPS = []
+    MAILBOXES = []; GSTEPS = []; PORCH = []
     SNOWMEN = []  # (root, parts, spec): spec may have to/toDur/toAt, turn [t, deg], sink [t, dur], wobble
     RIMO = rim_light(look) if sh.get('rim', JS.get('rim', True)) else None
     if RIMO: RIMO.visible_glossy = False   # the rim area light showed as white squares mirrored in ice/wet floors
@@ -112,6 +112,8 @@ def shot(idx):
             root, parts = bt_world.mailbox((p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0), p.get('s', 1.0)); MAILBOXES.append((parts, p))
         elif p.get('type') == 'ghoststeps':   # footprints appearing one by one from t0 at 'rate' prints/s
             GSTEPS.append((bt_world.ghost_steps(p['p0'], p['p1']), p))
+        elif p.get('type') == 'porchlight':   # off: t when it switches off
+            PORCH.append((bt_world.porch_light((p.get('x', 0), p.get('y', 0))), p))
         elif p.get('type') == 'boot': bt_world.boot((p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0), p.get('s', 1.0))
         elif p.get('type') == 'letter':
             o = bt_lib.envelope_prop(p.get('x', 0), p.get('y', 0), p.get('z', 0.02), p.get('rz', 0), p.get('glow', False), p.get('s', 1))
@@ -211,6 +213,10 @@ def shot(idx):
             bs = parts['mat'].node_tree.nodes.get('Principled BSDF')
             if bs: bs.inputs['Emission Strength'].default_value = 2.2*kg
             parts['light'].data.energy = 900*kg
+        for (bulb, L), sp in PORCH:
+            k = 1.0 if 'off' not in sp else 1-max(0, min(1, (t-sp['off'])/0.35))
+            L.data.energy = 900*k; bs = bulb.data.materials[0].node_tree.nodes.get('Principled BSDF')
+            if bs: bs.inputs['Emission Strength'].default_value = 6.0*k
         for steps, sp in GSTEPS:
             for i, o in enumerate(steps): o.scale = ((0.32, 0.75, 1) if t >= sp.get('t0', 0)+i/sp.get('rate', 2.5) else (0.001,)*3)
         for ch in actors:   # ghosts fade in/out (alpha + glow)

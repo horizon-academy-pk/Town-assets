@@ -227,29 +227,56 @@
   }
  },
  "rose": {
-  "body": "Woman",
+  "body": "",
   "colors": {
-   "all": "#F0D8C0"
+   "head": "#F0D8C0",
+   "leftArm": "#F0D8C0",
+   "rightArm": "#F0D8C0",
+   "torso": "#8A2A2A",
+   "leftLeg": "#5A3A28",
+   "rightLeg": "#5A3A28"
   },
   "items": [
-   "gray hair bun@41",
-   "red cardigan@67",
-   "long brown skirt",
-   "round glasses@41|42",
-   "old lady face@18"
-  ]
+   "grandma hair@41",
+   "red cardigan@67|68",
+   "long brown skirt@72",
+   "round glasses@42|41",
+   "smile@18"
+  ],
+  "scales": {
+   "height": 1.08,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
  },
  "henry": {
-  "body": "Man",
+  "body": "",
   "colors": {
-   "all": "#E8C0A0"
+   "head": "#E8C0A0",
+   "leftArm": "#E8C0A0",
+   "rightArm": "#E8C0A0",
+   "torso": "#1F3F7A",
+   "leftLeg": "#1A2A4A",
+   "rightLeg": "#1A2A4A"
   },
   "items": [
-   "mailman hat@8",
-   "blue postal uniform",
-   "blue pants",
-   "mail bag@41|46",
-   "mustache@18|41"
-  ]
+   "navy blue coat@67",
+   "navy pants@66",
+   "postman cap@8",
+   "mustache@42|41|43",
+   "brown messenger bag@46|41",
+   "smile@18"
+  ],
+  "scales": {
+   "height": 1.12,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
  }
 }

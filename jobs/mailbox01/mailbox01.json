@@ -1,0 +1,2423 @@
+{
+ "title": "The Midnight Mailbox",
+ "slug": "mailbox01",
+ "fps": 24,
+ "size": [
+  450,
+  800
+ ],
+ "samples": 3,
+ "gpuSamples": 48,
+ "look": "winter_night",
+ "hdr": "satara_night",
+ "hdrStrength": 0.35,
+ "snow": true,
+ "snowN": 160,
+ "rim": true,
+ "capStyle": "clean",
+ "capY": 1320,
+ "voiceFx": "funny",
+ "music": "musicbox",
+ "musicChanges": [
+  {
+   "shot": 33,
+   "music": "epic"
+  },
+  {
+   "shot": 37,
+   "music": "musicbox"
+  }
+ ],
+ "pad": 0.35,
+ "cast": {
+  "max": {
+   "avatar": "max"
+  },
+  "lily": {
+   "avatar": "lily"
+  },
+  "twinA": {
+   "avatar": "twin_a"
+  },
+  "twinB": {
+   "avatar": "twin_b"
+  },
+  "rose": {
+   "avatar": "rose"
+  },
+  "henry": {
+   "avatar": "henry"
+  },
+  "henryg": {
+   "avatar": "henry",
+   "ghost": true,
+   "ghostc": "#8fd0ff"
+  }
+ },
+ "shots": [
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     0,
+     -150,
+     70
+    ],
+    "p1": [
+     0,
+     -46,
+     9
+    ],
+    "l0": [
+     0,
+     10,
+     4
+    ],
+    "l1": [
+     0,
+     -6,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": -3,
+     "y": -8,
+     "pose": "cheer"
+    },
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": 2,
+     "y": -10,
+     "pose": "laugh"
+    }
+   ],
+   "text": "HOLLOWMERE",
+   "sfx": [
+    "wind@0",
+    "whoosh@0.2",
+    "bell@1.2"
+   ],
+   "line": "In Hollowmere, everybody gets a letter on Christmas Eve..."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     9,
+     -21,
+     5.6
+    ],
+    "p1": [
+     10,
+     -19.5,
+     5.4
+    ],
+    "l0": [
+     16,
+     -6,
+     4.6
+    ],
+    "l1": [
+     16,
+     -6,
+     4.6
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 16,
+     "y": -6,
+     "pose": "sad"
+    }
+   ],
+   "sfx": [
+    "pop@0.2"
+   ],
+   "line": "...except Max."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     1,
+     -36,
+     5.5
+    ],
+    "p1": [
+     1,
+     -31,
+     5
+    ],
+    "l0": [
+     1,
+     -14,
+     4
+    ],
+    "l1": [
+     1,
+     -14,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": -3,
+     "y": -14,
+     "pose": "cheer"
+    },
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": 1,
+     "y": -14,
+     "pose": "cheer"
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 5,
+     "y": -14,
+     "pose": "cheer"
+    }
+   ],
+   "props": [
+    {
+     "type": "letter",
+     "x": -3,
+     "y": -17,
+     "glow": true
+    },
+    {
+     "type": "letter",
+     "x": 1,
+     "y": -17.5,
+     "glow": true
+    },
+    {
+     "type": "letter",
+     "x": 5,
+     "y": -17,
+     "glow": true
+    }
+   ],
+   "sfx": [
+    "pop@0.3",
+    "pop@0.9",
+    "pop@1.5"
+   ],
+   "line": "Every year. Lily gets one. The twins get one. Even the dog gets one."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     10,
+     -22,
+     5.6
+    ],
+    "p1": [
+     11,
+     -20.5,
+     5.4
+    ],
+    "l0": [
+     15,
+     -8,
+     4.6
+    ],
+    "l1": [
+     15,
+     -8,
+     4.6
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 15,
+     "y": -8,
+     "pose": "shrug"
+    }
+   ],
+   "props": [
+    {
+     "type": "letter",
+     "x": 14,
+     "y": -11
+    }
+   ],
+   "text": "PIZZA COUPON",
+   "sfx": [
+    "buzz@0.4"
+   ],
+   "line": "Max gets... a pizza coupon."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     3,
+     -58,
+     5
+    ],
+    "p1": [
+     3,
+     -52,
+     5
+    ],
+    "l0": [
+     3,
+     -30,
+     4
+    ],
+    "l1": [
+     3,
+     -36,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 1.5,
+     "y": -26,
+     "pose": "walk",
+     "to": [
+      1.5,
+      -36
+     ],
+     "toDur": 2.4
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 5,
+     "y": -25,
+     "pose": "walk",
+     "to": [
+      5,
+      -35
+     ],
+     "toDur": 2.4
+    }
+   ],
+   "sfx": [
+    "steps@0"
+   ],
+   "line": "But this town has a weird rule."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     2,
+     -78,
+     4
+    ],
+    "p1": [
+     0,
+     -74,
+     5
+    ],
+    "l0": [
+     9,
+     -61,
+     4
+    ],
+    "l1": [
+     9,
+     -61,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60
+    }
+   ],
+   "chars": [
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 8.5,
+     "y": -65,
+     "pose": "point"
+    },
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 4.5,
+     "y": -63,
+     "pose": "scared"
+    }
+   ],
+   "text": "NEVER AFTER MIDNIGHT",
+   "sfx": [
+    "bell@0",
+    "heartbeat@0.3"
+   ],
+   "line": "Never mail a letter after midnight."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     2,
+     -80,
+     16
+    ],
+    "p1": [
+     4,
+     -74,
+     5
+    ],
+    "l0": [
+     11,
+     -61,
+     4
+    ],
+    "l1": [
+     11,
+     -61,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60,
+     "glow": [
+      0.6,
+      1.2
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 6,
+     "y": -65,
+     "pose": "scared"
+    }
+   ],
+   "sfx": [
+    "hum@0.6",
+    "riser@0"
+   ],
+   "line": "Because the old blue mailbox at the end of Elm Street... writes back."
+  },
+  {
+   "set": "elm_street",
+   "snowN": 420,
+   "cam": {
+    "p0": [
+     0,
+     -62,
+     5
+    ],
+    "p1": [
+     0,
+     -56,
+     5
+    ],
+    "l0": [
+     0,
+     -34,
+     4.5
+    ],
+    "l1": [
+     0,
+     -42,
+     4.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "henry",
+     "cast": "henry",
+     "x": 0,
+     "y": -28,
+     "pose": "walk",
+     "to": [
+      0,
+      -40
+     ],
+     "toDur": 3.0
+    }
+   ],
+   "text": "1979",
+   "sfx": [
+    "wind@0"
+   ],
+   "look": "winter_night",
+   "line": "Back in 1979, a mailman named Henry went out in a snowstorm."
+  },
+  {
+   "set": "elm_street",
+   "snowN": 420,
+   "cam": {
+    "p0": [
+     -4,
+     -52,
+     5.6
+    ],
+    "p1": [
+     -3.5,
+     -50,
+     5.4
+    ],
+    "l0": [
+     0,
+     -40,
+     5
+    ],
+    "l1": [
+     0,
+     -40,
+     5
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "henry",
+     "cast": "henry",
+     "x": 0,
+     "y": -40,
+     "pose": "idle"
+    }
+   ],
+   "props": [
+    {
+     "type": "letter",
+     "x": 0.6,
+     "y": -41.5,
+     "z": 0.05,
+     "glow": true
+    }
+   ],
+   "text": "ONE LAST LETTER",
+   "sfx": [
+    "wind@0"
+   ],
+   "line": "He had one last letter to deliver."
+  },
+  {
+   "set": "elm_street",
+   "snowN": 480,
+   "cam": {
+    "p0": [
+     0,
+     -44,
+     4.5
+    ],
+    "p1": [
+     0,
+     -48,
+     5
+    ],
+    "l0": [
+     0,
+     -70,
+     4
+    ],
+    "l1": [
+     0,
+     -70,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "henry",
+     "cast": "henry",
+     "x": 0,
+     "y": -56,
+     "pose": "walk",
+     "to": [
+      0,
+      -66
+     ],
+     "toDur": 1.6,
+     "back": true
+    }
+   ],
+   "sfx": [
+    "wind@0",
+    "steps@0"
+   ],
+   "line": "He never came home."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     5,
+     -72,
+     4
+    ],
+    "p1": [
+     6,
+     -70,
+     4.2
+    ],
+    "l0": [
+     12,
+     -60,
+     3.5
+    ],
+    "l1": [
+     12,
+     -60,
+     3.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60,
+     "glow": [
+      0,
+      0.8
+     ]
+    },
+    {
+     "type": "letter",
+     "x": 11,
+     "y": -64,
+     "glow": true
+    }
+   ],
+   "chars": [
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": 8.5,
+     "y": -66,
+     "pose": "freeze"
+    }
+   ],
+   "sfx": [
+    "hum@0"
+   ],
+   "line": "And ever since... midnight letters get answers. In shaky old handwriting."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     6,
+     -24,
+     5
+    ],
+    "p1": [
+     7,
+     -22,
+     5
+    ],
+    "l0": [
+     13,
+     -8,
+     4
+    ],
+    "l1": [
+     13,
+     -8,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 15.5,
+     "y": -6,
+     "pose": "laugh",
+     "rz": "3q:lily"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 11,
+     "y": -9,
+     "pose": "shrug",
+     "rz": "3q:max"
+    }
+   ],
+   "sfx": [
+    "laugh@0.2"
+   ],
+   "line": "Max said, \"That's the dumbest legend in the whole town.\""
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     2,
+     -48,
+     5
+    ],
+    "p1": [
+     2,
+     -44,
+     5
+    ],
+    "l0": [
+     8,
+     -18,
+     4
+    ],
+    "l1": [
+     4,
+     -30,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 14,
+     "y": -10,
+     "pose": "walk",
+     "to": [
+      4,
+      -32
+     ],
+     "toDur": 3.0
+    }
+   ],
+   "text": "11:59",
+   "sfx": [
+    "steps@0",
+    "heartbeat@0"
+   ],
+   "line": "So at 11:59... Max snuck out with a letter."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     4,
+     -74,
+     5.6
+    ],
+    "p1": [
+     4.5,
+     -72.5,
+     5.4
+    ],
+    "l0": [
+     8,
+     -63,
+     4.8
+    ],
+    "l1": [
+     8,
+     -63,
+     4.8
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60
+    },
+    {
+     "type": "letter",
+     "x": 9.5,
+     "y": -63,
+     "z": 0.05
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 8,
+     "y": -63,
+     "pose": "idle"
+    }
+   ],
+   "text": "I WANT A DOG",
+   "sfx": [
+    "scratch@0.3"
+   ],
+   "line": "It said: \"Dear Ghost Mailman. Prove you're real. Also, I want a dog.\""
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     2,
+     -72,
+     2.5
+    ],
+    "p1": [
+     0,
+     -70,
+     3
+    ],
+    "l0": [
+     10,
+     -61,
+     3.5
+    ],
+    "l1": [
+     10,
+     -61,
+     3.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 8.5,
+     "y": -63,
+     "pose": "idle",
+     "rz": [
+      13,
+      -60
+     ]
+    }
+   ],
+   "sfx": [
+    "thud@0.5",
+    "wind@1.0"
+   ],
+   "line": "He dropped it in. Nothing happened."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     4,
+     -75,
+     5.6
+    ],
+    "p1": [
+     4.5,
+     -73.5,
+     5.4
+    ],
+    "l0": [
+     8,
+     -64,
+     4.8
+    ],
+    "l1": [
+     8,
+     -64,
+     4.8
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 8,
+     "y": -64,
+     "pose": "shrug"
+    }
+   ],
+   "sfx": [
+    "pop@0.2"
+   ],
+   "line": "\"See? Fake.\""
+  },
+  {
+   "set": "elm_street",
+   "insert": true,
+   "cam": {
+    "p0": [
+     19,
+     -71,
+     5
+    ],
+    "p1": [
+     18,
+     -70,
+     5
+    ],
+    "l0": [
+     13.5,
+     -60,
+     4.5
+    ],
+    "l1": [
+     13.5,
+     -60,
+     4.5
+    ],
+    "lens": 30,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60,
+     "flag": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 8.5,
+     "y": -64,
+     "pose": "freeze"
+    }
+   ],
+   "sfx": [
+    "scratch@0.7",
+    "heartbeat@0"
+   ],
+   "line": "Then the little red flag... went up. All by itself."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     2,
+     -72,
+     4
+    ],
+    "p1": [
+     0,
+     -68,
+     5
+    ],
+    "l0": [
+     10,
+     -62,
+     4
+    ],
+    "l1": [
+     10,
+     -62,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "shake": [
+     0.3,
+     0.8
+    ]
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60,
+     "flag": -1,
+     "glow": [
+      0.2,
+      0.6
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 8,
+     "y": -64,
+     "pose": "scared"
+    }
+   ],
+   "sfx": [
+    "hum@0.2",
+    "riser@0"
+   ],
+   "line": "The mailbox glowed blue."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     -2,
+     -80,
+     14
+    ],
+    "p1": [
+     -1,
+     -78,
+     12
+    ],
+    "l0": [
+     8,
+     -60,
+     1
+    ],
+    "l1": [
+     8,
+     -60,
+     1
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60,
+     "flag": -1,
+     "glow": [
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "ghoststeps",
+     "p0": [
+      13,
+      -55
+     ],
+     "p1": [
+      9.5,
+      -63
+     ],
+     "t0": 0.4,
+     "rate": 2.6
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 6,
+     "y": -68,
+     "pose": "scared"
+    }
+   ],
+   "sfx": [
+    "steps@0.4",
+    "heartbeat@0"
+   ],
+   "line": "And footprints started walking through the snow. With nobody in them."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     3,
+     -30,
+     4
+    ],
+    "p1": [
+     3,
+     -24,
+     4
+    ],
+    "l0": [
+     4,
+     -44,
+     3.5
+    ],
+    "l1": [
+     4,
+     -36,
+     3.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "boot",
+     "x": 6,
+     "y": -66
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 6,
+     "y": -64,
+     "pose": "run",
+     "to": [
+      4,
+      -36
+     ],
+     "toDur": 2.0
+    }
+   ],
+   "sfx": [
+    "whoosh@0",
+    "steps@0"
+   ],
+   "text": "RUN!",
+   "line": "Max ran so fast, he left one boot behind!"
+  },
+  {
+   "set": "max_room",
+   "snow": false,
+   "look": "winter_day",
+   "hdr": "kloppenheim_02",
+   "hdrStrength": 0.6,
+   "cam": {
+    "p0": [
+     12,
+     -22,
+     9
+    ],
+    "p1": [
+     9,
+     -18,
+     8
+    ],
+    "l0": [
+     -10,
+     0,
+     4
+    ],
+    "l1": [
+     -10,
+     0,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -12,
+     "y": 0,
+     "pose": "cower"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": -5,
+     "y": -6,
+     "pose": "shrug"
+    }
+   ],
+   "text": "NEXT MORNING",
+   "sfx": [
+    "pop@0.3"
+   ],
+   "line": "Next morning, Lily found him hiding under his blanket."
+  },
+  {
+   "set": "max_room",
+   "snow": false,
+   "look": "winter_day",
+   "hdr": "kloppenheim_02",
+   "hdrStrength": 0.6,
+   "cam": {
+    "p0": [
+     -4,
+     -13,
+     5.8
+    ],
+    "p1": [
+     -4.5,
+     -11.5,
+     5.6
+    ],
+    "l0": [
+     -11,
+     -1,
+     5
+    ],
+    "l1": [
+     -11,
+     -1,
+     5
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -11,
+     "y": -1,
+     "pose": "scared"
+    }
+   ],
+   "sfx": [
+    "heartbeat@0"
+   ],
+   "line": "\"Lily. The mailbox is haunted. And it has my boot.\""
+  },
+  {
+   "look": "winter_day",
+   "hdr": "kloppenheim_02",
+   "hdrStrength": 0.8,
+   "snow": false,
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     2,
+     -80,
+     5
+    ],
+    "p1": [
+     2,
+     -76,
+     5
+    ],
+    "l0": [
+     7,
+     -54,
+     4
+    ],
+    "l1": [
+     7,
+     -54,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60
+    }
+   ],
+   "chars": [
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": 5,
+     "y": -48,
+     "pose": "walk",
+     "to": [
+      7,
+      -55
+     ],
+     "toDur": 2.5
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 9.5,
+     "y": -47,
+     "pose": "walk",
+     "to": [
+      10.5,
+      -54
+     ],
+     "toDur": 2.5
+    },
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -1,
+     "y": -42,
+     "pose": "laugh"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": -4.5,
+     "y": -43,
+     "pose": "laugh"
+    }
+   ],
+   "sfx": [
+    "steps@0",
+    "laugh@2.4"
+   ],
+   "line": "So they went back. Together. In daylight. Okay, they sent the twins first."
+  },
+  {
+   "look": "winter_day",
+   "hdr": "kloppenheim_02",
+   "hdrStrength": 0.8,
+   "snow": false,
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     3,
+     -74,
+     6
+    ],
+    "p1": [
+     5,
+     -72,
+     5.5
+    ],
+    "l0": [
+     12,
+     -60,
+     5
+    ],
+    "l1": [
+     12,
+     -60,
+     5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60
+    },
+    {
+     "type": "letter",
+     "x": 13,
+     "y": -61,
+     "z": 5.9,
+     "glow": true
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 7,
+     "y": -64,
+     "pose": "point"
+    }
+   ],
+   "sfx": [
+    "hum@0.3"
+   ],
+   "line": "Inside the mailbox was one letter. For Max."
+  },
+  {
+   "look": "winter_day",
+   "hdr": "kloppenheim_02",
+   "hdrStrength": 0.8,
+   "snow": false,
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     3,
+     -76,
+     5.6
+    ],
+    "p1": [
+     3.5,
+     -74.5,
+     5.4
+    ],
+    "l0": [
+     8,
+     -65,
+     4.8
+    ],
+    "l1": [
+     8,
+     -65,
+     4.8
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 8.5,
+     "y": -65,
+     "pose": "idle"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 4.8,
+     "y": -66,
+     "pose": "freeze",
+     "rz": "3q:max"
+    }
+   ],
+   "text": "CAN YOU HELP ME?",
+   "sfx": [
+    "pop@0.4"
+   ],
+   "line": "It said: \"I'm real. Sorry about your boot. Can you help me?\""
+  },
+  {
+   "set": "elm_street",
+   "snowN": 420,
+   "cam": {
+    "p0": [
+     8,
+     -30,
+     5.6
+    ],
+    "p1": [
+     7.5,
+     -28.5,
+     5.4
+    ],
+    "l0": [
+     2,
+     -20,
+     5
+    ],
+    "l1": [
+     2,
+     -20,
+     5
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "henry",
+     "cast": "henry",
+     "x": 2,
+     "y": -20,
+     "pose": "sad"
+    }
+   ],
+   "text": "47 YEARS",
+   "sfx": [
+    "wind@0"
+   ],
+   "line": "\"I never finished my last delivery. Forty-seven years I've been trying.\""
+  },
+  {
+   "look": "winter_day",
+   "hdr": "kloppenheim_02",
+   "hdrStrength": 0.8,
+   "snow": false,
+   "set": "elm_street",
+   "insert": true,
+   "cam": {
+    "p0": [
+     9,
+     -70,
+     7
+    ],
+    "p1": [
+     10,
+     -68.5,
+     7
+    ],
+    "l0": [
+     13,
+     -60.5,
+     5.6
+    ],
+    "l1": [
+     13,
+     -60.5,
+     5.6
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60
+    },
+    {
+     "type": "letter",
+     "x": 13,
+     "y": -61,
+     "z": 5.9,
+     "glow": true
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 9,
+     "y": -64,
+     "pose": "idle"
+    }
+   ],
+   "text": "1979",
+   "sfx": [
+    "pop@0.4"
+   ],
+   "line": "Taped to it was an old envelope. Yellow. Frozen. Stamped 1979."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     0,
+     14,
+     6
+    ],
+    "p1": [
+     1,
+     17,
+     6
+    ],
+    "l0": [
+     14,
+     34,
+     5
+    ],
+    "l1": [
+     14,
+     34,
+     5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "porchlight",
+     "x": 20.5,
+     "y": 35
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 11,
+     "y": 32,
+     "pose": "idle"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 7.5,
+     "y": 30,
+     "pose": "idle"
+    }
+   ],
+   "text": "14 ELM STREET",
+   "sfx": [
+    "wind@0"
+   ],
+   "line": "To: Rose. 14 Elm Street."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     12,
+     30,
+     5.8
+    ],
+    "p1": [
+     13,
+     31,
+     5.6
+    ],
+    "l0": [
+     19,
+     40,
+     4.8
+    ],
+    "l1": [
+     19,
+     40,
+     4.8
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "porchlight",
+     "x": 20.5,
+     "y": 35
+    }
+   ],
+   "chars": [
+    {
+     "id": "rose",
+     "cast": "rose",
+     "x": 19,
+     "y": 40,
+     "pose": "sad"
+    }
+   ],
+   "sfx": [
+    "heartbeat@0"
+   ],
+   "line": "Rose... was the old lady next door. The one who never smiles."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     24,
+     24,
+     5.5
+    ],
+    "p1": [
+     23.5,
+     26,
+     5.3
+    ],
+    "l0": [
+     17.6,
+     39.5,
+     4.4
+    ],
+    "l1": [
+     17.6,
+     39.5,
+     4.4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "porchlight",
+     "x": 20.5,
+     "y": 35
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 16,
+     "y": 38,
+     "pose": "knock",
+     "rz": "3q:rose"
+    },
+    {
+     "id": "rose",
+     "cast": "rose",
+     "x": 19.5,
+     "y": 41.5,
+     "pose": "idle",
+     "rz": "3q:max"
+    }
+   ],
+   "sfx": [
+    "thud@0.3",
+    "thud@0.7",
+    "thud@1.1"
+   ],
+   "line": "Max knocked. His hands were shaking. And not just from the cold."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     10,
+     30,
+     5.2
+    ],
+    "p1": [
+     11,
+     31,
+     5
+    ],
+    "l0": [
+     17,
+     39,
+     4.5
+    ],
+    "l1": [
+     17,
+     39,
+     4.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "porchlight",
+     "x": 20.5,
+     "y": 35
+    },
+    {
+     "type": "letter",
+     "x": 18,
+     "y": 38,
+     "z": 0.05,
+     "glow": true
+    }
+   ],
+   "chars": [
+    {
+     "id": "rose",
+     "cast": "rose",
+     "x": 19.5,
+     "y": 40.5,
+     "pose": "freeze"
+    },
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 15,
+     "y": 37,
+     "pose": "idle"
+    }
+   ],
+   "sfx": [
+    "scratch@0.3"
+   ],
+   "line": "Rose opened the letter... and her eyes went wide."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     12.5,
+     31,
+     5.8
+    ],
+    "p1": [
+     13.5,
+     32,
+     5.6
+    ],
+    "l0": [
+     19,
+     40,
+     4.8
+    ],
+    "l1": [
+     19,
+     40,
+     4.8
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "porchlight",
+     "x": 20.5,
+     "y": 35
+    }
+   ],
+   "chars": [
+    {
+     "id": "rose",
+     "cast": "rose",
+     "x": 19,
+     "y": 40,
+     "pose": "sad"
+    }
+   ],
+   "text": "KEEP THE LIGHT ON",
+   "sfx": [
+    "hum@0"
+   ],
+   "line": "It said: \"Rose, I'll be home for Christmas. Keep the porch light on.\""
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     4,
+     10,
+     28
+    ],
+    "p1": [
+     8,
+     24,
+     9
+    ],
+    "l0": [
+     19,
+     38,
+     5
+    ],
+    "l1": [
+     19,
+     38,
+     5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "porchlight",
+     "x": 20.5,
+     "y": 35
+    }
+   ],
+   "chars": [
+    {
+     "id": "rose",
+     "cast": "rose",
+     "x": 19,
+     "y": 40,
+     "pose": "idle"
+    }
+   ],
+   "text": "47 YEARS",
+   "sfx": [
+    "wind@0"
+   ],
+   "line": "She'd kept that porch light on... every single night. For forty-seven years."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     4,
+     26,
+     5
+    ],
+    "p1": [
+     5,
+     28,
+     5
+    ],
+    "l0": [
+     15,
+     40,
+     4.5
+    ],
+    "l1": [
+     15,
+     40,
+     4.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "porchlight",
+     "x": 20.5,
+     "y": 35
+    }
+   ],
+   "chars": [
+    {
+     "id": "henryg",
+     "cast": "henryg",
+     "x": 12,
+     "y": 44,
+     "pose": "idle",
+     "appear": [
+      0.4,
+      1.4
+     ]
+    },
+    {
+     "id": "rose",
+     "cast": "rose",
+     "x": 19,
+     "y": 41,
+     "pose": "freeze"
+    },
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 14,
+     "y": 35,
+     "pose": "scared"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 10.5,
+     "y": 34,
+     "pose": "scared"
+    }
+   ],
+   "sfx": [
+    "hum@0.4",
+    "riser@0"
+   ],
+   "line": "And right there in the snow... a mailman in an old blue coat appeared."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     5,
+     36,
+     5.8
+    ],
+    "p1": [
+     5.5,
+     37.5,
+     5.6
+    ],
+    "l0": [
+     12,
+     44,
+     5
+    ],
+    "l1": [
+     12,
+     44,
+     5
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "porchlight",
+     "x": 20.5,
+     "y": 35
+    }
+   ],
+   "chars": [
+    {
+     "id": "henryg",
+     "cast": "henryg",
+     "x": 12,
+     "y": 44,
+     "pose": "wave"
+    }
+   ],
+   "text": "DELIVERY COMPLETE",
+   "sfx": [
+    "bell@0.6"
+   ],
+   "line": "He tipped his hat. \"Delivery complete.\""
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     12.5,
+     31.5,
+     5.8
+    ],
+    "p1": [
+     13.5,
+     32.5,
+     5.6
+    ],
+    "l0": [
+     19,
+     41,
+     4.8
+    ],
+    "l1": [
+     19,
+     41,
+     4.8
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "porchlight",
+     "x": 20.5,
+     "y": 35
+    }
+   ],
+   "chars": [
+    {
+     "id": "rose",
+     "cast": "rose",
+     "x": 19,
+     "y": 41,
+     "pose": "wave",
+     "rz": "3q:henryg"
+    }
+   ],
+   "sfx": [
+    "pop@0.3"
+   ],
+   "line": "Rose smiled. For the first time anyone could remember."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     2,
+     24,
+     7
+    ],
+    "p1": [
+     0,
+     20,
+     9
+    ],
+    "l0": [
+     14,
+     40,
+     4.5
+    ],
+    "l1": [
+     14,
+     40,
+     4.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "porchlight",
+     "x": 20.5,
+     "y": 35,
+     "off": 2.4
+    }
+   ],
+   "chars": [
+    {
+     "id": "henryg",
+     "cast": "henryg",
+     "x": 12,
+     "y": 45,
+     "pose": "wave",
+     "fade": [
+      0.6,
+      1.6
+     ]
+    },
+    {
+     "id": "rose",
+     "cast": "rose",
+     "x": 19,
+     "y": 41,
+     "pose": "idle"
+    },
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 14,
+     "y": 35,
+     "pose": "idle"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 10.5,
+     "y": 33.5,
+     "pose": "idle"
+    }
+   ],
+   "sfx": [
+    "hum@0",
+    "powerdown@2.4"
+   ],
+   "snowN": 300,
+   "line": "Then Henry faded into the snowflakes... and the porch light finally turned off."
+  },
+  {
+   "set": "max_room",
+   "snow": false,
+   "hdr": "satara_night",
+   "hdrStrength": 0.3,
+   "cam": {
+    "p0": [
+     10,
+     -20,
+     9
+    ],
+    "p1": [
+     8,
+     -16,
+     8
+    ],
+    "l0": [
+     -2,
+     2,
+     4
+    ],
+    "l1": [
+     -2,
+     2,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "letter",
+     "x": 0.5,
+     "y": -1,
+     "glow": true
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -3,
+     "y": 2,
+     "pose": "cheer"
+    }
+   ],
+   "text": "CHRISTMAS EVE",
+   "sfx": [
+    "bell@0.2"
+   ],
+   "line": "That night, Max got a letter on Christmas Eve."
+  },
+  {
+   "set": "max_room",
+   "snow": false,
+   "hdr": "satara_night",
+   "hdrStrength": 0.3,
+   "cam": {
+    "p0": [
+     3,
+     -10,
+     5.8
+    ],
+    "p1": [
+     2.5,
+     -8.5,
+     5.6
+    ],
+    "l0": [
+     -3,
+     2,
+     4.8
+    ],
+    "l1": [
+     -3,
+     2,
+     4.8
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -3,
+     "y": 2,
+     "pose": "idle"
+    }
+   ],
+   "text": "CHECK THE PORCH",
+   "sfx": [
+    "pop@0.3"
+   ],
+   "line": "It said: \"Thank you, Max. P.S. Check the porch.\""
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     5,
+     -28,
+     5
+    ],
+    "p1": [
+     6,
+     -26,
+     5
+    ],
+    "l0": [
+     16,
+     -12,
+     3
+    ],
+    "l1": [
+     16,
+     -12,
+     3
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "box",
+     "sx": 2.4,
+     "sy": 2.4,
+     "sz": 1.6,
+     "x": 18,
+     "y": -12,
+     "c": "#b0302a"
+    },
+    {
+     "type": "model",
+     "path": "4k/models/sf/shiba_faef9f.glb",
+     "x": 18,
+     "y": -12,
+     "z": 1.6,
+     "height": 2.4,
+     "rz": 200
+    },
+    {
+     "type": "boot",
+     "x": 20.5,
+     "y": -11
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 13,
+     "y": -14,
+     "pose": "cheer"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 9,
+     "y": -16,
+     "pose": "laugh"
+    }
+   ],
+   "sfx": [
+    "pop@0.2",
+    "laugh@0.8"
+   ],
+   "line": "There was a puppy. In a box. Wearing Max's lost boot."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     10,
+     -23,
+     5.6
+    ],
+    "p1": [
+     11,
+     -21.5,
+     5.4
+    ],
+    "l0": [
+     15,
+     -12,
+     4.4
+    ],
+    "l1": [
+     15,
+     -12,
+     4.4
+    ],
+    "lens": 35,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "model",
+     "path": "4k/models/sf/shiba_faef9f.glb",
+     "x": 18,
+     "y": -11,
+     "height": 2.4,
+     "rz": 220
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 14,
+     "y": -13,
+     "pose": "laugh"
+    }
+   ],
+   "text": "HENRY",
+   "sfx": [
+    "laugh@0.2"
+   ],
+   "line": "Max named him... Henry."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     4,
+     -84,
+     6
+    ],
+    "p1": [
+     4,
+     -90,
+     8
+    ],
+    "l0": [
+     7,
+     -62,
+     4
+    ],
+    "l1": [
+     7,
+     -62,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60,
+     "glow": [
+      0,
+      0.1
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 8,
+     "y": -66,
+     "pose": "idle"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 4,
+     "y": -67,
+     "pose": "idle"
+    },
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": 0,
+     "y": -66,
+     "pose": "idle"
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": -4,
+     "y": -67,
+     "pose": "idle"
+    }
+   ],
+   "sfx": [
+    "wind@0",
+    "hum@0"
+   ],
+   "line": "So here's my question..."
+  },
+  {
+   "set": "elm_street",
+   "cam": {
+    "p0": [
+     4,
+     -78,
+     5.6
+    ],
+    "p1": [
+     0,
+     -150,
+     70
+    ],
+    "l0": [
+     7,
+     -66,
+     2.6
+    ],
+    "l1": [
+     0,
+     0,
+     4
+    ],
+    "lens": 30,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "mailbox",
+     "x": 13,
+     "y": -60,
+     "glow": [
+      0,
+      0.1
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 7,
+     "y": -66,
+     "pose": "point"
+    }
+   ],
+   "sfx": [
+    "whoosh@0.8",
+    "bell@0"
+   ],
+   "line": "If you mailed a letter at midnight... what would you ask?"
+  }
+ ]
+}
