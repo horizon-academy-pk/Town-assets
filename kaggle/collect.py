@@ -2,7 +2,7 @@
 """collect.py - runs on GitHub Actions (every 2 h + on demand). If the town-render kernel finished, downloads its
 output and publishes it as the GitHub release render-<slug>-<n>, marks jobs/<slug>/STATUS done/failed, then submits
 the next waiting job. Needs KAGGLE_USERNAME, KAGGLE_KEY, GH_TOKEN (the workflow's GITHUB_TOKEN)."""
-import os, glob, json, subprocess, time, sys
+import os, glob, json, subprocess, time, sys, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import submit as SM
 from submit import k, kernel_state, status_file, submit, R
@@ -53,6 +53,21 @@ def collect_one(slug):
                     '--prerelease'], check=True)
     status_file(slug, f'{"done" if ok else "partial" if partial else "failed"} {time.strftime("%Y-%m-%d %H:%M")} release={tag}')
 
+def adopt_finished():
+    """a version left queued on one account can still run after its job moved to the other account (Kaggle can't cancel
+    from the API). Any COMPLETE kernel whose output belongs to a job still 'rendering' is adopted, so no render is lost."""
+    for a in SM.accounts():
+        SM.use(a)
+        if kernel_state() not in ('complete', 'error'): continue
+        O = f'/tmp/peek-{a}'; os.makedirs(O, exist_ok=True)
+        k('kernels', 'output', SM.KERNEL, '-p', O, '-o', check=False)
+        try: job = json.load(open(f'{O}/status.json')).get('job')
+        except Exception: continue
+        if job in jobs_with('rendering') and SM.acct_of(job) != a:
+            t = open(f'{R}/jobs/{job}/STATUS').read()
+            t = re.sub(r'acct=\d', f'acct={a}', t) if 'acct=' in t else t.strip()+f' acct={a}\n'
+            open(f'{R}/jobs/{job}/STATUS', 'w').write(t); print('adopted finished output of', job, 'from account', a)
+adopt_finished()
 for slug in jobs_with('rendering'): collect_one(slug)
 for a in SM.accounts():   # free kernel on any account -> next waiting job
     waiting = jobs_with('waiting')
