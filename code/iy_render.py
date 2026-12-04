@@ -101,6 +101,7 @@ SETS = {'living_room': set_living_room, 'xray_void': set_xray_void}
 CHAR_CACHE = {}
 def add_char(cid, blend):
     path = blend if os.path.isabs(blend) else find(f'{WD}/{blend}', f'{IYH}/{blend}', f'{TA}/insideyou/{blend}')
+    if not path: raise FileNotFoundError(f'character blend not found: {blend} (looked in job folder, IY_HOME, BT_ASSETS/insideyou)')
     with bpy.data.libraries.load(path, link=False) as (src, dst): dst.collections = [c for c in src.collections if c.startswith('CHAR_')]
     col = dst.collections[0]; bpy.context.scene.collection.children.link(col)
     arm = next(o for o in col.objects if o.type == 'ARMATURE' and o.parent is None)

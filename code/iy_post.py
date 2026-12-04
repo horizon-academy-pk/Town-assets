@@ -76,7 +76,7 @@ def final():
                 x = load_audio(p)[: int(SR * sh.get('sfxMax', 2.5))]; fl = min(len(x), int(SR * 0.25))
                 if fl: x[-fl:] *= np.linspace(1, 0, fl)
                 put(x, starts[i] + float(at or 0), sh.get('sfxGain', 0.55))
-    mp = find(f'{TA}/insideyou/music/{S.get("music", "curious_kitten")}.*', f'{IYH}/music/{S.get("music", "curious_kitten")}.*')
+    mp = find(f'{TA}/insideyou/music/{S.get("music", "curious_kitten")}.*', f'{IYH}/music/{S.get("music", "curious_kitten")}.*', f'{WD}/music/{S.get("music", "curious_kitten")}.*')
     if mp:
         m = load_audio(mp); m = np.tile(m, int(math.ceil(n / max(len(m), 1))))[:n] * S.get('musicGain', 0.12)
         fo = int(SR * 1.2); m[-fo:] *= np.linspace(1, 0, fo); mix += m
