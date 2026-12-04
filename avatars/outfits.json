@@ -108,8 +108,8 @@
    "rightLeg": "#22314F"
   },
   "items": [
-   "blue puffer jacket@67",
-   "jeans@66",
+   "blue winter jacket@11",
+   "blue jeans@12",
    "brown spiky hair@41",
    "goggles@41|8|42",
    "yellow scarf@43|41",
@@ -135,10 +135,10 @@
    "rightLeg": "#1E1E26"
   },
   "items": [
-   "red puffer jacket@67",
+   "red winter coat@11",
+   "black leggings@12",
    "white beanie@8|41",
    "long brown hair@41",
-   "black leggings@66|69",
    "smiling girl@18"
   ],
   "scales": {
@@ -161,9 +161,9 @@
    "rightLeg": "#5A4632"
   },
   "items": [
-   "green puffer jacket@67",
+   "green winter jacket@11",
+   "brown pants@12",
    "orange beanie@8|41",
-   "cargo pants@66",
    "grin@18"
   ],
   "scales": {
@@ -186,9 +186,9 @@
    "rightLeg": "#22314F"
   },
   "items": [
-   "yellow puffer jacket@67",
-   "blue beanie@8|41",
-   "jeans@66",
+   "yellow winter jacket@11",
+   "brown pants@12",
+   "green beanie@8|41",
    "grin@18"
   ],
   "scales": {
@@ -211,10 +211,10 @@
    "rightLeg": "#4A3A2A"
   },
   "items": [
-   "brown puffer jacket@67",
+   "brown winter jacket@11",
+   "brown pants@12",
    "red scarf@43|41",
    "green beanie@8|41",
-   "brown pants@66",
    "smile@18"
   ],
   "scales": {
@@ -238,8 +238,8 @@
   },
   "items": [
    "grandma hair@41",
-   "red cardigan@67|68",
-   "long brown skirt@72",
+   "red cardigan@11",
+   "long brown skirt@12",
    "round glasses@42|41",
    "smile@18"
   ],
@@ -263,8 +263,8 @@
    "rightLeg": "#1A2A4A"
   },
   "items": [
-   "navy blue coat@67",
-   "navy pants@66",
+   "mailman uniform@11",
+   "navy pants@12",
    "navy flat cap@8",
    "mustache@42|41|43",
    "brown messenger bag@46|41",
