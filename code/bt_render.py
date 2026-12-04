@@ -60,6 +60,20 @@ def avatar_actor(spec, tag):
     fm.location = (hb.head_local+hb.tail_local)/2+Vector((0, -0.45, 0))   # rest head centre, toward the face (-Y); close enough for rays + rim
     return {'arm': av['arm'], 'av': av, 'face': fm}
 
+def ghostify(me, col):
+    """see-through glowing ghost: every material gets alpha + a cool emission tint (Henry the mailman)"""
+    out = []
+    for i, m in enumerate(list(me.data.materials)):
+        if not m: continue
+        g = m.copy(); g.name = m.name+'_ghost'; me.data.materials[i] = g
+        bs = g.node_tree.nodes.get('Principled BSDF')
+        if not bs: continue
+        bs.inputs['Emission Color'].default_value = (*bt_lib.hexc(col), 1); bs.inputs['Alpha'].default_value = 0.55; bs.inputs['Emission Strength'].default_value = 1.2
+        try: g.surface_render_method = 'BLENDED'
+        except Exception: pass
+        out.append(g)
+    return out
+
 def shot(idx):
     sh = JS['shots'][idx]; base = setup(); s = bpy.context.scene; random.seed(idx)
     look = sh.get('look', JS.get('look', 'day'))
@@ -71,6 +85,7 @@ def shot(idx):
     else: ground(sh.get('ground', 'asphalt' if look in ('horror', 'night') else 'sand'))
     if not WSET: lights(look)
     MOVERS = []   # props that drive: (obj, start, end, dur, t0)
+    MAILBOXES = []; GSTEPS = []
     SNOWMEN = []  # (root, parts, spec): spec may have to/toDur/toAt, turn [t, deg], sink [t, dur], wobble
     RIMO = rim_light(look) if sh.get('rim', JS.get('rim', True)) else None
     if RIMO: RIMO.visible_glossy = False   # the rim area light showed as white squares mirrored in ice/wet floors
@@ -93,6 +108,13 @@ def shot(idx):
         elif p.get('type') == 'snowman':
             root, parts = bt_world.snowman((p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0), p.get('scarf', True), p.get('goggles', False), p.get('hat', True), p.get('s', 1.0))
             SNOWMEN.append((root, parts, p))
+        elif p.get('type') == 'mailbox':   # flag [t] rises, glow [t, dur] lights it blue
+            root, parts = bt_world.mailbox((p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0), p.get('s', 1.0)); MAILBOXES.append((parts, p))
+        elif p.get('type') == 'ghoststeps':   # footprints appearing one by one from t0 at 'rate' prints/s
+            GSTEPS.append((bt_world.ghost_steps(p['p0'], p['p1']), p))
+        elif p.get('type') == 'boot': bt_world.boot((p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0), p.get('s', 1.0))
+        elif p.get('type') == 'letter':
+            o = bt_lib.envelope_prop(p.get('x', 0), p.get('y', 0), p.get('z', 0.02), p.get('rz', 0), p.get('glow', False), p.get('s', 1))
     cast = dict(JS.get('cast', {})); cast.setdefault('watcher', WATCHER); actors = []
     entries = [dict(c) for c in sh.get('chars', [])]
     if sh.get('crowd'): entries += crowd_list(sh['crowd'])
@@ -105,7 +127,9 @@ def shot(idx):
             spec['skin'] = f(spec.get('skin', '#9aa88a'), 14); spec['shirt'] = f(spec.get('shirt', '#5a5048'), 30)
             if spec.get('faces'): spec['face'] = spec['faces'][k % len(spec['faces'])]
         if spec.get('avatar'):   # real Roblox avatar (bt_avatar): acting comes from Roblox animations, faces are the avatar's own
-            ch = avatar_actor(spec, f'{cid}{k}'); ch['e'] = e; ch['ph'] = k*0.7; actors.append(ch); continue
+            ch = avatar_actor(spec, f'{cid}{k}'); ch['e'] = e; ch['ph'] = k*0.7; actors.append(ch)
+            if spec.get('ghost'): ch['ghostmat'] = ghostify(ch['av']['mesh'], spec.get('ghostc', '#8fd0ff'))
+            continue
         ch = make_char(base, f'{cid}{k}', spec, e.get('face'), light=many and k > 1); ch['e'] = e; ch['ph'] = k*0.7; actors.append(ch)
         if spec.get('variants') and k:
             sc = random.Random(k*7).uniform(0.9, 1.08); ch['arm'].scale = (sc, sc, sc)
@@ -179,6 +203,25 @@ def shot(idx):
                 k = max(0, min(1, (t-sp['turn'][0])/0.6)); parts['head'].rotation_euler = (0, 0, math.radians(sp['turn'][1]*k*k*(3-2*k)))
             if sp.get('wobble'): root.rotation_euler.x = math.radians(math.sin(t*7)*sp['wobble'])
             if not sp.get('turn') and not sp.get('still'): parts['head'].rotation_euler = (0, math.radians(math.sin(t*1.7+x0)*4), math.radians(math.sin(t*0.9+y0)*8))   # alive: slow head sway
+        for parts, sp in MAILBOXES:
+            k = 0 if 'flag' not in sp else max(0, min(1, (t-sp['flag'])/0.5)); k = k*k*(3-2*k)
+            parts['flag'].rotation_euler.x = math.radians(-90+90*k)
+            g = sp.get('glow'); kg = 0 if not g else max(0, min(1, (t-g[0])/max(0.05, g[1] if len(g) > 1 else 0.6)))
+            if g: kg *= 0.85+0.15*math.sin(t*9)
+            bs = parts['mat'].node_tree.nodes.get('Principled BSDF')
+            if bs: bs.inputs['Emission Strength'].default_value = 2.2*kg
+            parts['light'].data.energy = 900*kg
+        for steps, sp in GSTEPS:
+            for i, o in enumerate(steps): o.scale = ((0.32, 0.75, 1) if t >= sp.get('t0', 0)+i/sp.get('rate', 2.5) else (0.001,)*3)
+        for ch in actors:   # ghosts fade in/out (alpha + glow)
+            gm = ch.get('ghostmat')
+            if not gm: continue
+            e = ch['e']; a = 1.0
+            if e.get('appear'): a = min(a, max(0, min(1, (t-e['appear'][0])/e['appear'][1])))
+            if e.get('fade'): a = min(a, 1-max(0, min(1, (t-e['fade'][0])/e['fade'][1])))
+            for m in gm:
+                bs = m.node_tree.nodes.get('Principled BSDF')
+                bs.inputs['Alpha'].default_value = 0.55*a; bs.inputs['Emission Strength'].default_value = 1.2*a
         for o, a0, a1, dd, t0 in MOVERS:   # cars ease out to a stop at 'to'
             k = max(0, min(1, (t-t0)/max(0.1, dd))); k = 1-(1-k)**2; o.location = a0.lerp(a1, k)
         for fx in (sh.get('fx', []) if extras else []):

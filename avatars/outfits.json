@@ -225,5 +225,31 @@
    "proportion": 0,
    "bodyType": 0
   }
+ },
+ "rose": {
+  "body": "Woman",
+  "colors": {
+   "all": "#F0D8C0"
+  },
+  "items": [
+   "gray hair bun@41",
+   "red cardigan@67",
+   "long brown skirt",
+   "round glasses@41|42",
+   "old lady face@18"
+  ]
+ },
+ "henry": {
+  "body": "Man",
+  "colors": {
+   "all": "#E8C0A0"
+  },
+  "items": [
+   "mailman hat@8",
+   "blue postal uniform",
+   "blue pants",
+   "mail bag@41|46",
+   "mustache@18|41"
+  ]
  }
 }

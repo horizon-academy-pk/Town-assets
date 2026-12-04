@@ -322,3 +322,37 @@ def sled(loc, rz=0):
     for x in (-0.5, 0, 0.5): o = _cube((0.35, 3.6, 0.12), (loc[0]+x, loc[1], 0.55), wood); o['world'] = 1; o['snowy'] = 1
     for x in (-0.65, 0.65): o = _cube((0.08, 4.0, 0.12), (loc[0]+x, loc[1], 0.12), metal); o['world'] = 1
     o = _cube((1.4, 0.12, 0.5), (loc[0], loc[1]+1.9, 0.6), wood); o['world'] = 1
+
+def mailbox(loc, rz=0, s=1.0, name='mailbox'):
+    """old blue street mailbox (code prop): rounded-top body, 4 legs, slot, red side flag that can rise, blue glow (material + light)"""
+    root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root); root.location = Vector(loc); root.rotation_euler = (0, 0, math.radians(rz)); root.scale = (s, s, s)
+    blue = mat(name+'_blue', '#1f4fa0', 0.45, 0.35, '#3aa0ff', 0.0); dark = mat('mb_dark', '#0d1420', 0.5, 0.4); red = mat('mb_red', '#c01818', 0.4, 0.2); white = mat('mb_white', '#e8ecf2', 0.5)
+    parts = {}
+    def add(o, nm): o.parent = root; o['world'] = 1; o['snowy'] = 1; parts[nm] = o; return o
+    add(_cube((2.4, 2.0, 3.2), (0, 0, 3.0), blue), 'body')
+    bpy.ops.mesh.primitive_cylinder_add(radius=1.2, depth=2.0, location=(0, 0, 4.6), rotation=(math.radians(90), 0, 0), vertices=32); o = bpy.context.object; o.data.materials.append(blue); add(o, 'top')
+    add(_cube((1.5, 0.08, 0.28), (0, -1.03, 4.2), dark), 'slot')
+    add(_cube((1.6, 0.06, 0.5), (0, -1.02, 2.6), white), 'label')
+    for x in (-1.0, 1.0):
+        for y in (-0.8, 0.8): add(_cube((0.22, 0.22, 1.4), (x, y, 0.7), dark), f'leg{x}{y}')
+    piv = bpy.data.objects.new(name+'_flagpiv', None); bpy.context.scene.collection.objects.link(piv); piv.parent = root; piv.location = (1.25, 0.6, 3.0); parts['flag'] = piv
+    o = _cube((0.08, 0.12, 1.6), (0, 0, 0.8), red); o.parent = piv; o.location = (0, 0, 0.8); o['world'] = 1
+    o = _cube((0.08, 0.7, 0.45), (0, 0, 1.4), red); o.parent = piv; o.location = (0, 0.3, 1.45); o['world'] = 1
+    piv.rotation_euler = (math.radians(-90), 0, 0)   # flag down (lying along the side)
+    bpy.ops.object.light_add(type='POINT', location=(0, -1.8, 3.6)); L = bpy.context.object; L.data.color = (0.35, 0.65, 1.0); L.data.energy = 0; L.data.shadow_soft_size = 1.5; L.parent = root; L.location = (0, -2.0, 3.6); parts['light'] = L
+    parts['mat'] = blue; return root, parts
+
+def ghost_steps(p0, p1, step=1.6, name='gstep'):
+    """footprints that will appear one by one (returned list, hidden at scale 0)"""
+    m = bpy.data.materials.get('print') or mat('print', '#aeb9cb', 0.9); p0, p1 = Vector((*p0, 0)), Vector((*p1, 0)); d = p1-p0; n = int(d.length/step); side = Vector((-d.y, d.x, 0)).normalized()*0.5
+    out = []
+    for i in range(n):
+        p = p0+d*(i/max(1, n))+side*(1 if i % 2 else -1)
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.3, depth=0.05, location=(p.x, p.y, 0.06), vertices=12); o = bpy.context.object
+        o.rotation_euler = (0, 0, math.atan2(d.y, d.x)-math.pi/2); o.data.materials.append(m); o['world'] = 1; o.scale = (0.001,)*3; out.append(o)
+    return out
+
+def boot(loc, rz=0, s=1.0):
+    br = mat('bootbr', '#5a3418', 0.7); so = mat('bootsole', '#1a1a1a', 0.8)
+    a = _cube((0.9*s, 1.0*s, 1.5*s), (loc[0], loc[1], loc[2]+0.85*s), br); b = _cube((0.95*s, 1.9*s, 0.45*s), (loc[0], loc[1]-0.45*s, loc[2]+0.22*s), br); c = _cube((1.0*s, 2.0*s, 0.12*s), (loc[0], loc[1]-0.45*s, loc[2]+0.06*s), so)
+    for o in (a, b, c): o['world'] = 1; o.rotation_euler = (0, 0, math.radians(rz))
