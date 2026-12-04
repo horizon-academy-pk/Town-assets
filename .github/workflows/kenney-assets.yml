@@ -1,0 +1,30 @@
+# Downloads Kenney CC0 3D packs listed in assets/kenney.txt into the release "kenney-assets" (workspace reaches only GitHub).
+name: kenney-assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['assets/kenney.txt']
+permissions: {contents: write}
+jobs:
+  packs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "assets"}
+      - name: Download packs
+        run: |
+          mkdir -p /tmp/k && cd /tmp/k
+          grep -v '^#' $GITHUB_WORKSPACE/assets/kenney.txt | grep . | while read s; do
+            u=$(curl -fsSL -A 'Mozilla/5.0' "https://kenney.nl/assets/$s" | grep -oE 'https://kenney\.nl/media/pages/assets/[^"]+\.zip' | head -1)
+            echo "$s -> $u"
+            [ -n "$u" ] && curl -fsSL --retry 3 -A 'Mozilla/5.0' -o "kenney_$s.zip" "$u" || echo "FAILED $s"
+          done
+          ls -la
+      - name: Publish release kenney-assets
+        run: |
+          gh release delete kenney-assets -y --cleanup-tag || true
+          gh release create kenney-assets /tmp/k/*.zip --title "Kenney CC0 3D packs" --notes "assets/kenney.txt" --prerelease
