@@ -1,10 +1,10 @@
 {
  "items": [
   [
-   "red puffer jacket@67",
-   116404020866300,
-   67,
-   "Red Puffer Jacket"
+   "red winter coat@11",
+   5894399265,
+   11,
+   "red winter coat"
   ],
   [
    "white beanie@8|41",
@@ -17,35 +17,18 @@
    116270330631427,
    41,
    "long brown hair"
-  ],
-  [
-   "black leggings@66|69",
-   15824475572,
-   66,
-   "black leggings"
   ]
  ],
  "definition": {
   "assets": [
    {
-    "id": 116404020866300,
-    "meta": {
-     "order": 3,
-     "version": 1
-    }
+    "id": 5894399265
    },
    {
     "id": 120552877364921
    },
    {
     "id": 116270330631427
-   },
-   {
-    "id": 15824475572,
-    "meta": {
-     "order": 6,
-     "version": 1
-    }
    }
   ],
   "bodyColors": {

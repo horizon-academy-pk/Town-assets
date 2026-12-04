@@ -1,9 +1,9 @@
 {
  "camera": {
   "position": {
-   "x": -3.25176,
-   "y": 106.541,
-   "z": -6.70389
+   "x": -2.56899,
+   "y": 105.485,
+   "z": -4.95835
   },
   "direction": {
    "x": -0.405579,
@@ -14,29 +14,21 @@
  },
  "aabb": {
   "min": {
-   "x": -2.37846,
-   "y": 100.756,
-   "z": -2.48051
+   "x": -2.0,
+   "y": 100.01,
+   "z": -0.637187
   },
   "max": {
-   "x": 2.41804,
-   "y": 106.569,
-   "z": 2.27137
+   "x": 2.0,
+   "y": 105.823,
+   "z": 1.09771
   }
  },
- "mtl": "1DAY-e1df9b402e97b516faf103fbe3941866",
- "obj": "1DAY-4dcc17c1289a6e47ac6344dbd1b58db5",
+ "mtl": "1DAY-bcd9f8dbc49169a72925d194ad17dbf8",
+ "obj": "1DAY-af6d037364ab91aa616c9391317d54bb",
  "textures": [
   "1DAY-2ff5093264047110f2054986cf86bb28",
   "1DAY-e9ed5b0c2eb80470c2c57a0c9eed4600",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-d6aaff3eac74bf8c90b1eef06ca630c6",
-  "1DAY-be7c1a6c52bb672f3991fd14fa3af81c",
-  "1DAY-d5de583ef1f53b2da005e75df9264aff",
-  "1DAY-9ae85587739691cde6a34678f6787ea7",
-  "1DAY-35cc2547692af9c3216f5dc2cee89a53",
-  "1DAY-de6bc6f5ad0158a8017d01961f36bbf8",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-34142a306bb0ab71d7443a7944327e44"
+  "1DAY-be7c1a6c52bb672f3991fd14fa3af81c"
  ]
 }

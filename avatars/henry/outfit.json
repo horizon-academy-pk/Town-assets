@@ -1,18 +1,6 @@
 {
  "items": [
   [
-   "navy blue coat@67",
-   12659300838,
-   67,
-   "[1.0] Blue Detailed Coat"
-  ],
-  [
-   "navy pants@66",
-   77339091117385,
-   66,
-   "Baggy Pants Navy"
-  ],
-  [
    "navy flat cap@8",
    120858137487503,
    8,
@@ -33,20 +21,6 @@
  ],
  "definition": {
   "assets": [
-   {
-    "id": 12659300838,
-    "meta": {
-     "order": 3,
-     "version": 1
-    }
-   },
-   {
-    "id": 77339091117385,
-    "meta": {
-     "order": 4,
-     "version": 1
-    }
-   },
    {
     "id": 120858137487503
    },

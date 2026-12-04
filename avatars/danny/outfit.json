@@ -1,12 +1,6 @@
 {
  "items": [
   [
-   "brown puffer jacket@67",
-   11651945671,
-   67,
-   "Brown Puffer Jacket"
-  ],
-  [
    "red scarf@43|41",
    74513963368621,
    43,
@@ -17,35 +11,15 @@
    93445884632966,
    8,
    "Green Beanie"
-  ],
-  [
-   "brown pants@66",
-   8721985925,
-   66,
-   "Motorcycle Pants - Brown"
   ]
  ],
  "definition": {
   "assets": [
    {
-    "id": 11651945671,
-    "meta": {
-     "order": 3,
-     "version": 1
-    }
-   },
-   {
     "id": 74513963368621
    },
    {
     "id": 93445884632966
-   },
-   {
-    "id": 8721985925,
-    "meta": {
-     "order": 6,
-     "version": 1
-    }
    }
   ],
   "bodyColors": {

@@ -1,42 +1,25 @@
 {
  "items": [
   [
-   "green puffer jacket@67",
-   133319676267856,
-   67,
-   "Green Puffer Jacket"
+   "green winter jacket@11",
+   129718443061492,
+   11,
+   "Green Winter Jacket"
   ],
   [
    "orange beanie@8|41",
    1103003368,
    41,
    "Orange Beanie with Black Hair"
-  ],
-  [
-   "cargo pants@66",
-   6984740059,
-   66,
-   "Cargo Pants - Brown"
   ]
  ],
  "definition": {
   "assets": [
    {
-    "id": 133319676267856,
-    "meta": {
-     "order": 3,
-     "version": 1
-    }
+    "id": 129718443061492
    },
    {
     "id": 1103003368
-   },
-   {
-    "id": 6984740059,
-    "meta": {
-     "order": 5,
-     "version": 1
-    }
    }
   ],
   "bodyColors": {

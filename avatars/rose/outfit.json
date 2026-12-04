@@ -7,18 +7,6 @@
    "Cute Grandma Bun White"
   ],
   [
-   "red cardigan@67|68",
-   73512861440161,
-   68,
-   "Cardigan - Red"
-  ],
-  [
-   "long brown skirt@72",
-   12788744268,
-   72,
-   "Long Flowy Skirt - Brown"
-  ],
-  [
    "round glasses@42|41",
    116791714841759,
    42,
@@ -29,20 +17,6 @@
   "assets": [
    {
     "id": 134988931540034
-   },
-   {
-    "id": 73512861440161,
-    "meta": {
-     "order": 4,
-     "version": 1
-    }
-   },
-   {
-    "id": 12788744268,
-    "meta": {
-     "order": 5,
-     "version": 1
-    }
    },
    {
     "id": 116791714841759

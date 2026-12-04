@@ -1,18 +1,6 @@
 {
  "items": [
   [
-   "blue puffer jacket@67",
-   128468374029071,
-   67,
-   "Blue Puffer Jacket"
-  ],
-  [
-   "jeans@66",
-   82935835255895,
-   66,
-   "Jeans"
-  ],
-  [
    "brown spiky hair@41",
    79875972042399,
    41,
@@ -33,20 +21,6 @@
  ],
  "definition": {
   "assets": [
-   {
-    "id": 128468374029071,
-    "meta": {
-     "order": 3,
-     "version": 1
-    }
-   },
-   {
-    "id": 82935835255895,
-    "meta": {
-     "order": 4,
-     "version": 1
-    }
-   },
    {
     "id": 79875972042399
    },

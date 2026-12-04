@@ -1,8 +1,8 @@
 newmtl Player3Mtl
 Material Color
-Ka 0.101961 0.164706 0.290196
-Kd 0.101961 0.164706 0.290196
-Ks 0.00639754 0.0103345 0.0182084 
+Ka 0.121569 0.247059 0.478431
+Kd 0.121569 0.247059 0.478431
+Ks 0.00762784 0.0155017 0.0300192 
 
 d 1
 
@@ -26,44 +26,7 @@ map_Ka 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
 map_Kd 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
 map_d 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
 
-newmtl Player2Mtl
-Material Color
-Ka 0.121569 0.247059 0.478431
-Kd 0.121569 0.247059 0.478431
-Ks 0.00762784 0.0155017 0.0300192 
-
-d 1
-
-Ns 0
-
-map_Ka 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
-map_Kd 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
-map_d 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
-
-newmtl Handle1Mtl
-Material Color
-Ka 0.639216 0.635294 0.647059
-Kd 0.639216 0.635294 0.647059
-Ke 1 1 1
-Ks 0.055148 0.0548097 0.0558247 
-
-d 1
-
-Ns 255
-
-map_Ka 1DAY-6f090d1bf34b805677013e1c1c18c8da.png
-map_Kd 1DAY-6f090d1bf34b805677013e1c1c18c8da.png
-map_d 1DAY-6f090d1bf34b805677013e1c1c18c8da.png
-
-map_Bump 1DAY-962a02531bf06013f8db27a63302c43e.png
-
-map_Ns 1DAY-eca12a02cb3c0fae17128a6176c67c77.png
-
-map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
-
-rbx_alphamode overlay
-
-newmtl Handle5Mtl
+newmtl Handle3Mtl
 Material Color
 Ka 0.639216 0.635294 0.647059
 Kd 0.639216 0.635294 0.647059
@@ -77,7 +40,21 @@ map_Ka 1DAY-5b3936f9444a322f924864b3c0ee3caf.png
 map_Kd 1DAY-5b3936f9444a322f924864b3c0ee3caf.png
 map_d 1DAY-5b3936f9444a322f924864b3c0ee3caf.png
 
-newmtl Handle4Mtl
+newmtl Player2Mtl
+Material Color
+Ka 0.101961 0.164706 0.290196
+Kd 0.101961 0.164706 0.290196
+Ks 0.00639754 0.0103345 0.0182084 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
+map_Kd 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
+map_d 1DAY-ec7e2738d449ae17de919d7328ea44b3.png
+
+newmtl Handle2Mtl
 Material Color
 Ka 0.639216 0.635294 0.647059
 Kd 0.639216 0.635294 0.647059
@@ -91,7 +68,7 @@ map_Ka 1DAY-1dcd3adc03adda6e1116d248edbd2364.png
 map_Kd 1DAY-1dcd3adc03adda6e1116d248edbd2364.png
 map_d 1DAY-1dcd3adc03adda6e1116d248edbd2364.png
 
-newmtl Handle3Mtl
+newmtl Handle1Mtl
 Material Color
 Ka 0.639216 0.635294 0.647059
 Kd 0.639216 0.635294 0.647059
@@ -104,27 +81,4 @@ Ns 0
 map_Ka 1DAY-c5b5ab226835e9932b041ad934182007.png
 map_Kd 1DAY-c5b5ab226835e9932b041ad934182007.png
 map_d 1DAY-c5b5ab226835e9932b041ad934182007.png
-
-newmtl Handle2Mtl
-Material Color
-Ka 0.639216 0.635294 0.647059
-Kd 0.639216 0.635294 0.647059
-Ke 1 1 1
-Ks 0.055148 0.0548097 0.0558247 
-
-d 1
-
-Ns 255
-
-map_Ka 1DAY-b35ab9560cc3a0e2a30a18fb94b3fce0.png
-map_Kd 1DAY-b35ab9560cc3a0e2a30a18fb94b3fce0.png
-map_d 1DAY-b35ab9560cc3a0e2a30a18fb94b3fce0.png
-
-map_Bump 1DAY-b271891b08a7d21377a250da1eb6f3d9.png
-
-map_Ns 1DAY-451b98ac64dacea1908a9ba66f202d4c.png
-
-map_Ke 1DAY-ffb35b3ad950af0045558f963c40a6cb.png
-
-rbx_alphamode overlay
 
