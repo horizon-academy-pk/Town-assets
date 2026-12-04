@@ -186,10 +186,8 @@
    "rightLeg": "#22314F"
   },
   "items": [
-   "yellow winter jacket@11",
-   "brown pants@12",
-   "green beanie@8|41",
-   "grin@18"
+   "yellow jacket@11",
+   "blue beanie@8|41"
   ],
   "scales": {
    "height": 1.0,
@@ -211,11 +209,9 @@
    "rightLeg": "#4A3A2A"
   },
   "items": [
-   "brown winter jacket@11",
-   "brown pants@12",
+   "brown jacket@11",
    "red scarf@43|41",
-   "green beanie@8|41",
-   "smile@18"
+   "green beanie@8|41"
   ],
   "scales": {
    "height": 1.0,
@@ -263,12 +259,10 @@
    "rightLeg": "#1A2A4A"
   },
   "items": [
-   "mailman uniform@11",
-   "navy pants@12",
+   "blue uniform@11",
    "navy flat cap@8",
    "mustache@42|41|43",
-   "brown messenger bag@46|41",
-   "smile@18"
+   "brown messenger bag@46|41"
   ],
   "scales": {
    "height": 1.05,
