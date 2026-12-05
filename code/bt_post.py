@@ -264,6 +264,7 @@ def ass(D,T,DUR):
     cy=S.get('capY',1300);hc=S.get('hotColor','&H004A4AFF&');CLEAN=S.get('capStyle')=='clean'
     for i,s in enumerate(SH):
         if not s.get('line') or s.get('caption') is False:continue
+        cy=s.get('capY',S.get('capY',1300))   # per-shot caption height (keep it off the faces)
         dd=clip(i) or D[i]*0.8;ws=s['line'].split();tot=sum(len(w)+2 for w in ws);t=T[i]+0.05
         hot={h.lower() for h in s.get('hot',[])}
         for j,w in enumerate(ws):

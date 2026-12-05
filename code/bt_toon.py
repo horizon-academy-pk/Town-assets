@@ -153,7 +153,7 @@ def toon_street(look='toon_night', opts=None):
     night = 'night' in look
     grass = flat('t_grass', '#4f8a3a' if not night else '#3a6a34', 0.95); road = flat('t_road', '#3a3d44', 0.85); walk = flat('t_walk', '#c8c8c4', 0.9); curb = flat('t_curb', '#a8a8a4', 0.9)
     yel = flat('t_yellow', '#f0c020', 0.7)
-    plane(900, 900, (0, 0, 0), grass)
+    plane(3000, 3000, (0, 0, 0), grass)
     plane(16, 700, (0, 60, 0.03), road)
     for sx in (-1, 1):
         plane(3.0, 700, (sx*9.5, 60, 0.12), walk); o = _cube((0.4, 700, 0.3), (sx*8.1, 60, 0.15), curb); o['world'] = 1

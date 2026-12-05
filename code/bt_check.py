@@ -118,7 +118,7 @@ def check(js, durs, only=None):
                     seen.add(nm)
                     if tp and tp[1] > 1.0 and pr[1] < 0.95 and e['kind'] != 'crowd': M('WARN' if pr[1] > 0.55 else 'ERROR', f'{nm}: top of head cut off by the frame (u={u:.2f})')
                     if feet and tp: small.setdefault(nm, []).append(tp[1]-feet[1])
-                    if abs(pr[1]-cap_ndc) < 0.11 and abs(pr[0]) < 0.45 and e['kind'] != 'crowd': M('WARN', f'{nm}: caption sits on the face (move camera/capY)')
+                    if abs(pr[1]-(1-2*sh.get('capY', capY)/1920)) < 0.11 and abs(pr[0]) < 0.45 and e['kind'] != 'crowd': M('WARN', f'{nm}: caption sits on the face (move camera/capY)')
                     if dist < 6.5 and e['kind'] != 'crowd': M('WARN', f'{nm}: camera {dist:.1f} from the face (closeups 8-9 units, lens 35)')
                     tocam = O.norm([p[0]-st['x'], p[1]-st['y'], 0]); fv = O.dot(O.front(st['rz']), tocam)
                     thr = 0.0 if e.get('look') == 'cam' else 0.2

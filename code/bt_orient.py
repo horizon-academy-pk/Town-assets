@@ -63,6 +63,7 @@ def travel(e, t):
     x, y = e.get('x', 0), e.get('y', 0)
     if not e.get('to'): return x, y, False, 1.0, None
     t0 = e.get('toAt', 0); dur = max(0.5, e.get('toDur', 2.0)); k = max(0.0, min(1.0, (t-t0)/dur))
+    if e.get('ease') == 'out': k = 1-(1-k)**2   # slows down to a stop (bike rolling out)
     tx, ty = e['to'][0], e['to'][1]; d = [tx-x, ty-y, 0]
     return x+d[0]*k, y+d[1]*k, 0 < k < 1 or (k == 0 and t0 <= 0), k, d
 
@@ -92,7 +93,7 @@ def actor_state(e, t, cam_p, others, D=None):
     pose = e.get('pose', 'idle'); note = ''; ts = 1.0
     if moving and d and math.hypot(d[0], d[1]) > 0.3 and not e.get('backwards'):
         rz = ang_to([0, 0, 0], d); sp = speed(e)
-        if e.get('glide'): return dict(x=x, y=y, rz=rz, pose=pose, ts=1.0, note='glide')   # skating / sliding: keep the pose, no leg cycle
+        if e.get('glide') or e.get('ride'): return dict(x=x, y=y, rz=rz, pose=pose, ts=1.0, note='glide')   # skating / sliding: keep the pose, no leg cycle
         if pose == 'hold': pose = 'holdwalk'
         if pose not in MOVE_POSES: pose = 'run' if sp > 8 else 'walk'
         base = {'walk': WALK_SPEED, 'run': 12.0, 'zwalk': 3.0, 'holdwalk': WALK_SPEED}[pose]; ts = max(0.6, min(1.7, sp/base))

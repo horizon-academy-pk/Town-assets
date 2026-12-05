@@ -234,6 +234,23 @@ class Performer:
         tl = t-beats[i][0]
         if i > 0 and tl < 0.28 and beats[i][0] > 0.02:
             prev = self._beat_pose(beats[i-1], t, base, moving, ctx); cur = _blend(prev, cur, sm(tl/0.28))
+        if self.e.get('ride'):   # seated on a bike (bt_ride): legs pedal, hands on the bars unless a gesture uses the arms
+            import bt_ride, bt_orient
+            x_, y_, mv, kk, dd = bt_orient.travel(self.e, t)
+            dist = kk*math.hypot(dd[0], dd[1]) if dd else 0.0
+            if self.e.get('pedal'): dist += t*self.e['pedal']
+            pedal = dist/(bt_ride.WR*self.av['J']['LowerTorso'].z/1.99)*0.55
+            def gest(b): return b[1] in G and b[1] not in ('talk',)
+            g_now = gest(beats[i]); g_prev = i > 0 and gest(beats[i-1]); u = sm(tl/0.28) if beats[i][0] > 0.02 else 1.0
+            L = bt_act.ACTIONS.get(beats[i][1], ('', None, None))[2]
+            if g_now and L and tl > L: bars = sm((tl-L)/0.3)
+            elif g_now: bars = 1-u if g_prev is False else 0.0
+            else: bars = u if g_prev else 1.0
+            rp = bt_ride.ride_pose(t, self.ph, pedal, bars)
+            legs = {k: v for k, v in rp.items() if k in ('RUL', 'RLL', 'LUL', 'LLL', 'root')}
+            arms = {k: v for k, v in rp.items() if k not in legs}
+            cur = _add(cur, legs, 1.0, calm=1.0)
+            if bars > 0: cur = _add(cur, arms, 1.0, calm=0.9*bars)
         # additive life: breathing, weight shift beats, look-at, takes on face changes, talk bobs
         add = {'UT': (math.sin(t*2.3+self.ph)*1.2, 0, 0)}
         for tb, a, f, o in self.pl['beats']:
@@ -260,6 +277,9 @@ class Performer:
         bt_avatar.apply(av, cur)
         if self.held:   # letter in the hand only while reading / holding / posting it
             a = beats[i][1]; show = a in ('read', 'hold', 'post', 'reach', 'present', 'hug') and not (a == 'post' and tl > 0.62)
+            if self.e.get('propShow') == 'always': show = True
+            if t < self.e.get('propAt', -1): show = False
+            if t >= self.e.get('propUntil', 1e9): show = False
             self.held.scale = (1, 1, 1) if show else (0.001, 0.001, 0.001)
         # face
         if self.fc:
@@ -295,6 +315,13 @@ class Performer:
 def hand_prop(av, kind):
     """a letter held in the right hand (bone-parented; shown/hidden per beat)"""
     import bpy
+    if kind == 'teddy':   # cycle01: teddy bear in the right hand
+        import bt_ride
+        k = av['J']['LowerTorso'].z/1.99   # held against the chest (bone UpperTorso), so hug/hold/armsup never put it over the face
+        ob = bt_ride.teddy((0, -0.95*k, 2.05*k), 0, 0.8*k, av['arm'].name+'_teddy'); bpy.context.view_layer.update()
+        mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'UpperTorso'
+        bpy.context.view_layer.update(); ob.matrix_world = mw
+        return ob
     if kind != 'letter': return None
     J = av['J']; h = J['RightHand']
     me = bpy.data.meshes.new('heldletter'); w, t, ht = 0.95, 0.04, 0.62

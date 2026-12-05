@@ -96,7 +96,7 @@ def shot(idx):
     else: ground(sh.get('ground', 'asphalt' if look in ('horror', 'night') else 'sand'))
     if not WSET and not NOSET: lights(look)
     MOVERS = []   # props that drive: (obj, start, end, dur, t0)
-    MAILBOXES = []; GSTEPS = []; PORCH = []; BALLS = []
+    MAILBOXES = []; GSTEPS = []; PORCH = []; BALLS = []; MONSTERS = []; TEDDIES = []
     SNOWMEN = []  # (root, parts, spec): spec may have to/toDur/toAt, turn [t, deg], sink [t, dur], wobble
     RIMO = rim_light(look) if sh.get('rim', JS.get('rim', True)) else None
     if RIMO: RIMO.visible_glossy = False   # the rim area light showed as white squares mirrored in ice/wet floors
@@ -127,6 +127,22 @@ def shot(idx):
             PORCH.append((bt_world.porch_light((p.get('x', 0), p.get('y', 0))), p))
         elif p.get('type') == 'ball':   # basketball: dribble at (x,y) until 'shot' [t, dur] flies it into 'to' (rim), then drops
             import bt_toon; BALLS.append((bt_toon.ball(), p))
+        elif p.get('type') == 'bike':   # parked / dropped bicycle (bt_ride)
+            import bt_ride; b = bt_ride.bike(p.get('c', '#e83a3a')); o = b['root']; k = p.get('s', 1.0)
+            o.location = (p.get('x', 0), p.get('y', 0), p.get('z', 0)+(0.18*k if p.get('fall') else 0)); o.scale = (k, k, k)
+            o.rotation_euler = (0, math.radians(84) if p.get('fall') else 0, math.radians(p.get('rz', 0)))
+            if p.get('to'): MOVERS.append((o, Vector((p.get('x', 0), p.get('y', 0), o.location.z)), Vector((p['to'][0], p['to'][1], o.location.z)), p.get('toDur', 2.0), p.get('toAt', 0.0)))
+        elif p.get('type') == 'monster':
+            import bt_ride; R = bt_ride.monster((p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0) if isinstance(p.get('rz'), (int, float)) else 0, p.get('s', 1.0))
+            if p.get('hold'): bt_ride.monster_hold(R, p['hold'])
+            if p.get('bike'):
+                b = bt_ride.bike('#40b0ff', 'mo_bike'); b['root'].parent = R['root']; b['root'].scale = (4.2, 4.2, 4.2); b['root'].location = (0, 0, -6.6)
+                R['bike'] = b
+            MONSTERS.append((R, p))
+        elif p.get('type') == 'teddy':
+            import bt_ride; o = bt_ride.teddy((p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0), p.get('s', 1.0))
+            if p.get('fall'): o.rotation_euler = (math.radians(-80), 0, math.radians(p.get('rz', 0)))
+            TEDDIES.append((o, p))
         elif p.get('type') == 'boot': bt_world.boot((p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0), p.get('s', 1.0))
         elif p.get('type') == 'letter':
             o = bt_lib.envelope_prop(p.get('x', 0), p.get('y', 0), p.get('z', 0.02), p.get('rz', 0), p.get('glow', False), p.get('s', 1))
@@ -143,6 +159,8 @@ def shot(idx):
             if spec.get('faces'): spec['face'] = spec['faces'][k % len(spec['faces'])]
         if spec.get('avatar'):   # real Roblox avatar (bt_avatar): acting comes from Roblox animations, faces are the avatar's own
             ch = avatar_actor(spec, f'{cid}{k}', cid); ch['e'] = e; ch['ph'] = k*0.7; actors.append(ch)
+            if e.get('ride'):
+                import bt_ride; bt_ride.attach_rider(ch, e['ride'])
             if spec.get('ghost'):
                 ch['ghostmat'] = ghostify(ch['av']['mesh'], spec.get('ghostc', '#8fd0ff'))
                 fd = ch.get('facedecal')
@@ -202,6 +220,9 @@ def shot(idx):
                 av = ch['av']; av['arm'].location = (x, y, 0); av['arm'].rotation_euler = (0, 0, math.radians(rz))
                 if e.get('emote'): bt_avatar.pose(av, bt_avatar.emote(e['emote']), t*st['ts']+ch['ph'], speed=e.get('animSpeed', 1.0))
                 else: ch['perf'].frame(t, st, list(p), others)
+                if ch.get('bike'):
+                    import bt_ride; _x, _y, _m, kk, dd = bt_orient.travel(e, t); dist = kk*math.hypot(dd[0], dd[1]) if dd else 0.0
+                    bt_ride.spin(ch['bike'], dist+t*e.get('pedal', 0), ch['bike']['k'])
                 continue
             if face: set_face(ch, face)
             a = e.get('anim')
@@ -229,6 +250,11 @@ def shot(idx):
                 k = max(0, min(1, (t-sp['turn'][0])/0.6)); parts['head'].rotation_euler = (0, 0, math.radians(sp['turn'][1]*k*k*(3-2*k)))
             if sp.get('wobble'): root.rotation_euler.x = math.radians(math.sin(t*7)*sp['wobble'])
             if not sp.get('turn') and not sp.get('still'): parts['head'].rotation_euler = (0, math.radians(math.sin(t*1.7+x0)*4), math.radians(math.sin(t*0.9+y0)*8))   # alive: slow head sway
+        for R, sp in MONSTERS:
+            import bt_ride; bt_ride.monster_frame(R, sp, t, list(p), others)
+            if R.get('bike'): bt_ride.spin(R['bike'], t*20, 4.2)
+        for o, sp in TEDDIES:   # appear at 'at', gone at 'until'
+            vis = t >= sp.get('at', -1) and t < sp.get('until', 1e9); o.scale = (sp.get('s', 1.0),)*3 if vis else (0.001,)*3
         for parts, sp in MAILBOXES:
             k = 0 if 'flag' not in sp else max(0, min(1, (t-sp['flag'])/0.5)); k = k*k*(3-2*k)
             parts['flag'].rotation_euler.x = math.radians(-90+90*k)

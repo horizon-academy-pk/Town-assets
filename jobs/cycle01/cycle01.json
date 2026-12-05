@@ -1,0 +1,4882 @@
+{
+ "title": "In This Town, Nobody Stops Pedaling",
+ "slug": "cycle01",
+ "voice": "kokoro am_liam speed 1.1, tempo 1.12, pitch +4.5",
+ "tempo": 1.12,
+ "pitch": 4.5,
+ "pad": 0.15,
+ "fps": 24,
+ "size": [
+  450,
+  800
+ ],
+ "samples": 3,
+ "gpuSamples": 48,
+ "look": "toon_night",
+ "set": "toon_street",
+ "rim": true,
+ "capStyle": "clean",
+ "capY": 1320,
+ "music": "musicbox",
+ "musicChanges": [
+  {
+   "shot": 5,
+   "music": "epic"
+  },
+  {
+   "shot": 12,
+   "music": "file:music/cartoon_chase_trap.mp3"
+  },
+  {
+   "shot": 17,
+   "music": "horror"
+  },
+  {
+   "shot": 30,
+   "music": "musicbox"
+  },
+  {
+   "shot": 40,
+   "music": "epic"
+  },
+  {
+   "shot": 43,
+   "music": "file:music/cartoon_chase_trap.mp3"
+  }
+ ],
+ "cast": {
+  "max": {
+   "avatar": "max",
+   "eyewear": "forehead",
+   "facekit": {
+    "freckles": true,
+    "brow": "#4a2a14",
+    "iris": "#3a2a1a"
+   }
+  },
+  "lily": {
+   "avatar": "lily",
+   "facekit": {
+    "lashes": true,
+    "iris": "#2f7a46",
+    "brow": "#7a4a1e"
+   }
+  },
+  "twinA": {
+   "avatar": "twin_a",
+   "facekit": {
+    "freckles": true,
+    "brow": "#2a1a10",
+    "iris": "#4a3020"
+   }
+  },
+  "twinB": {
+   "avatar": "twin_b",
+   "facekit": {
+    "freckles": true,
+    "brow": "#2a1a10",
+    "iris": "#4a3020"
+   }
+  },
+  "grandma": {
+   "avatar": "grandma",
+   "facekit": {
+    "lashes": true,
+    "brow": "#b8b8b0",
+    "iris": "#4a6aa0"
+   }
+  },
+  "police": {
+   "avatar": "police",
+   "facekit": {
+    "brow": "#3a2a1a",
+    "iris": "#3a3020"
+   }
+  },
+  "mayor": {
+   "avatar": "gentleman",
+   "facekit": {
+    "brow": "#d8d8d0",
+    "iris": "#3a3a4a"
+   }
+  },
+  "pink": {
+   "avatar": "pinkgirl",
+   "facekit": {
+    "lashes": true,
+    "iris": "#a04a8a",
+    "brow": "#8a3a5a"
+   }
+  },
+  "emo": {
+   "avatar": "emo",
+   "facekit": {
+    "brow": "#1a1a1a",
+    "iris": "#3a3a3a"
+   }
+  },
+  "tommy": {
+   "avatar": "danny",
+   "facekit": {
+    "freckles": true,
+    "brow": "#3a2a1a",
+    "iris": "#3a2a1a"
+   }
+  }
+ },
+ "shots": [
+  {
+   "cam": {
+    "p0": [
+     0,
+     -110,
+     70
+    ],
+    "p1": [
+     4,
+     -22,
+     5.5
+    ],
+    "l0": [
+     0,
+     14,
+     1
+    ],
+    "l1": [
+     0,
+     2,
+     3.6
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "text": "IN THIS TOWN",
+   "sfx": [
+    "whoosh@0",
+    "pop@1.6"
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -1.6,
+     "y": 20,
+     "to": [
+      -1.6,
+      -2.2
+     ],
+     "toDur": 3.17,
+     "ride": "#e83a3a",
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy"
+      ],
+      [
+       "w:nobody",
+       "wave",
+       "excited"
+      ],
+      [
+       "w:once",
+       "keep",
+       "proud",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 1.8,
+     "y": 17,
+     "to": [
+      1.8,
+      -5.2
+     ],
+     "toDur": 3.17,
+     "ride": "#40b0ff",
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "keep",
+       "joy"
+      ],
+      [
+       "w:pedaling",
+       "fistpump",
+       "excited"
+      ],
+      [
+       "w:once",
+       "keep",
+       "giggle"
+      ]
+     ]
+    },
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": -5.8,
+     "y": 25,
+     "to": [
+      -5.8,
+      2.8
+     ],
+     "toDur": 3.17,
+     "ride": "#3ac060",
+     "face": "excited",
+     "act": [
+      [
+       0,
+       "keep",
+       "excited"
+      ],
+      [
+       "w:ever",
+       "laugh",
+       "laugh"
+      ]
+     ]
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 5.8,
+     "y": 23,
+     "to": [
+      5.8,
+      0.8
+     ],
+     "toDur": 3.17,
+     "ride": "#f0c020",
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy"
+      ],
+      [
+       "w:stops",
+       "nod",
+       "proud"
+      ],
+      [
+       "w:once",
+       "keep",
+       "giggle"
+      ]
+     ]
+    }
+   ],
+   "line": "In this town, nobody ever stops pedaling. Not even once."
+  },
+  {
+   "cam": {
+    "orbit": [
+     -35,
+     25
+    ],
+    "r": 16,
+    "h": 1.5,
+    "p0": [
+     0,
+     8,
+     3.6
+    ],
+    "p1": [
+     0,
+     -9.690000000000001,
+     3.6
+    ],
+    "l0": [
+     0,
+     8,
+     3.6
+    ],
+    "l1": [
+     0,
+     -9.690000000000001,
+     3.6
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "sfx": [
+    "laugh@0.4"
+   ],
+   "chars": [
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": -2.2,
+     "y": 10,
+     "to": [
+      -2.2,
+      -9.66
+     ],
+     "toDur": 2.81,
+     "ride": "#3ac060",
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy"
+      ],
+      [
+       "w:Kids",
+       "wave",
+       "excited"
+      ],
+      [
+       "w:school",
+       "keep",
+       "joy"
+      ]
+     ]
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 2.2,
+     "y": 8,
+     "to": [
+      2.2,
+      -11.66
+     ],
+     "toDur": 2.81,
+     "ride": "#f0c020",
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "keep",
+       "joy"
+      ],
+      [
+       "w:pedal",
+       "laugh",
+       "giggle"
+      ],
+      [
+       "w:Grandma",
+       "keep",
+       "surprised",
+       {
+        "look": "grandma"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "grandma",
+     "cast": "grandma",
+     "x": 0,
+     "y": 18,
+     "to": [
+      0.0,
+      -1.66
+     ],
+     "toDur": 2.81,
+     "ride": "#ff8ac8",
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:Grandma",
+       "proud",
+       "proud"
+      ],
+      [
+       "w:store",
+       "keep",
+       "happy",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "Kids pedal to school. Grandma pedals to the store."
+  },
+  {
+   "cam": {
+    "p0": [
+     3,
+     -12,
+     1.6
+    ],
+    "p1": [
+     2,
+     -33.730000000000004,
+     1.8
+    ],
+    "l0": [
+     0,
+     3,
+     3.6
+    ],
+    "l1": [
+     0,
+     -18.73,
+     4.2
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "sfx": [
+    "whoosh@0.2"
+   ],
+   "chars": [
+    {
+     "id": "emo",
+     "cast": "emo",
+     "x": 1.6,
+     "y": 6,
+     "to": [
+      1.6,
+      -18.15
+     ],
+     "toDur": 2.42,
+     "ride": "#3a3a3a",
+     "face": "sneaky",
+     "act": [
+      [
+       0,
+       "keep",
+       "sneaky",
+       {
+        "look": "police"
+       }
+      ],
+      [
+       "w:police",
+       "lookaround",
+       "nervous"
+      ],
+      [
+       "w:bike",
+       "keep",
+       "scared",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "police",
+     "cast": "police",
+     "x": -1.8,
+     "y": 15,
+     "to": [
+      -1.8,
+      -9.15
+     ],
+     "toDur": 2.42,
+     "ride": "#2a3a7a",
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined",
+       {
+        "look": "emo"
+       }
+      ],
+      [
+       "w:chase",
+       "point",
+       "angry"
+      ],
+      [
+       "w:bike",
+       "keep",
+       "grumpy"
+      ]
+     ]
+    }
+   ],
+   "line": "Even the police chase bad guys on a bike."
+  },
+  {
+   "cam": {
+    "orbit": [
+     -62,
+     -28
+    ],
+    "r": 14,
+    "h": 0.8,
+    "p0": [
+     0,
+     4,
+     3.4
+    ],
+    "p1": [
+     0,
+     -7.1,
+     3.4
+    ],
+    "l0": [
+     0,
+     4,
+     3.4
+    ],
+    "l1": [
+     0,
+     -7.1,
+     3.4
+    ],
+    "lens": 28,
+    "dist": 1.0
+   },
+   "sfx": [
+    "pop@0.3"
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -1.6,
+     "y": 4,
+     "to": [
+      -1.6,
+      -8.34
+     ],
+     "toDur": 2.06,
+     "ride": "#e83a3a",
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy"
+      ],
+      [
+       "w:eat",
+       "hold",
+       "joy"
+      ],
+      [
+       "w:sleep",
+       "keep",
+       "giggle",
+       {
+        "look": "lily"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 1.8,
+     "y": 2,
+     "to": [
+      1.8,
+      -10.34
+     ],
+     "toDur": 2.06,
+     "ride": "#40b0ff",
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:sleep",
+       "sigh",
+       "sleepy"
+      ]
+     ]
+    }
+   ],
+   "line": "You eat on a bike. You sleep on a bike."
+  },
+  {
+   "cam": {
+    "p0": [
+     6,
+     -26,
+     14
+    ],
+    "p1": [
+     3,
+     -20,
+     5
+    ],
+    "l0": [
+     0,
+     2,
+     3
+    ],
+    "l1": [
+     0,
+     -8,
+     3.6
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "shake": [
+     1.53,
+     1.83
+    ]
+   },
+   "sfx": [
+    "rumble@0.6",
+    "boom@1.53"
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -1.6,
+     "y": 6,
+     "to": [
+      -1.6,
+      -9.98
+     ],
+     "toDur": 2.28,
+     "ride": "#e83a3a",
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:night",
+       "keep",
+       "worried"
+      ],
+      [
+       "w:shake",
+       "gasp",
+       "scared"
+      ]
+     ]
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 1.8,
+     "y": 4,
+     "to": [
+      1.8,
+      -11.98
+     ],
+     "toDur": 2.28,
+     "ride": "#40b0ff",
+     "face": "nervous",
+     "act": [
+      [
+       0,
+       "keep",
+       "nervous"
+      ],
+      [
+       "w:ground",
+       "lookaround",
+       "scared",
+       {
+        "look": [
+         0,
+         60,
+         10
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": -4.8,
+     "y": 12,
+     "to": [
+      -4.8,
+      -3.98
+     ],
+     "toDur": 2.28,
+     "ride": "#3ac060",
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried"
+      ],
+      [
+       "w:shake",
+       "tremble",
+       "terrified"
+      ]
+     ]
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 4.8,
+     "y": 11,
+     "to": [
+      4.8,
+      -4.98
+     ],
+     "toDur": 2.28,
+     "ride": "#f0c020",
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:starts",
+       "flinch",
+       "shocked"
+      ],
+      [
+       "w:shake",
+       "keep",
+       "scared",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "Because every night, the ground starts to shake."
+  },
+  {
+   "look": "toon_dusk",
+   "party": false,
+   "hoop": false,
+   "text": "100 YEARS AGO",
+   "cam": {
+    "p0": [
+     -5,
+     -28,
+     3
+    ],
+    "p1": [
+     -3.5,
+     -21,
+     3.6
+    ],
+    "l0": [
+     0.5,
+     -10,
+     4
+    ],
+    "l1": [
+     0.5,
+     4,
+     7
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "sfx": [
+    "rumble@0.2",
+    "boom@1.2"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 72,
+     "rz": 0,
+     "to": [
+      0,
+      56
+     ],
+     "toDur": 2.323,
+     "mood": [
+      [
+       0,
+       "angry"
+      ]
+     ],
+     "look": [
+      2,
+      -10,
+      4
+     ],
+     "s": 1.0
+    }
+   ],
+   "chars": [
+    {
+     "id": "tommy",
+     "cast": "tommy",
+     "x": 0.6,
+     "y": -10,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy"
+      ],
+      [
+       "w:something",
+       "lookaround",
+       "curious"
+      ],
+      [
+       "w:forest",
+       "gasp",
+       "shocked",
+       {
+        "look": [
+         0,
+         60,
+         14
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "One hundred years ago, something came out of the forest."
+  },
+  {
+   "look": "toon_dusk",
+   "party": false,
+   "hoop": false,
+   "cam": {
+    "p0": [
+     -5,
+     -12,
+     1.2
+    ],
+    "p1": [
+     -3,
+     -8,
+     1.0
+    ],
+    "l0": [
+     0,
+     26,
+     12
+    ],
+    "l1": [
+     0,
+     26,
+     16
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "shake": [
+     1.39
+    ]
+   },
+   "sfx": [
+    "groan@1.19",
+    "boom@0.2"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 32,
+     "rz": 0,
+     "to": [
+      0,
+      26
+     ],
+     "toDur": 1.631,
+     "roar": [
+      1.19
+     ],
+     "mood": [
+      [
+       0,
+       "angry"
+      ]
+     ],
+     "look": [
+      1,
+      0,
+      4
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "tommy",
+     "cast": "tommy",
+     "x": -1.2,
+     "y": 6,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:huge",
+       "keep",
+       "terrified"
+      ],
+      [
+       "w:purple",
+       "gasp",
+       "terrified"
+      ]
+     ],
+     "pose": "idle",
+     "to": [
+      -1.8,
+      -3
+     ],
+     "toDur": 1.631
+    }
+   ],
+   "line": "Something huge. Something purple."
+  },
+  {
+   "look": "toon_dusk",
+   "party": false,
+   "hoop": false,
+   "cam": {
+    "p0": [
+     12,
+     -40,
+     18
+    ],
+    "p1": [
+     9,
+     -60.019999999999996,
+     13
+    ],
+    "l0": [
+     0,
+     0,
+     5
+    ],
+    "l1": [
+     0,
+     -20.02,
+     7
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "sfx": [
+    "boom@0.1",
+    "boom@0.7",
+    "boom@1.3"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 30,
+     "rz": 0,
+     "to": [
+      0,
+      7.8
+     ],
+     "toDur": 2.2239999999999998,
+     "mood": [
+      [
+       0,
+       "angry"
+      ]
+     ],
+     "look": "cam"
+    }
+   ],
+   "chars": [
+    {
+     "id": "tommy",
+     "cast": "tommy",
+     "x": -1.6,
+     "y": 0,
+     "to": [
+      -1.6,
+      -22.24
+     ],
+     "toDur": 2.22,
+     "ride": "#c84a2a",
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "keep",
+       "terrified"
+      ],
+      [
+       "w:town",
+       "keep",
+       "scared",
+       {
+        "look": [
+         0,
+         30,
+         14
+        ]
+       }
+      ],
+      [
+       "w:Street",
+       "gasp",
+       "terrified",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "pink",
+     "cast": "pink",
+     "x": 1.8,
+     "y": -3,
+     "to": [
+      1.8,
+      -25.24
+     ],
+     "toDur": 2.22,
+     "ride": "#c060ff",
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared"
+      ],
+      [
+       "w:chased",
+       "handshead",
+       "terrified"
+      ]
+     ]
+    },
+    {
+     "id": "grandma",
+     "cast": "grandma",
+     "x": -4.8,
+     "y": 7,
+     "to": [
+      -4.8,
+      -15.24
+     ],
+     "toDur": 2.22,
+     "ride": "#ff8ac8",
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "keep",
+       "shocked"
+      ],
+      [
+       "w:whole",
+       "tremble",
+       "scared"
+      ]
+     ]
+    },
+    {
+     "id": "police",
+     "cast": "police",
+     "x": 4.8,
+     "y": 9,
+     "to": [
+      4.8,
+      -13.24
+     ],
+     "toDur": 2.22,
+     "ride": "#2a3a7a",
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried"
+      ],
+      [
+       "w:Main",
+       "point",
+       "terrified",
+       {
+        "look": [
+         0,
+         30,
+         14
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "It chased the whole town down Main Street."
+  },
+  {
+   "look": "toon_dusk",
+   "party": false,
+   "hoop": false,
+   "cam": {
+    "orbit": [
+     -30,
+     22
+    ],
+    "r": 13,
+    "h": 1.2,
+    "p0": [
+     0,
+     1,
+     4.2
+    ],
+    "p1": [
+     0,
+     -23.0,
+     4.2
+    ],
+    "l0": [
+     0,
+     1,
+     4.2
+    ],
+    "l1": [
+     0,
+     -23.0,
+     4.2
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "sfx": [
+    "boom@0.3",
+    "boom@1.2",
+    "whoosh@0.8"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 34,
+     "rz": 0,
+     "to": [
+      0,
+      7.3
+     ],
+     "toDur": 2.667,
+     "mood": [
+      [
+       0,
+       "angry"
+      ]
+     ],
+     "roar": [
+      1.0
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "grandma",
+     "cast": "grandma",
+     "x": -1.8,
+     "y": 0,
+     "to": [
+      -1.8,
+      -26.67
+     ],
+     "toDur": 2.67,
+     "ride": "#ff8ac8",
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared"
+      ],
+      [
+       "w:grabbed",
+       "keep",
+       "terrified",
+       {
+        "look": [
+         0,
+         40,
+         14
+        ]
+       }
+      ],
+      [
+       "w:lives",
+       "handshead",
+       "terrified",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "police",
+     "cast": "police",
+     "x": 1.8,
+     "y": 3,
+     "to": [
+      1.8,
+      -23.67
+     ],
+     "toDur": 2.67,
+     "ride": "#2a3a7a",
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "keep",
+       "shocked"
+      ],
+      [
+       "w:pedaled",
+       "keep",
+       "determined"
+      ],
+      [
+       "w:lives",
+       "gasp",
+       "scared"
+      ]
+     ]
+    }
+   ],
+   "line": "Everybody grabbed a bike and pedaled for their lives."
+  },
+  {
+   "cam": {
+    "p0": [
+     -5,
+     -19,
+     4.5
+    ],
+    "p1": [
+     -3,
+     -14,
+     5
+    ],
+    "l0": [
+     1.5,
+     -1,
+     4.6
+    ],
+    "l1": [
+     2.5,
+     -2,
+     5.0
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "sfx": [
+    "bell@0.1"
+   ],
+   "props": [
+    {
+     "type": "rule_board",
+     "text": "NEVER STOP|PEDALING",
+     "num": "RULE #1",
+     "x": 9.2,
+     "y": -5,
+     "rz": -35,
+     "s": 1.2
+    }
+   ],
+   "chars": [
+    {
+     "id": "mayor",
+     "cast": "mayor",
+     "x": 0.5,
+     "y": 3,
+     "to": [
+      0.5,
+      -3.24
+     ],
+     "toDur": 1.78,
+     "ride": "#202024",
+     "face": "proud",
+     "act": [
+      [
+       0,
+       "keep",
+       "proud"
+      ],
+      [
+       "w:rule",
+       "point",
+       "determined",
+       {
+        "look": [
+         9.2,
+         -5,
+         5
+        ]
+       }
+      ],
+      [
+       "w:one",
+       "keep",
+       "smug",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "So the town made one rule."
+  },
+  {
+   "text": "NEVER STOP PEDALING",
+   "cam": {
+    "p0": [
+     -1,
+     -20,
+     5
+    ],
+    "p1": [
+     1,
+     -15,
+     5.4
+    ],
+    "l0": [
+     5.5,
+     -4.5,
+     5
+    ],
+    "l1": [
+     6.4,
+     -4.8,
+     5.4
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "shake": [
+     0.3
+    ]
+   },
+   "sfx": [
+    "thud@0.00",
+    "thud@0.30",
+    "thud@0.55"
+   ],
+   "props": [
+    {
+     "type": "rule_board",
+     "text": "NEVER STOP|PEDALING",
+     "num": "RULE #1",
+     "x": 9.2,
+     "y": -5,
+     "rz": -35,
+     "s": 1.2
+    }
+   ],
+   "chars": [
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": 0.6,
+     "y": 4,
+     "to": [
+      0.6,
+      -8.92
+     ],
+     "toDur": 1.61,
+     "ride": "#3ac060",
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:Never",
+       "nod",
+       "determined"
+      ],
+      [
+       "w:Pedaling",
+       "fistpump",
+       "excited"
+      ]
+     ]
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 3.8,
+     "y": 8,
+     "to": [
+      3.8,
+      -4.92
+     ],
+     "toDur": 1.61,
+     "ride": "#f0c020",
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried"
+      ],
+      [
+       "w:Stop",
+       "shake",
+       "angry"
+      ],
+      [
+       "w:Pedaling",
+       "keep",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "Never. Stop. Pedaling."
+  },
+  {
+   "cam": {
+    "p0": [
+     0,
+     -44,
+     32
+    ],
+    "p1": [
+     8,
+     -26,
+     6
+    ],
+    "l0": [
+     0,
+     16,
+     0
+    ],
+    "l1": [
+     0,
+     -0.3299999999999983,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "sfx": [
+    "whoosh@0"
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -1.6,
+     "y": 12,
+     "to": [
+      -1.6,
+      -6.14
+     ],
+     "toDur": 2.59,
+     "ride": "#e83a3a",
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:still",
+       "nod",
+       "determined"
+      ]
+     ]
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 1.8,
+     "y": 10,
+     "to": [
+      1.8,
+      -8.14
+     ],
+     "toDur": 2.59,
+     "ride": "#40b0ff",
+     "face": "bored",
+     "act": [
+      [
+       0,
+       "keep",
+       "bored"
+      ],
+      [
+       "w:ago",
+       "sigh",
+       "bored"
+      ]
+     ]
+    },
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": -4.8,
+     "y": 18,
+     "to": [
+      -4.8,
+      -0.14
+     ],
+     "toDur": 2.59,
+     "ride": "#3ac060",
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy"
+      ],
+      [
+       "w:pedaling",
+       "laugh",
+       "giggle"
+      ]
+     ]
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 4.8,
+     "y": 17,
+     "to": [
+      4.8,
+      -1.14
+     ],
+     "toDur": 2.59,
+     "ride": "#f0c020",
+     "face": "sleepy",
+     "act": [
+      [
+       0,
+       "keep",
+       "sleepy"
+      ],
+      [
+       "w:pedaling",
+       "shrug",
+       "bored"
+      ]
+     ]
+    },
+    {
+     "id": "grandma",
+     "cast": "grandma",
+     "x": -1.6,
+     "y": 25,
+     "to": [
+      -1.6,
+      6.86
+     ],
+     "toDur": 2.59,
+     "ride": "#ff8ac8",
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:still",
+       "proud",
+       "proud"
+      ]
+     ]
+    },
+    {
+     "id": "police",
+     "cast": "police",
+     "x": 2.2,
+     "y": 28,
+     "to": [
+      2.2,
+      9.86
+     ],
+     "toDur": 2.59,
+     "ride": "#2a3a7a",
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:years",
+       "wave",
+       "happy"
+      ]
+     ]
+    }
+   ],
+   "line": "That was one hundred years ago. And we're still pedaling."
+  },
+  {
+   "text": "MAX, 12",
+   "cam": {
+    "orbit": [
+     -28,
+     18
+    ],
+    "r": 9.5,
+    "h": -1.4,
+    "p0": [
+     0,
+     8,
+     3.8
+    ],
+    "p1": [
+     0,
+     -2.26,
+     3.8
+    ],
+    "l0": [
+     0,
+     8,
+     3.8
+    ],
+    "l1": [
+     0,
+     -2.26,
+     3.8
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "sfx": [
+    "pop@0.2"
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": 8,
+     "to": [
+      0.0,
+      -3.4
+     ],
+     "toDur": 1.9,
+     "ride": "#e83a3a",
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:Max",
+       "wave",
+       "excited"
+      ],
+      [
+       "w:twelve",
+       "proud",
+       "proud"
+      ]
+     ]
+    }
+   ],
+   "line": "This is Max. Max is twelve."
+  },
+  {
+   "cam": {
+    "orbit": [
+     24,
+     -12
+    ],
+    "r": 11,
+    "h": 0.4,
+    "p0": [
+     0,
+     6,
+     3.8
+    ],
+    "p1": [
+     0,
+     -7.720000000000001,
+     3.8
+    ],
+    "l0": [
+     0,
+     6,
+     3.8
+    ],
+    "l1": [
+     0,
+     -7.720000000000001,
+     3.8
+    ],
+    "lens": 28,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": 6,
+     "to": [
+      0.0,
+      -9.25
+     ],
+     "toDur": 2.54,
+     "ride": "#e83a3a",
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:never",
+       "keep",
+       "curious",
+       {
+        "look": [
+         0,
+         40,
+         10
+        ]
+       }
+      ],
+      [
+       "w:close",
+       "shiver",
+       "nervous",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "Max has never seen the monster's face up close."
+  },
+  {
+   "cam": {
+    "orbit": [
+     12,
+     -12
+    ],
+    "r": 13,
+    "h": 0.6,
+    "p0": [
+     0.1,
+     6,
+     3.8
+    ],
+    "p1": [
+     0.1,
+     -6.91,
+     3.8
+    ],
+    "l0": [
+     0.1,
+     6,
+     3.8
+    ],
+    "l1": [
+     0.1,
+     -6.91,
+     3.8
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "sfx": [
+    "heartbeat@0.4"
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -1.6,
+     "y": 6,
+     "to": [
+      -1.6,
+      -8.35
+     ],
+     "toDur": 2.39,
+     "ride": "#e83a3a",
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": "lily"
+       }
+      ],
+      [
+       "w:Nobody#2",
+       "keep",
+       "nervous"
+      ],
+      [
+       "w:anyway",
+       "gasp",
+       "scared",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 1.8,
+     "y": 6,
+     "to": [
+      1.8,
+      -8.35
+     ],
+     "toDur": 2.39,
+     "ride": "#40b0ff",
+     "face": "sneaky",
+     "act": [
+      [
+       0,
+       "keep",
+       "sneaky",
+       {
+        "look": "max"
+       }
+      ],
+      [
+       "w:stopped",
+       "hush",
+       "nervous"
+      ],
+      [
+       "w:anyway",
+       "keep",
+       "worried"
+      ]
+     ]
+    }
+   ],
+   "line": "Nobody has. Nobody who stopped, anyway."
+  },
+  {
+   "cam": {
+    "orbit": [
+     -34,
+     -18
+    ],
+    "r": 11,
+    "h": 0.5,
+    "p0": [
+     0.8,
+     6,
+     4.0
+    ],
+    "p1": [
+     0.8,
+     -5.789999999999999,
+     4.0
+    ],
+    "l0": [
+     0.8,
+     6,
+     4.0
+    ],
+    "l1": [
+     0.8,
+     -5.789999999999999,
+     4.0
+    ],
+    "lens": 30,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 1.8,
+     "y": 6,
+     "to": [
+      1.8,
+      -7.1
+     ],
+     "toDur": 2.18,
+     "ride": "#40b0ff",
+     "face": "curious",
+     "act": [
+      [
+       0,
+       "keep",
+       "curious",
+       {
+        "look": "max"
+       }
+      ],
+      [
+       "w:eats",
+       "shiver",
+       "worried"
+      ],
+      [
+       "w:asks",
+       "keep",
+       "nervous",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "talk": "q"
+    },
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -1.6,
+     "y": 6,
+     "to": [
+      -1.6,
+      -7.1
+     ],
+     "toDur": 2.18,
+     "ride": "#e83a3a",
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm",
+       {
+        "look": "lily"
+       }
+      ],
+      [
+       "w:people",
+       "think",
+       "thinking"
+      ]
+     ]
+    }
+   ],
+   "line": "\"Do you think it eats people?\" Lily asks."
+  },
+  {
+   "cam": {
+    "orbit": [
+     34,
+     20
+    ],
+    "r": 11,
+    "h": 0.5,
+    "p0": [
+     -0.8,
+     6,
+     4.0
+    ],
+    "p1": [
+     -0.8,
+     -7.5600000000000005,
+     4.0
+    ],
+    "l0": [
+     -0.8,
+     6,
+     4.0
+    ],
+    "l1": [
+     -0.8,
+     -7.5600000000000005,
+     4.0
+    ],
+    "lens": 30,
+    "dist": 1.0
+   },
+   "sfx": [
+    "laugh@1.6"
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -1.6,
+     "y": 6,
+     "to": [
+      -1.6,
+      -9.07
+     ],
+     "toDur": 2.51,
+     "ride": "#e83a3a",
+     "face": "smug",
+     "act": [
+      [
+       0,
+       "keep",
+       "smug",
+       {
+        "look": "lily"
+       }
+      ],
+      [
+       "w:only",
+       "keep",
+       "thinking"
+      ],
+      [
+       "w:bikes",
+       "shrug",
+       "confused",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "talk": "q"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 1.8,
+     "y": 6,
+     "to": [
+      1.8,
+      -9.07
+     ],
+     "toDur": 2.51,
+     "ride": "#40b0ff",
+     "face": "curious",
+     "act": [
+      [
+       0,
+       "keep",
+       "curious",
+       {
+        "look": "max"
+       }
+      ],
+      [
+       "w:bikes",
+       "facepalm",
+       "grumpy"
+      ]
+     ]
+    }
+   ],
+   "line": "\"Grandpa says it only eats bikes,\" says Max."
+  },
+  {
+   "cam": {
+    "orbit": [
+     0,
+     48
+    ],
+    "r": 10.5,
+    "h": 0.6,
+    "p0": [
+     0,
+     6,
+     3.8
+    ],
+    "p1": [
+     0,
+     -5.26,
+     3.6
+    ],
+    "l0": [
+     0,
+     6,
+     3.8
+    ],
+    "l1": [
+     0,
+     -5.26,
+     3.6
+    ],
+    "lens": 30,
+    "dist": 1.0
+   },
+   "sfx": [
+    "pop@1.32"
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": 6,
+     "to": [
+      0.0,
+      -6.51
+     ],
+     "toDur": 2.08,
+     "ride": "#e83a3a",
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:hears",
+       "keep",
+       "curious",
+       {
+        "look": [
+         2,
+         -20,
+         0
+        ]
+       }
+      ],
+      [
+       "w:click",
+       "flinch",
+       "surprised"
+      ]
+     ]
+    }
+   ],
+   "line": "Then one night, Max hears a tiny click."
+  },
+  {
+   "cam": {
+    "orbit": [
+     58,
+     80
+    ],
+    "r": 8,
+    "h": -2.0,
+    "p0": [
+     0,
+     4,
+     3.2
+    ],
+    "p1": [
+     0,
+     -4.050000000000001,
+     3.2
+    ],
+    "l0": [
+     0,
+     4,
+     3.2
+    ],
+    "l1": [
+     0,
+     -4.050000000000001,
+     3.2
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "shake": [
+     0.57
+    ]
+   },
+   "sfx": [
+    "clang@0.57",
+    "scratch@0.67"
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": 4,
+     "to": [
+      0.0,
+      -4.94
+     ],
+     "toDur": 1.49,
+     "ride": "#e83a3a",
+     "face": "surprised",
+     "act": [
+      [
+       0,
+       "keep",
+       "surprised"
+      ],
+      [
+       "w:snaps",
+       "gasp",
+       "shocked"
+      ]
+     ],
+     "pedal": 8
+    }
+   ],
+   "line": "His chain snaps."
+  },
+  {
+   "cam": {
+    "p0": [
+     7,
+     -13,
+     3.4
+    ],
+    "p1": [
+     5,
+     -9.5,
+     3.8
+    ],
+    "l0": [
+     0,
+     3,
+     3.5
+    ],
+    "l1": [
+     0,
+     0,
+     3.6
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": 10,
+     "to": [
+      0,
+      0
+     ],
+     "toDur": 2.17,
+     "ride": "#e83a3a",
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried"
+      ],
+      [
+       "w:slower",
+       "handshead",
+       "nervous"
+      ],
+      [
+       "w:stops",
+       "keep",
+       "terrified",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "ease": "out"
+    }
+   ],
+   "line": "His bike rolls slower, and slower, and stops."
+  },
+  {
+   "cam": {
+    "orbit": [
+     -62,
+     38
+    ],
+    "r": 12,
+    "h": 0.8,
+    "p0": [
+     0.6,
+     0,
+     3.4
+    ],
+    "p1": [
+     0.6,
+     0,
+     3.6
+    ],
+    "l0": [
+     0.6,
+     0,
+     3.4
+    ],
+    "l1": [
+     0.6,
+     0,
+     3.6
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "sfx": [
+    "heartbeat@0.3",
+    "wind@0"
+   ],
+   "props": [
+    {
+     "type": "bike",
+     "x": 2.8,
+     "y": 0.6,
+     "c": "#e83a3a"
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -0.8,
+     "y": 0,
+     "face": "confused",
+     "act": [
+      [
+       0,
+       "keep",
+       "confused"
+      ],
+      [
+       "w:first",
+       "lookaround",
+       "nervous"
+      ],
+      [
+       "w:still",
+       "tremble",
+       "scared",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "For the first time in his whole life, Max is standing still."
+  },
+  {
+   "cam": {
+    "p0": [
+     0.5,
+     -15,
+     3
+    ],
+    "p1": [
+     0.3,
+     -13,
+     3.2
+    ],
+    "l0": [
+     0,
+     2,
+     4
+    ],
+    "l1": [
+     0,
+     2,
+     4.2
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "sfx": [
+    "whoosh@0.3",
+    "whoosh@0.9",
+    "laugh@1.0"
+   ],
+   "props": [
+    {
+     "type": "bike",
+     "x": 3.0,
+     "y": 0.8,
+     "c": "#e83a3a"
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -0.4,
+     "y": 0,
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "keep",
+       "shocked"
+      ],
+      [
+       "w:screaming",
+       "shrug",
+       "worried"
+      ]
+     ]
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": -4.4,
+     "y": 14,
+     "to": [
+      -4.4,
+      -11.68
+     ],
+     "toDur": 2.14,
+     "ride": "#40b0ff",
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": "max"
+       }
+      ],
+      [
+       "w:him",
+       "point",
+       "scared"
+      ]
+     ]
+    },
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": 6.2,
+     "y": 19,
+     "to": [
+      6.2,
+      -6.68
+     ],
+     "toDur": 2.14,
+     "ride": "#3ac060",
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared"
+      ],
+      [
+       "w:past",
+       "gasp",
+       "terrified"
+      ]
+     ]
+    },
+    {
+     "id": "grandma",
+     "cast": "grandma",
+     "x": -4.6,
+     "y": 24,
+     "to": [
+      -4.6,
+      -1.68
+     ],
+     "toDur": 2.14,
+     "ride": "#ff8ac8",
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "keep",
+       "shocked"
+      ],
+      [
+       "w:screaming",
+       "handshead",
+       "terrified"
+      ]
+     ]
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 6.4,
+     "y": 28,
+     "to": [
+      6.4,
+      2.32
+     ],
+     "toDur": 2.14,
+     "ride": "#f0c020",
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "keep",
+       "terrified"
+      ],
+      [
+       "w:rides",
+       "tremble",
+       "scared"
+      ]
+     ]
+    }
+   ],
+   "line": "Everybody rides past him, screaming."
+  },
+  {
+   "cam": {
+    "p0": [
+     2,
+     14,
+     4.2
+    ],
+    "p1": [
+     1,
+     11,
+     4.4
+    ],
+    "l0": [
+     0,
+     -9,
+     3.8
+    ],
+    "l1": [
+     1,
+     -9,
+     4.0
+    ],
+    "lens": 28,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": -6,
+     "y": -11,
+     "to": [
+      6,
+      -5
+     ],
+     "toDur": 1.85,
+     "ride": "#40b0ff",
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": [
+         0,
+         6,
+         4.4
+        ]
+       }
+      ],
+      [
+       "w:Max",
+       "beckon",
+       "shocked"
+      ],
+      [
+       "w:Pedal",
+       "keep",
+       "angry"
+      ]
+     ],
+     "talk": "q"
+    }
+   ],
+   "line": "Lily looks back. \"Max! Pedal!\""
+  },
+  {
+   "cam": {
+    "p0": [
+     -2,
+     -12,
+     3.6
+    ],
+    "p1": [
+     -1.4,
+     -8.5,
+     4.0
+    ],
+    "l0": [
+     0,
+     0,
+     4.2
+    ],
+    "l1": [
+     0.3,
+     0,
+     4.3
+    ],
+    "lens": 30,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "bike",
+     "x": 3.0,
+     "y": 0.8,
+     "c": "#e83a3a"
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -0.4,
+     "y": 0,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:can't",
+       "handshead",
+       "terrified"
+      ],
+      [
+       "w:broken",
+       "point",
+       "angry",
+       {
+        "look": [
+         3,
+         0.8,
+         1.4
+        ]
+       }
+      ]
+     ],
+     "talk": "q"
+    }
+   ],
+   "line": "\"I can't! My chain is broken!\""
+  },
+  {
+   "cam": {
+    "p0": [
+     4,
+     -14,
+     1.5
+    ],
+    "p1": [
+     3.5,
+     -12.5,
+     1.6
+    ],
+    "l0": [
+     0,
+     12,
+     8
+    ],
+    "l1": [
+     0,
+     12,
+     9.5
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "shake": [
+     0.1,
+     0.36,
+     0.74
+    ]
+   },
+   "sfx": [
+    "boom@0.00",
+    "boom@0.26",
+    "boom@0.64"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 48,
+     "rz": 0,
+     "to": [
+      0,
+      36
+     ],
+     "toDur": 1.169,
+     "stomp": true,
+     "mood": [
+      [
+       0,
+       "angry"
+      ]
+     ],
+     "look": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "type": "bike",
+     "x": 3.0,
+     "y": 0.8,
+     "c": "#e83a3a"
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -0.4,
+     "y": 0,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:Boom#2",
+       "flinch",
+       "shocked"
+      ],
+      [
+       "w:Boom#3",
+       "tremble",
+       "terrified"
+      ]
+     ]
+    }
+   ],
+   "line": "Boom. Boom. Boom."
+  },
+  {
+   "cam": {
+    "p0": [
+     3,
+     -11,
+     1.4
+    ],
+    "p1": [
+     2.5,
+     -9,
+     1.2
+    ],
+    "l0": [
+     0,
+     4,
+     5
+    ],
+    "l1": [
+     0,
+     8,
+     13
+    ],
+    "lens": 22,
+    "dist": 1.0
+   },
+   "sfx": [
+    "boom@0.1",
+    "heartbeat@0.5"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 12,
+     "rz": 0,
+     "mood": [
+      [
+       0,
+       "angry"
+      ]
+     ],
+     "look": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "type": "bike",
+     "x": 3.0,
+     "y": 0.8,
+     "c": "#e83a3a"
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -0.4,
+     "y": 0,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:there",
+       "gasp",
+       "terrified"
+      ]
+     ]
+    }
+   ],
+   "line": "And then, it's right there.",
+   "capY": 1620
+  },
+  {
+   "cam": {
+    "p0": [
+     5,
+     -15,
+     3
+    ],
+    "p1": [
+     4,
+     -12.5,
+     2.6
+    ],
+    "l0": [
+     0,
+     10,
+     15.5
+    ],
+    "l1": [
+     0,
+     10,
+     11
+    ],
+    "lens": 22,
+    "dist": 1.0
+   },
+   "sfx": [
+    "heartbeat@0.2",
+    "groan@2.2"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 12,
+     "rz": 0,
+     "mood": [
+      [
+       0,
+       "angry"
+      ],
+      [
+       1.42,
+       "surprised"
+      ]
+     ],
+     "look": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "type": "bike",
+     "x": 3.0,
+     "y": 0.8,
+     "c": "#e83a3a"
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -0.4,
+     "y": 0,
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "keep",
+       "shocked",
+       {
+        "look": [
+         0,
+         8,
+         14
+        ]
+       }
+      ],
+      [
+       "w:horns",
+       "keep",
+       "scared"
+      ],
+      [
+       "w:Teeth",
+       "shiver",
+       "terrified"
+      ]
+     ]
+    }
+   ],
+   "line": "Two giant eyes. Big horns. Teeth as long as Max's arm."
+  },
+  {
+   "cam": {
+    "p0": [
+     2,
+     -9,
+     2
+    ],
+    "p1": [
+     1.4,
+     -7.5,
+     1.6
+    ],
+    "l0": [
+     0,
+     6,
+     12
+    ],
+    "l1": [
+     0,
+     7,
+     13.5
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "shake": [
+     0.8,
+     1.2
+    ]
+   },
+   "sfx": [
+    "groan@0.50",
+    "rumble@0.50"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 12,
+     "rz": 0,
+     "roar": [
+      0.5
+     ],
+     "mood": [
+      [
+       0,
+       "angry"
+      ]
+     ],
+     "look": [
+      0,
+      0,
+      4
+     ]
+    },
+    {
+     "type": "bike",
+     "x": 3.0,
+     "y": 0.8,
+     "c": "#e83a3a"
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -0.4,
+     "y": 0,
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "keep",
+       "terrified",
+       {
+        "look": [
+         0,
+         8,
+         12
+        ]
+       }
+      ],
+      [
+       "w:huge",
+       "shiver",
+       "squeeze"
+      ]
+     ]
+    }
+   ],
+   "line": "The monster opens its huge mouth."
+  },
+  {
+   "cam": {
+    "orbit": [
+     -22,
+     18
+    ],
+    "r": 8.5,
+    "h": 0.2,
+    "p0": [
+     -0.4,
+     0,
+     4.2
+    ],
+    "p1": [
+     -0.4,
+     0,
+     4.2
+    ],
+    "l0": [
+     -0.4,
+     0,
+     4.2
+    ],
+    "l1": [
+     -0.4,
+     0,
+     4.2
+    ],
+    "lens": 32,
+    "dist": 1.0
+   },
+   "sfx": [
+    "heartbeat@0.1",
+    "heartbeat@0.9"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 12,
+     "rz": 0,
+     "mood": [
+      [
+       0,
+       "calm"
+      ]
+     ],
+     "look": [
+      0,
+      0,
+      2
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -0.4,
+     "y": 0,
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "shiver",
+       "terrified"
+      ],
+      [
+       "w:squeezes",
+       "keep",
+       "squeeze"
+      ],
+      [
+       "w:shut",
+       "tremble",
+       "squeeze"
+      ]
+     ]
+    }
+   ],
+   "line": "And Max squeezes his eyes shut."
+  },
+  {
+   "cam": {
+    "p0": [
+     13,
+     -18,
+     6
+    ],
+    "p1": [
+     12,
+     -16.5,
+     6.2
+    ],
+    "l0": [
+     0,
+     4,
+     7
+    ],
+    "l1": [
+     0,
+     4,
+     7.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "sfx": [
+    "wind@0"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 12,
+     "rz": 0,
+     "mood": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       0.07,
+       "shy"
+      ]
+     ],
+     "look": [
+      0,
+      0,
+      2
+     ]
+    },
+    {
+     "type": "bike",
+     "x": 3.0,
+     "y": 0.8,
+     "c": "#e83a3a"
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -0.4,
+     "y": 0,
+     "face": "squeeze",
+     "act": [
+      [
+       0,
+       "shiver",
+       "squeeze"
+      ],
+      [
+       "w:nothing",
+       "tremble",
+       "squeeze"
+      ],
+      [
+       "w:happens",
+       "keep",
+       "worried"
+      ]
+     ]
+    }
+   ],
+   "line": "But nothing happens.",
+   "capY": 1620
+  },
+  {
+   "cam": {
+    "p0": [
+     1.4,
+     -9,
+     4.2
+    ],
+    "p1": [
+     0.9,
+     -7.8,
+     4.4
+    ],
+    "l0": [
+     -0.4,
+     0,
+     4.0
+    ],
+    "l1": [
+     -0.4,
+     0,
+     4.3
+    ],
+    "lens": 32,
+    "dist": 1.0
+   },
+   "sfx": [
+    "pop@0.5"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 12,
+     "rz": 0,
+     "mood": [
+      [
+       0,
+       "shy"
+      ]
+     ],
+     "look": [
+      0,
+      0,
+      2
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -0.4,
+     "y": 0,
+     "face": "squeeze",
+     "act": [
+      [
+       0,
+       "shiver",
+       "squeeze"
+      ],
+      [
+       "w:opens",
+       "peek",
+       "curious",
+       {
+        "look": [
+         0,
+         6,
+         11
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "Max opens one eye."
+  },
+  {
+   "cam": {
+    "p0": [
+     -6,
+     -22,
+     6
+    ],
+    "p1": [
+     -5,
+     -19.5,
+     6.5
+    ],
+    "l0": [
+     3,
+     4,
+     7
+    ],
+    "l1": [
+     3,
+     4,
+     7.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "sfx": [
+    "thud@0.4"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 12,
+     "rz": 0,
+     "kneel": [
+      0.1,
+      0.9
+     ],
+     "give": [
+      1.22,
+      0.8
+     ],
+     "hold": "teddy",
+     "holdAt": 0,
+     "mood": [
+      [
+       0,
+       "shy"
+      ]
+     ],
+     "look": [
+      7.6,
+      4.4,
+      4
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -0.4,
+     "y": 0,
+     "face": "surprised",
+     "act": [
+      [
+       0,
+       "keep",
+       "surprised",
+       {
+        "look": [
+         0,
+         8,
+         9
+        ]
+       }
+      ],
+      [
+       "w:kneeling",
+       "keep",
+       "awe"
+      ],
+      [
+       "w:holding",
+       "point",
+       "curious",
+       {
+        "look": [
+         2,
+         4,
+         6
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      3.3,
+      3
+     ],
+     "to": [
+      7.6,
+      4.4
+     ],
+     "toDur": 1.3,
+     "poseEnd": "idle"
+    }
+   ],
+   "line": "The monster is kneeling. And it's holding something."
+  },
+  {
+   "cam": {
+    "p0": [
+     -1,
+     -8,
+     5.2
+    ],
+    "p1": [
+     -0.4,
+     -7,
+     5.4
+    ],
+    "l0": [
+     4.6,
+     3.4,
+     5.8
+    ],
+    "l1": [
+     4.6,
+     3.4,
+     6.0
+    ],
+    "lens": 28,
+    "dist": 1.0
+   },
+   "sfx": [
+    "pop@0.3"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 12,
+     "rz": 0,
+     "kneel": [
+      0,
+      0.05
+     ],
+     "give": [
+      0,
+      0.05
+     ],
+     "hold": "teddy",
+     "holdAt": 0,
+     "mood": [
+      [
+       0,
+       "shy"
+      ]
+     ],
+     "look": [
+      7.6,
+      4.4,
+      4
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 7.6,
+     "y": 4.4,
+     "face": "awe",
+     "act": [
+      [
+       0,
+       "keep",
+       "awe",
+       {
+        "look": [
+         3.3,
+         3,
+         6.8
+        ]
+       }
+      ],
+      [
+       "w:teddy",
+       "keep",
+       "curious",
+       {
+        "look": [
+         3.3,
+         3,
+         6.8
+        ]
+       }
+      ],
+      [
+       "w:bow",
+       "reach",
+       "happy"
+      ]
+     ],
+     "rz": [
+      3.3,
+      3
+     ]
+    }
+   ],
+   "line": "A tiny old teddy bear, with a blue patch and a red bow."
+  },
+  {
+   "cam": {
+    "orbit": [
+     -40,
+     -22
+    ],
+    "r": 9,
+    "h": 0.3,
+    "p0": [
+     7.6,
+     4.4,
+     4.0
+    ],
+    "p1": [
+     7.6,
+     4.4,
+     4.0
+    ],
+    "l0": [
+     7.6,
+     4.4,
+     4.0
+    ],
+    "l1": [
+     7.6,
+     4.4,
+     4.0
+    ],
+    "lens": 30,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 12,
+     "rz": 0,
+     "kneel": [
+      0,
+      0.05
+     ],
+     "give": [
+      0,
+      0.05
+     ],
+     "hold": "teddy",
+     "holdAt": 0,
+     "mood": [
+      [
+       0,
+       "shy"
+      ]
+     ],
+     "look": [
+      7.6,
+      4.4,
+      4
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 7.6,
+     "y": 4.4,
+     "face": "curious",
+     "act": [
+      [
+       0,
+       "keep",
+       "curious"
+      ],
+      [
+       "w:knows",
+       "think",
+       "thinking"
+      ],
+      [
+       "w:before",
+       "gasp",
+       "surprised",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "Max knows that bear. He's seen it before."
+  },
+  {
+   "look": "toon_dusk",
+   "party": false,
+   "hoop": false,
+   "text": "TOMMY, 1926",
+   "cam": {
+    "p0": [
+     0.5,
+     -17,
+     4
+    ],
+    "p1": [
+     0.3,
+     -11,
+     4.2
+    ],
+    "l0": [
+     0,
+     0,
+     3.6
+    ],
+    "l1": [
+     0,
+     0,
+     3.8
+    ],
+    "lens": 30,
+    "dist": 1.0
+   },
+   "sfx": [
+    "pop@0.1"
+   ],
+   "chars": [
+    {
+     "id": "tommy",
+     "cast": "tommy",
+     "x": 0,
+     "y": 0,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "hold",
+       "happy",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:Tommy",
+       "keep",
+       "proud"
+      ],
+      [
+       "w:holding",
+       "hug",
+       "joy"
+      ]
+     ],
+     "prop": "teddy",
+     "propShow": "always"
+    }
+   ],
+   "line": "In Grandpa's oldest photo, a little boy named Tommy is holding it."
+  },
+  {
+   "look": "toon_dusk",
+   "party": false,
+   "hoop": false,
+   "cam": {
+    "p0": [
+     2,
+     -15,
+     2.6
+    ],
+    "p1": [
+     1.5,
+     -43.81,
+     3.0
+    ],
+    "l0": [
+     0,
+     2,
+     3.2
+    ],
+    "l1": [
+     0,
+     -26.81,
+     3.6
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "sfx": [
+    "boom@0.2",
+    "boom@1.0",
+    "pop@1.04"
+   ],
+   "props": [
+    {
+     "type": "teddy",
+     "x": 0.4,
+     "y": -5.9,
+     "z": 0.2,
+     "fall": true,
+     "at": 1.04,
+     "s": 0.9
+    }
+   ],
+   "chars": [
+    {
+     "id": "tommy",
+     "cast": "tommy",
+     "x": 0,
+     "y": 2,
+     "to": [
+      0.0,
+      -26.81
+     ],
+     "toDur": 2.88,
+     "ride": "#c84a2a",
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "keep",
+       "terrified"
+      ],
+      [
+       "w:dropped",
+       "gasp",
+       "shocked",
+       {
+        "look": [
+         0.4,
+         -5.9,
+         0.3
+        ]
+       }
+      ],
+      [
+       "w:ran",
+       "keep",
+       "scared",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "prop": "teddy",
+     "propShow": "always",
+     "propUntil": 1.04
+    },
+    {
+     "id": "grandma",
+     "cast": "grandma",
+     "x": -4.6,
+     "y": 10,
+     "to": [
+      -4.6,
+      -18.81
+     ],
+     "toDur": 2.88,
+     "ride": "#ff8ac8",
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared"
+      ],
+      [
+       "w:everybody",
+       "handshead",
+       "terrified"
+      ]
+     ]
+    },
+    {
+     "id": "police",
+     "cast": "police",
+     "x": 4.6,
+     "y": 12,
+     "to": [
+      4.6,
+      -16.81
+     ],
+     "toDur": 2.88,
+     "ride": "#2a3a7a",
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "keep",
+       "shocked"
+      ],
+      [
+       "w:everybody",
+       "point",
+       "terrified",
+       {
+        "look": [
+         0,
+         40,
+         14
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "One hundred years ago, Tommy dropped it while everybody ran."
+  },
+  {
+   "look": "toon_dusk",
+   "party": false,
+   "hoop": false,
+   "cam": {
+    "p0": [
+     16,
+     -26,
+     9
+    ],
+    "p1": [
+     14,
+     -47.05,
+     9
+    ],
+    "l0": [
+     0,
+     10,
+     8
+    ],
+    "l1": [
+     0,
+     -11.05,
+     9
+    ],
+    "lens": 22,
+    "dist": 1.0
+   },
+   "sfx": [
+    "boom@0.2",
+    "boom@0.9",
+    "boom@1.6"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 26,
+     "rz": 0,
+     "to": [
+      0,
+      2.6
+     ],
+     "toDur": 2.5989999999999998,
+     "hold": "teddy",
+     "holdAt": 0,
+     "wave": [
+      0.87
+     ],
+     "mood": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       1.86,
+       "sad"
+      ]
+     ],
+     "look": [
+      0,
+      0,
+      4
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "tommy",
+     "cast": "tommy",
+     "x": -1.6,
+     "y": 2,
+     "to": [
+      -1.6,
+      -21.39
+     ],
+     "toDur": 2.6,
+     "ride": "#c84a2a",
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "keep",
+       "terrified"
+      ],
+      [
+       "w:monster",
+       "keep",
+       "scared",
+       {
+        "look": [
+         0,
+         26,
+         14
+        ]
+       }
+      ],
+      [
+       "w:since",
+       "gasp",
+       "terrified",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "grandma",
+     "cast": "grandma",
+     "x": 1.8,
+     "y": 6,
+     "to": [
+      1.8,
+      -17.39
+     ],
+     "toDur": 2.6,
+     "ride": "#ff8ac8",
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared"
+      ],
+      [
+       "w:chasing",
+       "handshead",
+       "terrified"
+      ]
+     ]
+    }
+   ],
+   "line": "And the monster has been chasing the town ever since,"
+  },
+  {
+   "cam": {
+    "p0": [
+     -5,
+     -14,
+     6
+    ],
+    "p1": [
+     -4,
+     -12,
+     6.4
+    ],
+    "l0": [
+     3.5,
+     3.5,
+     7.4
+    ],
+    "l1": [
+     3.5,
+     3.5,
+     7.8
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 12,
+     "rz": 0,
+     "kneel": [
+      0,
+      0.05
+     ],
+     "give": [
+      0,
+      0.05
+     ],
+     "hold": "teddy",
+     "holdAt": 0,
+     "mood": [
+      [
+       0,
+       "shy"
+      ]
+     ],
+     "look": [
+      0,
+      0,
+      4
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 7.6,
+     "y": 4.4,
+     "face": "awe",
+     "act": [
+      [
+       0,
+       "keep",
+       "awe",
+       {
+        "look": [
+         3.3,
+         3,
+         6.8
+        ]
+       }
+      ],
+      [
+       "w:give",
+       "keep",
+       "teary"
+      ],
+      [
+       "w:back",
+       "reach",
+       "teary"
+      ]
+     ],
+     "rz": [
+      3.3,
+      3
+     ]
+    }
+   ],
+   "line": "just to give it back.",
+   "capY": 1620
+  },
+  {
+   "cam": {
+    "p0": [
+     -2,
+     -11,
+     5
+    ],
+    "p1": [
+     -1.5,
+     -9.5,
+     5.4
+    ],
+    "l0": [
+     5,
+     3.5,
+     6
+    ],
+    "l1": [
+     5,
+     3.5,
+     6.4
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "sfx": [
+    "pop@0.35",
+    "laugh@1.4"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 12,
+     "rz": 0,
+     "kneel": [
+      0,
+      0.05
+     ],
+     "give": [
+      0,
+      0.05
+     ],
+     "hold": "teddy",
+     "holdAt": 0,
+     "dropAt": 0.35,
+     "mood": [
+      [
+       0,
+       "shy"
+      ],
+      [
+       1.35,
+       "happy"
+      ]
+     ],
+     "look": [
+      7.6,
+      4.4,
+      4
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 7.6,
+     "y": 4.4,
+     "face": "awe",
+     "act": [
+      [
+       0,
+       "keep",
+       "awe",
+       {
+        "look": [
+         3.3,
+         3,
+         6.8
+        ]
+       }
+      ],
+      [
+       "w:takes",
+       "reach",
+       "happy"
+      ],
+      [
+       "w:smiles",
+       "hold",
+       "joy",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "rz": [
+      3.3,
+      3
+     ],
+     "prop": "teddy",
+     "propShow": "always",
+     "propAt": 0.35
+    }
+   ],
+   "line": "Max takes the bear. The monster smiles.",
+   "capY": 1620
+  },
+  {
+   "cam": {
+    "orbit": [
+     -42,
+     8
+    ],
+    "r": 11,
+    "h": 0.4,
+    "p0": [
+     0.6,
+     0,
+     4.0
+    ],
+    "p1": [
+     0.6,
+     0,
+     4.0
+    ],
+    "l0": [
+     0.6,
+     0,
+     4.0
+    ],
+    "l1": [
+     0.6,
+     0,
+     4.0
+    ],
+    "lens": 28,
+    "dist": 1.0
+   },
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 12,
+     "rz": 0,
+     "kneel": [
+      0,
+      0.05
+     ],
+     "mood": [
+      [
+       0,
+       "happy"
+      ]
+     ],
+     "look": [
+      0.6,
+      0,
+      4
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0.6,
+     "y": 0,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "hold",
+       "calm"
+      ],
+      [
+       "w:something",
+       "keep",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:hundred",
+       "proud",
+       "proud"
+      ]
+     ],
+     "prop": "teddy",
+     "propShow": "always"
+    }
+   ],
+   "line": "Then Max does something nobody has done in a hundred years."
+  },
+  {
+   "cam": {
+    "p0": [
+     -1,
+     -12,
+     1.6
+    ],
+    "p1": [
+     -1.6,
+     -8.5,
+     2.0
+    ],
+    "l0": [
+     0.6,
+     0,
+     4.4
+    ],
+    "l1": [
+     0.6,
+     0,
+     4.8
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "shake": [
+     0.74
+    ]
+   },
+   "sfx": [
+    "whoosh@0.1"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 12,
+     "rz": 0,
+     "kneel": [
+      0,
+      0.05
+     ],
+     "mood": [
+      [
+       0,
+       "happy"
+      ]
+     ],
+     "look": [
+      0.6,
+      0,
+      4
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0.6,
+     "y": 0,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:Everybody",
+       "armsup",
+       "excited"
+      ],
+      [
+       "w:stop",
+       "stop",
+       "determined"
+      ]
+     ],
+     "talk": "q",
+     "prop": "teddy",
+     "propShow": "always"
+    }
+   ],
+   "line": "\"Everybody, stop pedaling!\""
+  },
+  {
+   "cam": {
+    "p0": [
+     -6,
+     -42,
+     22
+    ],
+    "p1": [
+     -3,
+     -30,
+     9
+    ],
+    "l0": [
+     0,
+     0,
+     4
+    ],
+    "l1": [
+     0,
+     2,
+     6.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "sfx": [
+    "laugh@1.2"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 14,
+     "rz": 0,
+     "mood": [
+      [
+       0,
+       "happy"
+      ]
+     ],
+     "wave": [
+      1.31
+     ],
+     "look": "cam"
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": -2,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "hold",
+       "happy"
+      ],
+      [
+       "w:still",
+       "keep",
+       "joy",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "prop": "teddy",
+     "propShow": "always"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": -4.4,
+     "y": -5,
+     "face": "surprised",
+     "act": [
+      [
+       0,
+       "keep",
+       "surprised"
+      ],
+      [
+       "w:first",
+       "gasp",
+       "shocked"
+      ],
+      [
+       "w:still",
+       "keep",
+       "happy"
+      ]
+     ],
+     "ride": "#40b0ff"
+    },
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": 4.4,
+     "y": -5,
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "keep",
+       "shocked"
+      ],
+      [
+       "w:whole",
+       "clap",
+       "happy"
+      ]
+     ],
+     "ride": "#3ac060"
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 8.8,
+     "y": -8,
+     "face": "awe",
+     "act": [
+      [
+       0,
+       "keep",
+       "awe"
+      ],
+      [
+       "w:town",
+       "cheer",
+       "excited"
+      ]
+     ],
+     "ride": "#f0c020"
+    },
+    {
+     "id": "grandma",
+     "cast": "grandma",
+     "x": -8.8,
+     "y": -8,
+     "face": "surprised",
+     "act": [
+      [
+       0,
+       "keep",
+       "surprised"
+      ],
+      [
+       "w:ever",
+       "handshead",
+       "shocked"
+      ],
+      [
+       "w:still",
+       "keep",
+       "love"
+      ]
+     ],
+     "ride": "#ff8ac8"
+    },
+    {
+     "id": "police",
+     "cast": "police",
+     "x": -13.2,
+     "y": -11,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:stands",
+       "nod",
+       "proud"
+      ]
+     ],
+     "ride": "#2a3a7a"
+    }
+   ],
+   "line": "And for the first time ever, the whole town stands still."
+  },
+  {
+   "cam": {
+    "orbit": [
+     -14,
+     12
+    ],
+    "r": 18,
+    "h": -1.5,
+    "p0": [
+     1.6,
+     3,
+     6.5
+    ],
+    "p1": [
+     1.6,
+     3,
+     7.5
+    ],
+    "l0": [
+     1.6,
+     3,
+     6.5
+    ],
+    "l1": [
+     1.6,
+     3,
+     7.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "sfx": [
+    "sob@0.9"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 12,
+     "rz": 0,
+     "kneel": [
+      0,
+      0.05
+     ],
+     "mood": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       1.22,
+       "sad"
+      ]
+     ],
+     "look": [
+      -3,
+      -1,
+      3
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0.6,
+     "y": 0,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "hold",
+       "calm"
+      ],
+      [
+       "w:monster",
+       "sigh",
+       "sad"
+      ],
+      [
+       "w:lonely",
+       "keep",
+       "teary"
+      ]
+     ],
+     "prop": "teddy",
+     "propShow": "always"
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 3.8,
+     "y": -1.6,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad",
+       {
+        "look": "max"
+       }
+      ],
+      [
+       "w:lonely",
+       "reach",
+       "shy"
+      ]
+     ],
+     "look": "max"
+    }
+   ],
+   "line": "Turns out, the monster was just lonely.",
+   "capY": 1620
+  },
+  {
+   "cam": {
+    "p0": [
+     0,
+     -26,
+     5
+    ],
+    "p1": [
+     0,
+     -43.31,
+     7
+    ],
+    "l0": [
+     0,
+     10,
+     9
+    ],
+    "l1": [
+     0,
+     -7.309999999999999,
+     10
+    ],
+    "lens": 22,
+    "dist": 1.0
+   },
+   "sfx": [
+    "laugh@0.4",
+    "pop@1.6"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 32,
+     "rz": 0,
+     "z": 6.7,
+     "bike": true,
+     "to": [
+      0,
+      12.8
+     ],
+     "toDur": 2.7479999999999998,
+     "mood": [
+      [
+       0,
+       "happy"
+      ]
+     ],
+     "look": "cam"
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -5.6,
+     "y": 9,
+     "to": [
+      -5.6,
+      -10.24
+     ],
+     "toDur": 2.75,
+     "ride": "#e83a3a",
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy"
+      ],
+      [
+       "w:rides",
+       "laugh",
+       "laugh"
+      ]
+     ]
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 5.6,
+     "y": 8,
+     "to": [
+      5.6,
+      -11.24
+     ],
+     "toDur": 2.75,
+     "ride": "#40b0ff",
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "keep",
+       "joy"
+      ],
+      [
+       "w:big",
+       "cheer",
+       "excited"
+      ]
+     ]
+    },
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": -2.2,
+     "y": 0,
+     "to": [
+      -2.2,
+      -19.24
+     ],
+     "toDur": 2.75,
+     "ride": "#3ac060",
+     "face": "excited",
+     "act": [
+      [
+       0,
+       "keep",
+       "excited"
+      ],
+      [
+       "w:very#2",
+       "armsup",
+       "joy"
+      ]
+     ]
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": 2.4,
+     "y": -2,
+     "to": [
+      2.4,
+      -21.24
+     ],
+     "toDur": 2.75,
+     "ride": "#f0c020",
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy"
+      ],
+      [
+       "w:bike",
+       "wave",
+       "giggle"
+      ]
+     ]
+    }
+   ],
+   "line": "Now it rides with us. On a very, very big bike.",
+   "capY": 1620
+  },
+  {
+   "cam": {
+    "orbit": [
+     -14,
+     10
+    ],
+    "r": 11.5,
+    "h": 0.2,
+    "p0": [
+     0,
+     8,
+     4.0
+    ],
+    "p1": [
+     0,
+     -5.08,
+     4.0
+    ],
+    "l0": [
+     0,
+     8,
+     4.0
+    ],
+    "l1": [
+     0,
+     -5.08,
+     4.0
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "sfx": [
+    "pop@0.4"
+   ],
+   "props": [
+    {
+     "type": "monster",
+     "x": 0,
+     "y": 46,
+     "rz": 0,
+     "z": 6.7,
+     "bike": true,
+     "to": [
+      0,
+      30
+     ],
+     "toDur": 2.123,
+     "mood": [
+      [
+       0,
+       "happy"
+      ]
+     ],
+     "look": "cam"
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": 8,
+     "to": [
+      0.0,
+      -6.54
+     ],
+     "toDur": 2.42,
+     "ride": "#e83a3a",
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:you",
+       "point",
+       "curious"
+      ],
+      [
+       "w:pedaling",
+       "keep",
+       "smug"
+      ]
+     ]
+    }
+   ],
+   "line": "Would you have stopped pedaling?"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "slug": "cycle01",
+ "story": "cycle01.json",
+ "mode": "stills",
+ "size": "864x1536",
+ "extra": ["anims", "avatars", "kenney", "rigs", "faces", "sets", "bk", "sfx", "music"],
+ "account": "1"
+}

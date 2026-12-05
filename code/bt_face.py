@@ -44,6 +44,7 @@ EXPR = {
     'awe':       ('sparkle', 'up', 'O', ()),
     'shy':       ('open', 'sad', 'smile', ('blush',)),
     'bored':     ('half', 'neutral', 'flat', ()),
+    'squeeze':   ('sadclosed', 'worried', 'teeth', ('sweat',)),   # eyes squeezed shut in fear (cycle01)
 }
 OPEN_FOR = {   # mouth shapes used while talking (lip flap), by the expression's closed mouth
     'smile': ('smallopen', 'open'), 'bigsmile': ('open', 'laugh'), 'laugh': ('open', 'laugh'), 'grin': ('open', 'laugh'),
