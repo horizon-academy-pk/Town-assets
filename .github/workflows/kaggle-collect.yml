@@ -26,6 +26,10 @@ jobs:
             sfx
             music
             hdr
+            kenney
+            avatars
+            anims
+            glb/lite
       - name: Anything to collect?
         id: q
         run: |
