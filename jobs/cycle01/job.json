@@ -1,8 +1,19 @@
 {
  "slug": "cycle01",
  "story": "cycle01.json",
- "mode": "stills",
+ "mode": "final",
  "size": "864x1536",
- "extra": ["anims", "avatars", "kenney", "rigs", "faces", "sets", "bk", "sfx", "music"],
- "account": "1"
+ "extra": [
+  "anims",
+  "avatars",
+  "kenney",
+  "rigs",
+  "faces",
+  "sets",
+  "bk",
+  "sfx",
+  "music"
+ ],
+ "account": "1",
+ "fps": 24
 }

@@ -86,7 +86,7 @@ shot(9, cam=cam([-5, -19, 4.5], [-3, -14, 5], [1.5, -1, 4.6], [2.5, -2, 5.0], 24
     rider('mayor', 0.5, 3, 9, 3.5, face='proud', act=[[0, 'keep', 'proud'], ['w:rule', 'point', 'determined', {'look': [9.2, -5, 5]}], ['w:one', 'keep', 'smug', {'look': 'cam'}]])])
 # 10 NEVER. STOP. PEDALING. push in on the board, twins zip past
 tN, tSt, tPd = T(10, 'Never'), T(10, 'Stop'), T(10, 'Pedaling')
-shot(10, text='NEVER STOP PEDALING', cam=cam([-1, -20, 5], [1, -15, 5.4], [5.5, -4.5, 5], [6.4, -4.8, 5.4], 26, shake=[tSt]), sfx=['thud@%.2f' % tN, 'thud@%.2f' % tSt, 'thud@%.2f' % tPd],
+shot(10, noFix=True, text='NEVER STOP PEDALING', cam=cam([0, -20, 5], [2, -15.5, 5.4], [7.2, -4.6, 5], [7.8, -4.9, 5.4], 26, shake=[tSt]), sfx=['thud@%.2f' % tN, 'thud@%.2f' % tSt, 'thud@%.2f' % tPd],
      props=[{'type': 'rule_board', 'text': 'NEVER STOP|PEDALING', 'num': 'RULE #1', 'x': 9.2, 'y': -5, 'rz': -35, 's': 1.2}], chars=[
     rider('twinA', 0.6, 4, 10, 8, face='calm', act=[[0, 'keep', 'calm'], ['w:Never', 'nod', 'determined'], ['w:Pedaling', 'fistpump', 'excited']]),
     rider('twinB', 3.8, 8, 10, 8, face='worried', act=[[0, 'keep', 'worried'], ['w:Stop', 'shake', 'angry'], ['w:Pedaling', 'keep', 'determined', {'look': 'cam'}]])])
@@ -217,14 +217,14 @@ shot(40, music_note='hero', cam=cam([-1, -12, 1.6], [-1.6, -8.5, 2.0], [0.6, 0, 
      props=[monster(0, 12, kneel=[0, 0.05], mood=[[0, 'happy']], look=[0.6, 0, 4])], chars=[
     stand('max', 0.6, 0, face='determined', talk='q', prop='teddy', propShow='always', act=[[0, 'keep', 'determined', {'look': 'cam'}], ['w:Everybody', 'armsup', 'excited'], ['w:stop', 'stop', 'determined']])])
 # 41 the whole town stands still: everybody stopped in a row facing us, the monster waves behind (crane down)
-shot(41, cam=cam([-6, -42, 22], [-3, -30, 9], [0, 0, 4], [0, 2, 6.5], 24), sfx=['laugh@1.2'],
+shot(41, noFix=True, cam=cam([-5, -44, 22], [-2, -33, 10], [0, -2, 4], [0, 0, 6.5], 24), sfx=['laugh@1.2'],
      props=[monster(0, 14, mood=[[0, 'happy']], wave=[T(41, 'whole')], look='cam')], chars=[
     stand('max', 0, -2, face='happy', prop='teddy', propShow='always', act=[[0, 'hold', 'happy'], ['w:still', 'keep', 'joy', {'look': 'cam'}]]),
     dict(stand('lily', -4.4, -5, face='surprised', act=[[0, 'keep', 'surprised'], ['w:first', 'gasp', 'shocked'], ['w:still', 'keep', 'happy']]), ride=COL['lily']),
     dict(stand('twinA', 4.4, -5, face='shocked', act=[[0, 'keep', 'shocked'], ['w:whole', 'clap', 'happy']]), ride=COL['twinA']),
-    dict(stand('twinB', 8.8, -8, face='awe', act=[[0, 'keep', 'awe'], ['w:town', 'cheer', 'excited']]), ride=COL['twinB']),
+    dict(stand('twinB', 9.6, -7, face='awe', act=[[0, 'keep', 'awe'], ['w:town', 'cheer', 'excited']]), ride=COL['twinB']),
     dict(stand('grandma', -8.8, -8, face='surprised', act=[[0, 'keep', 'surprised'], ['w:ever', 'handshead', 'shocked'], ['w:still', 'keep', 'love']]), ride=COL['grandma']),
-    dict(stand('police', -13.2, -11, face='calm', act=[[0, 'keep', 'calm'], ['w:stands', 'nod', 'proud']]), ride=COL['police'])])
+    dict(stand('police', 6.6, -11.5, face='calm', act=[[0, 'keep', 'calm'], ['w:stands', 'nod', 'proud']]), ride=COL['police'])])
 # 42 the monster was just lonely
 shot(42, cam=orbit(-14, 12, 18, -1.5, [1.6, 3, 6.5], [1.6, 3, 7.5], 24), sfx=['sob@0.9'],
      props=[monster(0, 12, kneel=[0, 0.05], mood=[[0, 'calm'], [T(42, 'lonely'), 'sad']], look=[-3, -1, 3])], chars=[
