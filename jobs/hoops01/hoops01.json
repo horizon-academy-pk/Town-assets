@@ -1,0 +1,865 @@
+{
+ "title": "In This Town, Nobody Plays Basketball After Dark",
+ "slug": "hoops01",
+ "voice": "kokoro am_liam speed 1.1, tempo 1.12, pitch +4.5",
+ "tempo": 1.12,
+ "pitch": 4.5,
+ "pad": 0.15,
+ "fps": 24,
+ "size": [
+  450,
+  800
+ ],
+ "samples": 3,
+ "gpuSamples": 48,
+ "look": "toon_night",
+ "set": "toon_street",
+ "party": false,
+ "rim": true,
+ "capStyle": "clean",
+ "capY": 1320,
+ "music": "musicbox",
+ "musicChanges": [
+  {
+   "shot": 3,
+   "music": "horror"
+  },
+  {
+   "shot": 6,
+   "music": "file:music/cartoon_chase_trap.mp3"
+  }
+ ],
+ "cast": {
+  "max": {
+   "avatar": "max",
+   "eyewear": "forehead",
+   "facekit": {
+    "freckles": true,
+    "brow": "#4a2a14",
+    "iris": "#3a2a1a"
+   }
+  },
+  "lily": {
+   "avatar": "lily",
+   "facekit": {
+    "lashes": true,
+    "iris": "#2f7a46",
+    "brow": "#7a4a1e"
+   }
+  },
+  "twinA": {
+   "avatar": "twin_a",
+   "facekit": {
+    "freckles": true,
+    "brow": "#2a1a10",
+    "iris": "#4a3020"
+   }
+  },
+  "twinB": {
+   "avatar": "twin_b",
+   "facekit": {
+    "freckles": true,
+    "brow": "#2a1a10",
+    "iris": "#4a3020"
+   }
+  },
+  "grandma": {
+   "avatar": "grandma",
+   "facekit": {
+    "lashes": true,
+    "brow": "#b8b8b0",
+    "iris": "#4a6aa0"
+   }
+  },
+  "coach": {
+   "avatar": "buff",
+   "facekit": {
+    "brow": "#3a2a1a",
+    "iris": "#3a3020"
+   }
+  },
+  "eddie": {
+   "avatar": "danny",
+   "facekit": {
+    "freckles": true,
+    "brow": "#3a2a1a",
+    "iris": "#3a2a1a"
+   }
+  }
+ },
+ "shots": [
+  {
+   "text": "IN THIS TOWN",
+   "cam": {
+    "p0": [
+     0,
+     -90,
+     60
+    ],
+    "p1": [
+     2,
+     -30,
+     4.5
+    ],
+    "l0": [
+     10,
+     -12,
+     2
+    ],
+    "l1": [
+     13,
+     -14.5,
+     4.2
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "sfx": [
+    "whoosh@0",
+    "pop@2.01"
+   ],
+   "props": [
+    {
+     "type": "ball",
+     "x": 18.6,
+     "y": -17.5,
+     "h": 0.0,
+     "rate": 0
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 11,
+     "y": -14,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:nobody",
+       "shake",
+       "nervous"
+      ],
+      [
+       "w:dark",
+       "keep",
+       "scared",
+       {
+        "look": [
+         18.6,
+         -17.5,
+         0.6
+        ],
+        "amt": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 14.8,
+     "y": -12.5,
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:basketball",
+       "hush",
+       "nervous",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:dark",
+       "keep",
+       "scared"
+      ]
+     ]
+    }
+   ],
+   "line": "In this town, nobody plays basketball after dark."
+  },
+  {
+   "cam": {
+    "p0": [
+     -8,
+     -22,
+     5.0
+    ],
+    "p1": [
+     4.5,
+     -22,
+     5.2
+    ],
+    "l0": [
+     -5,
+     0,
+     3.8
+    ],
+    "l1": [
+     2,
+     0,
+     3.8
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "sfx": [
+    "pop@0.21",
+    "pop@0.79",
+    "laugh@2.62"
+   ],
+   "chars": [
+    {
+     "id": "twinA",
+     "cast": "twinA",
+     "x": -8.6,
+     "y": 0,
+     "face": "nervous",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:kids",
+       "shake",
+       "nervous"
+      ],
+      [
+       "w:Grandma",
+       "keep",
+       "curious",
+       {
+        "look": "grandma"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "twinB",
+     "cast": "twinB",
+     "x": -5.0,
+     "y": 0.5,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:kids",
+       "cross",
+       "grumpy"
+      ],
+      [
+       "w:dirty",
+       "laugh",
+       "giggle"
+      ]
+     ]
+    },
+    {
+     "id": "coach",
+     "cast": "coach",
+     "x": -0.8,
+     "y": 0,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:coach",
+       "stop",
+       "determined"
+      ],
+      [
+       "w:dirty",
+       "keep",
+       "shocked",
+       {
+        "look": "grandma"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "grandma",
+     "cast": "grandma",
+     "x": 3.6,
+     "y": 0.5,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:Grandma",
+       "hips",
+       "proud"
+      ],
+      [
+       "w:dirty",
+       "keep",
+       "sneaky",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "Not the kids. Not the coach. Not even Grandma, and Grandma plays dirty."
+  },
+  {
+   "cam": {
+    "p0": [
+     3,
+     -27,
+     3.6
+    ],
+    "p1": [
+     5,
+     -24,
+     4.2
+    ],
+    "l0": [
+     12.8,
+     -15.5,
+     3.4
+    ],
+    "l1": [
+     13,
+     -15.5,
+     5.5
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "sfx": [
+    "bell@0.89",
+    "whoosh@2.10"
+   ],
+   "props": [
+    {
+     "type": "ball",
+     "x": 13.4,
+     "y": -18,
+     "h": 0.5,
+     "rate": 1.4,
+     "shot": [
+      2.1,
+      1.2
+     ],
+     "to": [
+      13.4,
+      -18,
+      90
+     ],
+     "arc": 0
+    }
+   ],
+   "chars": [
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 12.2,
+     "y": -13,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:nine",
+       "keep",
+       "curious"
+      ],
+      [
+       "w:disappears",
+       "gasp",
+       "shocked",
+       {
+        "look": [
+         13.4,
+         -18,
+         30
+        ],
+        "amt": 0.5
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "Because every night at nine, every ball in town disappears."
+  },
+  {
+   "cam": {
+    "p0": [
+     3,
+     -27,
+     3.2
+    ],
+    "p1": [
+     5,
+     -24,
+     3.4
+    ],
+    "l0": [
+     15.5,
+     -14,
+     3.2
+    ],
+    "l1": [
+     15.5,
+     -14,
+     3.6
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "sfx": [
+    "heartbeat@0.2",
+    "thud@1.61",
+    "thud@1.82",
+    "thud@2.04"
+   ],
+   "props": [
+    {
+     "type": "ball",
+     "x": 15.2,
+     "y": -19,
+     "h": 2.4,
+     "rate": 3.3333333333333335
+    }
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 13.6,
+     "y": -11.5,
+     "face": "curious",
+     "act": [
+      [
+       0,
+       "keep",
+       "curious",
+       {
+        "look": [
+         15.2,
+         -19,
+         1.5
+        ],
+        "amt": 0.5
+       }
+      ],
+      [
+       "w:hear",
+       "keep",
+       "nervous"
+      ],
+      [
+       "w:Bounce",
+       "flinch",
+       "scared"
+      ],
+      [
+       "w:Bounce#3",
+       "tremble",
+       "terrified",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "And from the old court, you hear it. Bounce. Bounce. Bounce."
+  },
+  {
+   "text": "1958",
+   "cam": {
+    "p0": [
+     16.5,
+     -34,
+     1.8
+    ],
+    "p1": [
+     16,
+     -30,
+     2.2
+    ],
+    "l0": [
+     14.5,
+     -14,
+     5.0
+    ],
+    "l1": [
+     15.5,
+     -14.5,
+     7.5
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "sfx": [
+    "wind@0",
+    "whoosh@2.55"
+   ],
+   "props": [
+    {
+     "type": "ball",
+     "x": 16.2,
+     "y": -14.6,
+     "h": 1.6,
+     "rate": 1.8,
+     "shot": [
+      2.55,
+      9.0
+     ],
+     "to": [
+      17.5,
+      -16,
+      160
+     ],
+     "arc": 0
+    }
+   ],
+   "chars": [
+    {
+     "id": "eddie",
+     "cast": "eddie",
+     "x": 14,
+     "y": -13,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:Eddie",
+       "keep",
+       "determined",
+       {
+        "look": [
+         19.9,
+         -16,
+         12
+        ],
+        "amt": 0.5
+       }
+      ],
+      [
+       "w:shot",
+       "armsup",
+       "excited"
+      ],
+      [
+       "w:midnight",
+       "keep",
+       "awe",
+       {
+        "look": [
+         17,
+         -13,
+         40
+        ],
+        "amt": 0.5
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "In 1958, a boy named Eddie took one last shot at midnight.",
+   "capY": 760
+  },
+  {
+   "cam": {
+    "p0": [
+     16.5,
+     -36,
+     1.6
+    ],
+    "p1": [
+     16.5,
+     -35,
+     1.4
+    ],
+    "l0": [
+     14.5,
+     -14,
+     5.5
+    ],
+    "l1": [
+     15.5,
+     -15,
+     13
+    ],
+    "lens": 22,
+    "dist": 1.0
+   },
+   "sfx": [
+    "whoosh@0",
+    "wind@0.5"
+   ],
+   "props": [
+    {
+     "type": "ball",
+     "x": 16.2,
+     "y": -14.6,
+     "h": 0.0,
+     "rate": 0,
+     "shot": [
+      0,
+      9.0
+     ],
+     "to": [
+      17.5,
+      -16,
+      260
+     ],
+     "arc": 0
+    }
+   ],
+   "chars": [
+    {
+     "id": "eddie",
+     "cast": "eddie",
+     "x": 14,
+     "y": -13,
+     "face": "awe",
+     "act": [
+      [
+       0,
+       "keep",
+       "awe",
+       {
+        "look": [
+         17,
+         -13,
+         30
+        ],
+        "amt": 0.5
+       }
+      ],
+      [
+       "w:up",
+       "keep",
+       "surprised"
+      ],
+      [
+       "w:never",
+       "scratch",
+       "confused",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "The ball went up. And it never came down.",
+   "capY": 760
+  },
+  {
+   "text": "MAX, 12",
+   "cam": {
+    "orbit": [
+     -24,
+     14
+    ],
+    "r": 15,
+    "h": 0.6,
+    "p0": [
+     0.1,
+     10,
+     3.9
+    ],
+    "p1": [
+     0.1,
+     10,
+     3.9
+    ],
+    "l0": [
+     0.1,
+     10,
+     3.9
+    ],
+    "l1": [
+     0.1,
+     10,
+     3.9
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "sfx": [
+    "laugh@0.59"
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": -1.6,
+     "y": 10,
+     "face": "smug",
+     "act": [
+      [
+       0,
+       "keep",
+       "smug",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:dumbest",
+       "laugh",
+       "laugh"
+      ],
+      [
+       "w:heard",
+       "keep",
+       "smug",
+       {
+        "look": "lily"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "lily",
+     "cast": "lily",
+     "x": 1.8,
+     "y": 10,
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:story",
+       "facepalm",
+       "grumpy"
+      ],
+      [
+       "w:heard",
+       "keep",
+       "nervous",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "line": "Max thinks that's the dumbest story he's ever heard."
+  },
+  {
+   "cam": {
+    "p0": [
+     0,
+     -6,
+     4.0
+    ],
+    "p1": [
+     0,
+     -9,
+     4.2
+    ],
+    "l0": [
+     0,
+     8,
+     3.9
+    ],
+    "l1": [
+     0,
+     2,
+     3.9
+    ],
+    "lens": 26,
+    "dist": 1.0
+   },
+   "sfx": [
+    "steps@0.2",
+    "pop@1.41"
+   ],
+   "chars": [
+    {
+     "id": "max",
+     "cast": "max",
+     "x": 0,
+     "y": 10,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:tonight",
+       "keep",
+       "smug"
+      ],
+      [
+       "w:court",
+       "fistpump",
+       "excited"
+      ]
+     ],
+     "to": [
+      0,
+      4
+     ],
+     "toDur": 1.67,
+     "poseEnd": "idle"
+    }
+   ],
+   "line": "So tonight, Max is going to the court."
+  }
+ ]
+}

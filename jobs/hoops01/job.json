@@ -1,0 +1,9 @@
+{
+ "slug": "hoops01",
+ "story": "hoops01.json",
+ "mode": "final",
+ "size": "864x1536",
+ "extra": ["anims", "avatars", "kenney", "rigs", "faces", "sets", "bk", "sfx", "music"],
+ "account": "1",
+ "fps": 24
+}
