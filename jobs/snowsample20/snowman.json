@@ -1,0 +1,453 @@
+{
+  "title": "The Snowman — 20-second sample",
+  "slug": "snowsample20",
+  "fps": 24,
+  "size": [
+    450,
+    800
+  ],
+  "samples": 3,
+  "gpuSamples": 48,
+  "look": "winter_night",
+  "hdr": "satara_night",
+  "hdrStrength": 0.35,
+  "snow": true,
+  "snowN": 160,
+  "rim": true,
+  "capStyle": "clean",
+  "capY": 1320,
+  "music": "musicbox",
+  "musicChanges": [],
+  "tempo": 1,
+  "pad": 0.35,
+  "cast": {
+    "max": {
+      "skin": "#e8b894",
+      "shirt": "#e8e4dc",
+      "pants": "#26324a",
+      "jacket": "#2a5ab0",
+      "outfit": "puffer",
+      "hair": "spiky",
+      "hairc": "#4a2a14",
+      "face": "Cheerful Grin",
+      "acc": [
+        "goggles",
+        "scarf",
+        "mittens"
+      ],
+      "scarfc": "#e0a020",
+      "faceScale": 1.15,
+      "hero": true
+    },
+    "lily": {
+      "skin": "#f0c8a0",
+      "shirt": "#e8e4dc",
+      "pants": "#2a2a3a",
+      "jacket": "#c02a3a",
+      "outfit": "puffer",
+      "hair": "bob",
+      "hairc": "#c8842a",
+      "face": "Smiling Girl",
+      "acc": [
+        "beanie",
+        "mittens"
+      ],
+      "beaniec": "#f2f0f4",
+      "beanieb": "#e06090",
+      "mittc": "#e06090",
+      "faceScale": 1.15,
+      "hero": true
+    },
+    "danny": {
+      "skin": "#e0b090",
+      "shirt": "#e8e4dc",
+      "pants": "#3a3028",
+      "jacket": "#7a5a34",
+      "outfit": "puffer",
+      "hair": "short",
+      "hairc": "#2a1a10",
+      "face": "Friendly Smile",
+      "acc": [
+        "beanie",
+        "scarf",
+        "mittens"
+      ],
+      "beaniec": "#2a6a3a",
+      "scarfc": "#b01818",
+      "mittc": "#b01818",
+      "faceScale": 1.15,
+      "hero": true
+    },
+    "twinA": {
+      "skin": "#e8c0a0",
+      "shirt": "#e8e4dc",
+      "pants": "#2a3a2a",
+      "jacket": "#2a8a4a",
+      "outfit": "puffer",
+      "hair": "curly",
+      "hairc": "#8a4a1a",
+      "face": "Laughing Fun Face",
+      "acc": [
+        "beanie",
+        "mittens"
+      ],
+      "beaniec": "#e0b020",
+      "faceScale": 1.15,
+      "hero": true
+    },
+    "twinB": {
+      "skin": "#e8c0a0",
+      "shirt": "#e8e4dc",
+      "pants": "#2a3a2a",
+      "jacket": "#e0b020",
+      "outfit": "puffer",
+      "hair": "curly",
+      "hairc": "#8a4a1a",
+      "face": "Laughing Fun Face",
+      "acc": [
+        "beanie",
+        "mittens"
+      ],
+      "beaniec": "#2a8a4a",
+      "faceScale": 1.15,
+      "hero": true
+    }
+  },
+  "shots": [
+    {
+      "set": "elm_street",
+      "cam": {
+        "p0": [
+          0,
+          -150,
+          70
+        ],
+        "p1": [
+          0,
+          -70,
+          12
+        ],
+        "l0": [
+          0,
+          10,
+          4
+        ],
+        "l1": [
+          0,
+          0,
+          5
+        ],
+        "lens": 24,
+        "dist": 1
+      },
+      "props": [
+        {
+          "type": "snowman",
+          "x": 18,
+          "y": -2,
+          "rz": 200,
+          "scarf": false,
+          "hat": false
+        }
+      ],
+      "text": "HOLLOWMERE",
+      "sfx": [
+        "wind@0",
+        "whoosh@0.2"
+      ],
+      "line": "In Hollowmere, nobody builds a snowman on Elm Street."
+    },
+    {
+      "set": "frozen_lake",
+      "cam": {
+        "p0": [
+          -6,
+          -134,
+          5
+        ],
+        "p1": [
+          -3,
+          -131,
+          4.6
+        ],
+        "l0": [
+          6,
+          -116,
+          4.5
+        ],
+        "l1": [
+          6,
+          -116,
+          4.5
+        ],
+        "lens": 24,
+        "dist": 1
+      },
+      "props": [
+        {
+          "type": "snowman",
+          "x": 6,
+          "y": -116,
+          "rz": 190
+        }
+      ],
+      "text": "1987",
+      "sfx": [
+        "wind@0"
+      ],
+      "line": "Not since the winter of 1987."
+    },
+    {
+      "set": "frozen_lake",
+      "cam": {
+        "p0": [
+          -10,
+          -134,
+          5.2
+        ],
+        "p1": [
+          -7,
+          -131,
+          4.8
+        ],
+        "l0": [
+          3,
+          -118,
+          4
+        ],
+        "l1": [
+          3,
+          -118,
+          4
+        ],
+        "lens": 24,
+        "dist": 1
+      },
+      "chars": [
+        {
+          "id": "danny",
+          "cast": "danny",
+          "x": 0,
+          "y": -119,
+          "rz": -34,
+          "pose": "cheer",
+          "look": "cam",
+          "face": "Joyous Surprise"
+        }
+      ],
+      "props": [
+        {
+          "type": "snowman",
+          "x": 7,
+          "y": -116,
+          "rz": 200
+        }
+      ],
+      "line": "That year, a boy named Danny built one."
+    },
+    {
+      "set": "frozen_lake",
+      "cam": {
+        "p0": [
+          -24,
+          -140,
+          30
+        ],
+        "p1": [
+          -9,
+          -133,
+          7
+        ],
+        "l0": [
+          2,
+          -110,
+          3
+        ],
+        "l1": [
+          2,
+          -118,
+          4
+        ],
+        "lens": 24,
+        "dist": 1
+      },
+      "props": [
+        {
+          "type": "snowman",
+          "x": 6,
+          "y": -116,
+          "rz": 190
+        }
+      ],
+      "chars": [
+        {
+          "id": "danny",
+          "cast": "danny",
+          "x": 1,
+          "y": -120,
+          "rz": -30,
+          "pose": "idle",
+          "look": "cam",
+          "face": "Friendly Smile"
+        }
+      ],
+      "line": "Right here, next to the frozen lake."
+    },
+    {
+      "set": "frozen_lake",
+      "look": "winter_day",
+      "hdr": "kloppenheim_02",
+      "hdrStrength": 0.8,
+      "snow": false,
+      "cam": {
+        "p0": [
+          -12,
+          -146,
+          6
+        ],
+        "p1": [
+          -8,
+          -138,
+          5
+        ],
+        "l0": [
+          6,
+          -116,
+          4
+        ],
+        "l1": [
+          6,
+          -116,
+          4
+        ],
+        "lens": 24,
+        "dist": 1
+      },
+      "props": [
+        {
+          "type": "snowman",
+          "x": 6,
+          "y": -116,
+          "rz": 190
+        }
+      ],
+      "sfx": [
+        "wind@0"
+      ],
+      "line": "The next morning, Danny was gone."
+    },
+    {
+      "set": "frozen_lake",
+      "look": "winter_day",
+      "hdr": "kloppenheim_02",
+      "hdrStrength": 0.8,
+      "snow": false,
+      "cam": {
+        "p0": [
+          2,
+          -128.5,
+          5.6
+        ],
+        "p1": [
+          3,
+          -126.5,
+          5.4
+        ],
+        "l0": [
+          6,
+          -116,
+          5.2
+        ],
+        "l1": [
+          6,
+          -116,
+          5.2
+        ],
+        "lens": 35,
+        "dist": 1
+      },
+      "props": [
+        {
+          "type": "snowman",
+          "x": 6,
+          "y": -116,
+          "rz": 190
+        }
+      ],
+      "line": "But the snowman was still smiling."
+    },
+    {
+      "set": "frozen_lake",
+      "cam": {
+        "p0": [
+          14,
+          -132,
+          6
+        ],
+        "p1": [
+          -2,
+          -133,
+          5.5
+        ],
+        "l0": [
+          6,
+          -116,
+          4.5
+        ],
+        "l1": [
+          6,
+          -116,
+          4.5
+        ],
+        "lens": 24,
+        "dist": 1
+      },
+      "props": [
+        {
+          "type": "snowman",
+          "x": 6,
+          "y": -116,
+          "rz": 190
+        }
+      ],
+      "snowN": 260,
+      "line": "Every first snow, it comes back."
+    },
+    {
+      "set": "frozen_lake",
+      "cam": {
+        "p0": [
+          7.5,
+          -124.5,
+          4.6
+        ],
+        "p1": [
+          7,
+          -123.5,
+          4.5
+        ],
+        "l0": [
+          6.2,
+          -116,
+          4.4
+        ],
+        "l1": [
+          6.2,
+          -116,
+          4.4
+        ],
+        "lens": 40,
+        "dist": 1
+      },
+      "props": [
+        {
+          "type": "snowman",
+          "x": 6,
+          "y": -116,
+          "rz": 190
+        }
+      ],
+      "line": "Same spot. Same red scarf."
+    }
+  ]
+}
