@@ -1,0 +1,57 @@
+name: Blender CPU setup and smoke test
+on:
+  push:
+    branches: [chatgpt/blender-setup]
+    paths: ['.github/workflows/blender-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libgl1 libegl1 libx11-6 libxi6 libxrender1 libxxf86vm1 ffmpeg
+          python -m pip install 'bpy==5.3.0' soundfile scipy pillow numpy lz4 zstandard
+      - name: Verify actual CPU rendering
+        run: |
+          mkdir -p smoke-output
+          python - <<'PY'
+          import bpy
+          print("Blender", bpy.app.version_string)
+          s = bpy.context.scene
+          s.render.engine = 'CYCLES'
+          s.cycles.device = 'CPU'
+          s.cycles.samples = 4
+          s.render.resolution_x = 180
+          s.render.resolution_y = 320
+          s.render.resolution_percentage = 100
+          s.render.filepath = 'smoke-output/runtime.png'
+          bpy.ops.render.render(write_still=True)
+          PY
+      - name: Verify Town Stories source imports
+        run: python -m compileall -q code
+      - name: Run repository sample still
+        env:
+          BT_ASSETS: ${{ github.workspace }}
+          BT_SIZE: 180x320
+          BT_SCAN: '0'
+          BT_ENGINE: WORKBENCH
+          BT_NOSET: '1'
+        run: |
+          cp -r jobs/snowsample /tmp/town-smoke
+          OUT="$GITHUB_WORKSPACE/smoke-output/town" python -I code/bt_render.py /tmp/town-smoke/snowman.json --still --shots 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blender-smoke
+          path: smoke-output/
+          if-no-files-found: warn
+          retention-days: 7
