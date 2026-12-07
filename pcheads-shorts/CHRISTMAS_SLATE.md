@@ -17,7 +17,7 @@ Set: code/xmas.html (police room + tree, lights, wreath, stockings, presents, sn
 7. [ ] Wrapped the present in the cop's printer paper (warrant)
 8. [ ] Secret Santa: budget $20, bought a $1 gift (receipt evidence)
 9. [ ] Turned the Christmas tree lights into RGB gaming lights
-10. [ ] Ate all the chocolates from the Advent calendar on Dec 1
+10. [x] DONE Dec 7, ep_xmas_advent: Ate the whole Advent calendar ('I'm on a DIET' w/ chocolate face, wallpaper, DOWNLOADED -> saved to STOMACH (C:), UPDATE Christmas 24.0 -> 'Updates don't come with CARAMEL', FAST FORWARD -> CHRISTMAS: OVER, webcam 3AM evidence, cop 'Ate it in November... I'm on a diet.' -> WHO'S WORSE? TEAM DAY 1 or TEAM NOVEMBER?, 40 s)
 11. [ ] Last-minute shopping: Christmas Eve, 11:59 PM, "next-day delivery"
 12. [ ] Tried to return a gift without a receipt ("the receipt is in the CLOUD")
 13. [ ] Hogging the TV remote on Christmas (Netflix "Are you still watching?" x40)
@@ -50,7 +50,7 @@ Set: code/xmas.html (police room + tree, lights, wreath, stockings, presents, sn
 40. [ ] Christmas Day finale: Santa's sleigh GPS was the villain ("Recalculating...")
 
 ## Podcast debates (20) - Blaze (loud, loses) vs Bloxy (deadpan, wins)
-1. [ ] Real tree vs Fake tree
+1. [x] DONE Dec 7, podcast_tree: Real tree vs Fake tree (Blaze covered in pine needles, bald tree DAY 7 photo, MINIMALIST tree, 47 spider roommates, robot vacuum texts I QUIT, 90 x 11 = 990 -> AGH, pine candle 3.99 -> needles all fall off -> TEAM REAL or TEAM FAKE?, 38 s). Christmas podcast studio = code/podcast_tree/scene.html
 2. [ ] Open presents Christmas Eve vs Christmas morning
 3. [ ] Best Christmas movie: Home Alone vs Elf
 4. [ ] Turkey vs Chicken for Christmas dinner
