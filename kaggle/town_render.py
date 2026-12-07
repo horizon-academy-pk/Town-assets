@@ -114,6 +114,15 @@ try:
 
     # ---- work folder
     W = f'/tmp/work/{JOB_SLUG}'; shutil.copytree(f'{JR}/job', W, dirs_exist_ok=True)
+    if JOB_SLUG == 'bell01' and J.get('scene') == 'thirteenth-bell':
+        save_status(state='rendering', mode=MODE, devices=devs, frames_needed=2688)
+        subprocess.run([VPY, '-I', f'{W}/render.py'], cwd=W,
+                       env=dict(os.environ, BT_ASSETS=TA, PYTHONUNBUFFERED='1'), check=True)
+        if not os.path.getsize(f'{OUTD}/The_Thirteenth_Bell.mp4'):
+            raise RuntimeError('The final MP4 is empty')
+        save_status(state='done', frames_done=2688)
+        log('DONE', JOB_SLUG)
+        sys.exit(0)
     SP = f'{W}/{J.get("story", JOB_SLUG + ".json")}'; S = json.load(open(SP))
     if J.get('fps'): S['fps'] = J['fps']
     if J.get('overrides'): S.update(J['overrides'])

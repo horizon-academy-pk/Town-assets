@@ -1,0 +1,10 @@
+{
+  "slug": "bell01",
+  "scene": "thirteenth-bell",
+  "mode": "final",
+  "fps": 24,
+  "size": "720x1280",
+  "extra": [
+    "avatars/max"
+  ]
+}
