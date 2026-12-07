@@ -1,0 +1,10 @@
+{
+  "slug": "tunnel01",
+  "mode": "final",
+  "scene": "platform-seven-sample",
+  "size": "720x1280",
+  "fps": 24,
+  "extra": [
+    "avatars/max"
+  ]
+}

@@ -1,0 +1,14 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Sub,DejaVu Sans,42,&H00FFFFFF,&H00FFFFFF,&H00202022,&H88000000,-1,0,0,0,100,100,0,0,1,3,1,2,42,42,180,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.40,0:00:03.69,Sub,,0,0,0,,The last train left in 1986.
+Dialogue: 0,0:00:05.00,0:00:08.48,Sub,,0,0,0,,Tonight, the rescue team heard\Nthe station calling.
+Dialogue: 0,0:00:10.60,0:00:11.42,Sub,,0,0,0,,Three notes.
+Dialogue: 0,0:00:11.42,0:00:13.98,Sub,,0,0,0,,His sister used to sing them.
+Dialogue: 0,0:00:16.00,0:00:19.60,Sub,,0,0,0,,Then someone answered\Nfrom Platform Seven.

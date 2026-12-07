@@ -114,6 +114,14 @@ try:
 
     # ---- work folder
     W = f'/tmp/work/{JOB_SLUG}'; shutil.copytree(f'{JR}/job', W, dirs_exist_ok=True)
+    if JOB_SLUG == 'tunnel01' and J.get('scene') == 'platform-seven-sample':
+        save_status(state='rendering', mode='sample', devices=devs, frames_needed=480)
+        subprocess.run([VPY, '-I', f'{W}/render.py'], cwd=W,
+                       env=dict(os.environ, BT_ASSETS=TA, PYTHONUNBUFFERED='1'), check=True)
+        if not os.path.getsize(f'{OUTD}/Platform_Seven_20s.mp4'):
+            raise RuntimeError('The sample MP4 is empty')
+        save_status(state='done', frames_done=480)
+        sys.exit(0)
     if JOB_SLUG == 'bell01' and J.get('scene') == 'thirteenth-bell':
         save_status(state='rendering', mode=MODE, devices=devs, frames_needed=2688)
         subprocess.run([VPY, '-I', f'{W}/render.py'], cwd=W,
