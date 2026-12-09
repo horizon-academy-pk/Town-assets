@@ -1,0 +1,15 @@
+name: vfx-list (show what is in Modal Volume town-vfx)
+on: workflow_dispatch
+jobs:
+  ls:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          python3 -m venv /tmp/mv && /tmp/mv/bin/pip install -q 'modal==1.7.0'
+          for d in guns_quaternius ground_explosion gasoline_explosion fire campfire; do
+            /tmp/mv/bin/modal volume get --force town-vfx /$d/_files.txt /tmp/$d.txt >/dev/null 2>&1
+            echo "::notice title=$d::$(head -c 3000 /tmp/$d.txt | tr '\n' ' ')"
+          done
