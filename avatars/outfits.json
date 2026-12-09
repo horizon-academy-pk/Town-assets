@@ -492,7 +492,7 @@
   },
   "items": [
    "military officer uniform@11",
-   "military pants@12",
+   "camo pants@12",
    "red beret@8",
    "grey hair@41"
   ],
@@ -614,8 +614,8 @@
    "rightLeg": "#6A6C62"
   },
   "items": [
-   "acu camo shirt@11",
-   "acu camo pants@12",
+   "woodland camo shirt@11",
+   "woodland camo pants@12",
    "combat helmet@8"
   ],
   "scales": {
