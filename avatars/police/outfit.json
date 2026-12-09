@@ -1,78 +1,58 @@
 {
  "items": [
   [
-   "police hat",
+   "police hat@8",
    15752686682,
    8,
    "Police Hat"
   ],
   [
-   "police uniform",
-   89516629314568,
-   72,
-   "\ud83e\udd8a Nick Wilde's Police Uniform Zootopia Fox"
+   "police uniform@11",
+   8567427751,
+   11,
+   "Baju SMA High School Uniform with iWatch"
   ],
   [
-   "black pants",
-   86470054360088,
-   66,
-   "Black Pants"
+   "police pants@12",
+   398635338,
+   12,
+   "Ripped Skater Pants"
+  ],
+  [
+   "short brown hair@41",
+   14852631216,
+   41,
+   "Short Brown Hair"
   ]
  ],
  "definition": {
   "assets": [
    {
-    "id": 14618207727
-   },
-   {
-    "id": 108239519605755
-   },
-   {
-    "id": 108001756989687
-   },
-   {
-    "id": 75554380965365
-   },
-   {
-    "id": 76526825205464
-   },
-   {
-    "id": 71283769148497
-   },
-   {
-    "id": 102083900112903
-   },
-   {
     "id": 15752686682
    },
    {
-    "id": 89516629314568,
-    "meta": {
-     "order": 4,
-     "version": 1
-    }
+    "id": 8567427751
    },
    {
-    "id": 86470054360088,
-    "meta": {
-     "order": 5,
-     "version": 1
-    }
+    "id": 398635338
+   },
+   {
+    "id": 14852631216
    }
   ],
   "bodyColors": {
    "headColor": "#C69A75",
-   "torsoColor": "#C69A75",
+   "torsoColor": "#1F3A6E",
    "leftArmColor": "#C69A75",
    "rightArmColor": "#C69A75",
-   "leftLegColor": "#C69A75",
-   "rightLegColor": "#C69A75"
+   "leftLegColor": "#1A2338",
+   "rightLegColor": "#1A2338"
   },
   "scales": {
-   "height": 1,
-   "width": 1,
-   "head": 1,
-   "depth": 1,
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
    "proportion": 0,
    "bodyType": 0
   },
