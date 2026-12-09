@@ -2,15 +2,15 @@
  "items": [
   [
    "multicam shirt@11",
-   3670737444,
+   79762646032349,
    11,
-   "Roblox Shirt - Simple Pattern"
+   "multicam shirt"
   ],
   [
    "multicam pants@12",
-   398635338,
+   18110728543,
    12,
-   "Ripped Skater Pants"
+   "multicam pants"
   ],
   [
    "military helmet night vision@8",
@@ -20,9 +20,9 @@
   ],
   [
    "plate carrier@45|46|47",
-   80312036729847,
+   10550727846,
    45,
-   "RVS Plate Carrier (Multicam Ver.)"
+   "Tactical Plate Carrier"
   ],
   [
    "military headset@42|8",
@@ -34,16 +34,16 @@
  "definition": {
   "assets": [
    {
-    "id": 3670737444
+    "id": 79762646032349
    },
    {
-    "id": 398635338
+    "id": 18110728543
    },
    {
     "id": 124987178222805
    },
    {
-    "id": 80312036729847
+    "id": 10550727846
    },
    {
     "id": 82795036777966

@@ -2,15 +2,9 @@
  "items": [
   [
    "military officer uniform@11",
-   8567427751,
+   10112321863,
    11,
-   "Baju SMA High School Uniform with iWatch"
-  ],
-  [
-   "military pants@12",
-   398635338,
-   12,
-   "Ripped Skater Pants"
+   "Military Officer Uniform "
   ],
   [
    "red beret@8",
@@ -28,10 +22,7 @@
  "definition": {
   "assets": [
    {
-    "id": 8567427751
-   },
-   {
-    "id": 398635338
+    "id": 10112321863
    },
    {
     "id": 12344374178

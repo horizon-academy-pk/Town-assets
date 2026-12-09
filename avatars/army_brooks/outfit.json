@@ -1,34 +1,16 @@
 {
  "items": [
   [
-   "acu camo shirt@11",
-   3670737444,
-   11,
-   "Roblox Shirt - Simple Pattern"
-  ],
-  [
-   "acu camo pants@12",
-   398635338,
-   12,
-   "Ripped Skater Pants"
-  ],
-  [
    "combat helmet@8",
-   106521547471138,
+   115259861904249,
    8,
-   "Combat Helmet"
+   "TTsKO Combat Helmet"
   ]
  ],
  "definition": {
   "assets": [
    {
-    "id": 3670737444
-   },
-   {
-    "id": 398635338
-   },
-   {
-    "id": 106521547471138
+    "id": 115259861904249
    }
   ],
   "bodyColors": {
