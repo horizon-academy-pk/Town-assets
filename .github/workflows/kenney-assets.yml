@@ -25,11 +25,12 @@ jobs:
             case "$u" in //*) u="https:$u";; esac
             echo "$s -> $u"; [ -z "$u" ] && grep -oiE '.{80}download.{120}' page.html | head -5
             ok=0; [ -n "$u" ] && curl -fsSL --retry 3 -A 'Mozilla/5.0' -o "kenney_$s.zip" "$u" && ok=1
-            if [ $ok = 0 ]; then for v in 2.0 1.0; do curl -fsSL -A 'Mozilla/5.0' -o "kenney_$s.zip" "https://opengameart.org/sites/default/files/kenney_${s}_$v.zip" && ok=1 && echo "OGA $s $v" && break; done; fi
+            if [ $ok = 0 ]; then grep -oiE "id=.inline-download.{0,900}" page.html | head -c 900; echo; fi
+            if [ $ok = 0 ]; then for v in 3.0 2.1 2.0 1.5 1.2 1.1 1.0; do curl -fsSL -A 'Mozilla/5.0' -o "kenney_$s.zip" "https://opengameart.org/sites/default/files/kenney_${s}_$v.zip" && ok=1 && echo "OGA $s $v" && break; done; fi
             [ $ok = 0 ] && echo "FAILED $s" && rm -f "kenney_$s.zip"
           done
           ls -la
       - name: Publish release kenney-assets
         run: |
-          gh release delete kenney-assets -y --cleanup-tag || true
-          gh release create kenney-assets /tmp/k/*.zip --title "Kenney CC0 3D packs" --notes "assets/kenney.txt" --prerelease
+          gh release view kenney-assets >/dev/null 2>&1 || gh release create kenney-assets --title "Kenney CC0 3D packs" --notes "assets/kenney.txt" --prerelease
+          gh release upload kenney-assets /tmp/k/*.zip --clobber   # keep packs that downloaded in earlier runs
