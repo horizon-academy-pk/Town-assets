@@ -21,18 +21,25 @@ def seq(name):
         _SEQ[name] = fs
     return _SEQ[name]
 
-def _mat(fire, density, smoke_col=(0.06, 0.055, 0.05)):
+def _mat(fire, density, heat='flames', smoke_col=(0.22, 0.2, 0.18)):
+    """smoke = density grid; fire = flames/temperature grid (EmberGen stores them 0..~1) -> colour ramp + emission"""
     m = bpy.data.materials.new('vdb_m'); m.use_nodes = True; nt = m.node_tree
     for n in list(nt.nodes): nt.nodes.remove(n)
     out = nt.nodes.new('ShaderNodeOutputMaterial'); pv = nt.nodes.new('ShaderNodeVolumePrincipled')
     pv.inputs['Color'].default_value = (*smoke_col, 1)
     pv.inputs['Density'].default_value = density
     pv.inputs['Density Attribute'].default_value = 'density'
-    pv.inputs['Blackbody Intensity'].default_value = fire   # temperature grid -> real fire colours
-    pv.inputs['Temperature Attribute'].default_value = 'temperature'
-    pv.inputs['Emission Strength'].default_value = 0.0
+    pv.inputs['Blackbody Intensity'].default_value = 0.0
+    at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_type = 'GEOMETRY'; at.attribute_name = heat
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); el = ramp.color_ramp.elements
+    el[0].position = 0.0; el[0].color = (0, 0, 0, 1); el[1].position = 1.0; el[1].color = (1.0, 0.92, 0.7, 1)
+    for pos, col in ((0.12, (0.35, 0.03, 0.0, 1)), (0.35, (1.0, 0.25, 0.02, 1)), (0.65, (1.0, 0.6, 0.15, 1))):
+        e = el.new(pos); e.color = col
+    mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = fire
+    nt.links.new(at.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], pv.inputs['Emission Color'])
+    nt.links.new(at.outputs['Fac'], mul.inputs[0]); nt.links.new(mul.outputs['Value'], pv.inputs['Emission Strength'])
     nt.links.new(pv.outputs['Volume'], out.inputs['Volume'])
-    return m, pv
+    return m, pv, at
 
 def vdb(p):
     fs = seq(p.get('name', 'ground_explosion'))
@@ -43,10 +50,8 @@ def vdb(p):
     except Exception as ex: print('bt_vfx: grid load', ex)
     names = [g.name for g in vol.grids]
     ob = bpy.data.objects.new('vdb_' + p.get('name', 'x'), vol); bpy.context.scene.collection.objects.link(ob)
-    m, pv = _mat(p.get('fire', 6.0), p.get('density', 1.0))
-    if 'temperature' not in names:
-        for alt in ('flames', 'heat', 'fire', 'flame'):
-            if alt in names: pv.inputs['Temperature Attribute'].default_value = alt; break
+    heat = next((g for g in ('flames', 'temperature', 'heat', 'fire', 'flame') if g in names), 'flames')
+    m, pv, at = _mat(p.get('fire', 6.0), p.get('density', 3.0), heat)
     if 'density' not in names:
         for alt in ('smoke', 'dens'):
             if alt in names: pv.inputs['Density Attribute'].default_value = alt; break

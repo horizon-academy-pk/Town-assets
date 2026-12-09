@@ -86,7 +86,7 @@
      "act": [
       [
        0,
-       "keep",
+       "ready",
        "determined",
        {
         "look": "cam"
@@ -94,7 +94,7 @@
       ],
       [
        "w:Tunnel",
-       "keep",
+       "ready",
        "curious",
        {
         "look": [
@@ -141,7 +141,7 @@
      "act": [
       [
        0,
-       "keep",
+       "ready",
        "bored"
       ],
       [
@@ -189,7 +189,7 @@
      "act": [
       [
        0,
-       "keep",
+       "ready",
        "curious",
        {
         "look": [
@@ -374,7 +374,7 @@
      "t": 0.1,
      "height": 34,
      "hold": true,
-     "fire": 7,
+     "fire": 6,
      "flash": 400000.0
     },
     {
@@ -418,8 +418,8 @@
     {
      "id": "v1",
      "cast": "viper",
-     "x": -13,
-     "y": 106,
+     "x": -11,
+     "y": 104,
      "face": "angry",
      "prop": "gun:AssaultRifle2_1",
      "propShow": "always",
@@ -453,8 +453,8 @@
     {
      "id": "v2",
      "cast": "viper",
-     "x": -17,
-     "y": 111,
+     "x": -17.5,
+     "y": 110,
      "face": "angry",
      "prop": "gun:AssaultRifle2_1",
      "propShow": "always",
@@ -488,8 +488,8 @@
     {
      "id": "v3",
      "cast": "viper",
-     "x": -21,
-     "y": 106,
+     "x": -24,
+     "y": 104,
      "face": "smug",
      "prop": "gun:AssaultRifle2_1",
      "propShow": "always",
@@ -536,7 +536,7 @@
      "t": -2,
      "height": 12,
      "loop": true,
-     "fire": 8,
+     "fire": 5,
      "light": true,
      "flash": 60000.0
     },
@@ -583,7 +583,7 @@
      "act": [
       [
        0,
-       "keep",
+       "ready",
        "angry",
        {
         "look": [
@@ -623,7 +623,7 @@
      "t": -2,
      "height": 12,
      "loop": true,
-     "fire": 8,
+     "fire": 5,
      "light": true,
      "flash": 60000.0
     },
@@ -701,7 +701,7 @@
       ],
       [
        "w:tonight",
-       "keep",
+       "ready",
        "smug",
        {
         "look": "cam"
@@ -733,7 +733,7 @@
      "t": -2,
      "height": 12,
      "loop": true,
-     "fire": 8,
+     "fire": 5,
      "light": true,
      "flash": 60000.0
     },

@@ -20,7 +20,7 @@ ACTIONS = {   # action -> (kind, default face, one-shot length s or None = holds
     'post': ('g', None, 0.9), 'reach': ('g', None, None), 'lookaround': ('g', 'curious', None), 'clap': ('g', 'happy', None),
     'tremble': ('g', 'scared', None), 'sigh': ('g', 'sad', 1.2), 'beckon': ('g', 'happy', None), 'stop': ('g', 'shocked', None),
     'hug': ('g', 'love', None), 'laugh': ('g', 'laugh', None), 'cheer': ('g', 'excited', None), 'armsup': ('g', 'joy', None),
-    'aim': ('g', 'determined', None), 'fire': ('g', 'angry', None),   # bt_vfx guns (Dec 9)
+    'aim': ('g', 'determined', None), 'ready': ('g', None, None), 'fire': ('g', 'angry', None),   # bt_vfx guns (Dec 9)
     'read': ('g', None, None), 'tiphat': ('g', 'happy', 1.1), 'float': ('g', None, None), 'scratch': ('g', 'confused', None),
     'peek': ('g', 'curious', None), 'proud': ('g', 'proud', None), 'cry': ('g', 'cry', None), 'hush': ('g', 'sneaky', None),
     'dance': ('emote', 'excited', None), 'emote': ('emote', None, None),
