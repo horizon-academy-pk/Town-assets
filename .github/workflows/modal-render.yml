@@ -95,5 +95,6 @@ jobs:
         run: |
           [ -d output ] || exit 0
           tag="modal-$S-$(date -u +%m%d-%H%M)"; tar czf /tmp/all.tgz -C output .
-          files=$(find output -type f \( -name 'sheet*.jpg' -o -name 'scan.txt' -o -name 'status.json' -o -name 'log.txt' -o -name 'chk.jpg' -o -name '*.mp4' \))
-          gh release create "$tag" -R "$GITHUB_REPOSITORY" --prerelease -t "$tag" -n "modal run ${{ github.run_id }}" /tmp/all.tgz $files
+          mkdir -p /tmp/up; cp /tmp/all.tgz /tmp/up/; for f in $(find output -type f \( -name 'sheet*.jpg' -o -name 'scan.txt' -o -name 'status.json' -o -name 'log.txt' -o -name 'chk.jpg' -o -name '*.mp4' \)); do n=$(echo "${f#./}" | tr '/' '_'); cp "$f" "/tmp/up/$n"; done
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --prerelease -t "$tag" -n "modal results"
+          gh release upload "$tag" -R "$GITHUB_REPOSITORY" --clobber /tmp/up/*
