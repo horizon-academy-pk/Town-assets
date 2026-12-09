@@ -84,6 +84,7 @@ def ghostify(me, col):
 
 def shot(idx):
     sh = JS['shots'][idx]; base = setup(); s = bpy.context.scene; random.seed(idx); FACES.imgs = {}   # new .blend per shot: old image datablocks are gone
+    bt_world._CACHE.clear()   # model templates/materials of the last shot died with its .blend (props use them even without a set)
     look = sh.get('look', JS.get('look', 'day'))
     look = {'mafia': 'night'}.get(look, look)   # 'mafia' = night set + warm noir grade in bt_post
     SET = sh.get('set', JS.get('set')); WSET = SET in bt_world.WORLDS
@@ -98,7 +99,7 @@ def shot(idx):
     else: ground(sh.get('ground', 'asphalt' if look in ('horror', 'night') else 'sand'))
     if not WSET and not NOSET: lights(look)
     MOVERS = []   # props that drive: (obj, start, end, dur, t0)
-    MAILBOXES = []; GSTEPS = []; PORCH = []; BALLS = []; MONSTERS = []; TEDDIES = []
+    MAILBOXES = []; GSTEPS = []; PORCH = []; BALLS = []; MONSTERS = []; TEDDIES = []; RAIL = []
     SNOWMEN = []  # (root, parts, spec): spec may have to/toDur/toAt, turn [t, deg], sink [t, dur], wobble
     RIMO = rim_light(look) if sh.get('rim', JS.get('rim', True)) else None
     if RIMO: RIMO.visible_glossy = False   # the rim area light showed as white squares mirrored in ice/wet floors
@@ -146,6 +147,12 @@ def shot(idx):
             if p.get('fall'): o.rotation_euler = (math.radians(-80), 0, math.radians(p.get('rz', 0)))
             TEDDIES.append((o, p))
         elif p.get('type') == 'boot': bt_world.boot((p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0), p.get('s', 1.0))
+        elif p.get('type') == 'train':   # bt_rail: loco + wagons, drives along +Y with 'to'
+            import bt_rail; o = bt_rail.train(p)
+            if p.get('to'): MOVERS.append((o, o.location.copy(), Vector((p['to'][0], p['to'][1], o.location.z)), p.get('toDur', 2.0), p.get('toAt', 0.0)))
+        elif p.get('type') in ('clock', 'radio', 'birds', 'logs', 'crates', 'redblink', 'bulb'):
+            import bt_rail; r = bt_rail.make_prop(p)
+            if r: RAIL.append(r)
         elif p.get('type') == 'letter':
             o = bt_lib.envelope_prop(p.get('x', 0), p.get('y', 0), p.get('z', 0.02), p.get('rz', 0), p.get('glow', False), p.get('s', 1))
     cast = dict(JS.get('cast', {})); cast.setdefault('watcher', WATCHER); actors = []
@@ -312,6 +319,8 @@ def shot(idx):
                 bs.inputs['Alpha'].default_value = 0.82*a; bs.inputs['Emission Strength'].default_value = 0.35*a
             fd = ch.get('facedecal')
             if fd: fd['mul'].inputs[1].default_value = 0.9*a; fd['bsdf'].inputs['Emission Strength'].default_value = 0.35*a
+        if RAIL:
+            import bt_rail; bt_rail.frame(RAIL, t)
         for o, a0, a1, dd, t0 in MOVERS:   # cars ease out to a stop at 'to'
             k = max(0, min(1, (t-t0)/max(0.1, dd))); k = 1-(1-k)**2; o.location = a0.lerp(a1, k)
         for fx in (sh.get('fx', []) if extras else []):

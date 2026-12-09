@@ -302,7 +302,9 @@ GRADE={'horror':'eq=saturation=0.74:contrast=1.15:gamma=1.03,colorbalance=bs=0.0
        'sunset':'colorbalance=rs=0.12:gs=0.02:bs=-0.12:rm=0.1:bm=-0.08,eq=saturation=1.15:gamma=0.97,'+GLOW+',vignette=PI/5',
        'day':'eq=saturation=1.1:contrast=1.07,vignette=PI/5.5','none':'null',
        'winter_night':'eq=saturation=1.18:contrast=1.07:gamma=1.06,colorbalance=bs=0.0:rh=0.05:gh=0.02:rm=0.03,'+GLOW.replace('0.45','0.35')+',vignette=PI/5',
-       'winter_day':'eq=saturation=1.12:contrast=1.05,colorbalance=bs=0.03,vignette=PI/6'}
+       'winter_day':'eq=saturation=1.12:contrast=1.05,colorbalance=bs=0.03,vignette=PI/6',
+       'rail_night':'eq=saturation=0.95:contrast=1.1:gamma=1.05,colorbalance=bs=0.06:rh=0.05:gh=0.02,'+GLOW.replace('0.45','0.4')+',vignette=PI/4.8',
+       'rail_dawn':'eq=saturation=1.05:contrast=1.06:gamma=1.03,colorbalance=bs=0.05:rh=0.04,'+GLOW.replace('0.45','0.3')+',vignette=PI/5.5'}
 def prep(i,FR,pat,fps,n):
     """freeze-frame callout + white flash done on the frames themselves (keeps shot timing). returns (dir, pattern)."""
     sh=SH[i];fz=sh.get('freeze');fl=[f['t'] for f in sh.get('fx',[]) if f['type']=='flash']
@@ -340,6 +342,9 @@ def final():
     for i,d in enumerate(D):
         n=round(d*fps);g=GRADE.get(SH[i].get('look',S.get('look','day')),'null')
         fd,fp=prep(i,FR,pat,fps,n);ip=os.path.join(fd,fp.replace('%02d',f'{i:02d}').replace('%d',str(i)) if fd==FR else fp)
+        if SH[i].get('bino'):   # binocular POV: two round lenses, black outside (army inserts)
+            m="lt(hypot(X-W*0.31,Y-H*0.5),W*0.3)+lt(hypot(X-W*0.69,Y-H*0.5),W*0.3)"
+            g=f"format=yuv444p,geq=lum='lum(X,Y)*gt({m},0)':cb='128+(cb(X,Y)-128)*gt({m},0)':cr='128+(cr(X,Y)-128)*gt({m},0)',"+g
         if SH[i].get('dipin'):g+=',fade=in:st=0:d=0.3'
         if SH[i].get('dipout'):g+=f',fade=out:st={max(0,d-0.35):.2f}:d=0.35'
         run(['ffmpeg','-v','error','-y','-framerate',str(fps),'-start_number','0','-i',ip,
