@@ -12,7 +12,7 @@ jobs:
       - env: { GH_TOKEN: "${{ github.token }}", R: "${{ inputs.run_id }}", S: "${{ inputs.slug }}" }
         run: |
           gh run download "$R" -R "$GITHUB_REPOSITORY" -D out 2>&1 | tail -3 | sed "s/^/::warning::dl /" ; ls out || { echo "::error::no download"; exit 1; }
-          cd out; find . -type f | head -50 | sed 's/^/::warning::f /'
+          cd out; true
           tag="modal-$S-$(date -u +%m%d-%H%M)"
           tar czf /tmp/all.tgz .
           files=$(find . -type f \( -name 'sheet*.jpg' -o -name 'scan.txt' -o -name 'status.json' -o -name 'log.txt' -o -name 'chk.jpg' -o -name '*.mp4' \))
