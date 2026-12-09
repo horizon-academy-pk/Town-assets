@@ -702,5 +702,69 @@
    133163468179261
   ],
   "kw": "dizzy"
+ },
+ "crouch": {
+  "emote": 76613578468302,
+  "name": "Crouch",
+  "anims": [
+   137525751454426
+  ],
+  "kw": "crouch"
+ },
+ "crouching": {
+  "emote": 94415774945183,
+  "name": "Crouching",
+  "anims": [
+   83200626993248
+  ],
+  "kw": "crouch"
+ },
+ "sneaking": {
+  "emote": 140013061413147,
+  "name": "Sneaking ",
+  "anims": [
+   76005815573847
+  ],
+  "kw": "sneak"
+ },
+ "sneak_fart": {
+  "emote": 94152322307989,
+  "name": "Sneak Fart",
+  "anims": [
+   112936517095404
+  ],
+  "kw": "sneak"
+ },
+ "friendly_sneaking_steven": {
+  "emote": 111271817770263,
+  "name": "Friendly Sneaking (Steven)",
+  "anims": [
+   137129554243440
+  ],
+  "kw": "sneak"
+ },
+ "shedletsky_sword_slash": {
+  "emote": 128350762567011,
+  "name": "Shedletsky Sword Slash",
+  "anims": [
+   127792295696012
+  ],
+  "kw": "sword slash"
+ },
+ "sword_fighting_profile_animation": {
+  "emote": 70511017681957,
+  "name": "Sword Fighting Profile Animation",
+  "anims": [
+   139689040017498
+  ],
+  "kw": "sword slash"
+ },
+ "sword_aura_berserker_heavy_sword_shake_s": {
+  "emote": 125614568248596,
+  "name": "\u3010\ud83d\udde1\u3011Sword Aura: Berserker Heavy Sword Shake Smash",
+  "anims": [
+   107763519173466
+  ],
+  "kw": "sword slash"
  }
 }

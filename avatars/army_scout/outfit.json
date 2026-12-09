@@ -1,0 +1,63 @@
+{
+ "items": [
+  [
+   "woodland camo shirt@11",
+   5139474859,
+   11,
+   "Woodland Camo Shirt"
+  ],
+  [
+   "woodland camo pants@12",
+   10212340519,
+   12,
+   "Woodland Camo Pants"
+  ],
+  [
+   "army helmet@8",
+   15625910919,
+   8,
+   "Army Helmet"
+  ],
+  [
+   "tactical vest@45|46",
+   133682450446692,
+   45,
+   "Tactical Vest"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 5139474859
+   },
+   {
+    "id": 10212340519
+   },
+   {
+    "id": 15625910919
+   },
+   {
+    "id": 133682450446692
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#C69A75",
+   "torsoColor": "#5B6340",
+   "leftArmColor": "#C69A75",
+   "rightArmColor": "#C69A75",
+   "leftLegColor": "#4B5234",
+   "rightLegColor": "#4B5234"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

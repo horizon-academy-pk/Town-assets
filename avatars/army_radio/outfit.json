@@ -1,0 +1,45 @@
+{
+ "items": [
+  [
+   "boonie hat@8",
+   83988180030833,
+   8,
+   "MCam Boonie Hat"
+  ],
+  [
+   "military backpack@46",
+   75157479118931,
+   46,
+   "Military Backpack"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 83988180030833
+   },
+   {
+    "id": 75157479118931
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#F0D2B8",
+   "torsoColor": "#6E7356",
+   "leftArmColor": "#F0D2B8",
+   "rightArmColor": "#F0D2B8",
+   "leftLegColor": "#55593F",
+   "rightLegColor": "#55593F"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

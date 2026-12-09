@@ -1,0 +1,63 @@
+{
+ "items": [
+  [
+   "multicam military pants@12",
+   17109001687,
+   12,
+   "multicam pants"
+  ],
+  [
+   "military helmet night vision@8",
+   124987178222805,
+   8,
+   "Black Tactical Military Night Vision Helmet"
+  ],
+  [
+   "plate carrier vest@45|46|47",
+   18869853334,
+   45,
+   "green tactical plate carrier vest v1"
+  ],
+  [
+   "military headset@42|8",
+   14807833998,
+   8,
+   "Tactical TacCom V Headset"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 17109001687
+   },
+   {
+    "id": 124987178222805
+   },
+   {
+    "id": 18869853334
+   },
+   {
+    "id": 14807833998
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#EAB892",
+   "torsoColor": "#5B6340",
+   "leftArmColor": "#EAB892",
+   "rightArmColor": "#EAB892",
+   "leftLegColor": "#4B5234",
+   "rightLegColor": "#4B5234"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
