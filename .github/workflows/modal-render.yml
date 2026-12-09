@@ -74,10 +74,12 @@ jobs:
             test -s "$pack"
             pack_args=(--pack "$pack")
           fi
+          set -o pipefail
+          trap 'df -h / | tail -1 | sed "s/^/::warning::disk /"' ERR
           # auto = quality gate: GPU stills first, final only when the scan is clean
           if [[ "$MODE" == auto ]]; then
-            python adapter/prepare.py assets "$RUNNER_TEMP/gate-bundle" "$JOB" stills --shots "$SHOTS" "${pack_args[@]}"
-            python adapter/prepare.py assets "$RUNNER_TEMP/town-bundle" "$JOB" final --shots "$SHOTS" "${pack_args[@]}"
+            python adapter/prepare.py assets "$RUNNER_TEMP/gate-bundle" "$JOB" stills --shots "$SHOTS" "${pack_args[@]}" 2>&1 | tee /tmp/prep.log | tail -3; [ ${PIPESTATUS[0]} -eq 0 ] || { grep -E "Error|ERROR|No space" /tmp/prep.log | tail -4 | sed "s/^/::error::/"; exit 1; }
+            python adapter/prepare.py assets "$RUNNER_TEMP/town-bundle" "$JOB" final --shots "$SHOTS" "${pack_args[@]}" 2>&1 | tee /tmp/prep.log | tail -3; [ ${PIPESTATUS[0]} -eq 0 ] || { grep -E "Error|ERROR|No space" /tmp/prep.log | tail -4 | sed "s/^/::error::/"; exit 1; }
           else
             python adapter/prepare.py assets "$RUNNER_TEMP/town-bundle" "$JOB" "$MODE" --shots "$SHOTS" "${pack_args[@]}"
           fi
