@@ -536,7 +536,8 @@
      "wagons": 2
     }
    ],
-   "radio": true
+   "radio": true,
+   "insert": true
   },
   {
    "line": "Captain Reed nodded.",
@@ -1867,8 +1868,8 @@
     {
      "id": "hawk",
      "cast": "hawk",
-     "x": 13,
-     "y": 57.5,
+     "x": 11,
+     "y": 56,
      "face": "calm",
      "act": [
       [
@@ -2808,7 +2809,7 @@
      166
     ],
     "yaw": 180,
-    "scale": 1.3,
+    "scale": 1.7,
     "shake": [
      0.3,
      0.8,
@@ -3333,16 +3334,31 @@
    "set": "rail_tunnel",
    "look": "rail_night",
    "cam": {
-    "preset": "PROP_INSERT",
-    "at": [
-     0,
-     153,
-     1.5
+    "p0": [
+     5,
+     143,
+     3.2
     ],
-    "scale": 2.4,
-    "blur": false
+    "p1": [
+     4,
+     146,
+     2.6
+    ],
+    "l0": [
+     0,
+     152.5,
+     1.2
+    ],
+    "l1": [
+     0,
+     152.5,
+     1.2
+    ],
+    "lens": 28,
+    "dist": 1.0
    },
    "insert": true,
+   "noFix": true,
    "props": [
     {
      "type": "logs",
@@ -3865,31 +3881,6 @@
      "pose": "run",
      "prop": "gun:AssaultRifle_1",
      "propShow": "always"
-    },
-    {
-     "id": "reed",
-     "cast": "reed",
-     "x": 19,
-     "y": 211,
-     "face": "scared",
-     "act": [
-      [
-       0,
-       "keep",
-       "determined"
-      ],
-      [
-       "w:rolled",
-       "keep",
-       "scared"
-      ]
-     ],
-     "to": [
-      19.5,
-      196
-     ],
-     "toDur": 1.8,
-     "pose": "run"
     }
    ],
    "props": [

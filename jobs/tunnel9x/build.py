@@ -20,6 +20,9 @@ base[20]['cam'] = {"preset": "PROP_INSERT", "at": [-2, 96, -3.0], "scale": 2.0, 
 base[27]['cam'] = {"preset": "INTRO_PUSH", "at": "reed"}
 base[28]['cam']['scale'] = 1.3
 base[33]['cam']['scale'] = 0.75
+base[5]['insert'] = True
+for c in base[28]['chars']:
+    if c['id'] == 'hawk': c.update(x=11, y=56)
 S = [gunify(s) for s in base]
 
 def V(i, x, y, face='angry', act=None, look=None):
@@ -34,7 +37,7 @@ NEW = [
    chars=[V(3, 2, 166.5, 'calm', [[0, "ready", "calm", {"look": "cam"}], ["w:turned", "flinch", "shocked", {"look": [6.5, 194, 4]}]])], props=[LOGS])),
  ("Contact! Contact!", dict(cam={"preset": "MEDIUM_PUSH", "at": "v3", "yaw": 180, "shake": [0.2]}, talk=True,
    chars=[V(3, 2, 166.5, 'angry', [[0, "point", "angry", {"look": [6.5, 194, 4]}], ["w:Contact#2", "aim", "angry", {"look": [6.5, 194, 4]}]])], props=[LOGS], sfx=["alarm_beep_1:0.4@0.0"])),
- ("The whole tunnel lit up with gunfire.", dict(cam={"preset": "TWO_SHOT_ORBIT", "at": [0, 166], "yaw": 180, "scale": 1.3, "shake": [0.3, 0.8, 1.3]},
+ ("The whole tunnel lit up with gunfire.", dict(cam={"preset": "TWO_SHOT_ORBIT", "at": [0, 166], "yaw": 180, "scale": 1.7, "shake": [0.3, 0.8, 1.3]},
    chars=VIP(), props=[LOGS], sfx=["machinegun@0.1", "gunshot@0.6", "gunshot2@1.1"])),
  ("Brooks! Cover left!", dict(cam={"preset": "TWO_SHOT_ORBIT", "at": [2, 196], "scale": 1.2, "shake": [0.4, 1.0]},
    chars=[{"id": "hawk", "cast": "hawk", "x": 5, "y": 194, "face": "angry", "talk": True, "act": [[0, "fire", "angry", {"look": [0, 166, 4]}], ["w:Cover", "point", "determined", {"look": [-8, 190, 3]}]]},
@@ -48,7 +51,7 @@ NEW = [
  ("I didn't think. I shot the wire.", dict(cam={"preset": "LOW_POWER_ORBIT", "at": "hawk", "shake": [1.2]},
    chars=[{"id": "hawk", "cast": "hawk", "x": 5, "y": 194, "face": "determined", "act": [[0, "aim", "determined", {"look": [-1.5, 167, 4]}], ["w:shot", "fire", "angry", {"look": [-1.5, 167, 4]}], ["85%", "aim", "smug", {"look": [-1.5, 167, 4]}]]}],
    props=[LOGS], sfx=["gunshot@1.15"])),
- ("But one charge was already burning.", dict(cam={"preset": "PROP_INSERT", "at": [0, 153, 1.5], "scale": 2.4, "blur": False}, insert=True,
+ ("But one charge was already burning.", dict(cam={"p0": [5, 143, 3.2], "p1": [4, 146, 2.6], "l0": [0, 152.5, 1.2], "l1": [0, 152.5, 1.2], "lens": 28, "dist": 1.0}, insert=True, noFix=True,
    props=[LOGS, {"type": "vdb", "name": "campfire", "x": 0, "y": 152.5, "z": 0.5, "t": -1, "height": 4, "loop": True, "fire": 5, "flash": 2e4}, {"type": "redblink", "x": 1, "y": 152, "z": 1.2, "every": 0.15}], sfx=["alarm_beep_2:0.5@0.3"])),
  ("Everybody out! Run!", dict(cam={"preset": "INTRO_PUSH", "at": "hawk", "shake": [0.3]}, talk=True,
    chars=[{"id": "hawk", "cast": "hawk", "x": 5, "y": 194, "face": "terrified", "act": [[0, "beckon", "scared", {"look": "cam"}], ["w:Run", "wave", "terrified", {"look": [0, 240, 4]}]]}], props=[LOGS])),
@@ -67,8 +70,7 @@ NEW = [
    props=[{"type": "vdb", "name": "gasoline_explosion", "x": 0, "y": 192, "z": 0, "t": 0.0, "height": 15, "hold": True, "fire": 6, "flash": 2e5}], sfx=["explosion_3:0.7@0.1"])),
  ("We hit the platform as the smoke rolled out.", dict(set="rail_station", look="rail_night", cam={"p0": [13, 172, 3.4], "p1": [13, 176, 3.0], "l0": [2, 226, 8], "l1": [2, 226, 10], "lens": 22, "dist": 1.0, "shake": [0.3]}, noFix=True,
    chars=[{"id": "hawk", "cast": "hawk", "x": 9, "y": 210, "face": "scared", "act": [[0, "keep", "terrified"], ["w:platform", "keep", "determined"]], "to": [10, 194], "toDur": 1.8, "pose": "run"},
-          {"id": "brooks", "cast": "brooks", "x": 14, "y": 214, "face": "scared", "act": [[0, "keep", "scared"], ["w:smoke", "keep", "shocked"]], "to": [15, 198], "toDur": 1.8, "pose": "run"},
-          {"id": "reed", "cast": "reed", "x": 19, "y": 211, "face": "scared", "act": [[0, "keep", "determined"], ["w:rolled", "keep", "scared"]], "to": [19.5, 196], "toDur": 1.8, "pose": "run"}],
+          {"id": "brooks", "cast": "brooks", "x": 14, "y": 214, "face": "scared", "act": [[0, "keep", "scared"], ["w:smoke", "keep", "shocked"]], "to": [15, 198], "toDur": 1.8, "pose": "run"}],
    props=[{"type": "train", "y": 150, "wagons": 2}, {"type": "vdb", "name": "gasoline_explosion", "x": -2, "y": 238, "z": -3.4, "t": -7, "height": 34, "hold": True, "fire": 2, "light": False}])),
  ("The Vipers crawled out, coughing, hands up.", dict(set="rail_station", look="rail_night", cam={"preset": "TWO_SHOT_ORBIT", "at": [14, 206], "scale": 1.5},
    chars=[{"id": f"v{i}", "cast": "viper", "x": 8+i*3.5, "y": 205+(i % 2), "face": "sad", "act": [[0, "slump", "sad"], ["w:hands", "armsup", "nervous"], ["w:coughing", "keep", "teary"]]} for i in range(4)],
