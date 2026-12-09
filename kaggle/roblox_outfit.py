@@ -38,18 +38,24 @@ def pick(kw, used_types):
     want = None
     if '@' in kw: kw, want = kw.split('@'); want = {int(x) for x in want.split('|')}   # "puffer jacket@67" = only JacketAccessory
     ok = lambda at: at in WEAR and at not in used_types and (want and at in want or not want and not (NO_LAYERED and at in LAYERED))
-    tries = [None]
-    for t in (want or ()):
-        tries = CLASSIC_Q.get(t, []) + tries
-    for i, extra in enumerate(tries):
-        for sort in ((2, 0) if extra else (0,)):   # classic clothes: bestselling first (better textures), then relevance
-            ex = dict(extra or {}); ex['SortType'] = sort
-            res = search(kw, ex)
-            for it in res:
-                at = it.get('assetType')
-                if it.get('itemType') == 'Asset' and ok(at): return it['id'], at, it.get('name')
-            print(f'  ({kw}: {len(res)} results, none of type {want} with {extra} sort {sort})')
-            time.sleep(1.5)
+    words = [w for w in re.findall(r'[a-z]+', kw.lower()) if len(w) > 2 and w not in ('shirt', 'pants', 'top', 'tee', 'with', 'and', 'the', 'classic')]
+    def score(nm): n = (nm or '').lower(); return sum(w in n for w in words)
+    classic = bool(want and want & {2, 11, 12})
+    tries = [None] if not classic else [dict(q, SortType=srt) for srt in (0, 2) for t in want for q in CLASSIC_Q.get(t, [])] + [None]
+    best = None
+    for extra in tries:
+        res = search(kw, extra)
+        for it in res:
+            at = it.get('assetType')
+            if not (it.get('itemType') == 'Asset' and ok(at)): continue
+            if not classic: return it['id'], at, it.get('name')
+            sc = score(it.get('name'))   # classic clothes: the name must match the keyword (Dec 9: bestselling sort gave everyone the same denim jacket)
+            if sc and (best is None or sc > best[0]): best = (sc, it['id'], at, it.get('name'))
+        if best and best[0] >= max(1, len(words)-1): break
+        time.sleep(1.2)
+    if best and best[0] >= max(1, len(words)-1): return best[1], best[2], best[3]
+    if best: print(f'  ({kw}: best match only "{best[3]}")')
+    print(f'  ({kw}: no matching {want} item -> body colours, Max style)')
     return None, None, None
 def body(kw):
     if not kw: return []
