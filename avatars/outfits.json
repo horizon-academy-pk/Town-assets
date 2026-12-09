@@ -403,14 +403,15 @@
    "head": "#EAB892",
    "leftArm": "#EAB892",
    "rightArm": "#EAB892",
-   "torso": "#2A2A2E",
-   "leftLeg": "#1E1E22",
-   "rightLeg": "#1E1E22"
+   "torso": "#B89A6A",
+   "leftLeg": "#A88C60",
+   "rightLeg": "#A88C60"
   },
   "items": [
-   "black tactical shirt@11",
-   "black tactical pants@12",
-   "balaclava@42|8"
+   "desert camo shirt@11",
+   "desert camo pants@12",
+   "black combat helmet@8",
+   "tan backpack@46"
   ],
   "scales": {
    "height": 1.0,
@@ -484,6 +485,30 @@
    "white t-shirt@11",
    "black pants@12",
    "orange messy hair@41"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "army_brooks": {
+  "body": "",
+  "colors": {
+   "head": "#C69A75",
+   "leftArm": "#C69A75",
+   "rightArm": "#C69A75",
+   "torso": "#5B6340",
+   "leftLeg": "#4B5234",
+   "rightLeg": "#4B5234"
+  },
+  "items": [
+   "acu camo shirt@11",
+   "acu camo pants@12",
+   "combat helmet@8"
   ],
   "scales": {
    "height": 1.0,
