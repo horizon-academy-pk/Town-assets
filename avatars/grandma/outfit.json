@@ -1,90 +1,49 @@
 {
  "items": [
   [
-   "white hair bun",
+   "white hair bun@41",
    134119773470912,
    41,
    "White Hair Buns"
   ],
   [
-   "cardigan",
-   80924978395208,
-   68,
-   "Cardigan - Grey"
+   "round glasses@42",
+   116791714841759,
+   42,
+   "Round Glasses"
   ],
   [
-   "light jeans",
-   86484672342979,
-   66,
-   "Light blue Baggy jeans "
-  ],
-  [
-   "glasses",
-   133451944762849,
-   8,
-   "Glasses"
+   "pearl necklace@43",
+   135089676872143,
+   43,
+   "Pearl Necklace"
   ]
  ],
  "definition": {
   "assets": [
    {
-    "id": 86499666
-   },
-   {
-    "id": 86499698
-   },
-   {
-    "id": 86499716
-   },
-   {
-    "id": 86499753
-   },
-   {
-    "id": 86499793
-   },
-   {
-    "id": 62724852
-   },
-   {
-    "id": 10725638029
-   },
-   {
-    "id": 10725626210
-   },
-   {
     "id": 134119773470912
    },
    {
-    "id": 80924978395208,
-    "meta": {
-     "order": 4,
-     "version": 1
-    }
+    "id": 116791714841759
    },
    {
-    "id": 86484672342979,
-    "meta": {
-     "order": 5,
-     "version": 1
-    }
-   },
-   {
-    "id": 133451944762849
+    "id": 135089676872143
    }
   ],
   "bodyColors": {
-   "headColor": "#F2E0C8",
-   "torsoColor": "#F2E0C8",
-   "leftArmColor": "#F2E0C8",
-   "rightArmColor": "#F2E0C8",
-   "leftLegColor": "#F2E0C8",
-   "rightLegColor": "#F2E0C8"
+   "headColor": "#F2DCC4",
+   "torsoColor": "#9C88C8",
+   "leftArmColor": "#F2DCC4",
+   "rightArmColor": "#F2DCC4",
+   "leftLegColor": "#8A8A94",
+   "rightLegColor": "#8A8A94"
   },
   "scales": {
-   "height": 1,
-   "width": 1,
-   "head": 1,
-   "depth": 1,
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
    "proportion": 0,
    "bodyType": 0
   },
