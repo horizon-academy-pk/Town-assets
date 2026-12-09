@@ -67,8 +67,13 @@ def render(defn):
         time.sleep(4)
     raise SystemExit(f'render never completed: {j}')
 names = [n for n in (sys.argv[1].split(',') if len(sys.argv) > 1 and sys.argv[1] else SPEC)]
+import signal
+def _timeout(*a): raise TimeoutError('avatar took > 5 min (stuck CDN/render): skipped')
+signal.signal(signal.SIGALRM, _timeout)
 for name in names:
-    s = SPEC[name]; print('==', name); time.sleep(30)   # Roblox rate limits catalog + render
+  signal.alarm(300)   # Dec 9: one stuck item hung a 20-avatar run for 2 h
+  try:
+    s = SPEC[name]; print('==', name, flush=True); time.sleep(20)   # Roblox rate limits catalog + render
     assets = [{'id': i} for i in body(s.get('body'))]; used = set(); chosen = []
     for kw in s.get('items', []):
         aid, at, nm = pick(kw, used)
@@ -87,3 +92,5 @@ for name in names:
         meta = render(defn); RA.save(name, meta)
         json.dump({'items': chosen, 'definition': defn}, open(f'{R}/avatars/{name}/outfit.json', 'w'), indent=1)
     except (SystemExit, Exception) as e: print('  FAILED', name, e)
+  except TimeoutError as e: print('  FAILED', name, e, flush=True)
+  finally: signal.alarm(0)
