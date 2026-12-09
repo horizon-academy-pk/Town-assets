@@ -1,0 +1,24 @@
+Sound effects from Wikimedia Commons (credit CC BY ones in the video description):
+alarm_siren_1: "Civil defense siren and missile explosions sounds.ogg" by יורם שורק - CC BY 4.0 - https://commons.wikimedia.org/wiki/File:Civil_defense_siren_and_missile_explosions_sounds.ogg
+alarm_siren_2: "Motorsirene - Feuerwehralarm.ogg" by Nallchen - Public domain - https://commons.wikimedia.org/wiki/File:Motorsirene_-_Feuerwehralarm.ogg
+camera_shutter_1: "Holga shuttersound.ogg" by Doitashimashite at Dutch Wikipedia - Public domain - https://commons.wikimedia.org/wiki/File:Holga_shuttersound.ogg
+crowd_cheer_1: "Ohhh ahhh.ogg" by starlite - Public domain - https://commons.wikimedia.org/wiki/File:Ohhh_ahhh.ogg
+crowd_cheer_2: "Slow starting applause.ogg" by stephan - Public domain - https://commons.wikimedia.org/wiki/File:Slow_starting_applause.ogg
+explosion_distant_1: "Wilhelm Scream.ogg" by likely Sheb Wooley - CC0 - https://commons.wikimedia.org/wiki/File:Wilhelm_Scream.ogg
+footsteps_gravel_1: "Footstep on Gravel (Gravity Sound).mp3" by Gravity Sound - CC BY 4.0 - https://commons.wikimedia.org/wiki/File:Footstep_on_Gravel_(Gravity_Sound).mp3
+helicopter_1: "Helicopter flying overhead.wav" by Doggo19292 - Attribution - https://commons.wikimedia.org/wiki/File:Helicopter_flying_overhead.wav
+helicopter_2: "Chinook helicopter flying over Greenwich in London.ogg" by JoBrodie - CC0 - https://commons.wikimedia.org/wiki/File:Chinook_helicopter_flying_over_Greenwich_in_London.ogg
+helicopter_3: "Helicopter over a lake.ogg" by ezwa - Public domain - https://commons.wikimedia.org/wiki/File:Helicopter_over_a_lake.ogg
+helicopter_rotor_1: "Chinook helicopter flying over Greenwich in London.ogg" by JoBrodie - CC0 - https://commons.wikimedia.org/wiki/File:Chinook_helicopter_flying_over_Greenwich_in_London.ogg
+horse_gallop_1: "Six Horses Galloping By.ogg" by Freesound Community https://pixabay.com/users/freesound_community-46691455/
+
+Bruno Auzet https://pixabay.com/sound-effects/nature-6-horses-gallopwav-14467/ - CC0 - https://commons.wikimedia.org/wiki/File:Six_Horses_Galloping_By.ogg
+radio_squelch_1: "LL-Q1860 (eng)-Wodencafe-squelch.wav" by Speaker: Wodencafe
+Recorder: Wodencafe - CC0 - https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-squelch.wav
+radio_static_1: "BergenBelsenHatikva.ogg" by Lyrics: Naftali Herz Imber (1856–1909)
+Music: Samuel Cohen (1870–1940)
+Singers: Jewish survivors of the Bergen-Belsen concentration camp - Public domain - https://commons.wikimedia.org/wiki/File:BergenBelsenHatikva.ogg
+river_1: "Shallow small river with stony riverbed.ogg" by stephan - Public domain - https://commons.wikimedia.org/wiki/File:Shallow_small_river_with_stony_riverbed.ogg
+river_2: "Brook sound.ogg" by TwoWings - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Brook_sound.ogg
+steam_train_1: "Parovoz sound.ogg" by Alex Alex Lep - Public domain - https://commons.wikimedia.org/wiki/File:Parovoz_sound.ogg
+train_horn_1: "The horn of a Bluebird railcar.ogg" by NIRVAAN222222 - CC0 - https://commons.wikimedia.org/wiki/File:The_horn_of_a_Bluebird_railcar.ogg

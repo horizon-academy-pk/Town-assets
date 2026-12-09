@@ -1,0 +1,146 @@
+{
+ "radio_static_1": {
+  "title": "File:BergenBelsenHatikva.ogg",
+  "license": "Public domain",
+  "artist": "Lyrics: Naftali Herz Imber (1856\u20131909)\nMusic: Samuel Cohen (1870\u20131940)\nSingers: Jewish survivors of the Bergen-Belsen concentration camp",
+  "url": "https://commons.wikimedia.org/wiki/File:BergenBelsenHatikva.ogg",
+  "dur": 8.0,
+  "query": "radio static noise"
+ },
+ "radio_squelch_1": {
+  "title": "File:LL-Q1860 (eng)-Wodencafe-squelch.wav",
+  "license": "CC0",
+  "artist": "Speaker: Wodencafe\nRecorder: Wodencafe",
+  "url": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-squelch.wav",
+  "dur": 0.8,
+  "query": "radio squelch"
+ },
+ "helicopter_1": {
+  "title": "File:Helicopter flying overhead.wav",
+  "license": "Attribution",
+  "artist": "Doggo19292",
+  "url": "https://commons.wikimedia.org/wiki/File:Helicopter_flying_overhead.wav",
+  "dur": 11.16,
+  "query": "helicopter flying"
+ },
+ "helicopter_2": {
+  "title": "File:Chinook helicopter flying over Greenwich in London.ogg",
+  "license": "CC0",
+  "artist": "JoBrodie",
+  "url": "https://commons.wikimedia.org/wiki/File:Chinook_helicopter_flying_over_Greenwich_in_London.ogg",
+  "dur": 25.0,
+  "query": "helicopter flying"
+ },
+ "helicopter_3": {
+  "title": "File:Helicopter over a lake.ogg",
+  "license": "Public domain",
+  "artist": "ezwa",
+  "url": "https://commons.wikimedia.org/wiki/File:Helicopter_over_a_lake.ogg",
+  "dur": 25.0,
+  "query": "helicopter flying"
+ },
+ "helicopter_rotor_1": {
+  "title": "File:Chinook helicopter flying over Greenwich in London.ogg",
+  "license": "CC0",
+  "artist": "JoBrodie",
+  "url": "https://commons.wikimedia.org/wiki/File:Chinook_helicopter_flying_over_Greenwich_in_London.ogg",
+  "dur": 15.0,
+  "query": "helicopter rotor"
+ },
+ "train_horn_1": {
+  "title": "File:The horn of a Bluebird railcar.ogg",
+  "license": "CC0",
+  "artist": "NIRVAAN222222",
+  "url": "https://commons.wikimedia.org/wiki/File:The_horn_of_a_Bluebird_railcar.ogg",
+  "dur": 1.62,
+  "query": "train horn"
+ },
+ "steam_train_1": {
+  "title": "File:Parovoz sound.ogg",
+  "license": "Public domain",
+  "artist": "Alex Alex Lep",
+  "url": "https://commons.wikimedia.org/wiki/File:Parovoz_sound.ogg",
+  "dur": 3.41,
+  "query": "steam locomotive"
+ },
+ "footsteps_gravel_1": {
+  "title": "File:Footstep on Gravel (Gravity Sound).mp3",
+  "license": "CC BY 4.0",
+  "artist": "Gravity Sound",
+  "url": "https://commons.wikimedia.org/wiki/File:Footstep_on_Gravel_(Gravity_Sound).mp3",
+  "dur": 0.47,
+  "query": "footsteps gravel"
+ },
+ "river_1": {
+  "title": "File:Shallow small river with stony riverbed.ogg",
+  "license": "Public domain",
+  "artist": "stephan",
+  "url": "https://commons.wikimedia.org/wiki/File:Shallow_small_river_with_stony_riverbed.ogg",
+  "dur": 17.87,
+  "query": "river stream water"
+ },
+ "river_2": {
+  "title": "File:Brook sound.ogg",
+  "license": "CC BY 3.0",
+  "artist": "TwoWings",
+  "url": "https://commons.wikimedia.org/wiki/File:Brook_sound.ogg",
+  "dur": 16.16,
+  "query": "river stream water"
+ },
+ "explosion_distant_1": {
+  "title": "File:Wilhelm Scream.ogg",
+  "license": "CC0",
+  "artist": "likely Sheb Wooley",
+  "url": "https://commons.wikimedia.org/wiki/File:Wilhelm_Scream.ogg",
+  "dur": 1.59,
+  "query": "distant explosion"
+ },
+ "alarm_siren_1": {
+  "title": "File:Civil defense siren and missile explosions sounds.ogg",
+  "license": "CC BY 4.0",
+  "artist": "\u05d9\u05d5\u05e8\u05dd \u05e9\u05d5\u05e8\u05e7",
+  "url": "https://commons.wikimedia.org/wiki/File:Civil_defense_siren_and_missile_explosions_sounds.ogg",
+  "dur": 15.0,
+  "query": "air raid siren"
+ },
+ "alarm_siren_2": {
+  "title": "File:Motorsirene - Feuerwehralarm.ogg",
+  "license": "Public domain",
+  "artist": "Nallchen",
+  "url": "https://commons.wikimedia.org/wiki/File:Motorsirene_-_Feuerwehralarm.ogg",
+  "dur": 15.0,
+  "query": "air raid siren"
+ },
+ "camera_shutter_1": {
+  "title": "File:Holga shuttersound.ogg",
+  "license": "Public domain",
+  "artist": "Doitashimashite at Dutch Wikipedia",
+  "url": "https://commons.wikimedia.org/wiki/File:Holga_shuttersound.ogg",
+  "dur": 1.74,
+  "query": "camera shutter"
+ },
+ "crowd_cheer_1": {
+  "title": "File:Ohhh ahhh.ogg",
+  "license": "Public domain",
+  "artist": "starlite",
+  "url": "https://commons.wikimedia.org/wiki/File:Ohhh_ahhh.ogg",
+  "dur": 4.47,
+  "query": "crowd cheering"
+ },
+ "crowd_cheer_2": {
+  "title": "File:Slow starting applause.ogg",
+  "license": "Public domain",
+  "artist": "stephan",
+  "url": "https://commons.wikimedia.org/wiki/File:Slow_starting_applause.ogg",
+  "dur": 12.0,
+  "query": "crowd cheering"
+ },
+ "horse_gallop_1": {
+  "title": "File:Six Horses Galloping By.ogg",
+  "license": "CC0",
+  "artist": "Freesound Community https://pixabay.com/users/freesound_community-46691455/\n\nBruno Auzet https://pixabay.com/sound-effects/nature-6-horses-gallopwav-14467/",
+  "url": "https://commons.wikimedia.org/wiki/File:Six_Horses_Galloping_By.ogg",
+  "dur": 12.0,
+  "query": "horse galloping"
+ }
+}
