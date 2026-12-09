@@ -175,6 +175,9 @@ def _blend(A, Bp, w):
     return out
 
 QI = Quaternion()
+ARMX = float(os.environ.get('BT_ARMX', '0'))   # rest = arms down at the sides; the idle's own swing is calmed by ra
+def ARMS_DOWN(ra):   # rig rest = T-pose: drop the arms to the sides
+    d = both({}, 'RUA', ARMX*ra, 0, 0); both(d, 'RLA', 8*ra, 0, 0); return d
 def _add(L, d, w=1.0, only=None, calm=0.0):
     """additive gesture rotations on top of local pose L. calm: how much of the base rotation of the bones the
     gesture uses is removed first (a stylised idle twists the arms; a gesture must start from a neutral arm)"""
@@ -201,7 +204,10 @@ class Performer:
     def _base(self, st, t):
         if st['pose'] in ('walk', 'run', 'holdwalk', 'zwalk'):
             slug = bt_avatar.act(st['pose']); return bt_avatar.sample(bt_avatar.emote(slug), t*st['ts']+self.ph), True
-        return bt_avatar.sample(self.idle, t*self.spd+self.ph), False
+        L = bt_avatar.sample(self.idle, t*self.spd+self.ph)
+        ra = self.e.get('relaxArms', 0.8)   # Dec 9: toy_idle holds the arms out like a toy; references stand relaxed, arms down
+        if ra: L = _add(L, ARMS_DOWN(ra), 1.0, only=('RUA', 'LUA', 'RLA', 'LLA'), calm=1.0)
+        return L, False
     def _beat_pose(self, beat, t, base, moving, ctx):
         tb, a, f, o = beat; tl = t-tb
         if tb <= 0.02 and not bt_act.ACTIONS.get(a, ('', None, None))[2]: tl += 1.5   # holds that start the shot are already in place (no group arm-raise at frame 0)

@@ -82,7 +82,7 @@ def frame(L, top, cam_p, t, f):
             o.scale = sh.scale = (0.001,)*3; continue
         k = (t - it['t0'])/max(0.05, it['dur']); body = it['txt'] if k >= 1 else _scramble(it['txt'], k, random.Random(f*97+i))
         pop = min(1.0, (t - it['t0'])/0.12)   # tiny grow-in
-        g = max(0.38, min(1.25, (cam_p - top).length/13.0))*pop   # same size on screen-ish: small in close-ups, readable in wides
+        g = max(0.38, min(1.0, (cam_p - top).length/13.0))*pop   # same size on screen-ish: small in close-ups, readable in wides
         o.data.body = body; sh.data.body = body; o.scale = sh.scale = (g,)*3
         p = top + Vector((0, 0, it['dz']*g))
         q = (cam_p - p).to_track_quat('Z', 'Y')

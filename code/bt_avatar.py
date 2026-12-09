@@ -54,9 +54,16 @@ def _materials(d, mtl, names):
             elif cur and t[0] == 'map_Kd': spec[cur]['tex'] = t[1]
             elif cur and t[0] == 'd': spec[cur]['d'] = float(t[1])
     out = []
+    plain = False   # Dec 9: with no classic shirt/pants Roblox paints its default teal shirt into the body texture -> use the body colours (Max style)
+    try:
+        oj = json.load(open(f'{d}/outfit.json')); plain = not any(it[2] in (2, 11, 12) for it in oj.get('items', []))
+    except Exception: pass
     for n in names:
         m = bpy.data.materials.new(n); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']
         sp = spec.get(n, {}); kd = sp.get('Kd', [1, 1, 1]); bs.inputs['Base Color'].default_value = (*kd, 1); bs.inputs['Roughness'].default_value = 0.55
+        if plain and n.startswith('Player'):
+            bs.inputs['Base Color'].default_value = (*(c**2.2 for c in kd), 1); bs.inputs['Roughness'].default_value = 0.42   # smooth toy plastic
+            out.append(m); continue
         if sp.get('tex') and os.path.exists(f"{d}/{sp['tex']}"):
             tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = bpy.data.images.load(f"{d}/{sp['tex']}", check_existing=True)
             nt.links.new(tx.outputs['Color'], bs.inputs['Base Color']); nt.links.new(tx.outputs['Alpha'], bs.inputs['Alpha'])
