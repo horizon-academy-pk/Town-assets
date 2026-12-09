@@ -1,0 +1,63 @@
+{
+ "items": [
+  [
+   "desert camo shirt@11",
+   3670737444,
+   11,
+   "Roblox Shirt - Simple Pattern"
+  ],
+  [
+   "desert camo pants@12",
+   398635338,
+   12,
+   "Ripped Skater Pants"
+  ],
+  [
+   "black combat helmet@8",
+   100627619964771,
+   8,
+   "Fast Military Helmet Black"
+  ],
+  [
+   "tan backpack@46",
+   18211962074,
+   46,
+   "tan backpack distressed"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 3670737444
+   },
+   {
+    "id": 398635338
+   },
+   {
+    "id": 100627619964771
+   },
+   {
+    "id": 18211962074
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#EAB892",
+   "torsoColor": "#B89A6A",
+   "leftArmColor": "#EAB892",
+   "rightArmColor": "#EAB892",
+   "leftLegColor": "#A88C60",
+   "rightLegColor": "#A88C60"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

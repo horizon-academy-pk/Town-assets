@@ -1,0 +1,54 @@
+{
+ "items": [
+  [
+   "long navy hair ponytail@41",
+   73743299157628,
+   41,
+   "Cute moe long navy blue hair w/ side ponytail "
+  ],
+  [
+   "red cloak@46",
+   104853278692553,
+   46,
+   "Tattered Cloak Cape Coat - Red"
+  ],
+  [
+   "dark pants@12",
+   398635338,
+   12,
+   "Ripped Skater Pants"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 73743299157628
+   },
+   {
+    "id": 104853278692553
+   },
+   {
+    "id": 398635338
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#F2CDB0",
+   "torsoColor": "#B8263A",
+   "leftArmColor": "#F2CDB0",
+   "rightArmColor": "#F2CDB0",
+   "leftLegColor": "#3A2A40",
+   "rightLegColor": "#3A2A40"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

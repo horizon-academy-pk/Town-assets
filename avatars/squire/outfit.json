@@ -1,0 +1,54 @@
+{
+ "items": [
+  [
+   "orange spiky anime hair@41",
+   135962260698071,
+   41,
+   "Orange Spiky Anime Boy Hair 2"
+  ],
+  [
+   "white hoodie@11",
+   398633584,
+   11,
+   "Denim Jacket with White Hoodie"
+  ],
+  [
+   "black pants@12",
+   398633812,
+   12,
+   "Black Jeans with White Shoes"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 135962260698071
+   },
+   {
+    "id": 398633584
+   },
+   {
+    "id": 398633812
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#F0D2B8",
+   "torsoColor": "#ECE8E0",
+   "leftArmColor": "#F0D2B8",
+   "rightArmColor": "#F0D2B8",
+   "leftLegColor": "#2A2A2E",
+   "rightLegColor": "#2A2A2E"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

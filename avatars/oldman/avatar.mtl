@@ -1,0 +1,84 @@
+newmtl Player2Mtl
+Material Color
+Ka 0.290196 0.243137 0.392157
+Kd 0.290196 0.243137 0.392157
+Ks 0.0182084 0.0152557 0.0246059 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-757d5e57fb39f28b92feda5dfd699c3b.png
+map_Kd 1DAY-757d5e57fb39f28b92feda5dfd699c3b.png
+map_d 1DAY-757d5e57fb39f28b92feda5dfd699c3b.png
+
+newmtl Player3Mtl
+Material Color
+Ka 0.415686 0.352941 0.54902
+Kd 0.415686 0.352941 0.54902
+Ks 0.0260823 0.0221453 0.0344483 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-757d5e57fb39f28b92feda5dfd699c3b.png
+map_Kd 1DAY-757d5e57fb39f28b92feda5dfd699c3b.png
+map_d 1DAY-757d5e57fb39f28b92feda5dfd699c3b.png
+
+newmtl Player1Mtl
+Material Color
+Ka 0.909804 0.784314 0.658824
+Kd 0.909804 0.784314 0.658824
+Ks 0.0570857 0.0492118 0.041338 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-757d5e57fb39f28b92feda5dfd699c3b.png
+map_Kd 1DAY-757d5e57fb39f28b92feda5dfd699c3b.png
+map_d 1DAY-757d5e57fb39f28b92feda5dfd699c3b.png
+
+newmtl Handle3Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-50fee594c61e0379563e5ff338c6ce3d.png
+map_Kd 1DAY-50fee594c61e0379563e5ff338c6ce3d.png
+map_d 1DAY-50fee594c61e0379563e5ff338c6ce3d.png
+
+newmtl Handle2Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-4c49ff4ec8d04c9873e2f763c697f459.png
+map_Kd 1DAY-4c49ff4ec8d04c9873e2f763c697f459.png
+map_d 1DAY-4c49ff4ec8d04c9873e2f763c697f459.png
+
+newmtl Handle1Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-e9ed5b0c2eb80470c2c57a0c9eed4600.png
+map_Kd 1DAY-e9ed5b0c2eb80470c2c57a0c9eed4600.png
+map_d 1DAY-e9ed5b0c2eb80470c2c57a0c9eed4600.png
+

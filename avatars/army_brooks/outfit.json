@@ -1,0 +1,54 @@
+{
+ "items": [
+  [
+   "acu camo shirt@11",
+   3670737444,
+   11,
+   "Roblox Shirt - Simple Pattern"
+  ],
+  [
+   "acu camo pants@12",
+   398635338,
+   12,
+   "Ripped Skater Pants"
+  ],
+  [
+   "combat helmet@8",
+   106521547471138,
+   8,
+   "Combat Helmet"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 3670737444
+   },
+   {
+    "id": 398635338
+   },
+   {
+    "id": 106521547471138
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#EAB892",
+   "torsoColor": "#7A7C72",
+   "leftArmColor": "#EAB892",
+   "rightArmColor": "#EAB892",
+   "leftLegColor": "#6A6C62",
+   "rightLegColor": "#6A6C62"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

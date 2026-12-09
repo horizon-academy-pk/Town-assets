@@ -1,10 +1,16 @@
 {
  "items": [
   [
-   "multicam military pants@12",
-   17109001687,
+   "multicam shirt@11",
+   3670737444,
+   11,
+   "Roblox Shirt - Simple Pattern"
+  ],
+  [
+   "multicam pants@12",
+   398635338,
    12,
-   "multicam pants"
+   "Ripped Skater Pants"
   ],
   [
    "military helmet night vision@8",
@@ -13,31 +19,34 @@
    "Black Tactical Military Night Vision Helmet"
   ],
   [
-   "plate carrier vest@45|46|47",
-   18869853334,
+   "plate carrier@45|46|47",
+   80312036729847,
    45,
-   "green tactical plate carrier vest v1"
+   "RVS Plate Carrier (Multicam Ver.)"
   ],
   [
    "military headset@42|8",
-   14807833998,
-   8,
-   "Tactical TacCom V Headset"
+   82795036777966,
+   42,
+   "Military Headset"
   ]
  ],
  "definition": {
   "assets": [
    {
-    "id": 17109001687
+    "id": 3670737444
+   },
+   {
+    "id": 398635338
    },
    {
     "id": 124987178222805
    },
    {
-    "id": 18869853334
+    "id": 80312036729847
    },
    {
-    "id": 14807833998
+    "id": 82795036777966
    }
   ],
   "bodyColors": {

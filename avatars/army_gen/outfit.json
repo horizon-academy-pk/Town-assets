@@ -1,0 +1,63 @@
+{
+ "items": [
+  [
+   "military officer uniform@11",
+   8567427751,
+   11,
+   "Baju SMA High School Uniform with iWatch"
+  ],
+  [
+   "military pants@12",
+   398635338,
+   12,
+   "Ripped Skater Pants"
+  ],
+  [
+   "red beret@8",
+   12344374178,
+   8,
+   "Red Beret"
+  ],
+  [
+   "grey hair@41",
+   117642974883977,
+   41,
+   "grey hair"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 8567427751
+   },
+   {
+    "id": 398635338
+   },
+   {
+    "id": 12344374178
+   },
+   {
+    "id": 117642974883977
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#E0B090",
+   "torsoColor": "#3F4A33",
+   "leftArmColor": "#E0B090",
+   "rightArmColor": "#E0B090",
+   "leftLegColor": "#2E3524",
+   "rightLegColor": "#2E3524"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

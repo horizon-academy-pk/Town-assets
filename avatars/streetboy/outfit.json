@@ -1,74 +1,76 @@
 {
  "items": [
   [
-   "curly hair",
-   103856453215647,
+   "red backwards cap@8",
+   12412942045,
+   8,
+   "red backwards cap"
+  ],
+  [
+   "brown messy hair@41",
+   91301658878239,
    41,
-   "Black Curly Hair Textured "
+   "Brown Messy Hair"
   ],
   [
-   "yellow puffer jacket",
-   136941211300653,
-   45,
-   "Bright Yellow Puffer Vest 1.0"
+   "gold chain@43",
+   13905724564,
+   43,
+   "gold chain"
   ],
   [
-   "cargo pants",
-   6984740059,
-   66,
-   "Cargo Pants - Brown"
+   "black backpack@46",
+   79072126640670,
+   46,
+   "Black Backpack"
+  ],
+  [
+   "red hoodie@11",
+   398633584,
+   11,
+   "Denim Jacket with White Hoodie"
+  ],
+  [
+   "blue jeans@12",
+   398633812,
+   12,
+   "Black Jeans with White Shoes"
   ]
  ],
  "definition": {
   "assets": [
    {
-    "id": 14618207727
+    "id": 12412942045
    },
    {
-    "id": 108239519605755
+    "id": 91301658878239
    },
    {
-    "id": 108001756989687
+    "id": 13905724564
    },
    {
-    "id": 75554380965365
+    "id": 79072126640670
    },
    {
-    "id": 76526825205464
+    "id": 398633584
    },
    {
-    "id": 71283769148497
-   },
-   {
-    "id": 102083900112903
-   },
-   {
-    "id": 103856453215647
-   },
-   {
-    "id": 136941211300653
-   },
-   {
-    "id": 6984740059,
-    "meta": {
-     "order": 5,
-     "version": 1
-    }
+    "id": 398633812
    }
   ],
   "bodyColors": {
-   "headColor": "#7C5A3E",
-   "torsoColor": "#7C5A3E",
-   "leftArmColor": "#7C5A3E",
-   "rightArmColor": "#7C5A3E",
-   "leftLegColor": "#7C5A3E",
-   "rightLegColor": "#7C5A3E"
+   "headColor": "#C69A75",
+   "torsoColor": "#D8262E",
+   "leftArmColor": "#C69A75",
+   "rightArmColor": "#C69A75",
+   "leftLegColor": "#3A5A8C",
+   "rightLegColor": "#3A5A8C"
   },
   "scales": {
-   "height": 1,
-   "width": 1,
-   "head": 1,
-   "depth": 1,
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
    "proportion": 0,
    "bodyType": 0
   },

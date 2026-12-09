@@ -1,0 +1,72 @@
+{
+ "items": [
+  [
+   "white beard@42|43",
+   115364358443885,
+   42,
+   "Whitebeard"
+  ],
+  [
+   "round glasses@42",
+   116791714841759,
+   42,
+   "Round Glasses"
+  ],
+  [
+   "monk robe@11",
+   72569319859423,
+   11,
+   "White Angelic Demon Robe"
+  ],
+  [
+   "robe pants@12",
+   398635338,
+   12,
+   "Ripped Skater Pants"
+  ],
+  [
+   "bald@41",
+   84945494248719,
+   41,
+   "Bald Head "
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 115364358443885
+   },
+   {
+    "id": 116791714841759
+   },
+   {
+    "id": 72569319859423
+   },
+   {
+    "id": 398635338
+   },
+   {
+    "id": 84945494248719
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#E8C8A8",
+   "torsoColor": "#6A5A8C",
+   "leftArmColor": "#E8C8A8",
+   "rightArmColor": "#E8C8A8",
+   "leftLegColor": "#4A3E64",
+   "rightLegColor": "#4A3E64"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
