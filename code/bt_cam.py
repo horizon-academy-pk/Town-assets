@@ -1,0 +1,182 @@
+"""bt_cam.py - named camera presets + movie moves (Dec 9 2026, from the 'levels world' and army references).
+
+Pure python (no bpy): bt_render, bt_check and bt_orient.cam_at all use it, so the checks see the same camera as the render.
+
+Shot "cam" keys added here (all optional, the old p0/p1/l0/l1/orbit keys still work):
+  preset  : one of PRESETS below. Numbers are written for a subject at the origin whose front faces -Y
+            (towards a default camera). The preset fills p0/p1/l0/l1/lens/fstop/ease and sets dist 1.
+  at      : the subject: a char id from the shot (its x,y) | [x,y] | [x,y,z]   (default [0,0,0])
+  to      : end point for travelling presets (GROUND_TRACK) - char id or [x,y,z]
+  yaw     : rotate the whole preset around the subject (degrees, + = counter-clockwise seen from above).
+            Use the subject's facing: a character turned to rz 90 wants yaw 90.
+  side    : -1 mirrors left/right (over the other shoulder)
+  scale   : multiplies every offset (bigger = further away)
+  travel  : SQUAD_WALK_TOWARD distance the squad walks (units, default 8)
+  ease    : inout (default) | out (lands softly on a face) | in | linear | swoop (fast start, long settle)
+  path    : [[[px,py,pz],[lx,ly,lz]], ...] 3+ keys, smooth Catmull-Rom move through all of them (fly-throughs)
+  chain   : true = start exactly where the previous shot's camera ended (one-take feel; shots must share a set)
+  whipIn / whipOut : true or {"deg":70,"dur":0.25,"dir":1} - the look swings sideways in the first/last 0.25 s
+            (pair shot N whipOut with shot N+1 whipIn, same dir). Turns motion blur on.
+  roll    : [deg0, deg1] camera roll over the shot (top-down descents, handheld inserts)
+  blur    : true/false force Cycles/EEVEE motion blur (auto when the camera moves fast or whips)
+"""
+import math, copy
+
+# rig ~5.1 units tall, head centre z ~4.4, chest ~3.2; 1 m ~ 3.4 units
+PRESETS = {
+    # establishing / place changes
+    'DRONE_RISE':      dict(p0=[0, -8, 4],    p1=[0, -3, 24],   l0=[0, 10, 4],   l1=[0, 45, 14], lens=20, ease='inout', blur=True),
+    'TOWN_FLYOVER':    dict(p0=[0, -20, 1.8], p1=[0, 12, 18],   l0=[0, 0, 1.5],  l1=[0, 45, 9],  lens=18, ease='swoop', blur=True),
+    'SKY_DROP':        dict(p0=[0, -60, 70],  p1=[2, -16, 5],   l0=[0, 0, 2],    l1=[0, 0, 3.8], lens=22, ease='swoop', blur=True),
+    'TOPDOWN_DESCEND': dict(p0=[0, -0.6, 22], p1=[0, -1.8, 9],  l0=[0, 0, 0.5],  l1=[0, 0, 1.5], lens=24, roll=[0, 30]),
+    # characters
+    'INTRO_PUSH':      dict(p0=[1.0, -12, 3.2], p1=[0.3, -7.5, 3.8], l0=[0, 0, 4.2], l1=[0, 0, 4.4], lens=26, ease='out'),
+    'MEDIUM_PUSH':     dict(p0=[2.5, -11, 3.4], p1=[1.5, -8.5, 3.6], l0=[0, 0, 3.6], l1=[0, 0, 3.9], lens=24),
+    'ECU_REVEAL':      dict(orbit=[-10, 10], r=6.5, h=-0.4, l0=[0, 0, 5.3], l1=[0, 0, 5.3], lens=40, fstop=2.8, ease='linear'),
+    'LOW_POWER_ORBIT': dict(orbit=[-35, 35], r=7, h=-2.8, l0=[0, 0, 4.8], l1=[0, 0, 4.8], lens=22),
+    'TWO_SHOT_ORBIT':  dict(orbit=[-20, 20], r=11, h=0.2, l0=[0, 0, 3.9], l1=[0, 0, 3.9], lens=24),
+    'HERO_OTS_TRACK':  dict(p0=[1.4, -3.6, 5.2], p1=[1.0, -2.6, 5.0], l0=[0, 12, 4], l1=[0, 14, 4.2], lens=22, back=True),
+    'DIALOG_OTS':      dict(p0=[1.8, -3.2, 4.6], p1=[1.2, -2.6, 4.5], l0=[0, 6, 4.3], l1=[0, 6, 4.4], lens=28, back=True),
+    'HEAD_FLIP':       dict(orbit=[0, 180], r=4, h=3.5, l0=[0, 0, 4.4], l1=[0, 0, 4.4], lens=22, ease='inout', blur=True),
+    # objects / clues
+    'PROP_INSERT':     dict(p0=[0.6, -3.0, 0.4], p1=[0.3, -2.2, 0.2], l0=[0, 0, 0], l1=[0, 0, 0], lens=40, fstop=2.8, roll=[-3, 2], hand=0.06, insert=True),
+    'GROUND_TRACK':    dict(p0=[1.6, -2.0, 0.6], p1=[1.6, -2.0, 0.6], l0=[0, 0, 0.6], l1=[0, 0, 0.6], lens=20, travel_to=True),
+    'POV_PAN':         dict(p0=[0, 0.5, 4.4], p1=[0, 0.5, 4.4], l0=[-12, 40, 6], l1=[12, 40, 9], lens=24, hand=0.08),
+    'TRAIL_TILT':      dict(p0=[0, -2, 3], p1=[0, 1, 4], l0=[0, 5, 0], l1=[0, 40, 12], lens=24),
+    # army
+    'SQUAD_WALK_TOWARD': dict(p0=[0, -14, 3.5], p1=[0, -14, 3.5], l0=[0, 0, 3.2], l1=[0, 0, 3.2], lens=28, ease='linear', walk=True),
+    'OVERWATCH_HIGH':  dict(p0=[3, -10, 14], p1=[1, -8, 12], l0=[0, 25, 2], l1=[0, 25, 2], lens=22),
+    'CREST_PEEK':      dict(p0=[0, -2, 2.0], p1=[0, 1, 6.5], l0=[0, 4, 2], l1=[0, 30, 3], lens=22, ease='out'),
+}
+# what each preset is for (shown by --list and used in the skill)
+USE = {
+    'DRONE_RISE': 'end of an act / establish a place: rises over the facade to roofs and mountains',
+    'TOWN_FLYOVER': 'place change without a cut: skims the ground then climbs',
+    'SKY_DROP': 'episode opener / new location: from the sky down to the hero',
+    'TOPDOWN_DESCEND': 'someone lying down, a bucket, a map table: top-down with a slow roll',
+    'INTRO_PUSH': 'every new character (with a name tag): push in, lands softly on the face',
+    'MEDIUM_PUSH': 'normal talking/acting beat, medium shot',
+    'ECU_REVEAL': 'the twist / secret: 4-7 s slow orbit on the face, shallow focus',
+    'LOW_POWER_ORBIT': 'villain or hero power moment from below, sky behind the head',
+    'TWO_SHOT_ORBIT': 'two characters talking, orbit around both',
+    'HERO_OTS_TRACK': 'behind the hero (his hair in the corner): what he sees. Hero must face +Y (rz 180 / back)',
+    'DIALOG_OTS': 'over the listener shoulder onto the speaker at +6 Y',
+    'HEAD_FLIP': 'ending: 180 deg over the top of the head',
+    'PROP_INSERT': 'radio, binoculars, letter, apple: at = the prop position incl. z',
+    'GROUND_TRACK': 'wheel, boots, crawling: at = start, to = end',
+    'POV_PAN': 'looking up there / scanning a hill from the POV character head (he faces +Y)',
+    'TRAIL_TILT': 'footprints or a clue path running away from the camera up a hill',
+    'SQUAD_WALK_TOWARD': 'army opener: squad walks toward -Y, camera leads (travel = distance)',
+    'OVERWATCH_HIGH': 'high behind the enemy: shows the trap and the target in one frame',
+    'CREST_PEEK': 'rise over a hill crest or wall (first frames are grass = a wipe in)',
+}
+
+def _rot(v, deg):
+    a = math.radians(deg); c, s = math.cos(a), math.sin(a)
+    return [v[0]*c - v[1]*s, v[0]*s + v[1]*c] + list(v[2:])
+
+def _where(ref, sh, default=(0, 0, 0)):
+    if ref is None: return list(default)
+    if isinstance(ref, str):
+        for c in sh.get('chars', []):
+            if c.get('id') == ref or c.get('cast') == ref: return [c.get('x', 0), c.get('y', 0), 0]
+        return list(default)
+    r = list(ref) + [0]*(3-len(ref)); return r[:3]
+
+def expand(cam, sh):
+    """fill p0/p1/l0/l1 (+lens/fstop/...) of a preset camera in place"""
+    name = cam.get('preset')
+    if not name: return cam
+    pr = PRESETS.get(name.upper())
+    if pr is None: raise ValueError(f'unknown camera preset {name}; known: {", ".join(PRESETS)}')
+    S = _where(cam.get('at'), sh); E = _where(cam.get('to'), sh, S); yaw = cam.get('yaw', 0); k = cam.get('scale', 1.0); sd = cam.get('side', 1)
+    def off(v, base):
+        v = [v[0]*k*sd, v[1]*k, v[2]*(k if abs(v[2]) > 6 else 1)]
+        v = _rot(v, yaw); return [round(base[0]+v[0], 3), round(base[1]+v[1], 3), round(base[2]+v[2], 3)]
+    for key in ('lens', 'fstop', 'ease', 'roll', 'hand', 'blur', 'orbit', 'r', 'h'):
+        if key in pr and key not in cam: cam[key] = copy.deepcopy(pr[key])
+    if 'orbit' in pr and 'orbit' in cam and not cam.get('_yawed'): cam['orbit'] = [a+yaw for a in cam['orbit']]; cam['_yawed'] = True
+    if 'r' in pr and cam.get('r') == pr['r']: cam['r'] = pr['r']*k
+    if 'orbit' in pr:
+        L = off(pr['l0'], S); cam.update(p0=L, p1=L, l0=L, l1=L)
+    else:
+        b1 = E if pr.get('travel_to') else S
+        p0, p1, l0, l1 = pr['p0'], pr['p1'], pr['l0'], pr['l1']
+        if pr.get('walk'):   # camera leads a squad walking toward -Y
+            tv = cam.get('travel', 8); p1 = [p0[0], p0[1]-tv, p0[2]]; l1 = [l0[0], l0[1]-tv, l0[2]]
+        cam.update(p0=off(p0, S), p1=off(p1, b1), l0=off(l0, S), l1=off(l1, b1))
+    cam['dist'] = 1.0
+    if pr.get('insert'): sh.setdefault('insert', True)
+    if pr.get('back') and isinstance(cam.get('at'), str):   # over-the-shoulder: the hero turns his back to us and looks where the camera looks
+        for c in sh.get('chars', []):
+            if c.get('id') == cam['at'] and 'rz' not in c: c['back'] = True; c['rz'] = cam['l1'][:2]
+    return cam
+
+def ease(cam, u):
+    u = max(0.0, min(1.0, u)); e = cam.get('ease', 'inout')
+    if e == 'linear': return u
+    if e == 'out': return 1-(1-u)**3
+    if e == 'in': return u**3
+    if e == 'swoop': return 1-(1-u)**4 if u < 1 else 1.0
+    return u*u*(3-2*u)
+
+def _cr(p0, p1, p2, p3, t):
+    t2, t3 = t*t, t*t*t
+    return [0.5*((2*p1[i]) + (-p0[i]+p2[i])*t + (2*p0[i]-5*p1[i]+4*p2[i]-p3[i])*t2 + (-p0[i]+3*p1[i]-3*p2[i]+p3[i])*t3) for i in range(3)]
+
+def path_at(cam, e):
+    """smooth position + look point along cam.path at eased progress e"""
+    K = cam['path']; n = len(K)-1; x = max(0, min(n-1e-6, e*n)); i = int(x); t = x-i
+    g = lambda j, w: K[max(0, min(n, j))][w]
+    return _cr(g(i-1, 0), g(i, 0), g(i+1, 0), g(i+2, 0), t), _cr(g(i-1, 1), g(i, 1), g(i+1, 1), g(i+2, 1), t)
+
+def _wspec(w):
+    if not w: return None
+    d = {'deg': 70, 'dur': 0.25, 'dir': 1}
+    if isinstance(w, dict): d.update(w)
+    return d
+
+def whip(cam, p, l, tr, D):
+    """swing the look point around the camera in the first (whipIn) / last (whipOut) fraction of a second"""
+    ang = 0.0
+    wo = _wspec(cam.get('whipOut')); wi = _wspec(cam.get('whipIn'))
+    if wo and tr > D-wo['dur']: k = (tr-(D-wo['dur']))/wo['dur']; ang += wo['deg']*wo['dir']*k**3
+    if wi and tr < wi['dur']: k = 1-tr/wi['dur']; ang -= wi['deg']*wi['dir']*k**3
+    if not ang: return l
+    d = [l[0]-p[0], l[1]-p[1], l[2]-p[2]]; r = _rot(d, ang)
+    return [p[0]+r[0], p[1]+r[1], p[2]+r[2]]
+
+def roll_at(cam, e):
+    r = cam.get('roll')
+    if not r: return 0.0
+    return r[0]+(r[1]-r[0])*e
+
+def wants_blur(cam):
+    return bool(cam.get('blur') or cam.get('whipIn') or cam.get('whipOut') or cam.get('path'))
+
+def prepare(js):
+    """expand presets and chained cameras for the whole story (idempotent). Call right after loading the json."""
+    import bt_orient
+    prev = None
+    for sh in js.get('shots', []):
+        cam = sh.setdefault('cam', {})
+        if cam.get('_prepared'): prev = cam; continue
+        expand(cam, sh)
+        if cam.get('path'):
+            K = cam['path']; cam.update(p0=K[0][0], p1=K[-1][0], l0=K[0][1], l1=K[-1][1], dist=1.0); sh.setdefault('noFix', True)
+        if cam.get('chain') and prev is not None:
+            pe, le = bt_orient.cam_at(prev, 1.0)
+            if not cam.get('path'):
+                lens = cam.get('lens', 30); K = cam.get('dist', bt_orient.CLOSE if lens >= 34 else bt_orient.WIDE)
+                L1 = cam['l1']; cam['p1'] = [L1[i]+(cam['p1'][i]-L1[i])*K for i in range(3)]
+                cam.update(p0=[round(v, 3) for v in pe], l0=[round(v, 3) for v in le], dist=1.0); cam.pop('orbit', None)
+                sh.setdefault('noFix', True)   # the auto-fix would break the join
+        for key in ('p0', 'p1', 'l0', 'l1'):
+            if key not in cam: raise ValueError(f'shot "{sh.get("line", "")[:30]}": cam needs {key} or a preset')
+        cam['_prepared'] = True; prev = cam
+    return js
+
+if __name__ == '__main__':
+    import sys
+    if '--list' in sys.argv:
+        for k in PRESETS: print(f'{k:18s} {USE.get(k, "")}')

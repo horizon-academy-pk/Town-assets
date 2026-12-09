@@ -143,6 +143,12 @@ def sfxfile(k):
         tw=f'{AUD}/_sfx_{os.path.basename(p)}.wav';run(['ffmpeg','-v','error','-y','-i',p,'-ar',str(SR),'-ac','1',tw]);x,_=sf.read(tw);SFXF[p]=x/(np.max(np.abs(x))+1e-9)
     return SFXF[p]
 def X(b,k,t,d=1.0):
+    g=1.0
+    if ':' in k:k,g=k.split(':');g=float(g)
+    if k not in ('gunshot','machinegun','glass','engine'):   # real downloaded files first (sfx/<k>*.mp3, sfx/army/<k>_N.mp3, e.g. radio_squelch, helicopter, train_pass)
+        x=sfxfile(k) if '/' in k else (sfxfile('army/'+k+'_') if os.path.isdir(os.environ.get('BT_ASSETS','/home/claude/assets')+'/sfx/army') else None)
+        if x is not None:
+            n=min(len(x),int(max(d,0.3)*SR));x=x[:n].copy();fo=min(n,int(0.25*SR));x[n-fo:]*=np.linspace(1,0,fo);put(b,x,t,0.6*g);return
     x=sfxfile(k) if k in ('gunshot','machinegun','glass','engine') else None
     if x is not None:
         if k=='engine':x=x[:int(d*SR)]*np.minimum(1,np.arange(min(len(x),int(d*SR)))/(0.4*SR))
@@ -243,7 +249,11 @@ def mix(D,T,DUR):
         if s.get('line') and os.path.exists(p):
             x,sr=sf.read(p)
             if x.ndim>1:x=x.mean(1)
-            x=resample_poly(x,SR,sr);x=x/(np.max(np.abs(x))+1e-9)*0.85;put(vo,x,T[i]+0.05)
+            x=resample_poly(x,SR,sr);x=x/(np.max(np.abs(x))+1e-9)*0.85
+            if s.get('radio'):   # voice heard over the radio / walkie-talkie
+                x=hp(lp(x,3400),300);x=np.tanh(x*3.0)/np.tanh(3.0);x+=0.012*hp(rng.standard_normal(len(x)),2000);x=x/(np.max(np.abs(x))+1e-9)*0.8
+                X(sfx,'radio_squelch',T[i]-0.02,0.4);X(sfx,'radio_squelch',T[i]+0.05+len(x)/SR,0.4)
+            put(vo,x,T[i]+0.05)
     e=lp(np.abs(vo),6);duck=1-0.5*np.clip(e/0.12,0,1)
     out=vo+mus*S.get('musicVol',0.32)*duck+sfx*S.get('sfxVol',0.32);out=out[:int(DUR*SR)]
     out=np.tanh(out*1.2);out=out/(np.max(np.abs(out))+1e-9)*0.84   # peak ~ -1.5 dB
@@ -259,6 +269,7 @@ def ass(D,T,DUR):
     'Style: T,Poppins,140,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,2,0,1,9,2,5,40,40,0,1',
     'Style: B,Poppins,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H000020D0,-1,0,0,0,100,100,0,0,3,18,0,7,40,40,0,1',
     'Style: C,Poppins,118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,9,3,5,40,40,0,1',
+    'Style: R,Poppins,92,&H00FFFFFF,&H00FFFFFF,&H00202020,&H8A000000,-1,0,0,0,100,100,0,0,1,2.5,4,5,40,40,0,1',
     'Style: H,Poppins,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,0,8,40,40,60,1','','[Events]',
     'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
     cy=S.get('capY',1300);hc=S.get('hotColor','&H004A4AFF&');CLEAN=S.get('capStyle')=='clean'
@@ -269,6 +280,10 @@ def ass(D,T,DUR):
         hot={h.lower() for h in s.get('hot',[])}
         for j,w in enumerate(ws):
             d=dd*(len(w)+2)/tot;e=min(T[i+1],t+d+(0.3 if j==len(ws)-1 else 0));ww=w.strip('.,!?;:"').lower()
+            if S.get('capStyle')=='ref':   # Dec 9 reference (levels world + army): hard swap per word, small, thin outline, soft shadow, as spoken
+                c=hc if (ww in hot and S.get('hotColor')) else '&H00FFFFFF&'
+                txt=w.strip('.,;:"');yy=s.get('capY',S.get('capY',1290))
+                L.append(f'Dialogue: 1,{ts(t)},{ts(e)},R,,0,0,0,,{{\\pos(540,{yy})\\c{c}\\blur0.6}}{txt}');t+=d;continue
             if CLEAN:   # reference look: one word, white, as spoken, small pop
                 c=hc if (ww in hot and S.get('hotColor')) else '&H00FFFFFF&';txt=w.strip('.,;:"')
                 L.append(f'Dialogue: 1,{ts(t)},{ts(e)},C,,0,0,0,,{{\\pos(540,{cy})\\c{c}\\fscx88\\fscy88\\t(0,70,\\fscx100\\fscy100)}}{txt}');t+=d;continue
@@ -334,7 +349,8 @@ def final():
     lst.close()
     run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',f'{W}/vl.txt','-c','copy',f'{W}/raw.mp4'])
     out=f'{W}/{S.get("slug","out")}.mp4'
-    def enc(crf):run(['ffmpeg','-v','error','-y','-i',f'{W}/raw.mp4','-i',f'{W}/mix.wav','-vf','subtitles=cap.ass','-map','0:v','-map','1:a','-c:v','libx264','-crf',str(crf),'-preset','medium','-maxrate','14M','-bufsize','28M','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],cwd=W)
+    AF=['-af',f'loudnorm=I={S["lufs"]}:TP=-1:LRA=7'] if S.get('lufs') else []
+    def enc(crf):run(['ffmpeg','-v','error','-y','-i',f'{W}/raw.mp4','-i',f'{W}/mix.wav','-vf','subtitles=cap.ass']+AF+['-map','0:v','-map','1:a','-c:v','libx264','-crf',str(crf),'-preset','medium','-maxrate','14M','-bufsize','28M','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],cwd=W)
     enc(21)
     if os.path.getsize(out)>200e6:enc(26)
     run(['ffmpeg','-v','error','-y','-i',out,'-vf',f'fps=1,scale=180:-1,tile=9x{-(-int(DUR)//9)}','-frames:v','1',f'{W}/chk.jpg'])

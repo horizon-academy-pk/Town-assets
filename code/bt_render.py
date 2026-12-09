@@ -16,6 +16,8 @@ import bt_act, bt_perform, bt_face   # acting: word-timed beats, gestures, drawn
 
 argv = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 SP = os.path.abspath(argv[0]); WORK = os.path.dirname(SP); JS = json.load(open(SP))
+from mathutils import Quaternion
+import bt_cam; bt_cam.prepare(JS)   # named camera presets, chain, path, whips (Dec 9 2026)
 STILL = '--still' in argv or os.environ.get('MID')
 ONLY = [int(x) for x in argv[argv.index('--shots')+1].split(',')] if '--shots' in argv else None
 PART = tuple(int(v) for v in argv[argv.index('--part')+1].split('/')) if '--part' in argv else (0, 1)   # k/n: this process renders frames with f % n == k (one process per GPU)
@@ -180,6 +182,12 @@ def shot(idx):
         if ch.get('av'):
             ch['perf'] = bt_perform.Performer({'av': ch['av'], 'face': ch.get('facedecal')}, ch['e'], sh, idx, W, D, ids, ENV, FACES,
                                               ch['e'].get('cast', ch['e'].get('id', 'x')), seed=idx*31+k)
+    import bt_label   # floating name / level / hidden tags (Dec 9 2026)
+    for k, ch in enumerate(actors):
+        tg = ch['e'].get('tag') or ('random' if sh.get('crowdTags') and not ch['e'].get('id') else None)
+        if tg:
+            av = ch.get('av'); ch['tagtop'] = (av['info']['zt']*ch['e'].get('scale', 1.0) if av else 5.4)+0.7
+            ch['label'] = bt_label.make(tg, f'lb{k}', W, D, seed=idx*101+k)
     cam = sh['cam']; C = render_setup(JS)
     for o in bpy.data.objects:   # helper fill/rim lights light the actors but never appear as reflections
         if o.type == 'LIGHT' and o.name.startswith(('rimcam', 'Spot')): o.visible_glossy = False
@@ -194,11 +202,12 @@ def shot(idx):
     n = max(1, round(D*FPS))
     STEP = int(os.environ.get('BT_STEP', '1'))   # acting preview: every STEP-th frame
     frames = [int(n*0.6)] if STILL else [f for f in range(n) if f % PART[1] == PART[0] and f % STEP == 0]; T0 = time.time(); done = 0
-    def state(f, extras=True):
-        """put the whole scene (camera, actors, snowmen, cars, fx) at frame f; returns camera position + look point"""
-        tr = f/FPS; t = tr*sh.get('slow', 1.0); u = f/max(1, n-1); e_ = u*u*(3-2*u); clear_fx()
-        p = lerp(P[0], P[1], e_); l = lerp(cam['l0'], cam['l1'], e_)
-        if cam.get('orbit'):
+    def cam_pose(f):
+        """camera position, look point and roll at (possibly fractional) frame f: preset/path/orbit + ease + handheld + shake + whips"""
+        tr = f/FPS; t = tr*sh.get('slow', 1.0); u = f/max(1, n-1); e_ = bt_cam.ease(cam, u)
+        if cam.get('path'): p, l = bt_cam.path_at(cam, e_); p = Vector(p); l = Vector(l)
+        else: p = lerp(P[0], P[1], e_); l = lerp(cam['l0'], cam['l1'], e_)
+        if cam.get('orbit') and not cam.get('path'):
             a = math.radians(cam['orbit'][0]+(cam['orbit'][1]-cam['orbit'][0])*e_); r = cam.get('r', 10); L0 = Vector(l)
             p = L0+Vector((math.sin(a)*r, -math.cos(a)*r, cam.get('h', 2)))
         hh = cam.get('hand', 0.07 if look in ('horror', 'night') else 0.03)
@@ -206,6 +215,19 @@ def shot(idx):
         for ts in cam.get('shake', []):
             k = t-ts
             if 0 < k < 0.3: p = p+Vector((math.sin(k*80)*0.15, 0, math.cos(k*90)*0.12))*(1-k/0.3)
+        l = Vector(bt_cam.whip(cam, list(p), list(l), tr, D))
+        return p, l, bt_cam.roll_at(cam, e_)
+    def put_cam(p, l, rl):
+        aim(C, p, l)
+        if rl: C.rotation_euler = (C.rotation_euler.to_quaternion() @ Quaternion((0, 0, 1), math.radians(rl))).to_euler()
+    BLUR = bt_cam.wants_blur(cam) if cam.get('blur') is not False else False
+    if cam.get('blur') is None and not BLUR:   # auto: fast camera (> 0.9 units/frame) gets motion blur
+        BLUR = any((cam_pose(f+1)[0]-cam_pose(f)[0]).length > 0.9 for f in range(0, n, max(1, n//12)))
+    if BLUR: s.render.use_motion_blur = True; s.render.motion_blur_shutter = cam.get('shutter', 0.5)
+    def state(f, extras=True):
+        """put the whole scene (camera, actors, snowmen, cars, fx) at frame f; returns camera position + look point"""
+        tr = f/FPS; t = tr*sh.get('slow', 1.0); clear_fx()
+        p, l, rl = cam_pose(f)
         others = {}
         for ch in actors:
             e = ch['e']
@@ -303,7 +325,11 @@ def shot(idx):
                     if ch.get('tip'): muzzle(ch, t, [x+q*fx.get('stagger', 0.07) for x in fx['times']])
             if fx['type'] == 'impact':
                 for x in fx['times']: sparks(x, fx['pos'], t)
-        aim(C, p, l)
+        put_cam(p, l, rl)
+        if BLUR and extras:   # camera keys at the neighbouring frames so the renderer blurs the move (scene frame never changes)
+            F0 = s.frame_current; C.animation_data_clear()
+            for df in (-1, 1, 0):
+                q, lq, rq = cam_pose(f+df); put_cam(q, lq, rq); C.keyframe_insert('location', frame=F0+df); C.keyframe_insert('rotation_euler', frame=F0+df)
         ids = {ch['e'].get('id'): ch for ch in actors if ch['e'].get('id')}
         for ch in actors:
             tg = ch['e'].get('look')
@@ -313,6 +339,8 @@ def shot(idx):
             elif isinstance(tg, (list, tuple)): tp = Vector((tg[0], tg[1], tg[2] if len(tg) > 2 else 4.4))
             else: continue
             look_at(ch, tp, ch['e'].get('lookAmt', 1.0))
+        for ch in actors:
+            if ch.get('label'): bt_label.frame(ch['label'], ch['arm'].location+Vector((0, 0, ch['tagtop'])), p, t, f)
         if RIMO and actors:
             grp = actors[:3]; cen = sum((c['arm'].location for c in grp), Vector((0, 0, 0)))/len(grp); place_rim(RIMO, cen, p)
         if extras and sh.get('dust', JS.get('dust')): dust(p, tr)

@@ -119,7 +119,7 @@ def check(js, durs, only=None):
                     if tp and tp[1] > 1.0 and pr[1] < 0.95 and e['kind'] != 'crowd': M('WARN' if pr[1] > 0.55 else 'ERROR', f'{nm}: top of head cut off by the frame (u={u:.2f})')
                     if feet and tp: small.setdefault(nm, []).append(tp[1]-feet[1])
                     if abs(pr[1]-(1-2*sh.get('capY', capY)/1920)) < 0.11 and abs(pr[0]) < 0.45 and e['kind'] != 'crowd': M('WARN', f'{nm}: caption sits on the face (move camera/capY)')
-                    if dist < 6.5 and e['kind'] != 'crowd': M('WARN', f'{nm}: camera {dist:.1f} from the face (closeups 8-9 units, lens 35)')
+                    if dist < (3.0 if lens <= 28 else 5.0) and e['kind'] != 'crowd' and not e.get('back'): M('WARN', f'{nm}: camera {dist:.1f} from the face (Dec 9 bar: 3-10 units with lens 20-26, 5+ with lens 35-40)')
                     tocam = O.norm([p[0]-st['x'], p[1]-st['y'], 0]); fv = O.dot(O.front(st['rz']), tocam)
                     thr = 0.0 if e.get('look') == 'cam' else 0.2
                     back_all.setdefault(nm, []).append(fv < thr and not e.get('back'))
@@ -199,6 +199,7 @@ def draw_map(frames, path, cols=6, W=300):
 
 if __name__ == '__main__':
     argv = sys.argv[1:]; sp = argv[0]; js = json.load(open(sp)); js['_work'] = os.path.dirname(os.path.abspath(sp))
+    import bt_cam; bt_cam.prepare(js)   # camera presets / chain / path -> explicit p0/p1/l0/l1 (same as the render)
     dp = os.path.join(os.path.dirname(os.path.abspath(sp)), 'durs.json'); durs = json.load(open(dp)) if os.path.exists(dp) else [2.5]*len(js['shots'])
     only = [int(x) for x in argv[argv.index('--shots')+1].split(',')] if '--shots' in argv else None
     rep, nerr, frames = check(js, durs, only)

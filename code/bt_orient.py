@@ -37,7 +37,10 @@ def front(rz): r = math.radians(rz); return [math.sin(r), -math.cos(r), 0]
 # ---------------- camera (mirrors bt_render exactly, minus handheld drift) ----------------
 def cam_at(cam, u):
     """camera position and look point at shot progress u (0..1)"""
-    lens = cam.get('lens', 30); K = cam.get('dist', CLOSE if lens >= 34 else WIDE); e = smooth(u)
+    import bt_cam
+    lens = cam.get('lens', 30); K = cam.get('dist', CLOSE if lens >= 34 else WIDE); e = bt_cam.ease(cam, u)
+    if cam.get('path'):
+        p, l = bt_cam.path_at(cam, e); return p, l
     P = []
     for j in (0, 1):
         L = V(cam['l%d' % j]); p = add(L, mul(sub(V(cam['p%d' % j]), L), K)); p[2] = max(0.7, p[2]); P.append(p)
