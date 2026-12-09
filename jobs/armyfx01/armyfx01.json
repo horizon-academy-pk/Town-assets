@@ -336,25 +336,6 @@
        "terrified"
       ]
      ]
-    },
-    {
-     "id": "brooks",
-     "cast": "brooks",
-     "x": 16.5,
-     "y": 54,
-     "face": "shocked",
-     "act": [
-      [
-       0,
-       "handshead",
-       "terrified"
-      ],
-      [
-       "50%",
-       "flinch",
-       "scared"
-      ]
-     ]
     }
    ],
    "props": [
@@ -406,26 +387,26 @@
   {
    "cam": {
     "p0": [
-     -10,
-     126,
-     3.8
+     -17,
+     132,
+     4.2
     ],
     "p1": [
-     -11.5,
-     122,
-     3.3
+     -17,
+     129,
+     3.8
     ],
     "l0": [
      -17,
-     106,
-     4.4
+     105,
+     4.6
     ],
     "l1": [
      -17,
-     106,
-     4.4
+     105,
+     4.6
     ],
-    "lens": 24,
+    "lens": 18,
     "dist": 1.0,
     "shake": [
      0.3,
@@ -436,8 +417,8 @@
     {
      "id": "v1",
      "cast": "viper",
-     "x": -11,
-     "y": 104,
+     "x": -11.5,
+     "y": 105,
      "face": "angry",
      "prop": "gun:AssaultRifle2_1",
      "propShow": "always",
@@ -471,8 +452,8 @@
     {
      "id": "v2",
      "cast": "viper",
-     "x": -17.5,
-     "y": 110,
+     "x": -17,
+     "y": 107.5,
      "face": "angry",
      "prop": "gun:AssaultRifle2_1",
      "propShow": "always",
@@ -506,8 +487,8 @@
     {
      "id": "v3",
      "cast": "viper",
-     "x": -24,
-     "y": 104,
+     "x": -22.5,
+     "y": 105,
      "face": "smug",
      "prop": "gun:AssaultRifle2_1",
      "propShow": "always",
