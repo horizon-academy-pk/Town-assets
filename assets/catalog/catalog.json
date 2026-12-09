@@ -438,6 +438,129 @@
     "artificial light"
    ],
    "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/studio_small_03.png?width=256&height=256"
+  },
+  {
+   "name": "meadow_2",
+   "id": "meadow_2",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "clear",
+    "high contrast",
+    "morning-afternoon"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/meadow_2.png?width=256&height=256"
+  },
+  {
+   "name": "autumn_field_puresky",
+   "id": "autumn_field_puresky",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/autumn_field_puresky.png?width=256&height=256"
+  },
+  {
+   "name": "venice_sunset",
+   "id": "venice_sunset",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "urban",
+    "sunrise-sunset",
+    "clear",
+    "medium contrast",
+    "natural light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/venice_sunset.png?width=256&height=256"
+  },
+  {
+   "name": "kloppenheim_06_puresky",
+   "id": "kloppenheim_06_puresky",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_06_puresky.png?width=256&height=256"
+  },
+  {
+   "name": "kiara_1_dawn",
+   "id": "kiara_1_dawn",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kiara_1_dawn.png?width=256&height=256"
+  },
+  {
+   "name": "belfast_sunset_puresky",
+   "id": "belfast_sunset_puresky",
+   "res": "4k",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "low contrast",
+    "partly cloudy",
+    "sunrise-sunset",
+    "skies",
+    "pure skies"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/belfast_sunset_puresky.png?width=256&height=256"
+  },
+  {
+   "name": "je_gray_02",
+   "id": "je_gray_02",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "nature",
+    "morning-afternoon",
+    "natural light",
+    "high contrast"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/je_gray_02.png?width=256&height=256"
+  },
+  {
+   "name": "spiaggia_di_mondello",
+   "id": "spiaggia_di_mondello",
+   "res": "4k",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light",
+    "collection: smugglers_cove"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/spiaggia_di_mondello.png?width=256&height=256"
   }
  ],
  "textures": [
@@ -906,6 +1029,149 @@
     "arm": "4k/tex/aerial_rocks_02/arm.jpg"
    },
    "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/aerial_rocks_02.png?width=256&height=256"
+  },
+  {
+   "id": "gravel_embedded_concrete",
+   "kw": "gravel",
+   "maps": {
+    "Diffuse": "4k/tex/gravel_embedded_concrete/Diffuse.jpg",
+    "nor_gl": "4k/tex/gravel_embedded_concrete/nor_gl.jpg",
+    "Rough": "4k/tex/gravel_embedded_concrete/Rough.jpg",
+    "AO": "4k/tex/gravel_embedded_concrete/AO.jpg",
+    "Displacement": "4k/tex/gravel_embedded_concrete/Displacement.jpg",
+    "arm": "4k/tex/gravel_embedded_concrete/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/gravel_embedded_concrete.png?width=256&height=256"
+  },
+  {
+   "id": "gravel_concrete_03",
+   "kw": "gravel",
+   "maps": {
+    "Diffuse": "4k/tex/gravel_concrete_03/Diffuse.jpg",
+    "nor_gl": "4k/tex/gravel_concrete_03/nor_gl.jpg",
+    "Rough": "4k/tex/gravel_concrete_03/Rough.jpg",
+    "AO": "4k/tex/gravel_concrete_03/AO.jpg",
+    "Displacement": "4k/tex/gravel_concrete_03/Displacement.jpg",
+    "arm": "4k/tex/gravel_concrete_03/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/gravel_concrete_03.png?width=256&height=256"
+  },
+  {
+   "id": "rocky_terrain_02",
+   "kw": "rocky",
+   "maps": {
+    "Diffuse": "4k/tex/rocky_terrain_02/Diffuse.jpg",
+    "nor_gl": "4k/tex/rocky_terrain_02/nor_gl.jpg",
+    "Rough": "4k/tex/rocky_terrain_02/Rough.jpg",
+    "AO": "4k/tex/rocky_terrain_02/AO.jpg",
+    "Displacement": "4k/tex/rocky_terrain_02/Displacement.jpg",
+    "arm": "4k/tex/rocky_terrain_02/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rocky_terrain_02.png?width=256&height=256"
+  },
+  {
+   "id": "rocky_trail",
+   "kw": "rocky",
+   "maps": {
+    "Diffuse": "4k/tex/rocky_trail/Diffuse.jpg",
+    "nor_gl": "4k/tex/rocky_trail/nor_gl.jpg",
+    "Rough": "4k/tex/rocky_trail/Rough.jpg",
+    "AO": "4k/tex/rocky_trail/AO.jpg",
+    "Displacement": "4k/tex/rocky_trail/Displacement.jpg",
+    "arm": "4k/tex/rocky_trail/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rocky_trail.png?width=256&height=256"
+  },
+  {
+   "id": "sandstone_cracks",
+   "kw": "sand",
+   "maps": {
+    "Diffuse": "4k/tex/sandstone_cracks/Diffuse.jpg",
+    "nor_gl": "4k/tex/sandstone_cracks/nor_gl.jpg",
+    "Rough": "4k/tex/sandstone_cracks/Rough.jpg",
+    "AO": "4k/tex/sandstone_cracks/AO.jpg",
+    "Displacement": "4k/tex/sandstone_cracks/Displacement.jpg",
+    "arm": "4k/tex/sandstone_cracks/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/sandstone_cracks.png?width=256&height=256"
+  },
+  {
+   "id": "sand_01",
+   "kw": "sand",
+   "maps": {
+    "Diffuse": "4k/tex/sand_01/Diffuse.jpg",
+    "nor_gl": "4k/tex/sand_01/nor_gl.jpg",
+    "Rough": "4k/tex/sand_01/Rough.jpg",
+    "AO": "4k/tex/sand_01/AO.jpg",
+    "Displacement": "4k/tex/sand_01/Displacement.jpg",
+    "arm": "4k/tex/sand_01/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/sand_01.png?width=256&height=256"
+  },
+  {
+   "id": "brown_mud_dry",
+   "kw": "mud",
+   "maps": {
+    "Diffuse": "4k/tex/brown_mud_dry/Diffuse.jpg",
+    "nor_gl": "4k/tex/brown_mud_dry/nor_gl.jpg",
+    "Rough": "4k/tex/brown_mud_dry/Rough.jpg",
+    "AO": "4k/tex/brown_mud_dry/AO.jpg",
+    "Displacement": "4k/tex/brown_mud_dry/Displacement.jpg",
+    "arm": "4k/tex/brown_mud_dry/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/brown_mud_dry.png?width=256&height=256"
+  },
+  {
+   "id": "cliff_side",
+   "kw": "cliff",
+   "maps": {
+    "Diffuse": "4k/tex/cliff_side/Diffuse.jpg",
+    "nor_gl": "4k/tex/cliff_side/nor_gl.jpg",
+    "Rough": "4k/tex/cliff_side/Rough.jpg",
+    "AO": "4k/tex/cliff_side/AO.jpg",
+    "Displacement": "4k/tex/cliff_side/Displacement.jpg",
+    "arm": "4k/tex/cliff_side/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/cliff_side.png?width=256&height=256"
+  },
+  {
+   "id": "wood_planks_dirt",
+   "kw": "dirt",
+   "maps": {
+    "Diffuse": "4k/tex/wood_planks_dirt/Diffuse.jpg",
+    "nor_gl": "4k/tex/wood_planks_dirt/nor_gl.jpg",
+    "Rough": "4k/tex/wood_planks_dirt/Rough.jpg",
+    "AO": "4k/tex/wood_planks_dirt/AO.jpg",
+    "Displacement": "4k/tex/wood_planks_dirt/Displacement.jpg",
+    "arm": "4k/tex/wood_planks_dirt/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wood_planks_dirt.png?width=256&height=256"
+  },
+  {
+   "id": "dirty_carpet",
+   "kw": "dirt",
+   "maps": {
+    "Diffuse": "4k/tex/dirty_carpet/Diffuse.jpg",
+    "nor_gl": "4k/tex/dirty_carpet/nor_gl.jpg",
+    "Rough": "4k/tex/dirty_carpet/Rough.jpg",
+    "AO": "4k/tex/dirty_carpet/AO.jpg",
+    "Displacement": "4k/tex/dirty_carpet/Displacement.jpg",
+    "arm": "4k/tex/dirty_carpet/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/dirty_carpet.png?width=256&height=256"
+  },
+  {
+   "id": "rust_coarse_01",
+   "kw": "rust",
+   "maps": {
+    "Diffuse": "4k/tex/rust_coarse_01/Diffuse.jpg",
+    "nor_gl": "4k/tex/rust_coarse_01/nor_gl.jpg",
+    "Rough": "4k/tex/rust_coarse_01/Rough.jpg",
+    "AO": "4k/tex/rust_coarse_01/AO.jpg",
+    "Displacement": "4k/tex/rust_coarse_01/Displacement.jpg",
+    "arm": "4k/tex/rust_coarse_01/arm.jpg"
+   },
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rust_coarse_01.png?width=256&height=256"
   }
  ],
  "models": [
@@ -1481,6 +1747,104 @@
     "office"
    ],
    "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/metal_office_desk.png?width=256&height=256"
+  },
+  {
+   "id": "metal_jerrycan",
+   "kw": "jerrycan",
+   "file": "4k/models/ph/metal_jerrycan/metal_jerrycan.gltf",
+   "categories": [
+    "collection: project_lighthouse",
+    "props",
+    "containers"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/metal_jerrycan.png?width=256&height=256"
+  },
+  {
+   "id": "vintage_radio_transceiver",
+   "kw": "radio",
+   "file": "4k/models/ph/vintage_radio_transceiver/vintage_radio_transceiver.gltf",
+   "categories": [
+    "appliances",
+    "electronics",
+    "collection: project_lighthouse"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/vintage_radio_transceiver.png?width=256&height=256"
+  },
+  {
+   "id": "vintage_binocular",
+   "kw": "binocular",
+   "file": "4k/models/ph/vintage_binocular/vintage_binocular.gltf",
+   "categories": [
+    "collection: project_lighthouse",
+    "instrument",
+    "props"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/vintage_binocular.png?width=256&height=256"
+  },
+  {
+   "id": "ammo_box",
+   "kw": "ammo",
+   "file": "4k/models/ph/ammo_box/ammo_box.gltf",
+   "categories": [
+    "industrial",
+    "tools",
+    "collection: project_lighthouse"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/ammo_box.png?width=256&height=256"
+  },
+  {
+   "id": "wooden_stool_02",
+   "kw": "tool",
+   "file": "4k/models/ph/wooden_stool_02/wooden_stool_02.gltf",
+   "categories": [
+    "seating",
+    "furniture"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wooden_stool_02.png?width=256&height=256"
+  },
+  {
+   "id": "hand_truck",
+   "kw": "truck",
+   "file": "4k/models/ph/hand_truck/hand_truck.gltf",
+   "categories": [
+    "collection: project_lighthouse",
+    "industrial",
+    "props"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/hand_truck.png?width=256&height=256"
+  },
+  {
+   "id": "wooden_bucket_02",
+   "kw": "bucket",
+   "file": "4k/models/ph/wooden_bucket_02/wooden_bucket_02.gltf",
+   "categories": [
+    "props",
+    "containers",
+    "collection: smugglers_cove"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wooden_bucket_02.png?width=256&height=256"
+  },
+  {
+   "id": "CoffeeCart_01",
+   "kw": "cart",
+   "file": "4k/models/ph/CoffeeCart_01/CoffeeCart_01.gltf",
+   "categories": [
+    "appliances",
+    "props",
+    "furniture",
+    "office"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/CoffeeCart_01.png?width=256&height=256"
+  },
+  {
+   "id": "kite_shield",
+   "kw": "shield",
+   "file": "4k/models/ph/kite_shield/kite_shield.gltf",
+   "categories": [
+    "props",
+    "collection: the_shed"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kite_shield.png?width=256&height=256"
   }
  ],
  "sketchfab": [
@@ -1650,17 +2014,6 @@
    "thumb": "https://media.sketchfab.com/models/348da01c195d46eca29e478e98aab16c/thumbnails/e3d013dc0cf04a8b95fe9c6698d45467/519cbe9ced0145ec82c0837912723275.jpeg"
   },
   {
-   "uid": "2f603ad8d5c640f7b9794f6916f9fbdd",
-   "name": "Asian Shop Pack Free Gameready",
-   "q": "storefront",
-   "file": "4k/models/sf/asian_shop_pack_free_gameready_2f603a.glb",
-   "faces": 39203,
-   "license": "CC Attribution",
-   "author": "abhayexe",
-   "url": "https://sketchfab.com/3d-models/none-2f603ad8d5c640f7b9794f6916f9fbdd",
-   "thumb": "https://media.sketchfab.com/models/2f603ad8d5c640f7b9794f6916f9fbdd/thumbnails/4b67e230cf944d84b1f102f94542b0d5/06d3a1de35c747d4af4cd3429eb1b8ec.jpeg"
-  },
-  {
    "uid": "370ca970f4cd4c638f95fe17617d0bc1",
    "name": "Brooklyn Street Row Buildings Low Poly",
    "q": "storefront",
@@ -1824,17 +2177,6 @@
    "author": "sergeilihandristov",
    "url": "https://sketchfab.com/3d-models/none-6b2862c241754f5d81690e8664e41091",
    "thumb": "https://media.sketchfab.com/models/6b2862c241754f5d81690e8664e41091/thumbnails/b24fff382d664cbd8fca039e92fa0476/32175bfea0ea4d8eab96983a0ae59a3a.jpeg"
-  },
-  {
-   "uid": "6a7a5fe208344b2e8123a88923dbd5b3",
-   "name": "Appartement",
-   "q": "kitchen interior",
-   "file": "4k/models/sf/appartement_6a7a5f.glb",
-   "faces": 165259,
-   "license": "CC Attribution",
-   "author": "SrMonteiro",
-   "url": "https://sketchfab.com/3d-models/none-6a7a5fe208344b2e8123a88923dbd5b3",
-   "thumb": "https://media.sketchfab.com/models/6a7a5fe208344b2e8123a88923dbd5b3/thumbnails/1d6fa865328c4a48b8b236a434613901/6a27d87c02594768a0de9dda03650499.jpeg"
   },
   {
    "uid": "ac3c7013434e403e8faff87948caf422",
@@ -2002,17 +2344,6 @@
    "thumb": "https://media.sketchfab.com/models/6c588ea426904f0b91a9f1f3081014bf/thumbnails/ab03e12c41b847158e68884645cd4d41/34ab79311bfe42b7ae1df56faff72f5f.jpeg"
   },
   {
-   "uid": "65f7df5aefbc405881a88690eec53187",
-   "name": "Snowy Fallen Tree",
-   "q": "snowy pine tree",
-   "file": "4k/models/sf/snowy_fallen_tree_65f7df.glb",
-   "faces": 3474,
-   "license": "CC Attribution",
-   "author": "Martin3D",
-   "url": "https://sketchfab.com/3d-models/none-65f7df5aefbc405881a88690eec53187",
-   "thumb": "https://media.sketchfab.com/models/65f7df5aefbc405881a88690eec53187/thumbnails/6122552544ea4a23885b76215fc7f52c/47836609eaef4710b64ed17a533d8f42.jpeg"
-  },
-  {
    "uid": "293eff95dafc409f8d203374e0ff45be",
    "name": "Ice Castles NY \u2014 Ice Formations",
    "q": "frozen lake",
@@ -2066,7 +2397,678 @@
    "author": "LeafChan",
    "url": "https://sketchfab.com/3d-models/none-2ec65917ad7f4568850260567172cf10",
    "thumb": "https://media.sketchfab.com/models/2ec65917ad7f4568850260567172cf10/thumbnails/ecd28ee239ef45d29bd36f13055d6591/74dba0ec13714fbcbd2211e65eacccbd.jpeg"
+  },
+  {
+   "uid": "7645920781ba45d68eeff1ab4d053a03",
+   "name": "Urban Series \u2013 Subway Section: Station Platform",
+   "q": "train station platform",
+   "file": "4k/models/sf/urban_series_subway_section_station_plat_764592.glb",
+   "faces": 82035,
+   "license": "CC Attribution",
+   "author": "UPWARD",
+   "url": "https://sketchfab.com/3d-models/none-7645920781ba45d68eeff1ab4d053a03",
+   "thumb": "https://media.sketchfab.com/models/7645920781ba45d68eeff1ab4d053a03/thumbnails/5f840e92ce46495db37457e78199d1d7/d5e883aa4bcb4037b19b265d1658fc56.jpeg"
+  },
+  {
+   "uid": "6cbd6ce6354f44a4b6517e8176d8741b",
+   "name": "Nazo no eki (Mystery Station)",
+   "q": "train station platform",
+   "file": "4k/models/sf/nazo_no_eki_mystery_station_6cbd6c.glb",
+   "faces": 336172,
+   "license": "CC Attribution",
+   "author": "Thomas Nguyen",
+   "url": "https://sketchfab.com/3d-models/none-6cbd6ce6354f44a4b6517e8176d8741b",
+   "thumb": "https://media.sketchfab.com/models/6cbd6ce6354f44a4b6517e8176d8741b/thumbnails/04b6953401844188bcf4876629c189ae/e8d0670f37a3425183177606f6097fe3.jpeg"
+  },
+  {
+   "uid": "dfe97de8eed04b55a11fdb09cc648d80",
+   "name": "Geungnakgang Station",
+   "q": "train station platform",
+   "file": "4k/models/sf/geungnakgang_station_dfe97d.glb",
+   "faces": 18975,
+   "license": "CC Attribution",
+   "author": "Gwangju Arts & Culture Humanities Story Platform",
+   "url": "https://sketchfab.com/3d-models/none-dfe97de8eed04b55a11fdb09cc648d80",
+   "thumb": "https://media.sketchfab.com/models/dfe97de8eed04b55a11fdb09cc648d80/thumbnails/1d2db53eafdc44bb9e3ce434d44989e6/4ae59c065de9490390ec9fab8f896141.jpeg"
+  },
+  {
+   "uid": "14f5a6534607450d82583e0aa0ed345b",
+   "name": "Metro/Subway Station Interior",
+   "q": "railway station",
+   "file": "4k/models/sf/metro_subway_station_interior_14f5a6.glb",
+   "faces": 56667,
+   "license": "CC Attribution",
+   "author": "shhiiii",
+   "url": "https://sketchfab.com/3d-models/none-14f5a6534607450d82583e0aa0ed345b",
+   "thumb": "https://media.sketchfab.com/models/14f5a6534607450d82583e0aa0ed345b/thumbnails/a37961fbd01b4243bbed525662eb2438/4c94df76850143a1bf7f23029595a1d9.jpeg"
+  },
+  {
+   "uid": "c87b96181fd249ae8de1ac14575ec475",
+   "name": "Railway tank",
+   "q": "railway station",
+   "file": "4k/models/sf/railway_tank_c87b96.glb",
+   "faces": 45287,
+   "license": "CC Attribution",
+   "author": "Dmitriev Nikita",
+   "url": "https://sketchfab.com/3d-models/none-c87b96181fd249ae8de1ac14575ec475",
+   "thumb": "https://media.sketchfab.com/models/c87b96181fd249ae8de1ac14575ec475/thumbnails/466e43078a0647b28c3c2d3bfdf103bb/02d03156cf834bd69278862e9c364029.jpeg"
+  },
+  {
+   "uid": "1e9b10f9e463454498e0f44e6ea2947d",
+   "name": "Lights Shining in Darkness",
+   "q": "subway tunnel",
+   "file": "4k/models/sf/lights_shining_in_darkness_1e9b10.glb",
+   "faces": 238680,
+   "license": "CC Attribution",
+   "author": "billionlioe",
+   "url": "https://sketchfab.com/3d-models/none-1e9b10f9e463454498e0f44e6ea2947d",
+   "thumb": "https://media.sketchfab.com/models/1e9b10f9e463454498e0f44e6ea2947d/thumbnails/72a150754e114eed8d295d995aefcb41/63b07f2f87a442eeb137ac6bf737fa4c.jpeg"
+  },
+  {
+   "uid": "26668039209f41a1a793e0e28ed8589c",
+   "name": "Urban Series \u2013 Subway Section: Train Tunnel",
+   "q": "subway tunnel",
+   "file": "4k/models/sf/urban_series_subway_section_train_tunnel_266680.glb",
+   "faces": 33232,
+   "license": "CC Attribution",
+   "author": "UPWARD",
+   "url": "https://sketchfab.com/3d-models/none-26668039209f41a1a793e0e28ed8589c",
+   "thumb": "https://media.sketchfab.com/models/26668039209f41a1a793e0e28ed8589c/thumbnails/9add293939634cde83b30f8e4704e9bc/e230c1423f484857b04a3917f1200a1e.jpeg"
+  },
+  {
+   "uid": "784358d2b44a43398079770d316b6de7",
+   "name": "modular kit city builder starter kit",
+   "q": "railway tunnel",
+   "file": "4k/models/sf/modular_kit_city_builder_starter_kit_784358.glb",
+   "faces": 198528,
+   "license": "CC Attribution",
+   "author": "Pieter Ferreira",
+   "url": "https://sketchfab.com/3d-models/none-784358d2b44a43398079770d316b6de7",
+   "thumb": "https://media.sketchfab.com/models/784358d2b44a43398079770d316b6de7/thumbnails/a43fb885402a443a855879d2d44f0384/2f016dab56b442768121de9f9c21e2f8.jpeg"
+  },
+  {
+   "uid": "16099d2bf71c4e0698a119879eae55f9",
+   "name": "Subway Car",
+   "q": "mine tunnel",
+   "file": "4k/models/sf/subway_car_16099d.glb",
+   "faces": 138684,
+   "license": "CC Attribution",
+   "author": "crow",
+   "url": "https://sketchfab.com/3d-models/none-16099d2bf71c4e0698a119879eae55f9",
+   "thumb": "https://media.sketchfab.com/models/16099d2bf71c4e0698a119879eae55f9/thumbnails/11643c577a33439283e4e2d749bb5d1c/fe706be0b7464607ae32ab2ebd03706c.jpeg"
+  },
+  {
+   "uid": "d89f7d5a37ef43119e7b6c37b41c69cb",
+   "name": "Locomotive",
+   "q": "train locomotive",
+   "file": "4k/models/sf/locomotive_d89f7d.glb",
+   "faces": 18989,
+   "license": "CC Attribution",
+   "author": "yanix",
+   "url": "https://sketchfab.com/3d-models/none-d89f7d5a37ef43119e7b6c37b41c69cb",
+   "thumb": "https://media.sketchfab.com/models/d89f7d5a37ef43119e7b6c37b41c69cb/thumbnails/0ba50e2cc9614cdd9e3d1cc505804196/78b0f0753a104d4e8238f913dc05a37f.jpeg"
+  },
+  {
+   "uid": "dda4e35b3d0444ce837f6db3819bd2a0",
+   "name": "Graffiti Railway Tank",
+   "q": "train wagon",
+   "file": "4k/models/sf/graffiti_railway_tank_dda4e3.glb",
+   "faces": 45287,
+   "license": "CC Attribution",
+   "author": "Yaroslav Dubovikov",
+   "url": "https://sketchfab.com/3d-models/none-dda4e35b3d0444ce837f6db3819bd2a0",
+   "thumb": "https://media.sketchfab.com/models/dda4e35b3d0444ce837f6db3819bd2a0/thumbnails/72ad266c5d8c49a2ac0559b5019e5bb8/8793b817ff1542b28ee0cb9dac4347d1.jpeg"
+  },
+  {
+   "uid": "42875c098c33456b84bcfcdc4c7f1c58",
+   "name": "Train Wagon",
+   "q": "train wagon",
+   "file": "4k/models/sf/train_wagon_42875c.glb",
+   "faces": 45116,
+   "license": "CC Attribution",
+   "author": "3ddominator",
+   "url": "https://sketchfab.com/3d-models/none-42875c098c33456b84bcfcdc4c7f1c58",
+   "thumb": "https://media.sketchfab.com/models/42875c098c33456b84bcfcdc4c7f1c58/thumbnails/4ce8befd96fc4762b42ebcbb6ae94f95/d1dc51cf485c41eb9df28906ec80eb5f.jpeg"
+  },
+  {
+   "uid": "558373489bc145e292342efbe4b982ed",
+   "name": "SH-60B Seahawk Helicopter",
+   "q": "military base",
+   "file": "4k/models/sf/sh_60b_seahawk_helicopter_558373.glb",
+   "faces": 63968,
+   "license": "CC Attribution",
+   "author": "Muhamad Mirza Arrafi",
+   "url": "https://sketchfab.com/3d-models/none-558373489bc145e292342efbe4b982ed",
+   "thumb": "https://media.sketchfab.com/models/558373489bc145e292342efbe4b982ed/thumbnails/5426897c9aa643059bcebbd00a7d100d/ce9f22b825df41b3a557e534e3b956bc.jpeg"
+  },
+  {
+   "uid": "1bf20d2de7f749d889d69c42207ca669",
+   "name": "Kitchen - Assets",
+   "q": "military base",
+   "file": "4k/models/sf/kitchen_assets_1bf20d.glb",
+   "faces": 102189,
+   "license": "CC Attribution",
+   "author": "Evan Petrov",
+   "url": "https://sketchfab.com/3d-models/none-1bf20d2de7f749d889d69c42207ca669",
+   "thumb": "https://media.sketchfab.com/models/1bf20d2de7f749d889d69c42207ca669/thumbnails/8dda7c231f1e4241a3fb6170ed434a67/9401a2aac6114e7ea83d6c6a827e2666.jpeg"
+  },
+  {
+   "uid": "a439a90d35274f94888f46a138f30615",
+   "name": "T200 Dieselpunk Mech - Freebie",
+   "q": "military base",
+   "file": "4k/models/sf/t200_dieselpunk_mech_freebie_a439a9.glb",
+   "faces": 194560,
+   "license": "CC Attribution",
+   "author": "Valentin Winkelmann",
+   "url": "https://sketchfab.com/3d-models/none-a439a90d35274f94888f46a138f30615",
+   "thumb": "https://media.sketchfab.com/models/a439a90d35274f94888f46a138f30615/thumbnails/09bb24283767455ba1ad5e1c2e7cef8b/8692b1ab217e4eb684d1ac1dd5c3257a.jpeg"
+  },
+  {
+   "uid": "d0d6d9a9f5ab4939932dd27bbaa5ca7d",
+   "name": "Military Tent",
+   "q": "army tent",
+   "file": "4k/models/sf/military_tent_d0d6d9.glb",
+   "faces": 15654,
+   "license": "CC Attribution",
+   "author": "Khata",
+   "url": "https://sketchfab.com/3d-models/none-d0d6d9a9f5ab4939932dd27bbaa5ca7d",
+   "thumb": "https://media.sketchfab.com/models/d0d6d9a9f5ab4939932dd27bbaa5ca7d/thumbnails/28a0eb8408294842a28a2fcec894869d/2c384882ff6f42bebfe689e0775d390a.jpeg"
+  },
+  {
+   "uid": "2c5bea48650c4f1b989bf716512daaf2",
+   "name": "Small Military base",
+   "q": "army tent",
+   "file": "4k/models/sf/small_military_base_2c5bea.glb",
+   "faces": 25246,
+   "license": "CC Attribution",
+   "author": "Jungle Jim",
+   "url": "https://sketchfab.com/3d-models/none-2c5bea48650c4f1b989bf716512daaf2",
+   "thumb": "https://media.sketchfab.com/models/2c5bea48650c4f1b989bf716512daaf2/thumbnails/d9f5ce645c4548ab99642fe46adaf502/a98b37d6783d4c17a5a05a8868c79417.jpeg"
+  },
+  {
+   "uid": "35f39f3b391040169eb04d9a339d88a5",
+   "name": "Sandbag Wall - 24MB",
+   "q": "sandbags",
+   "file": "4k/models/sf/sandbag_wall_24mb_35f39f.glb",
+   "faces": 186732,
+   "license": "CC Attribution",
+   "author": "Mehdi Shahsavan",
+   "url": "https://sketchfab.com/3d-models/none-35f39f3b391040169eb04d9a339d88a5",
+   "thumb": "https://media.sketchfab.com/models/35f39f3b391040169eb04d9a339d88a5/thumbnails/4a661147e36b49999b167e3d7b3188cc/fdeb9de5ec634163befe0ec9d174e5dc.jpeg"
+  },
+  {
+   "uid": "ae7ceaca7615424a91f0bd9a29ffc3d7",
+   "name": "Military_Outpost_Kit_1.0 FBX (CC0)",
+   "q": "sandbags",
+   "file": "4k/models/sf/military_outpost_kit_1_0_fbx_cc0_ae7cea.glb",
+   "faces": 229806,
+   "license": "CC Attribution",
+   "author": "britdawgmasterfunk",
+   "url": "https://sketchfab.com/3d-models/none-ae7ceaca7615424a91f0bd9a29ffc3d7",
+   "thumb": "https://media.sketchfab.com/models/ae7ceaca7615424a91f0bd9a29ffc3d7/thumbnails/0f9612774faf487da5e1eef36d085330/11191ac0cc18488080b00e962098a3a2.jpeg"
+  },
+  {
+   "uid": "fbeafdb305114e4eb331d1b69d5fe094",
+   "name": "M725 Military Ambulance",
+   "q": "military jeep",
+   "file": "4k/models/sf/m725_military_ambulance_fbeafd.glb",
+   "faces": 2478,
+   "license": "CC Attribution",
+   "author": "Renafox",
+   "url": "https://sketchfab.com/3d-models/none-fbeafdb305114e4eb331d1b69d5fe094",
+   "thumb": "https://media.sketchfab.com/models/fbeafdb305114e4eb331d1b69d5fe094/thumbnails/c9ecb93beb864ac0946803d793569946/99c1d7d184694108b0a331bd8e147329.jpeg"
+  },
+  {
+   "uid": "acc5ab0ec0a946faba7d9cd364302f4e",
+   "name": "F-series light vehicles (V1)",
+   "q": "military jeep",
+   "file": "4k/models/sf/f_series_light_vehicles_v1_acc5ab.glb",
+   "faces": 130928,
+   "license": "CC Attribution",
+   "author": "3DBuilder",
+   "url": "https://sketchfab.com/3d-models/none-acc5ab0ec0a946faba7d9cd364302f4e",
+   "thumb": "https://media.sketchfab.com/models/acc5ab0ec0a946faba7d9cd364302f4e/thumbnails/8f8a3556d21d4d98819d050af986d180/aab2f223fa324393a8e917f9a8356880.jpeg"
+  },
+  {
+   "uid": "32145d6303e5487e9d92097b9845ef02",
+   "name": "Abandoned Soviet BTR - 80",
+   "q": "military truck",
+   "file": "4k/models/sf/abandoned_soviet_btr_80_32145d.glb",
+   "faces": 107731,
+   "license": "CC Attribution",
+   "author": "Coozy",
+   "url": "https://sketchfab.com/3d-models/none-32145d6303e5487e9d92097b9845ef02",
+   "thumb": "https://media.sketchfab.com/models/32145d6303e5487e9d92097b9845ef02/thumbnails/8b8114a60b4e4fa1bbc16125179ca951/17768ea984eb4017871e4e2bc59bdc01.jpeg"
+  },
+  {
+   "uid": "cdac73e931f6482e86960a326fef73bf",
+   "name": "Boeing CH-47 Chinook Military Transport Aircraft",
+   "q": "army helicopter",
+   "file": "4k/models/sf/boeing_ch_47_chinook_military_transport__cdac73.glb",
+   "faces": 15386,
+   "license": "CC Attribution",
+   "author": "Muhamad Mirza Arrafi",
+   "url": "https://sketchfab.com/3d-models/none-cdac73e931f6482e86960a326fef73bf",
+   "thumb": "https://media.sketchfab.com/models/cdac73e931f6482e86960a326fef73bf/thumbnails/4d9fa08c025d446daa673752291f9aec/78ab6a3fa6374d3d9746e1bebdd8ce23.jpeg"
+  },
+  {
+   "uid": "3ceda8ed02af45d1a8b36570076193e1",
+   "name": "Corkboard",
+   "q": "bunker",
+   "file": "4k/models/sf/corkboard_3ceda8.glb",
+   "faces": 1782,
+   "license": "CC Attribution",
+   "author": "Xin",
+   "url": "https://sketchfab.com/3d-models/none-3ceda8ed02af45d1a8b36570076193e1",
+   "thumb": "https://media.sketchfab.com/models/3ceda8ed02af45d1a8b36570076193e1/thumbnails/0b2cc72a91854dfa8b3baf1795784fe3/de765225ccdd4504ba6b184fae866cfe.jpeg"
+  },
+  {
+   "uid": "2567a460d6cc475fa679e877c78f05d3",
+   "name": "Sci-fi Bunker",
+   "q": "bunker",
+   "file": "4k/models/sf/sci_fi_bunker_2567a4.glb",
+   "faces": 17556,
+   "license": "CC Attribution",
+   "author": "gregwagner",
+   "url": "https://sketchfab.com/3d-models/none-2567a460d6cc475fa679e877c78f05d3",
+   "thumb": "https://media.sketchfab.com/models/2567a460d6cc475fa679e877c78f05d3/thumbnails/21bfdb510ad346228efba885c01c474c/256x144.jpeg"
+  },
+  {
+   "uid": "042f327a0f4c4fc9bf458903666bb257",
+   "name": "Watch tower",
+   "q": "watchtower",
+   "file": "4k/models/sf/watch_tower_042f32.glb",
+   "faces": 6122,
+   "license": "CC Attribution",
+   "author": "_SeF_",
+   "url": "https://sketchfab.com/3d-models/none-042f327a0f4c4fc9bf458903666bb257",
+   "thumb": "https://media.sketchfab.com/models/042f327a0f4c4fc9bf458903666bb257/thumbnails/4ae60be442fe4e079704f0a0da479861/daac010f5ac84c2ca8af7be73806371d.jpeg"
+  },
+  {
+   "uid": "bd85a8005ff0403cab2f1e9845016b8f",
+   "name": "Modular Chain Link Fence Set",
+   "q": "barbed wire",
+   "file": "4k/models/sf/modular_chain_link_fence_set_bd85a8.glb",
+   "faces": 3100,
+   "license": "CC Attribution",
+   "author": "FrodoUndead",
+   "url": "https://sketchfab.com/3d-models/none-bd85a8005ff0403cab2f1e9845016b8f",
+   "thumb": "https://media.sketchfab.com/models/bd85a8005ff0403cab2f1e9845016b8f/thumbnails/819722183ad84c78acfbfddd8a1c618a/b48cbe8bd71645aca033be4783dea911.jpeg"
+  },
+  {
+   "uid": "de876bfdce1c47a4aa67670faee7208e",
+   "name": "Sci-Fi Soldier / Futuristic Combat Trooper",
+   "q": "military radio",
+   "file": "4k/models/sf/sci_fi_soldier_futuristic_combat_trooper_de876b.glb",
+   "faces": 30757,
+   "license": "CC Attribution",
+   "author": "ART_LOLL",
+   "url": "https://sketchfab.com/3d-models/none-de876bfdce1c47a4aa67670faee7208e",
+   "thumb": "https://media.sketchfab.com/models/de876bfdce1c47a4aa67670faee7208e/thumbnails/dfdbf9612a31441aa9b1b8989b8696a5/6caa350bdcac4c8fb32254c8a6172780.jpeg"
+  },
+  {
+   "uid": "10c5c86971ff443caba9a7e2fe33abd1",
+   "name": "TNV/DTNVS",
+   "q": "binoculars",
+   "file": "4k/models/sf/tnv_dtnvs_10c5c8.glb",
+   "faces": 30888,
+   "license": "CC Attribution",
+   "author": "AntijnvanderGun",
+   "url": "https://sketchfab.com/3d-models/none-10c5c86971ff443caba9a7e2fe33abd1",
+   "thumb": "https://media.sketchfab.com/models/10c5c86971ff443caba9a7e2fe33abd1/thumbnails/36dbda422e2b4f7f9541a286effcf8b5/09c9e2c2bdb14c26b85d111cd3be77a6.jpeg"
+  },
+  {
+   "uid": "6a834e917e4f4194a29e9f66e6915d8a",
+   "name": "Old Ammo Crate",
+   "q": "ammo crate",
+   "file": "4k/models/sf/old_ammo_crate_6a834e.glb",
+   "faces": 1102,
+   "license": "CC Attribution",
+   "author": "SuperMopsek",
+   "url": "https://sketchfab.com/3d-models/none-6a834e917e4f4194a29e9f66e6915d8a",
+   "thumb": "https://media.sketchfab.com/models/6a834e917e4f4194a29e9f66e6915d8a/thumbnails/a779c2f744574c87a8d462a59b1118a0/108b7078e3094408899cbc1024bd28ef.jpeg"
+  },
+  {
+   "uid": "320d935472354cc79590bc35ade9d855",
+   "name": "Old Ammo Crate",
+   "q": "ammo crate",
+   "file": "4k/models/sf/old_ammo_crate_320d93.glb",
+   "faces": 1709,
+   "license": "CC Attribution",
+   "author": "Geoffroy.Sainte.Catherine",
+   "url": "https://sketchfab.com/3d-models/none-320d935472354cc79590bc35ade9d855",
+   "thumb": "https://media.sketchfab.com/models/320d935472354cc79590bc35ade9d855/thumbnails/db94382e569642ddb3dd8380bc1f2e2c/566048dc026f483b9414b82cdaf4d820.jpeg"
+  },
+  {
+   "uid": "9e82fabf26194896b5ad4a364d864eab",
+   "name": "S.W.A.T. Operator",
+   "q": "military crate",
+   "file": "4k/models/sf/s_w_a_t_operator_9e82fa.glb",
+   "faces": 106714,
+   "license": "CC Attribution",
+   "author": "SpatialNeglect",
+   "url": "https://sketchfab.com/3d-models/none-9e82fabf26194896b5ad4a364d864eab",
+   "thumb": "https://media.sketchfab.com/models/9e82fabf26194896b5ad4a364d864eab/thumbnails/f0aacb9684e04d2cb70c38b540f2d54f/9c11f3d6eae742389ab3ce75652d08d9.jpeg"
+  },
+  {
+   "uid": "0fe3cc82e4534837b025a9d5ac2fcddd",
+   "name": "Guard Rail",
+   "q": "checkpoint barrier",
+   "file": "4k/models/sf/guard_rail_0fe3cc.glb",
+   "faces": 788,
+   "license": "CC Attribution",
+   "author": "tylerlherring",
+   "url": "https://sketchfab.com/3d-models/none-0fe3cc82e4534837b025a9d5ac2fcddd",
+   "thumb": "https://media.sketchfab.com/models/0fe3cc82e4534837b025a9d5ac2fcddd/thumbnails/7ea6f39f128e4a45884ae7c9bec16b9f/200x200.jpeg"
+  },
+  {
+   "uid": "9fa3c56fd32746bcb0e06cd2c4229ca0",
+   "name": "Snowy Mountain - Terrain",
+   "q": "mountain terrain",
+   "file": "4k/models/sf/snowy_mountain_terrain_9fa3c5.glb",
+   "faces": 260642,
+   "license": "CC Attribution",
+   "author": "artfromheath",
+   "url": "https://sketchfab.com/3d-models/none-9fa3c56fd32746bcb0e06cd2c4229ca0",
+   "thumb": "https://media.sketchfab.com/models/9fa3c56fd32746bcb0e06cd2c4229ca0/thumbnails/914256bbd1bd47f5851e69763abb483c/f0904ecdacb4475093de15dab1fee90d.jpeg"
+  },
+  {
+   "uid": "50338f06da754fd29481b0bdf86b7f29",
+   "name": "Big Terrain",
+   "q": "mountain terrain",
+   "file": "4k/models/sf/big_terrain_50338f.glb",
+   "faces": 400000,
+   "license": "CC Attribution",
+   "author": "Dogus \u00df \u00f4 \u00e2",
+   "url": "https://sketchfab.com/3d-models/none-50338f06da754fd29481b0bdf86b7f29",
+   "thumb": "https://media.sketchfab.com/models/50338f06da754fd29481b0bdf86b7f29/thumbnails/cfd351b2a07b49ceab8d685f4b43e388/f5afdfcbe97a4ab088360d01bfb0546f.jpeg"
+  },
+  {
+   "uid": "013eac9da6114be0b32bab4008957ab7",
+   "name": "FREE Sandy Rock Hill",
+   "q": "mountain terrain",
+   "file": "4k/models/sf/free_sandy_rock_hill_013eac.glb",
+   "faces": 260610,
+   "license": "CC Attribution",
+   "author": "josevega",
+   "url": "https://sketchfab.com/3d-models/none-013eac9da6114be0b32bab4008957ab7",
+   "thumb": "https://media.sketchfab.com/models/013eac9da6114be0b32bab4008957ab7/thumbnails/2f7a60ceaf254b54b8ea205bcb258b77/8a482f8a09a2455bb9777948b17ee361.jpeg"
+  },
+  {
+   "uid": "07cdf9f5f55c4b7a9be1e0057f7736f0",
+   "name": "Gurley Burt Solar Transit - Circa 1907",
+   "q": "low poly mountain",
+   "file": "4k/models/sf/gurley_burt_solar_transit_circa_1907_07cdf9.glb",
+   "faces": 30682,
+   "license": "CC Attribution",
+   "author": "nika.tendetnik",
+   "url": "https://sketchfab.com/3d-models/none-07cdf9f5f55c4b7a9be1e0057f7736f0",
+   "thumb": "https://media.sketchfab.com/models/07cdf9f5f55c4b7a9be1e0057f7736f0/thumbnails/2b4781ba629741329a43b969ed6eeb32/0697dd53e054495582b126cdb4799c36.jpeg"
+  },
+  {
+   "uid": "bbcda64fe4fa4af29edf096c6e039ae2",
+   "name": "Wooden Bridge Pack",
+   "q": "bridge",
+   "file": "4k/models/sf/wooden_bridge_pack_bbcda6.glb",
+   "faces": 15648,
+   "license": "CC Attribution",
+   "author": "padmadev_designs",
+   "url": "https://sketchfab.com/3d-models/none-bbcda64fe4fa4af29edf096c6e039ae2",
+   "thumb": "https://media.sketchfab.com/models/bbcda64fe4fa4af29edf096c6e039ae2/thumbnails/d86b7d058dfd4cb9a935f689ba405a3c/e3dd80a3ab704ce4a1a31f50fcd507d8.jpeg"
+  },
+  {
+   "uid": "200fc33b8a2b4da98e71590feeb255a8",
+   "name": "Stylized Little Japanese Town Street",
+   "q": "bridge",
+   "file": "4k/models/sf/stylized_little_japanese_town_street_200fc3.glb",
+   "faces": 234744,
+   "license": "CC Attribution",
+   "author": "Micha\u0142 Solarek",
+   "url": "https://sketchfab.com/3d-models/none-200fc33b8a2b4da98e71590feeb255a8",
+   "thumb": "https://media.sketchfab.com/models/200fc33b8a2b4da98e71590feeb255a8/thumbnails/253e99b419a040d4848ca20fc816374d/ea3fca9796da4efda6496ad08d1bbab6.jpeg"
+  },
+  {
+   "uid": "08eb64a5f54a4f8c9d2eb2f313c3b651",
+   "name": "Valley of Kohoutovice 1",
+   "q": "river terrain",
+   "file": "4k/models/sf/valley_of_kohoutovice_1_08eb64.glb",
+   "faces": 283365,
+   "license": "CC Attribution",
+   "author": "3dhdscan",
+   "url": "https://sketchfab.com/3d-models/none-08eb64a5f54a4f8c9d2eb2f313c3b651",
+   "thumb": "https://media.sketchfab.com/models/08eb64a5f54a4f8c9d2eb2f313c3b651/thumbnails/154193377b284e3c8be0419bf70be6f7/510d28404a914545b8d244898ce10220.jpeg"
+  },
+  {
+   "uid": "4b263701219446f1ab13b37a5b98bac5",
+   "name": "SCI FI HANGAR",
+   "q": "hangar",
+   "file": "4k/models/sf/sci_fi_hangar_4b2637.glb",
+   "faces": 229786,
+   "license": "CC Attribution",
+   "author": "Kerem Kavalci",
+   "url": "https://sketchfab.com/3d-models/none-4b263701219446f1ab13b37a5b98bac5",
+   "thumb": "https://media.sketchfab.com/models/4b263701219446f1ab13b37a5b98bac5/thumbnails/85e2e6d100844eef84e507fb5c636108/d1ea2a7f4d7a4c6baa49f4ed6a1b7134.jpeg"
+  },
+  {
+   "uid": "c9c7a5d09850485bbe198c793078c50f",
+   "name": "Miljet",
+   "q": "cargo plane",
+   "file": "4k/models/sf/miljet_c9c7a5.glb",
+   "faces": 34115,
+   "license": "CC Attribution",
+   "author": "dannzjs",
+   "url": "https://sketchfab.com/3d-models/none-c9c7a5d09850485bbe198c793078c50f",
+   "thumb": "https://media.sketchfab.com/models/c9c7a5d09850485bbe198c793078c50f/thumbnails/8672ecec84e14d84bb14511ec7785c06/6dd9385b2f81487abb58f6b7f1f692a7.jpeg"
+  },
+  {
+   "uid": "9931703442a14a3db2cd53c368706c64",
+   "name": "Plane Crash by a Brothel in Nevada",
+   "q": "parachute",
+   "file": "4k/models/sf/plane_crash_by_a_brothel_in_nevada_993170.glb",
+   "faces": 203576,
+   "license": "CC Attribution",
+   "author": "Azad Balabanian",
+   "url": "https://sketchfab.com/3d-models/none-9931703442a14a3db2cd53c368706c64",
+   "thumb": "https://media.sketchfab.com/models/9931703442a14a3db2cd53c368706c64/thumbnails/5d014af000174ebaa9bded33ef48ffde/d71eb29666f9430da75b38260a7b7bef.jpeg"
+  },
+  {
+   "uid": "e433923a64d549fabb2d30635d643ab6",
+   "name": "Issum, The town on Capital Isle",
+   "q": "medieval town",
+   "file": "4k/models/sf/issum_the_town_on_capital_isle_e43392.glb",
+   "faces": 193968,
+   "license": "CC Attribution",
+   "author": "Olee",
+   "url": "https://sketchfab.com/3d-models/none-e433923a64d549fabb2d30635d643ab6",
+   "thumb": "https://media.sketchfab.com/models/e433923a64d549fabb2d30635d643ab6/thumbnails/00c5dec8cf214e728b00082da320c95c/21980607a01547e3bc94524c8844cdb1.jpeg"
+  },
+  {
+   "uid": "76329ebc18f44fbbbe8f35b9bdf3ac4d",
+   "name": "Roman Ruins in Medieval London",
+   "q": "medieval town",
+   "file": "4k/models/sf/roman_ruins_in_medieval_london_76329e.glb",
+   "faces": 48587,
+   "license": "CC Attribution",
+   "author": "Andy Woodhead",
+   "url": "https://sketchfab.com/3d-models/none-76329ebc18f44fbbbe8f35b9bdf3ac4d",
+   "thumb": "https://media.sketchfab.com/models/76329ebc18f44fbbbe8f35b9bdf3ac4d/thumbnails/37a5eae8ca4146cb86f45518045bb28c/b0f861f652864215a9e2fbe7ad0b0073.jpeg"
+  },
+  {
+   "uid": "a06dfdc919334bfc95de720ad98f4295",
+   "name": "Medieval Tavern (2k vertices) - free game asset",
+   "q": "medieval town",
+   "file": "4k/models/sf/medieval_tavern_2k_vertices_free_game_as_a06dfd.glb",
+   "faces": 3850,
+   "license": "CC Attribution",
+   "author": "Andy Woodhead",
+   "url": "https://sketchfab.com/3d-models/none-a06dfdc919334bfc95de720ad98f4295",
+   "thumb": "https://media.sketchfab.com/models/a06dfdc919334bfc95de720ad98f4295/thumbnails/c269f6a904b44a3f8106bc0d8558f390/b73e7b912ccc4303893917ed7d29a3f7.jpeg"
+  },
+  {
+   "uid": "392342e94ee94c1b823a367a8ddcf9ee",
+   "name": "The Dark Wraith",
+   "q": "medieval house",
+   "file": "4k/models/sf/the_dark_wraith_392342.glb",
+   "faces": 150293,
+   "license": "CC Attribution",
+   "author": "davidkong",
+   "url": "https://sketchfab.com/3d-models/none-392342e94ee94c1b823a367a8ddcf9ee",
+   "thumb": "https://media.sketchfab.com/models/392342e94ee94c1b823a367a8ddcf9ee/thumbnails/f7fbf65994ce43d9916b4292b5b04750/256x144.jpeg"
+  },
+  {
+   "uid": "98c3f1c40a6b422dba76bf5403e0a3d8",
+   "name": "Armored Horse",
+   "q": "medieval house",
+   "file": "4k/models/sf/armored_horse_98c3f1.glb",
+   "faces": 44008,
+   "license": "CC Attribution",
+   "author": "naminoff",
+   "url": "https://sketchfab.com/3d-models/none-98c3f1c40a6b422dba76bf5403e0a3d8",
+   "thumb": "https://media.sketchfab.com/models/98c3f1c40a6b422dba76bf5403e0a3d8/thumbnails/c491f9d7622841c7b960c8a3c256be6e/256x144.jpeg"
+  },
+  {
+   "uid": "06d5a80a04fc4c5ab552759e9a97d91a",
+   "name": "Medieval Fantasy Book",
+   "q": "castle",
+   "file": "4k/models/sf/medieval_fantasy_book_06d5a8.glb",
+   "faces": 54788,
+   "license": "CC Attribution",
+   "author": "Pixel",
+   "url": "https://sketchfab.com/3d-models/none-06d5a80a04fc4c5ab552759e9a97d91a",
+   "thumb": "https://media.sketchfab.com/models/06d5a80a04fc4c5ab552759e9a97d91a/thumbnails/33c12c9bc54d44f1acddd99c771b4227/256x144.jpeg"
+  },
+  {
+   "uid": "1e157bab3a4042eb834ca07d73aa28ce",
+   "name": "Floating Castle",
+   "q": "castle",
+   "file": "4k/models/sf/floating_castle_1e157b.glb",
+   "faces": 391013,
+   "license": "CC Attribution",
+   "author": "Shahriar Shahrabi",
+   "url": "https://sketchfab.com/3d-models/none-1e157bab3a4042eb834ca07d73aa28ce",
+   "thumb": "https://media.sketchfab.com/models/1e157bab3a4042eb834ca07d73aa28ce/thumbnails/9cd84c34aefb4c51a1f2dad5e0194b47/bd66d0125b174ed6ac09620bd74cfde5.jpeg"
+  },
+  {
+   "uid": "80c81ec3d3ed41f3bf12aa9a9370d774",
+   "name": "Desert Fortress Gates",
+   "q": "castle",
+   "file": "4k/models/sf/desert_fortress_gates_80c81e.glb",
+   "faces": 126301,
+   "license": "CC Attribution",
+   "author": "Nicolai Kilstrup",
+   "url": "https://sketchfab.com/3d-models/none-80c81ec3d3ed41f3bf12aa9a9370d774",
+   "thumb": "https://media.sketchfab.com/models/80c81ec3d3ed41f3bf12aa9a9370d774/thumbnails/e5e9d991925349c586fcb7e4c367170e/d127f86168aa4c60a5864e7c67181f79.jpeg"
+  },
+  {
+   "uid": "45f901e4d6fa4192a6f329e35f2dc5b8",
+   "name": "Shuri Castle / Shurij\u014d, Naha - Okinawa .WIP",
+   "q": "castle wall",
+   "file": "4k/models/sf/shuri_castle_shurij_naha_okinawa_wip_45f901.glb",
+   "faces": 119342,
+   "license": "CC Attribution",
+   "author": "Raiz",
+   "url": "https://sketchfab.com/3d-models/none-45f901e4d6fa4192a6f329e35f2dc5b8",
+   "thumb": "https://media.sketchfab.com/models/45f901e4d6fa4192a6f329e35f2dc5b8/thumbnails/cc8828ff0f494b848363748da7a328b7/2bf25fef0fe94bb18540adc902b90466.jpeg"
+  },
+  {
+   "uid": "b1fc6159f1cc41dcbefd3fd7965b7739",
+   "name": "Stone Castle Wall Material 01",
+   "q": "castle wall",
+   "file": "4k/models/sf/stone_castle_wall_material_01_b1fc61.glb",
+   "faces": 260096,
+   "license": "CC Attribution",
+   "author": "chrisg4919",
+   "url": "https://sketchfab.com/3d-models/none-b1fc6159f1cc41dcbefd3fd7965b7739",
+   "thumb": "https://media.sketchfab.com/models/b1fc6159f1cc41dcbefd3fd7965b7739/thumbnails/f5e2422eb05844c5820d3eb0845b9551/4635b7625e294092ba4ee293994288b0.jpeg"
+  },
+  {
+   "uid": "2bb6ef8d3a5a4019b00bf86bbacd96cc",
+   "name": "chinese house",
+   "q": "market stall",
+   "file": "4k/models/sf/chinese_house_2bb6ef.glb",
+   "faces": 3112,
+   "license": "CC Attribution",
+   "author": "noyou",
+   "url": "https://sketchfab.com/3d-models/none-2bb6ef8d3a5a4019b00bf86bbacd96cc",
+   "thumb": "https://media.sketchfab.com/models/2bb6ef8d3a5a4019b00bf86bbacd96cc/thumbnails/065bae55867d4a8792745933251c9df0/722dc427b72540d1a5fb08ddd1df0432.jpeg"
+  },
+  {
+   "uid": "7d9b2922dd0941dab820c4763078c789",
+   "name": "Medieval Food Stall",
+   "q": "market stall",
+   "file": "4k/models/sf/medieval_food_stall_7d9b29.glb",
+   "faces": 25283,
+   "license": "CC Attribution",
+   "author": "SpatialNeglect",
+   "url": "https://sketchfab.com/3d-models/none-7d9b2922dd0941dab820c4763078c789",
+   "thumb": "https://media.sketchfab.com/models/7d9b2922dd0941dab820c4763078c789/thumbnails/e929052aa1b4489b8bb9f2dce040b7b4/afbe4a3fda0f4c059f077dc249e514be.jpeg"
+  },
+  {
+   "uid": "fb33049c7eb948a8ba5ce7a33603b902",
+   "name": "Medieval Training Grounds - Game Environment",
+   "q": "training dummy",
+   "file": "4k/models/sf/medieval_training_grounds_game_environme_fb3304.glb",
+   "faces": 9258,
+   "license": "CC Attribution",
+   "author": "heathermichno",
+   "url": "https://sketchfab.com/3d-models/none-fb33049c7eb948a8ba5ce7a33603b902",
+   "thumb": "https://media.sketchfab.com/models/fb33049c7eb948a8ba5ce7a33603b902/thumbnails/56ba1f398e6a4c5fbe7406e0dae1c058/17091e17b0b046d78bb54e130bff4ebf.jpeg"
+  },
+  {
+   "uid": "707f26fd46704bd3898ba3f553a5047a",
+   "name": "Hamlet Facade Left",
+   "q": "tudor house",
+   "file": "4k/models/sf/hamlet_facade_left_707f26.glb",
+   "faces": 85018,
+   "license": "CC Attribution",
+   "author": "Lee Johansson",
+   "url": "https://sketchfab.com/3d-models/none-707f26fd46704bd3898ba3f553a5047a",
+   "thumb": "https://media.sketchfab.com/models/707f26fd46704bd3898ba3f553a5047a/thumbnails/d8b32963312944389084ef8189d47f08/a05856f456fc49ef9f2be12f7be1dd43.jpeg"
+  },
+  {
+   "uid": "d74fe57bb6e04a218280415d40ad34d8",
+   "name": "Oatlands Park Fireplace",
+   "q": "tudor house",
+   "file": "4k/models/sf/oatlands_park_fireplace_d74fe5.glb",
+   "faces": 95330,
+   "license": "CC Attribution",
+   "author": "glasgowmuseums",
+   "url": "https://sketchfab.com/3d-models/none-d74fe57bb6e04a218280415d40ad34d8",
+   "thumb": "https://media.sketchfab.com/models/d74fe57bb6e04a218280415d40ad34d8/thumbnails/0e46e7e746b44460bad6e4b0300ab031/256x144.jpeg"
+  },
+  {
+   "uid": "6cdc0bdee2df457ebf9ac06a3a9910b8",
+   "name": "\"The Drunk Troll\" Tavern",
+   "q": "medieval tavern",
+   "file": "4k/models/sf/the_drunk_troll_tavern_6cdc0b.glb",
+   "faces": 48728,
+   "license": "CC Attribution",
+   "author": "mrrobot",
+   "url": "https://sketchfab.com/3d-models/none-6cdc0bdee2df457ebf9ac06a3a9910b8",
+   "thumb": "https://media.sketchfab.com/models/6cdc0bdee2df457ebf9ac06a3a9910b8/thumbnails/8752497f78d247c5a8d1cff44bcd086f/256x144.jpeg"
+  },
+  {
+   "uid": "0e8ff87ffaa24731b2474badebca870d",
+   "name": "The Noble Craftsman",
+   "q": "blacksmith",
+   "file": "4k/models/sf/the_noble_craftsman_0e8ff8.glb",
+   "faces": 6976,
+   "license": "CC Attribution",
+   "author": "olmopotums",
+   "url": "https://sketchfab.com/3d-models/none-0e8ff87ffaa24731b2474badebca870d",
+   "thumb": "https://media.sketchfab.com/models/0e8ff87ffaa24731b2474badebca870d/thumbnails/819c50815ef34faa878cea733d56d55d/3aab1c4ca84c44199c5fa06608e2dc05.jpeg"
+  },
+  {
+   "uid": "26f81b24d83441ba88c7e80a52adbaaf",
+   "name": "Cloud Station",
+   "q": "windmill",
+   "file": "4k/models/sf/cloud_station_26f81b.glb",
+   "faces": 18742,
+   "license": "CC Attribution",
+   "author": "Alexa Kruckenberg",
+   "url": "https://sketchfab.com/3d-models/none-26f81b24d83441ba88c7e80a52adbaaf",
+   "thumb": "https://media.sketchfab.com/models/26f81b24d83441ba88c7e80a52adbaaf/thumbnails/f27c19ed59e746c488c26c380053bc42/a177e9b5ff3f4d3dbcf53194aa87908e.jpeg"
   }
  ],
- "built": "2026-12-03 12:54 UTC"
+ "built": "2026-12-09 04:16 UTC"
 }
