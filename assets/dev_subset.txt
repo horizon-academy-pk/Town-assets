@@ -37,3 +37,19 @@
 4k/hdri/kloppenheim_02.hdr
 4k/hdri/moonless_golf.hdr
 4k/hdri/dikhololo_night.hdr
+# army / railway (Tunnel Nine, Dec 9)
+4k/models/sf/urban_series_subway_section_station_plat_764592.glb
+4k/models/sf/geungnakgang_station_dfe97d.glb
+4k/models/sf/metro_subway_station_interior_14f5a6.glb
+4k/models/sf/urban_series_subway_section_train_tunnel_266680.glb
+4k/models/sf/locomotive_d89f7d.glb
+4k/models/sf/train_wagon_42875c.glb
+4k/models/sf/railway_tank_c87b96.glb
+4k/models/sf/military_tent_d0d6d9.glb
+4k/models/sf/small_military_base_2c5bea.glb
+4k/models/sf/military_outpost_kit_1_0_fbx_cc0_ae7cea.glb
+4k/models/sf/old_ammo_crate_6a834e.glb
+4k/models/sf/watch_tower_042f32.glb
+4k/models/sf/boeing_ch_47_chinook_military_transport__cdac73.glb
+4k/models/sf/f_series_light_vehicles_v1_acc5ab.glb
+4k/models/sf/guard_rail_0fe3cc.glb
