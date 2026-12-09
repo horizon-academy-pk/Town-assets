@@ -27,9 +27,9 @@ def _mat(fire, density, smoke_col=(0.06, 0.055, 0.05)):
     out = nt.nodes.new('ShaderNodeOutputMaterial'); pv = nt.nodes.new('ShaderNodeVolumePrincipled')
     pv.inputs['Color'].default_value = (*smoke_col, 1)
     pv.inputs['Density'].default_value = density
-    pv.density_attribute = 'density'
+    pv.inputs['Density Attribute'].default_value = 'density'
     pv.inputs['Blackbody Intensity'].default_value = fire   # temperature grid -> real fire colours
-    pv.temperature_attribute = 'temperature'
+    pv.inputs['Temperature Attribute'].default_value = 'temperature'
     pv.inputs['Emission Strength'].default_value = 0.0
     nt.links.new(pv.outputs['Volume'], out.inputs['Volume'])
     return m, pv
@@ -46,10 +46,10 @@ def vdb(p):
     m, pv = _mat(p.get('fire', 6.0), p.get('density', 1.0))
     if 'temperature' not in names:
         for alt in ('flames', 'heat', 'fire', 'flame'):
-            if alt in names: pv.temperature_attribute = alt; break
+            if alt in names: pv.inputs['Temperature Attribute'].default_value = alt; break
     if 'density' not in names:
         for alt in ('smoke', 'dens'):
-            if alt in names: pv.density_attribute = alt; break
+            if alt in names: pv.inputs['Density Attribute'].default_value = alt; break
     vol.materials.append(m)
     # size: fit the LAST quarter frame's bounds (the grown blast) to 'height' units
     mid = fs[min(len(fs)-1, int(len(fs)*0.6))]
@@ -103,5 +103,5 @@ def gun(name, length=2.9):
     # long axis -> -Y (the character's front); Quaternius guns point along -X or +Y in their files
     rot = {0: Matrix.Rotation(math.radians(-90), 4, 'Z'), 1: Matrix.Rotation(math.radians(180), 4, 'Z'), 2: Matrix.Rotation(math.radians(90), 4, 'X')}[ax]
     if os.environ.get('BT_GUNFLIP'): rot = Matrix.Rotation(math.radians(180), 4, 'Z') @ rot
-    root.matrix_world = rot @ root.matrix_world
+    bpy.context.view_layer.update(); root.matrix_world = rot @ root.matrix_world; bpy.context.view_layer.update()
     return root
