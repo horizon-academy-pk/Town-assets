@@ -1,0 +1,46 @@
+# name | Commons search words | max seconds kept | how many
+radio_static | radio static noise | 8 | 3
+radio_beep | walkie talkie beep | 4 | 3
+radio_squelch | radio squelch | 4 | 2
+morse | morse code | 8 | 1
+helicopter | helicopter flying | 25 | 3
+helicopter_rotor | helicopter rotor | 15 | 2
+train_pass | train passing | 25 | 3
+train_horn | train horn | 6 | 2
+train_interior | train interior rail | 30 | 2
+train_brakes | train brakes squeal | 8 | 1
+steam_train | steam locomotive | 20 | 2
+footsteps_gravel | footsteps gravel | 10 | 3
+footsteps_concrete | footsteps concrete | 8 | 2
+marching | marching soldiers | 15 | 2
+wind_mountain | wind mountain | 40 | 2
+wind_strong | strong wind | 30 | 2
+birds_forest | birds forest morning | 40 | 2
+crows | crow call | 6 | 2
+river | river stream water | 30 | 2
+explosion_distant | distant explosion | 8 | 3
+explosion | explosion | 6 | 3
+gun_cock | rifle bolt action | 4 | 2
+reload | gun reload | 4 | 2
+jeep_engine | jeep engine | 20 | 2
+truck_engine | truck engine idle | 20 | 2
+tunnel_drip | water drip cave | 30 | 2
+cave_ambience | cave ambience | 40 | 2
+metal_door | metal door slam | 4 | 2
+alarm_siren | air raid siren | 15 | 2
+alarm_beep | alarm beep | 6 | 2
+keypad | keypad beep | 4 | 1
+camera_shutter | camera shutter | 2 | 1
+binocular_zoom | zoom lens | 3 | 1
+parachute | parachute | 8 | 1
+plane_flyby | airplane flyby | 15 | 2
+jet_flyby | jet flyby | 10 | 2
+crowd_cheer | crowd cheering | 12 | 2
+sword_clash | sword clash | 3 | 3
+sword_draw | sword unsheathe | 3 | 2
+whoosh | whoosh | 2 | 4
+horse_gallop | horse galloping | 12 | 2
+medieval_market | market crowd | 40 | 2
+church_bell | church bell | 10 | 2
+fanfare | fanfare trumpet | 8 | 2
+level_up | level up chime | 3 | 2

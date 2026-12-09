@@ -1,0 +1,27 @@
+# Downloads CC0 / public-domain / CC-BY sound effects from Wikimedia Commons (assets/sfx_queries.txt) into sfx/army/ and commits them.
+# The workspace reaches only GitHub, so downloads run here. Input 'only' = space-separated names to (re)fetch.
+name: sfx-commons
+on:
+  workflow_dispatch:
+    inputs:
+      only: {description: 'names to fetch again (space separated), empty = all missing', required: false, default: ''}
+  push:
+    branches: [main]
+    paths: ['assets/sfx_queries.txt']
+permissions: {contents: write}
+concurrency: {group: sfx-commons, cancel-in-progress: false}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "assets\nkaggle\nsfx", fetch-depth: 1}
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
+      - run: python3 kaggle/sfx_commons.py ${{ github.event.inputs.only }}
+      - name: Commit
+        run: |
+          git config user.name town-bot; git config user.email town-bot@users.noreply.github.com
+          git add sfx/army
+          git commit -m "sfx-commons: army/medieval sound effects" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done

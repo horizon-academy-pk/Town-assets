@@ -272,5 +272,226 @@
    "proportion": 0,
    "bodyType": 0
   }
+ },
+ "army_cap": {
+  "body": "",
+  "colors": {
+   "head": "#EAB892",
+   "leftArm": "#EAB892",
+   "rightArm": "#EAB892",
+   "torso": "#5B6340",
+   "leftLeg": "#4B5234",
+   "rightLeg": "#4B5234"
+  },
+  "items": [
+   "multicam military uniform shirt@11",
+   "multicam military pants@12",
+   "military helmet night vision@8",
+   "plate carrier vest@45|46|47",
+   "military headset@42|8"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "army_scout": {
+  "body": "",
+  "colors": {
+   "head": "#C69A75",
+   "leftArm": "#C69A75",
+   "rightArm": "#C69A75",
+   "torso": "#5B6340",
+   "leftLeg": "#4B5234",
+   "rightLeg": "#4B5234"
+  },
+  "items": [
+   "woodland camo shirt@11",
+   "woodland camo pants@12",
+   "army helmet@8",
+   "tactical vest@45|46"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "army_radio": {
+  "body": "",
+  "colors": {
+   "head": "#F0D2B8",
+   "leftArm": "#F0D2B8",
+   "rightArm": "#F0D2B8",
+   "torso": "#6E7356",
+   "leftLeg": "#55593F",
+   "rightLeg": "#55593F"
+  },
+  "items": [
+   "digital camo shirt@11",
+   "digital camo pants@12",
+   "boonie hat@8",
+   "military backpack@46"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "army_sniper": {
+  "body": "",
+  "colors": {
+   "head": "#A0734B",
+   "leftArm": "#A0734B",
+   "rightArm": "#A0734B",
+   "torso": "#4F5A3A",
+   "leftLeg": "#434B30",
+   "rightLeg": "#434B30"
+  },
+  "items": [
+   "ghillie suit@11",
+   "ghillie pants@12",
+   "military cap@8"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "army_gen": {
+  "body": "",
+  "colors": {
+   "head": "#E0B090",
+   "leftArm": "#E0B090",
+   "rightArm": "#E0B090",
+   "torso": "#3F4A33",
+   "leftLeg": "#2E3524",
+   "rightLeg": "#2E3524"
+  },
+  "items": [
+   "military officer uniform@11",
+   "military officer pants@12",
+   "officer cap@8"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "army_rival": {
+  "body": "",
+  "colors": {
+   "head": "#EAB892",
+   "leftArm": "#EAB892",
+   "rightArm": "#EAB892",
+   "torso": "#2A2A2E",
+   "leftLeg": "#1E1E22",
+   "rightLeg": "#1E1E22"
+  },
+  "items": [
+   "black tactical shirt@11",
+   "black tactical pants@12",
+   "balaclava@42|8"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "knight_green": {
+  "body": "",
+  "colors": {
+   "head": "#EAB892",
+   "leftArm": "#EAB892",
+   "rightArm": "#EAB892",
+   "torso": "#2F6B34",
+   "leftLeg": "#3A3A3A",
+   "rightLeg": "#3A3A3A"
+  },
+  "items": [
+   "knight tunic@11",
+   "medieval pants@12",
+   "kettle helmet@8",
+   "chainmail@45|43"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "knight_dark": {
+  "body": "",
+  "colors": {
+   "head": "#EAB892",
+   "leftArm": "#EAB892",
+   "rightArm": "#EAB892",
+   "torso": "#202024",
+   "leftLeg": "#202024",
+   "rightLeg": "#202024"
+  },
+  "items": [
+   "black knight armor@11",
+   "black armor pants@12",
+   "black knight helmet@8"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "squire": {
+  "body": "",
+  "colors": {
+   "head": "#F0D2B8",
+   "leftArm": "#F0D2B8",
+   "rightArm": "#F0D2B8",
+   "torso": "#E8E4DC",
+   "leftLeg": "#2A2A2E",
+   "rightLeg": "#2A2A2E"
+  },
+  "items": [
+   "white t-shirt@11",
+   "black pants@12",
+   "orange messy hair@41"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
  }
 }

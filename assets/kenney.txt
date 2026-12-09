@@ -5,3 +5,14 @@ city-kit-commercial
 car-kit
 nature-kit
 furniture-kit
+castle-kit
+fantasy-town-kit
+train-kit
+survival-kit
+blaster-kit
+tower-defense-kit
+modular-dungeon-kit
+impact-sounds
+rpg-audio
+sci-fi-sounds
+interface-sounds
