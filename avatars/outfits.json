@@ -3,99 +3,206 @@
   "body": "",
   "colors": {
    "head": "#F5CD30",
-   "torso": "#0D69AC",
    "leftArm": "#F5CD30",
    "rightArm": "#F5CD30",
+   "torso": "#0D69AC",
    "leftLeg": "#A4BD47",
    "rightLeg": "#A4BD47"
   },
   "items": [
-   "blue jacket",
-   "black baggy jeans",
-   "smug face"
-  ]
+   "cool black sunglasses@42"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
  },
  "pinkgirl": {
-  "body": "Woman",
+  "body": "",
   "colors": {
-   "all": "#EAB892"
+   "head": "#F2C9A8",
+   "leftArm": "#F2C9A8",
+   "rightArm": "#F2C9A8",
+   "torso": "#F06AA8",
+   "leftLeg": "#F4F0F4",
+   "rightLeg": "#F4F0F4"
   },
   "items": [
-   "pink long hair",
-   "crop top",
-   "red shorts",
-   "white sneakers"
-  ]
+   "pink long hair@41",
+   "pink cat ear headphones@8",
+   "heart necklace@43",
+   "pink crop top@11",
+   "white pants@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
  },
  "buff": {
-  "body": "muscle",
+  "body": "",
   "colors": {
-   "all": "#A0734B"
+   "head": "#B07A50",
+   "leftArm": "#B07A50",
+   "rightArm": "#B07A50",
+   "torso": "#C8202A",
+   "leftLeg": "#1E1E24",
+   "rightLeg": "#1E1E24"
   },
   "items": [
-   "red tank top",
-   "black shorts",
-   "black boots",
-   "buzz cut"
-  ]
+   "buzz cut@41",
+   "gold chain@43",
+   "black sunglasses@42",
+   "red tank top@11",
+   "black shorts@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
  },
  "grandma": {
-  "body": "Woman",
+  "body": "",
   "colors": {
-   "all": "#F2E0C8"
+   "head": "#F2DCC4",
+   "leftArm": "#F2DCC4",
+   "rightArm": "#F2DCC4",
+   "torso": "#9C88C8",
+   "leftLeg": "#8A8A94",
+   "rightLeg": "#8A8A94"
   },
   "items": [
-   "white hair bun",
-   "cardigan",
-   "light jeans",
-   "glasses"
-  ]
+   "white hair bun@41",
+   "round glasses@42",
+   "pearl necklace@43",
+   "purple cardigan@11",
+   "grey pants@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
  },
  "police": {
-  "body": "Man",
+  "body": "",
   "colors": {
-   "all": "#C69A75"
+   "head": "#C69A75",
+   "leftArm": "#C69A75",
+   "rightArm": "#C69A75",
+   "torso": "#1F3A6E",
+   "leftLeg": "#1A2338",
+   "rightLeg": "#1A2338"
   },
   "items": [
-   "police hat",
-   "police uniform",
-   "black pants"
-  ]
+   "police hat@8",
+   "police uniform@11",
+   "police pants@12",
+   "short brown hair@41"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
  },
  "gentleman": {
-  "body": "Man",
+  "body": "",
   "colors": {
-   "all": "#EAB892"
+   "head": "#EAB892",
+   "leftArm": "#EAB892",
+   "rightArm": "#EAB892",
+   "torso": "#1C1C22",
+   "leftLeg": "#1C1C22",
+   "rightLeg": "#1C1C22"
   },
   "items": [
-   "top hat",
-   "black suit jacket",
-   "black dress pants",
-   "monocle"
-  ]
+   "top hat@8",
+   "monocle@42",
+   "bow tie@43",
+   "black suit@11",
+   "black dress pants@12",
+   "grey slick hair@41"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
  },
  "emo": {
-  "body": "Man",
+  "body": "",
   "colors": {
-   "all": "#EAB892"
+   "head": "#EAD2C0",
+   "leftArm": "#EAD2C0",
+   "rightArm": "#EAD2C0",
+   "torso": "#16161A",
+   "leftLeg": "#2A2A30",
+   "rightLeg": "#2A2A30"
   },
   "items": [
-   "black messy hair",
-   "purple hoodie",
-   "ripped black jeans"
-  ]
+   "black emo hair@41",
+   "black headphones@8",
+   "silver chain@43",
+   "black hoodie@11",
+   "black ripped jeans@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
  },
  "streetboy": {
-  "body": "Man",
+  "body": "",
   "colors": {
-   "all": "#7C5A3E"
+   "head": "#C69A75",
+   "leftArm": "#C69A75",
+   "rightArm": "#C69A75",
+   "torso": "#D8262E",
+   "leftLeg": "#3A5A8C",
+   "rightLeg": "#3A5A8C"
   },
   "items": [
-   "curly hair",
-   "yellow puffer jacket",
-   "cargo pants",
-   "sneakers"
-  ]
+   "red backwards cap@8",
+   "brown messy hair@41",
+   "gold chain@43",
+   "black backpack@46",
+   "red hoodie@11",
+   "blue jeans@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
  },
  "max": {
   "body": "",
@@ -284,10 +391,10 @@
    "rightLeg": "#4B5234"
   },
   "items": [
-   "multicam military uniform shirt@11",
-   "multicam military pants@12",
+   "multicam shirt@11",
+   "multicam pants@12",
    "military helmet night vision@8",
-   "plate carrier vest@45|46|47",
+   "plate carrier@45|46|47",
    "military headset@42|8"
   ],
   "scales": {
@@ -305,9 +412,9 @@
    "head": "#C69A75",
    "leftArm": "#C69A75",
    "rightArm": "#C69A75",
-   "torso": "#5B6340",
-   "leftLeg": "#4B5234",
-   "rightLeg": "#4B5234"
+   "torso": "#4E6B3A",
+   "leftLeg": "#3F5530",
+   "rightLeg": "#3F5530"
   },
   "items": [
    "woodland camo shirt@11",
@@ -338,7 +445,7 @@
    "digital camo shirt@11",
    "digital camo pants@12",
    "boonie hat@8",
-   "military backpack@46"
+   "radio backpack@46"
   ],
   "scales": {
    "height": 1.0,
@@ -360,8 +467,8 @@
    "rightLeg": "#434B30"
   },
   "items": [
-   "ghillie suit@11",
-   "ghillie pants@12",
+   "ghillie shirt@11",
+   "camo pants@12",
    "military cap@8"
   ],
   "scales": {
@@ -385,8 +492,9 @@
   },
   "items": [
    "military officer uniform@11",
-   "military officer pants@12",
-   "officer cap@8"
+   "military pants@12",
+   "red beret@8",
+   "grey hair@41"
   ],
   "scales": {
    "height": 1.0,
@@ -434,9 +542,8 @@
   },
   "items": [
    "knight tunic@11",
-   "medieval pants@12",
-   "kettle helmet@8",
-   "chainmail@45|43"
+   "chainmail pants@12",
+   "kettle helmet@8"
   ],
   "scales": {
    "height": 1.0,
@@ -460,7 +567,8 @@
   "items": [
    "black knight armor@11",
    "black armor pants@12",
-   "black knight helmet@8"
+   "black knight helmet@8",
+   "black cape@46"
   ],
   "scales": {
    "height": 1.0,
@@ -477,14 +585,14 @@
    "head": "#F0D2B8",
    "leftArm": "#F0D2B8",
    "rightArm": "#F0D2B8",
-   "torso": "#E8E4DC",
+   "torso": "#ECE8E0",
    "leftLeg": "#2A2A2E",
    "rightLeg": "#2A2A2E"
   },
   "items": [
-   "white t-shirt@11",
-   "black pants@12",
-   "orange messy hair@41"
+   "orange spiky anime hair@41",
+   "white hoodie@11",
+   "black pants@12"
   ],
   "scales": {
    "height": 1.0,
@@ -498,17 +606,68 @@
  "army_brooks": {
   "body": "",
   "colors": {
-   "head": "#C69A75",
-   "leftArm": "#C69A75",
-   "rightArm": "#C69A75",
-   "torso": "#5B6340",
-   "leftLeg": "#4B5234",
-   "rightLeg": "#4B5234"
+   "head": "#EAB892",
+   "leftArm": "#EAB892",
+   "rightArm": "#EAB892",
+   "torso": "#7A7C72",
+   "leftLeg": "#6A6C62",
+   "rightLeg": "#6A6C62"
   },
   "items": [
    "acu camo shirt@11",
    "acu camo pants@12",
    "combat helmet@8"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "princess": {
+  "body": "",
+  "colors": {
+   "head": "#F2CDB0",
+   "leftArm": "#F2CDB0",
+   "rightArm": "#F2CDB0",
+   "torso": "#B8263A",
+   "leftLeg": "#3A2A40",
+   "rightLeg": "#3A2A40"
+  },
+  "items": [
+   "long navy hair ponytail@41",
+   "red cloak@46",
+   "red dress@11",
+   "dark pants@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "oldman": {
+  "body": "",
+  "colors": {
+   "head": "#E8C8A8",
+   "leftArm": "#E8C8A8",
+   "rightArm": "#E8C8A8",
+   "torso": "#6A5A8C",
+   "leftLeg": "#4A3E64",
+   "rightLeg": "#4A3E64"
+  },
+  "items": [
+   "white beard@42|43",
+   "round glasses@42",
+   "monk robe@11",
+   "robe pants@12",
+   "bald@41"
   ],
   "scales": {
    "height": 1.0,

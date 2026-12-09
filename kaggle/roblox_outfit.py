@@ -22,20 +22,34 @@ def post(url, body):
             if e.code == 400: break   # bad definition: retrying will not help
             time.sleep(45*(k+1) if e.code == 429 else 10)
     raise SystemExit('render request failed')
-def search(kw):
-    q = urllib.parse.urlencode({'Keyword': kw, 'Limit': 30, 'SortType': 0, 'IncludeNotForSale': 'true'})
+def search(kw, extra=None):
+    p = {'Keyword': kw, 'Limit': 30, 'SortType': 0, 'IncludeNotForSale': 'true'}; p.update(extra or {})
+    q = urllib.parse.urlencode(p)
     for url in (f'https://catalog.roblox.com/v2/search/items/details?{q}', f'https://catalog.roblox.com/v1/search/items/details?{q}'):
         try: return RA.get(url).get('data', [])
         except SystemExit: pass
     return []
+# classic (2D, skin-tight) clothing hides under the Clothing category: plain keyword search returns mostly accessories
+CLASSIC_Q = {11: [{'Category': 3, 'Subcategory': 12}, {'Category': 3, 'Subcategory': 56}, {'Category': 3, 'Subcategory': 55}],
+             12: [{'Category': 3, 'Subcategory': 14}, {'Category': 3, 'Subcategory': 57}, {'Category': 3, 'Subcategory': 58}],
+             2:  [{'Category': 3, 'Subcategory': 13}, {'Category': 3, 'Subcategory': 55}]}
+NO_LAYERED = os.environ.get('NO_LAYERED', '1') == '1'   # Dec 9 2026: layered/3D clothing ballooned and stretched (dance01) -> never unless asked with @64-72
 def pick(kw, used_types):
     want = None
     if '@' in kw: kw, want = kw.split('@'); want = {int(x) for x in want.split('|')}   # "puffer jacket@67" = only JacketAccessory
-    for it in search(kw):
-        at = it.get('assetType')
-        if want and at not in want: continue
-        if it.get('itemType') == 'Asset' and at in WEAR and at not in used_types:
-            return it['id'], at, it.get('name')
+    ok = lambda at: at in WEAR and at not in used_types and (want and at in want or not want and not (NO_LAYERED and at in LAYERED))
+    tries = [None]
+    for t in (want or ()):
+        tries = CLASSIC_Q.get(t, []) + tries
+    for i, extra in enumerate(tries):
+        for sort in ((2, 0) if extra else (0,)):   # classic clothes: bestselling first (better textures), then relevance
+            ex = dict(extra or {}); ex['SortType'] = sort
+            res = search(kw, ex)
+            for it in res:
+                at = it.get('assetType')
+                if it.get('itemType') == 'Asset' and ok(at): return it['id'], at, it.get('name')
+            print(f'  ({kw}: {len(res)} results, none of type {want} with {extra} sort {sort})')
+            time.sleep(1.5)
     return None, None, None
 def body(kw):
     if not kw: return []
