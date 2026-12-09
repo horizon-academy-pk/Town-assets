@@ -1,9 +1,9 @@
 {
  "camera": {
   "position": {
-   "x": -3.71665,
-   "y": 107.879,
-   "z": -7.77324
+   "x": -2.68301,
+   "y": 105.764,
+   "z": -5.41972
   },
   "direction": {
    "x": -0.405579,
@@ -14,43 +14,23 @@
  },
  "aabb": {
   "min": {
-   "x": -1.68713,
+   "x": -2.0,
    "y": 100.01,
-   "z": -1.22177
+   "z": -0.983096
   },
   "max": {
-   "x": 1.77591,
-   "y": 108.275,
-   "z": 0.742125
+   "x": 2.0,
+   "y": 106.152,
+   "z": 0.981464
   }
  },
- "mtl": "1DAY-0f440d531ee208b312cafb4d8c19146d",
- "obj": "1DAY-c37514dc9a1cdd6f61de67f36b1e413e",
+ "mtl": "1DAY-e2161b97a682b4bf072fffa40359fd0e",
+ "obj": "1DAY-83154a574e02efd4cd7ee51c9fa67bda",
  "textures": [
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-be7d1d48056683e3108cbd20d161b2bb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-5d65f9df1df0cd6f439991a740b9f77e",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-bc3176bee14be6b8612bfee4901999cf",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ac2a35e403cfcd0290f7c1348993ace0",
-  "1DAY-161d5a4ceda977907b7fbffb9df8cfec",
+  "1DAY-3ffcab107aa8479ed8e722e1973b2200",
+  "1DAY-c83ca3c11fcb2c7ac5f7548a30e3813d",
   "1DAY-417ebc63a8b553785fcac3f87d588584",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-9141eb5830189ef4374393ebec4bfba5",
-  "1DAY-2377a12022ba71eb6f572075000fc1ba",
-  "1DAY-cf32c4c112cca89be78c4abf18d8c8af",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
-  "1DAY-ccdf836ed1804bffefb0c46cdb4c4f0e",
-  "1DAY-6480e1bcba4e481e926416eec76ae1de"
+  "1DAY-b5e69c8b33bb73355f3d3162c10216e3",
+  "1DAY-223d0f83fe56d9326e9fcb4073994f65"
  ]
 }

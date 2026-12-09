@@ -1,87 +1,76 @@
 {
  "items": [
   [
-   "top hat",
+   "top hat@8",
    70438438241040,
    8,
    "Top Hat"
   ],
   [
-   "black suit jacket",
-   11430447863,
-   67,
-   "Black Suit Jacket (1.0)"
-  ],
-  [
-   "black dress pants",
-   95314484998181,
-   66,
-   "Black Dress Pants"
-  ],
-  [
-   "monocle",
-   70728297495475,
+   "monocle@42",
+   114660791559106,
    42,
-   "Monocle Mustache"
+   "Dark monocle"
+  ],
+  [
+   "bow tie@43",
+   12564935493,
+   43,
+   "Bow Tie"
+  ],
+  [
+   "black suit@11",
+   144076358,
+   11,
+   "Blue and Black Motorcycle Shirt"
+  ],
+  [
+   "black dress pants@12",
+   398633812,
+   12,
+   "Black Jeans with White Shoes"
+  ],
+  [
+   "grey slick hair@41",
+   18994747066,
+   41,
+   "[P] Grey Slick Hair"
   ]
  ],
  "definition": {
   "assets": [
    {
-    "id": 14618207727
-   },
-   {
-    "id": 108239519605755
-   },
-   {
-    "id": 108001756989687
-   },
-   {
-    "id": 75554380965365
-   },
-   {
-    "id": 76526825205464
-   },
-   {
-    "id": 71283769148497
-   },
-   {
-    "id": 102083900112903
-   },
-   {
     "id": 70438438241040
    },
    {
-    "id": 11430447863,
-    "meta": {
-     "order": 4,
-     "version": 1
-    }
+    "id": 114660791559106
    },
    {
-    "id": 95314484998181,
-    "meta": {
-     "order": 5,
-     "version": 1
-    }
+    "id": 12564935493
    },
    {
-    "id": 70728297495475
+    "id": 144076358
+   },
+   {
+    "id": 398633812
+   },
+   {
+    "id": 18994747066
    }
   ],
   "bodyColors": {
    "headColor": "#EAB892",
-   "torsoColor": "#EAB892",
+   "torsoColor": "#1C1C22",
    "leftArmColor": "#EAB892",
    "rightArmColor": "#EAB892",
-   "leftLegColor": "#EAB892",
-   "rightLegColor": "#EAB892"
+   "leftLegColor": "#1C1C22",
+   "rightLegColor": "#1C1C22"
   },
   "scales": {
-   "height": 1,
-   "width": 1,
-   "head": 1,
-   "depth": 1,
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
    "proportion": 0,
    "bodyType": 0
   },
