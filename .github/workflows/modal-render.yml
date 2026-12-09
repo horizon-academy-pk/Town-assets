@@ -62,8 +62,11 @@ jobs:
           S_KEY: ${{ secrets.KAGGLE_KEY }}
           S_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
-          python -m pip install -q -U kaggle
-          python assets/kaggle/auth.py
+          # own venv: modal's pinned deps broke the kaggle CLI import
+          python -m venv "$RUNNER_TEMP/kv"
+          "$RUNNER_TEMP/kv/bin/pip" install -q -U kaggle
+          echo "$RUNNER_TEMP/kv/bin" >> "$GITHUB_PATH"
+          PATH="$RUNNER_TEMP/kv/bin:$PATH" "$RUNNER_TEMP/kv/bin/python" assets/kaggle/auth.py
       - name: Stage story and run scene check
         if: inputs.mode != 'smoke'
         env:
