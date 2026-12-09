@@ -55,11 +55,11 @@ def make(spec, tag, W, D, seed=0):
         if nr: lines.append((nr+'.', 0.48))
         if spec.get('level'): lines.append((('Level ' + spec['level'] if spec['level'][:1].isdigit() else spec['level']) + '.', 0.95))
     else: lines = [(l, 0.6) for l in lines]
-    at = _when(spec.get('at'), W, D, 0.25); rv = spec.get('reveal', 1.0)
+    at = _when(spec.get('at'), W, D, 0.1); rv = spec.get('reveal', 0.5)   # Dec 9: 1.0 s left junk letters on screen for most of a 1.5 s shot
     L = {'items': [], 'until': spec.get('until', 1e9), 'h': 0.0}
     mt = _mat(f'{tag}_tagm', col, 2.2); ms = _mat(f'{tag}_tags', '#06101c', 0)
-    rows = [(txt, s*sz, at+i*0.22, rv) for i, (txt, s) in enumerate(lines)]
-    if spec.get('hidden'): rows.append(('Hidden: ' + spec['hidden'], 0.46*sz, _when(spec.get('hiddenAt'), W, D, at+0.9), spec.get('hiddenReveal', 1.2)))
+    rows = [(txt, s*sz, at+i*0.12, rv) for i, (txt, s) in enumerate(lines)]
+    if spec.get('hidden'): rows.append(('Hidden: ' + spec['hidden'], 0.46*sz, _when(spec.get('hiddenAt'), W, D, at+0.6), spec.get('hiddenReveal', 0.8)))
     y = 0.0
     for i, (txt, s, t0, dur) in enumerate(reversed(rows)):   # stack bottom-up
         o = _text(f'{tag}_tag{i}', txt, s, mt); sh = _text(f'{tag}_tagsh{i}', txt, s, ms)
