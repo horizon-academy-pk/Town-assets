@@ -12,9 +12,9 @@ jobs:
         run: |
           python3 -m venv /tmp/mv && /tmp/mv/bin/pip install -q 'modal==1.7.0'; M=/tmp/mv/bin/modal
           mkdir -p s && cd s
-          $M volume get --force town-vfx /guns_quaternius guns_quaternius >/dev/null
-          for f in 0000 0030 0060 0120; do mkdir -p ground_explosion; $M volume get --force town-vfx /ground_explosion/pack/ground_explosion/ground_explosion_VDB/ground_explosion_$f.vdb ground_explosion/ >/dev/null; done
-          for f in 0 20 60; do mkdir -p fire; $M volume get --force town-vfx /fire/Fire_01/embergen_fire_a_$f.vdb fire/ >/dev/null; done
+          $M volume get --force town-vfx /guns_quaternius . 2>&1 | tail -2 | sed 's/^/::warning::g /'; ls
+          for f in 0000 0030 0060 0120; do mkdir -p ground_explosion; $M volume get --force town-vfx /ground_explosion/pack/ground_explosion/ground_explosion_VDB/ground_explosion_$f.vdb ground_explosion/ 2>&1 | tail -1 | sed 's/^/::warning::v /'; done
+          for f in 0 20 60; do mkdir -p fire; $M volume get --force town-vfx /fire/Fire_01/embergen_fire_a_$f.vdb fire/ 2>&1 | tail -1 | sed 's/^/::warning::f /'; done
           du -sh *; cd ..; tar czf vfx-sample.tgz s
           gh release delete vfx-sample -R "$GITHUB_REPOSITORY" -y --cleanup-tag || true
           gh release create vfx-sample -R "$GITHUB_REPOSITORY" --prerelease -t vfx-sample -n "local test subset of town-vfx" vfx-sample.tgz
