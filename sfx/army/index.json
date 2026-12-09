@@ -142,5 +142,365 @@
   "url": "https://commons.wikimedia.org/wiki/File:Six_Horses_Galloping_By.ogg",
   "dur": 12.0,
   "query": "horse galloping"
+ },
+ "radio_static_2": {
+  "title": "File:BigSoundBank 0313",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0313.html",
+  "dur": 3.84,
+  "query": "radio static noise"
+ },
+ "radio_beep_1": {
+  "title": "File:BigSoundBank 0589",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0589.html",
+  "dur": 4.0,
+  "query": "walkie talkie beep"
+ },
+ "radio_beep_2": {
+  "title": "File:BigSoundBank 0591",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0591.html",
+  "dur": 4.0,
+  "query": "walkie talkie beep"
+ },
+ "radio_beep_3": {
+  "title": "File:BigSoundBank 0590",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0590.html",
+  "dur": 4.0,
+  "query": "walkie talkie beep"
+ },
+ "radio_squelch_2": {
+  "title": "File:LL-Q1860 (eng)-Wodencafe-squelches.wav",
+  "license": "CC0",
+  "artist": "Speaker: Wodencafe\nRecorder: Wodencafe",
+  "url": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-squelches.wav",
+  "dur": 0.97,
+  "query": "radio squelch"
+ },
+ "morse_1": {
+  "title": "File:Psalm 23 1 Morse Code.wav",
+  "license": "CC0",
+  "artist": "HamRadioOperator73",
+  "url": "https://commons.wikimedia.org/wiki/File:Psalm_23_1_Morse_Code.wav",
+  "dur": 8.0,
+  "query": "morse code"
+ },
+ "helicopter_rotor_2": {
+  "title": "File:LL-Q1860 (eng)-Wodencafe-rotors.wav",
+  "license": "CC0",
+  "artist": "Speaker: Wodencafe\nRecorder: Wodencafe",
+  "url": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-rotors.wav",
+  "dur": 0.71,
+  "query": "helicopter rotor"
+ },
+ "train_pass_1": {
+  "title": "File:BigSoundBank 0120",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0120.html",
+  "dur": 16.67,
+  "query": "train passing"
+ },
+ "train_pass_2": {
+  "title": "File:BigSoundBank 3416",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-3416.html",
+  "dur": 25.0,
+  "query": "train passing"
+ },
+ "train_pass_3": {
+  "title": "File:BigSoundBank 3341",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-3341.html",
+  "dur": 25.0,
+  "query": "train passing"
+ },
+ "train_horn_2": {
+  "title": "File:Sound of American Train Horn Nathan Airchime K5LA.ogg",
+  "license": "CC BY 4.0",
+  "artist": "WeenyBeany",
+  "url": "https://commons.wikimedia.org/wiki/File:Sound_of_American_Train_Horn_Nathan_Airchime_K5LA.ogg",
+  "dur": 5.9,
+  "query": "train horn"
+ },
+ "train_interior_1": {
+  "title": "File:Taiwan railways EP727 train cars sounds.ogg",
+  "license": "CC0",
+  "artist": "Jidanni",
+  "url": "https://commons.wikimedia.org/wiki/File:Taiwan_railways_EP727_train_cars_sounds.ogg",
+  "dur": 30.0,
+  "query": "train interior rail"
+ },
+ "train_interior_2": {
+  "title": "File:Northern Trains 323239 DMSO A, on the Crewe to Manchester line, Jan 2022.ogg",
+  "license": "CC0",
+  "artist": "TheFrog001",
+  "url": "https://commons.wikimedia.org/wiki/File:Northern_Trains_323239_DMSO_A,_on_the_Crewe_to_Manchester_line,_Jan_2022.ogg",
+  "dur": 30.0,
+  "query": "train interior rail"
+ },
+ "steam_train_2": {
+  "title": "File:WWS SteamWhistle.ogg",
+  "license": "CC BY 4.0",
+  "artist": "Work With Sounds / Konrad Gutkowski",
+  "url": "https://commons.wikimedia.org/wiki/File:WWS_SteamWhistle.ogg",
+  "dur": 10.56,
+  "query": "steam locomotive"
+ },
+ "footsteps_gravel_2": {
+  "title": "File:BigSoundBank 3216",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-3216.html",
+  "dur": 10.0,
+  "query": "footsteps gravel"
+ },
+ "footsteps_gravel_3": {
+  "title": "File:BigSoundBank 0510",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0510.html",
+  "dur": 9.73,
+  "query": "footsteps gravel"
+ },
+ "footsteps_concrete_1": {
+  "title": "File:BigSoundBank 1318",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1318.html",
+  "dur": 8.0,
+  "query": "footsteps concrete"
+ },
+ "footsteps_concrete_2": {
+  "title": "File:BigSoundBank 0611",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0611.html",
+  "dur": 8.0,
+  "query": "footsteps concrete"
+ },
+ "wind_strong_1": {
+  "title": "File:BigSoundBank 1450",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1450.html",
+  "dur": 30.0,
+  "query": "strong wind"
+ },
+ "wind_strong_2": {
+  "title": "File:BigSoundBank 0625",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0625.html",
+  "dur": 30.0,
+  "query": "strong wind"
+ },
+ "birds_forest_1": {
+  "title": "File:BigSoundBank 0136",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0136.html",
+  "dur": 40.0,
+  "query": "birds forest morning"
+ },
+ "explosion_distant_2": {
+  "title": "File:BigSoundBank 1806",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1806.html",
+  "dur": 0.68,
+  "query": "distant explosion"
+ },
+ "explosion_1": {
+  "title": "File:Explosion 10.ogg",
+  "license": "Public domain",
+  "artist": "tcpp",
+  "url": "https://commons.wikimedia.org/wiki/File:Explosion_10.ogg",
+  "dur": 2.64,
+  "query": "explosion"
+ },
+ "explosion_2": {
+  "title": "File:Blast beat.ogg",
+  "license": "Public domain",
+  "artist": "Quirk",
+  "url": "https://commons.wikimedia.org/wiki/File:Blast_beat.ogg",
+  "dur": 6.0,
+  "query": "explosion"
+ },
+ "explosion_3": {
+  "title": "File:Explosion-LS100155.ogg",
+  "license": "Public domain",
+  "artist": "Fg2",
+  "url": "https://commons.wikimedia.org/wiki/File:Explosion-LS100155.ogg",
+  "dur": 1.52,
+  "query": "explosion"
+ },
+ "reload_1": {
+  "title": "File:BigSoundBank 1987",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1987.html",
+  "dur": 0.38,
+  "query": "gun reload"
+ },
+ "reload_2": {
+  "title": "File:BigSoundBank 1988",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1988.html",
+  "dur": 0.44,
+  "query": "gun reload"
+ },
+ "jeep_engine_1": {
+  "title": "File:Jeep Wrangler (1992) - engine and exhaust sound (YouTube gSgrlqsHQOw).opus",
+  "license": "CC BY 3.0",
+  "artist": "Luciano's Classics (YouTube)",
+  "url": "https://commons.wikimedia.org/wiki/File:Jeep_Wrangler_(1992)_-_engine_and_exhaust_sound_(YouTube_gSgrlqsHQOw).opus",
+  "dur": 20.0,
+  "query": "jeep engine"
+ },
+ "cave_ambience_1": {
+  "title": "File:BigSoundBank 2136",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-2136.html",
+  "dur": 40.0,
+  "query": "cave ambience"
+ },
+ "cave_ambience_2": {
+  "title": "File:BigSoundBank 2135",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-2135.html",
+  "dur": 40.0,
+  "query": "cave ambience"
+ },
+ "alarm_beep_1": {
+  "title": "File:Unlocking a car.ogg",
+  "license": "Public domain",
+  "artist": "hc",
+  "url": "https://commons.wikimedia.org/wiki/File:Unlocking_a_car.ogg",
+  "dur": 2.13,
+  "query": "alarm beep"
+ },
+ "alarm_beep_2": {
+  "title": "File:BigSoundBank 1298",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1298.html",
+  "dur": 6.0,
+  "query": "alarm beep"
+ },
+ "keypad_1": {
+  "title": "File:BigSoundBank 0590",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0590.html",
+  "dur": 4.0,
+  "query": "keypad beep"
+ },
+ "binocular_zoom_1": {
+  "title": "File:BigSoundBank 0688",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0688.html",
+  "dur": 3.0,
+  "query": "zoom lens"
+ },
+ "sword_clash_1": {
+  "title": "File:Sword Clash (Gravity Sound).mp3",
+  "license": "CC BY 4.0",
+  "artist": "Gravity Sound",
+  "url": "https://commons.wikimedia.org/wiki/File:Sword_Clash_(Gravity_Sound).mp3",
+  "dur": 1.01,
+  "query": "sword clash"
+ },
+ "sword_clash_2": {
+  "title": "File:Sword Clash 4 (Gravity Sound).mp3",
+  "license": "CC BY 4.0",
+  "artist": "Gravity Sound",
+  "url": "https://commons.wikimedia.org/wiki/File:Sword_Clash_4_(Gravity_Sound).mp3",
+  "dur": 1.03,
+  "query": "sword clash"
+ },
+ "whoosh_1": {
+  "title": "File:LL-Q1860 (eng)-Arlo Barnes-whoosh.wav",
+  "license": "CC0",
+  "artist": "Speaker: Arlo Barnes\nRecorder: Arlo Barnes",
+  "url": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-whoosh.wav",
+  "dur": 0.56,
+  "query": "whoosh"
+ },
+ "whoosh_2": {
+  "title": "File:Alien technology scanning device.ogg",
+  "license": "Public domain",
+  "artist": "stephan",
+  "url": "https://commons.wikimedia.org/wiki/File:Alien_technology_scanning_device.ogg",
+  "dur": 1.78,
+  "query": "whoosh"
+ },
+ "whoosh_3": {
+  "title": "File:BigSoundBank 1796",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1796.html",
+  "dur": 0.88,
+  "query": "whoosh"
+ },
+ "whoosh_4": {
+  "title": "File:BigSoundBank 1795",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1795.html",
+  "dur": 0.8,
+  "query": "whoosh"
+ },
+ "horse_gallop_2": {
+  "title": "File:BigSoundBank 0611",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0611.html",
+  "dur": 11.97,
+  "query": "horse galloping"
+ },
+ "medieval_market_1": {
+  "title": "File:BigSoundBank 2728",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-2728.html",
+  "dur": 40.0,
+  "query": "market crowd"
+ },
+ "medieval_market_2": {
+  "title": "File:BigSoundBank 3379",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-3379.html",
+  "dur": 40.0,
+  "query": "market crowd"
+ },
+ "church_bell_1": {
+  "title": "File:BigSoundBank 0135",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0135.html",
+  "dur": 10.0,
+  "query": "church bell"
+ },
+ "church_bell_2": {
+  "title": "File:BigSoundBank 3446",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-3446.html",
+  "dur": 7.32,
+  "query": "church bell"
  }
 }
