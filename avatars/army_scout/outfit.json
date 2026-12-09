@@ -8,9 +8,9 @@
   ],
   [
    "woodland camo pants@12",
-   10212340519,
+   639545779,
    12,
-   "Woodland Camo Pants"
+   "Woodland camo pants"
   ],
   [
    "army helmet@8",
@@ -20,7 +20,7 @@
   ],
   [
    "tactical vest@45|46",
-   133682450446692,
+   73498718618522,
    45,
    "Tactical Vest"
   ]
@@ -31,22 +31,22 @@
     "id": 5139474859
    },
    {
-    "id": 10212340519
+    "id": 639545779
    },
    {
     "id": 15625910919
    },
    {
-    "id": 133682450446692
+    "id": 73498718618522
    }
   ],
   "bodyColors": {
    "headColor": "#C69A75",
-   "torsoColor": "#5B6340",
+   "torsoColor": "#4E6B3A",
    "leftArmColor": "#C69A75",
    "rightArmColor": "#C69A75",
-   "leftLegColor": "#4B5234",
-   "rightLegColor": "#4B5234"
+   "leftLegColor": "#3F5530",
+   "rightLegColor": "#3F5530"
   },
   "scales": {
    "height": 1.0,

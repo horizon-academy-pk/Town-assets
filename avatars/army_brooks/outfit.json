@@ -1,6 +1,18 @@
 {
  "items": [
   [
+   "woodland camo shirt@11",
+   5139474859,
+   11,
+   "Woodland Camo Shirt"
+  ],
+  [
+   "woodland camo pants@12",
+   639545779,
+   12,
+   "Woodland camo pants"
+  ],
+  [
    "combat helmet@8",
    115259861904249,
    8,
@@ -9,6 +21,12 @@
  ],
  "definition": {
   "assets": [
+   {
+    "id": 5139474859
+   },
+   {
+    "id": 639545779
+   },
    {
     "id": 115259861904249
    }
