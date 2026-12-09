@@ -1,0 +1,47 @@
+name: vfx-assets (real explosions/smoke VDBs + guns -> Modal Volume town-vfx)
+on: workflow_dispatch
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        item:
+          - "ground_explosion|https://www.mediafire.com/file/vm64xg0vta64qgl/GroundExplosionVDB.zip/file"
+          - "gasoline_explosion|https://www.mediafire.com/file/r8dmk4hr8ea0gmm/Gasoline_Explosion_01.rar/file"
+          - "midair_explosion|https://www.mediafire.com/file/uwmxisgj9xagrdh/Midair_Explosion_01.rar/file"
+          - "grenade_dust|https://www.mediafire.com/file/6vgbsjl9bnfy7xx/GrenadeDustImpactVDB.zip/file"
+          - "smoke_plume|https://www.mediafire.com/file/v6wkvnn4jxjnv0c/Smoke_Plume_01.rar/file"
+          - "chimney_smoke|https://www.mediafire.com/file/1luvuum7gf4urxt/IndustrialChimneySmokeVDB.zip/file"
+          - "fire|https://www.mediafire.com/file/j9yvua10nfvhkvu/Fire_01.rar/file"
+          - "campfire|https://www.mediafire.com/file/9xx9icyomy2txv7/SmallCampfireVDB.zip/file"
+          - "aerial_explosion|https://www.mediafire.com/file/toxcf3jmeuu4ub1/AerialExplosionVDB.zip/file"
+          - "guns_quaternius|https://opengameart.org/sites/default/files/ultimate_gun_pack_by_quaternius.zip"
+    steps:
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; sudo apt-get -qq install -y unar >/dev/null; df -h /
+      - name: Download + extract
+        env: { IT: "${{ matrix.item }}" }
+        run: |
+          name=${IT%%|*}; url=${IT#*|}; echo "NAME=$name" >> $GITHUB_ENV
+          mkdir -p /mnt/w && sudo chown $USER /mnt/w; cd /mnt/w
+          if [[ "$url" == *mediafire* ]]; then
+            direct=$(curl -sL -A 'Mozilla/5.0' "$url" | grep -oE 'https://download[0-9]*\.mediafire\.com/[^"]+' | head -1)
+            [ -n "$direct" ] || { echo "::error::$name: no mediafire direct link"; exit 1; }
+            url="$direct"
+          fi
+          curl -sL -A 'Mozilla/5.0' --retry 3 -o pack "$url"; ls -la pack; file pack
+          mkdir -p out/$name; unar -q -f -o out/$name pack; rm pack
+          find out -type f | head -20; du -sh out/$name
+          (cd out/$name; find . -type f | sort) > out/$name/_files.txt
+      - name: Upload to Modal Volume town-vfx
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          python3 -m venv /tmp/mv && /tmp/mv/bin/pip install -q 'modal==1.7.0'
+          /tmp/mv/bin/modal volume create town-vfx || true
+          /tmp/mv/bin/modal volume put --force town-vfx /mnt/w/out/$NAME /$NAME
+          echo "::notice::$NAME uploaded: $(wc -l < /mnt/w/out/$NAME/_files.txt) files, $(du -sh /mnt/w/out/$NAME | cut -f1)"
