@@ -1,0 +1,4451 @@
+{
+ "title": "Army Secret Missions: Tunnel Nine",
+ "slug": "tunnel9x",
+ "voice": "kokoro am_liam speed 1.1, tempo 1.12, pitch +4.5",
+ "tempo": 1.12,
+ "pitch": 4.5,
+ "pad": 0.06,
+ "fps": 24,
+ "size": [
+  450,
+  800
+ ],
+ "samples": 3,
+ "gpuSamples": 48,
+ "look": "rail_night",
+ "hdr": "4k/hdri/satara_night.hdr",
+ "hdrStrength": 0.35,
+ "rim": true,
+ "capStyle": "ref",
+ "capY": 1290,
+ "lufs": -14,
+ "music": "file:music/neon_heist_groove.mp3",
+ "musicVol": 0.2,
+ "musicChanges": [
+  {
+   "shot": 37,
+   "music": "file:music/cartoon_chase_trap.mp3"
+  }
+ ],
+ "cast": {
+  "hawk": {
+   "avatar": "army_cap",
+   "facekit": {
+    "iris": "#3a6a3a",
+    "brow": "#3a2a1a"
+   }
+  },
+  "reed": {
+   "avatar": "army_gen",
+   "facekit": {
+    "iris": "#4a5a6a",
+    "brow": "#a0a0a0"
+   }
+  },
+  "brooks": {
+   "avatar": "army_brooks",
+   "facekit": {
+    "iris": "#4a3020",
+    "brow": "#2a1a10"
+   }
+  },
+  "s1": {
+   "avatar": "army_scout",
+   "facekit": {
+    "iris": "#3a3a2a",
+    "brow": "#3a2a1a"
+   }
+  },
+  "s2": {
+   "avatar": "army_radio",
+   "facekit": {
+    "iris": "#2a4a6a",
+    "brow": "#5a3a1a"
+   }
+  },
+  "viper": {
+   "avatar": "army_rival",
+   "facekit": {
+    "iris": "#5a3a1a",
+    "brow": "#1a1a1a"
+   }
+  }
+ },
+ "shots": [
+  {
+   "line": "We had one train, one tunnel,",
+   "set": "rail_station",
+   "cam": {
+    "preset": "SKY_DROP",
+    "at": [
+     16,
+     60
+    ]
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 12,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:train",
+       "nod",
+       "determined"
+      ],
+      [
+       "w:tunnel",
+       "keep",
+       "curious",
+       {
+        "look": [
+         -2,
+         236,
+         6
+        ]
+       }
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "reed",
+     "cast": "reed",
+     "x": 17.5,
+     "y": 62,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "55%",
+       "cross",
+       "determined"
+      ]
+     ]
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": 21.5,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "bored"
+      ],
+      [
+       "55%",
+       "shrug",
+       "grumpy"
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    },
+    {
+     "type": "clock",
+     "x": 12,
+     "y": 30,
+     "z": 11,
+     "time": "11:58"
+    }
+   ],
+   "sfx": [
+    "whoosh@0",
+    "train_horn:0.5@0.6"
+   ]
+  },
+  {
+   "line": "and ninety seconds to get through.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "hawk"
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 12,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": [
+         12,
+         30,
+         12
+        ]
+       }
+      ],
+      [
+       "60%",
+       "keep",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "clock",
+     "x": 12,
+     "y": 30,
+     "z": 11,
+     "time": "11:58"
+    }
+   ],
+   "sfx": [
+    "heartbeat@0.2"
+   ]
+  },
+  {
+   "line": "The train carried medicine for the whole valley.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": [
+     16,
+     82
+    ],
+    "scale": 1.3
+   },
+   "chars": [
+    {
+     "id": "s1",
+     "cast": "s1",
+     "x": 14,
+     "y": 80,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "hold",
+       "calm"
+      ],
+      [
+       "w:medicine",
+       "nod",
+       "proud"
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "s2",
+     "cast": "s2",
+     "x": 18.5,
+     "y": 84,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:valley",
+       "point",
+       "happy",
+       {
+        "look": [
+         -2,
+         70,
+         4
+        ]
+       }
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    },
+    {
+     "type": "crates",
+     "x": 20,
+     "y": 76
+    }
+   ]
+  },
+  {
+   "line": "The only way out was Tunnel Nine.",
+   "set": "rail_station",
+   "cam": {
+    "path": [
+     [
+      [
+       -2,
+       110,
+       3
+      ],
+      [
+       -2,
+       236,
+       4
+      ]
+     ],
+     [
+      [
+       1,
+       160,
+       7
+      ],
+      [
+       -2,
+       236,
+       6
+      ]
+     ],
+     [
+      [
+       -2,
+       200,
+       12
+      ],
+      [
+       -2,
+       240,
+       7
+      ]
+     ],
+     [
+      [
+       -2,
+       222,
+       14
+      ],
+      [
+       -2,
+       250,
+       7
+      ]
+     ]
+    ],
+    "lens": 22
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 8,
+     "y": 176,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ],
+      [
+       "w:Nine",
+       "keep",
+       "worried"
+      ]
+     ],
+     "back": true,
+     "rz": [
+      -2,
+      236
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "redblink",
+     "y": 330,
+     "every": 1.1
+    }
+   ],
+   "sfx": [
+    "wind_strong:0.6@0"
+   ]
+  },
+  {
+   "line": "Then the radio crackled.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "PROP_INSERT",
+    "at": [
+     10.6,
+     57.0,
+     3.6
+    ],
+    "scale": 2.8
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 12,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "curious",
+       {
+        "look": [
+         10.6,
+         57,
+         3.6
+        ]
+       }
+      ],
+      [
+       "w:crackled",
+       "keep",
+       "surprised",
+       {
+        "look": [
+         10.6,
+         57,
+         3.6
+        ]
+       }
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "radio",
+     "x": 10.6,
+     "y": 57.0,
+     "z": 3.6,
+     "rz": -10,
+     "led": [
+      0.3,
+      0.6,
+      0.9
+     ]
+    },
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ],
+   "sfx": [
+    "radio_static:0.7@0.15"
+   ]
+  },
+  {
+   "line": "Tunnel Nine is clear. Full speed.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "PROP_INSERT",
+    "at": [
+     10.6,
+     57.0,
+     3.6
+    ],
+    "scale": 2.2,
+    "chain": true
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 12,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "curious",
+       {
+        "look": [
+         10.6,
+         57,
+         3.6
+        ]
+       }
+      ],
+      [
+       "w:speed",
+       "keep",
+       "worried",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "radio",
+     "x": 10.6,
+     "y": 57.0,
+     "z": 3.6,
+     "rz": -10,
+     "ledEvery": 0.4,
+     "screen": "CH 9"
+    },
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ],
+   "radio": true
+  },
+  {
+   "line": "Captain Reed nodded.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "INTRO_PUSH",
+    "at": "reed"
+   },
+   "chars": [
+    {
+     "id": "reed",
+     "cast": "reed",
+     "x": 17.5,
+     "y": 62,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:nodded",
+       "nod",
+       "proud"
+      ]
+     ],
+     "tag": {
+      "name": "Captain Reed",
+      "role": "Commander",
+      "at": 0.1
+     }
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ]
+  },
+  {
+   "line": "Everyone climbed aboard.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "SQUAD_WALK_TOWARD",
+    "at": [
+     12.5,
+     84
+    ],
+    "travel": 4
+   },
+   "chars": [
+    {
+     "id": "s1",
+     "cast": "s1",
+     "x": 9.5,
+     "y": 90,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy"
+      ],
+      [
+       "w:aboard",
+       "wave",
+       "joy"
+      ]
+     ],
+     "to": [
+      9,
+      86
+     ],
+     "toDur": 1.1,
+     "pose": "walk",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "s2",
+     "cast": "s2",
+     "x": 13,
+     "y": 94,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:climbed",
+       "keep",
+       "happy"
+      ]
+     ],
+     "to": [
+      12.5,
+      90
+     ],
+     "toDur": 1.1,
+     "pose": "walk",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": 16.5,
+     "y": 90,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "bored"
+      ],
+      [
+       "w:aboard",
+       "keep",
+       "smug"
+      ]
+     ],
+     "to": [
+      16,
+      86
+     ],
+     "toDur": 1.1,
+     "pose": "walk",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ]
+  },
+  {
+   "line": "Then I saw the pigeons.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "INTRO_PUSH",
+    "at": "hawk"
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 12,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:saw",
+       "keep",
+       "curious",
+       {
+        "look": [
+         -2,
+         236,
+         14
+        ]
+       }
+      ],
+      [
+       "w:pigeons",
+       "point",
+       "surprised",
+       {
+        "look": [
+         -2,
+         236,
+         14
+        ]
+       }
+      ]
+     ],
+     "tag": {
+      "name": "HAWK",
+      "role": "Scout",
+      "level": "Task Force Falcon",
+      "at": 0.1
+     },
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ]
+  },
+  {
+   "line": "Hundreds of them,",
+   "set": "rail_station",
+   "cam": {
+    "p0": [
+     14,
+     162,
+     3.6
+    ],
+    "p1": [
+     13,
+     168,
+     4.2
+    ],
+    "l0": [
+     -2,
+     236,
+     8
+    ],
+    "l1": [
+     -2,
+     236,
+     11
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 8,
+     "y": 180,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "surprised"
+      ],
+      [
+       "w:Hundreds",
+       "keep",
+       "shocked"
+      ]
+     ],
+     "back": true,
+     "rz": [
+      -2,
+      236
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "birds",
+     "y": 236,
+     "z": 6,
+     "t0": 0,
+     "n": 34,
+     "dir": [
+      0.05,
+      -1,
+      0.35
+     ],
+     "speed": 16
+    }
+   ],
+   "sfx": [
+    "whoosh@0.3"
+   ]
+  },
+  {
+   "line": "flying out of the tunnel.",
+   "set": "rail_station",
+   "cam": {
+    "p0": [
+     13,
+     160,
+     4.0
+    ],
+    "p1": [
+     12,
+     166,
+     4.6
+    ],
+    "l0": [
+     -2,
+     236,
+     10
+    ],
+    "l1": [
+     -2,
+     236,
+     12
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 8,
+     "y": 176,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "shocked",
+       {
+        "look": [
+         -2,
+         220,
+         10
+        ]
+       }
+      ],
+      [
+       "w:tunnel",
+       "flinch",
+       "scared"
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "birds",
+     "y": 238,
+     "z": 4,
+     "t0": -0.3,
+     "n": 40,
+     "dir": [
+      0.1,
+      -1,
+      0.25
+     ],
+     "speed": 20,
+     "spread": 5
+    }
+   ],
+   "sfx": [
+    "whoosh@0.1",
+    "whoosh@0.6"
+   ]
+  },
+  {
+   "line": "At midnight.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "hawk"
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 12,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": [
+         12,
+         30,
+         12
+        ]
+       }
+      ],
+      [
+       "60%",
+       "keep",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "clock",
+     "x": 12,
+     "y": 30,
+     "z": 11,
+     "time": "12:00"
+    }
+   ],
+   "sfx": [
+    "church_bell:0.7@0.05"
+   ],
+   "freeze": {
+    "t": 0.35,
+    "dur": 0.5,
+    "label": "MIDNIGHT?!",
+    "cx": 225,
+    "cy": 330,
+    "r": 110
+   }
+  },
+  {
+   "line": "I grabbed my binoculars.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "hawk",
+    "scale": 0.8
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 12,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined",
+       {
+        "look": [
+         -2,
+         236,
+         6
+        ]
+       }
+      ],
+      [
+       "w:binoculars",
+       "peek",
+       "determined",
+       {
+        "look": [
+         -2,
+         236,
+         6
+        ]
+       }
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ],
+   "sfx": [
+    "binocular_zoom@0.4"
+   ]
+  },
+  {
+   "line": "Deep inside, a red light blinked.",
+   "set": "rail_station",
+   "cam": {
+    "p0": [
+     11.5,
+     60,
+     4.6
+    ],
+    "p1": [
+     11.4,
+     61,
+     4.6
+    ],
+    "l0": [
+     -2,
+     330,
+     2.5
+    ],
+    "l1": [
+     -2,
+     330,
+     2.3
+    ],
+    "lens": 120,
+    "dist": 1.0,
+    "hand": 0.04
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "redblink",
+     "y": 330,
+     "z": 2.5,
+     "t": [
+      0.5,
+      1.3
+     ],
+     "r": 1.2,
+     "e": 400
+    }
+   ],
+   "bino": true,
+   "insert": true,
+   "sfx": [
+    "radio_beep:0.5@0.5"
+   ]
+  },
+  {
+   "line": "Stop the train! It's a trap!",
+   "set": "rail_station",
+   "cam": {
+    "preset": "LOW_POWER_ORBIT",
+    "at": "hawk",
+    "shake": [
+     0.3
+    ]
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 12,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "stop",
+       "angry",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:trap",
+       "keep",
+       "shocked",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "talk": true,
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ],
+   "sfx": [
+    "riser@0"
+   ]
+  },
+  {
+   "line": "Sergeant Brooks rolled his eyes.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "INTRO_PUSH",
+    "at": "brooks"
+   },
+   "chars": [
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": 21.5,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "bored",
+       {
+        "look": "hawk"
+       }
+      ],
+      [
+       "w:rolled",
+       "sigh",
+       "grumpy",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "tag": {
+      "name": "Sgt Brooks",
+      "role": "Doubter",
+      "at": 0.1
+     },
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ]
+  },
+  {
+   "line": "Relax. They're just birds.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "DIALOG_OTS",
+    "at": "hawk",
+    "side": -1
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 15,
+     "y": 54,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried"
+      ],
+      [
+       "w:birds",
+       "keep",
+       "confused"
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": 15,
+     "y": 60,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "smug",
+       {
+        "look": "hawk"
+       }
+      ],
+      [
+       "w:Relax",
+       "shrug",
+       "bored",
+       {
+        "look": "hawk"
+       }
+      ],
+      [
+       "w:birds",
+       "laugh",
+       "giggle"
+      ]
+     ],
+     "talk": true,
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ],
+   "sfx": [
+    "laugh@1.0"
+   ]
+  },
+  {
+   "line": "The radio said it's clear.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": [
+     15,
+     57
+    ]
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 13,
+     "y": 56,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": "brooks"
+       }
+      ],
+      [
+       "w:clear",
+       "shake",
+       "determined",
+       {
+        "look": "brooks"
+       }
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": 17,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "smug",
+       {
+        "look": "hawk"
+       }
+      ],
+      [
+       "w:radio",
+       "point",
+       "proud",
+       {
+        "look": [
+         10.6,
+         57,
+         3.6
+        ]
+       }
+      ]
+     ],
+     "talk": true,
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ]
+  },
+  {
+   "line": "Stop now, and the medicine is late.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "brooks",
+    "scale": 0.85
+   },
+   "chars": [
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": 17,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "cross",
+       "angry",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:medicine",
+       "keep",
+       "grumpy"
+      ],
+      [
+       "w:late",
+       "stop",
+       "angry"
+      ]
+     ],
+     "talk": true,
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ]
+  },
+  {
+   "line": "I pointed at the rails.",
+   "set": "rail_station",
+   "cam": {
+    "p0": [
+     18,
+     44,
+     7
+    ],
+    "p1": [
+     16,
+     48,
+     6.2
+    ],
+    "l0": [
+     -2,
+     80,
+     -3
+    ],
+    "l1": [
+     -2,
+     86,
+     -3
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 12,
+     "y": 52,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ],
+      [
+       "w:pointed",
+       "point",
+       "determined",
+       {
+        "look": [
+         -2,
+         86,
+         -3
+        ]
+       }
+      ]
+     ],
+     "back": true,
+     "rz": [
+      -2,
+      86
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ]
+  },
+  {
+   "line": "The dust on the tracks is gone.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "PROP_INSERT",
+    "at": [
+     -2,
+     96,
+     -3.0
+    ],
+    "scale": 2.0,
+    "blur": false
+   },
+   "chars": [],
+   "props": [],
+   "insert": true,
+   "sfx": [
+    "footsteps_gravel:0.6@0.2"
+   ]
+  },
+  {
+   "line": "Someone walked in there tonight.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "TRAIL_TILT",
+    "at": [
+     -2,
+     180,
+     -3.4
+    ]
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "redblink",
+     "y": 330,
+     "every": 1.0
+    }
+   ],
+   "insert": true,
+   "sfx": [
+    "wind_strong:0.5@0"
+   ]
+  },
+  {
+   "line": "And birds don't leave unless someone scares them.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "hawk",
+    "scale": 0.8
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 12,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "think",
+       "thinking",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:leave",
+       "keep",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:scares",
+       "point",
+       "determined",
+       {
+        "look": [
+         -2,
+         236,
+         6
+        ]
+       }
+      ]
+     ],
+     "talk": true,
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ]
+  },
+  {
+   "line": "I stepped in front of the captain.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": [
+     15,
+     60
+    ]
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 11,
+     "y": 56,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined",
+       {
+        "look": "reed"
+       }
+      ],
+      [
+       "w:captain",
+       "keep",
+       "determined",
+       {
+        "look": "reed"
+       }
+      ]
+     ],
+     "to": [
+      13.8,
+      58.2
+     ],
+     "toDur": 1.0,
+     "pose": "walk",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "reed",
+     "cast": "reed",
+     "x": 17.5,
+     "y": 62,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm",
+       {
+        "look": "hawk"
+       }
+      ],
+      [
+       "w:front",
+       "cross",
+       "grumpy",
+       {
+        "look": "hawk"
+       }
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ]
+  },
+  {
+   "line": "Sir, we go in there, we lose the train.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "DIALOG_OTS",
+    "at": "reed"
+   },
+   "chars": [
+    {
+     "id": "reed",
+     "cast": "reed",
+     "x": 16,
+     "y": 54,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "grumpy"
+      ],
+      [
+       "w:lose",
+       "keep",
+       "worried"
+      ]
+     ]
+    },
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 16,
+     "y": 60,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined",
+       {
+        "look": "reed"
+       }
+      ],
+      [
+       "w:Sir",
+       "stop",
+       "determined",
+       {
+        "look": "reed"
+       }
+      ],
+      [
+       "w:train",
+       "keep",
+       "worried",
+       {
+        "look": "reed"
+       }
+      ]
+     ],
+     "talk": true,
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ]
+  },
+  {
+   "line": "Let me take the service tunnel.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "hawk"
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 12,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:service",
+       "point",
+       "sneaky",
+       {
+        "look": [
+         44,
+         200,
+         3
+        ]
+       }
+      ]
+     ],
+     "talk": true,
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ]
+  },
+  {
+   "line": "The captain stared at me.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "INTRO_PUSH",
+    "at": "reed",
+    "ease": "linear"
+   },
+   "chars": [
+    {
+     "id": "reed",
+     "cast": "reed",
+     "x": 17.5,
+     "y": 62,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "thinking",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:stared",
+       "keep",
+       "grumpy",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ]
+  },
+  {
+   "line": "For one long second.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "INTRO_PUSH",
+    "at": "reed"
+   },
+   "chars": [
+    {
+     "id": "reed",
+     "cast": "reed",
+     "x": 17.5,
+     "y": 62,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "grumpy",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:second",
+       "keep",
+       "thinking",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ],
+   "sfx": [
+    "heartbeat@0.1"
+   ],
+   "capY": 1600
+  },
+  {
+   "line": "Hold the train. Follow Hawk.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "LOW_POWER_ORBIT",
+    "at": "reed",
+    "scale": 1.3
+   },
+   "chars": [
+    {
+     "id": "reed",
+     "cast": "reed",
+     "x": 17.5,
+     "y": 62,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:Follow",
+       "point",
+       "determined",
+       {
+        "look": "hawk"
+       }
+      ]
+     ],
+     "talk": true
+    },
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 13,
+     "y": 57.5,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "curious"
+      ],
+      [
+       "w:Hawk",
+       "fistpump",
+       "proud"
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    }
+   ]
+  },
+  {
+   "line": "We crept into the old service tunnel.",
+   "set": "rail_tunnel",
+   "cam": {
+    "preset": "SQUAD_WALK_TOWARD",
+    "at": [
+     0,
+     80
+    ],
+    "travel": 6
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 0,
+     "y": 80,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "sneak",
+       "determined"
+      ],
+      [
+       "w:service",
+       "hush",
+       "sneaky"
+      ]
+     ],
+     "to": [
+      0,
+      74
+     ],
+     "toDur": 1.4,
+     "pose": "walk",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": -3.4,
+     "y": 86,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "sneak",
+       "nervous"
+      ],
+      [
+       "w:old",
+       "keep",
+       "scared"
+      ]
+     ],
+     "to": [
+      -3.4,
+      80
+     ],
+     "toDur": 1.4,
+     "pose": "walk",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "reed",
+     "cast": "reed",
+     "x": 3.4,
+     "y": 86,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "sneak",
+       "determined"
+      ],
+      [
+       "w:tunnel",
+       "keep",
+       "curious"
+      ]
+     ],
+     "to": [
+      3.4,
+      80
+     ],
+     "toDur": 1.4,
+     "pose": "walk"
+    }
+   ],
+   "props": [],
+   "service": true,
+   "sfx": [
+    "footsteps_concrete:0.5@0",
+    "cave_ambience:0.4@0"
+   ]
+  },
+  {
+   "line": "Dripping water. Total silence.",
+   "set": "rail_tunnel",
+   "cam": {
+    "p0": [
+     1.5,
+     52,
+     0.7
+    ],
+    "p1": [
+     1.0,
+     56,
+     0.9
+    ],
+    "l0": [
+     0,
+     66,
+     0.4
+    ],
+    "l1": [
+     0,
+     70,
+     1.2
+    ],
+    "lens": 24,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": -1,
+     "y": 72,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "sneak",
+       "worried"
+      ],
+      [
+       "w:silence",
+       "keep",
+       "nervous"
+      ]
+     ],
+     "to": [
+      -1,
+      66
+     ],
+     "toDur": 1.4,
+     "pose": "walk",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [],
+   "service": true,
+   "sfx": [
+    "tunnel_drip@0.1",
+    "tunnel_drip@0.9"
+   ]
+  },
+  {
+   "line": "Then we heard whispering.",
+   "set": "rail_tunnel",
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "hawk",
+    "scale": 0.8
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 0,
+     "y": 70,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "nervous",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:whispering",
+       "hush",
+       "scared",
+       {
+        "look": [
+         0,
+         20,
+         4
+        ]
+       }
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": -3.6,
+     "y": 75,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared"
+      ],
+      [
+       "w:heard",
+       "tremble",
+       "terrified"
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [],
+   "service": true
+  },
+  {
+   "line": "Sure enough,",
+   "set": "rail_tunnel",
+   "cam": {
+    "preset": "CREST_PEEK",
+    "at": [
+     4,
+     190
+    ],
+    "yaw": 180
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 8.6,
+     "y": 188,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "peek",
+       "sneaky"
+      ],
+      [
+       "50%",
+       "keep",
+       "shocked"
+      ]
+     ],
+     "back": true,
+     "rz": [
+      0,
+      160
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "v1",
+     "cast": "viper",
+     "x": -5,
+     "y": 166,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "sneaky"
+      ],
+      [
+       "55%",
+       "keep",
+       "smug"
+      ]
+     ],
+     "rz": [
+      -5,
+      0
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    },
+    {
+     "id": "v2",
+     "cast": "viper",
+     "x": -1.5,
+     "y": 167,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "smug"
+      ],
+      [
+       "55%",
+       "lookaround",
+       "sneaky"
+      ]
+     ],
+     "rz": [
+      -1.5,
+      0
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    },
+    {
+     "id": "v3",
+     "cast": "viper",
+     "x": 2,
+     "y": 166.5,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "sneaky"
+      ],
+      [
+       "55%",
+       "keep",
+       "giggle"
+      ]
+     ],
+     "rz": [
+      2,
+      0
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    },
+    {
+     "id": "v4",
+     "cast": "viper",
+     "x": 5.5,
+     "y": 167.5,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "55%",
+       "nod",
+       "smug"
+      ]
+     ],
+     "rz": [
+      5.5,
+      0
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    },
+    {
+     "type": "radio",
+     "x": -1.0,
+     "y": 165.6,
+     "z": 4.0,
+     "rz": 170,
+     "ledEvery": 0.5,
+     "screen": "CH 9"
+    }
+   ],
+   "look": "rail_night"
+  },
+  {
+   "line": "the whole Viper squad was there,",
+   "set": "rail_tunnel",
+   "cam": {
+    "preset": "OVERWATCH_HIGH",
+    "at": [
+     0,
+     168
+    ],
+    "yaw": 180,
+    "scale": 0.75
+   },
+   "chars": [
+    {
+     "id": "v1",
+     "cast": "viper",
+     "x": -5,
+     "y": 166,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "sneaky"
+      ],
+      [
+       "55%",
+       "keep",
+       "smug"
+      ]
+     ],
+     "rz": [
+      -5,
+      0
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    },
+    {
+     "id": "v2",
+     "cast": "viper",
+     "x": -1.5,
+     "y": 167,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "smug"
+      ],
+      [
+       "55%",
+       "lookaround",
+       "sneaky"
+      ]
+     ],
+     "rz": [
+      -1.5,
+      0
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    },
+    {
+     "id": "v3",
+     "cast": "viper",
+     "x": 2,
+     "y": 166.5,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "sneaky"
+      ],
+      [
+       "55%",
+       "keep",
+       "giggle"
+      ]
+     ],
+     "rz": [
+      2,
+      0
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    },
+    {
+     "id": "v4",
+     "cast": "viper",
+     "x": 5.5,
+     "y": 167.5,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "55%",
+       "nod",
+       "smug"
+      ]
+     ],
+     "rz": [
+      5.5,
+      0
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    },
+    {
+     "type": "radio",
+     "x": -1.0,
+     "y": 165.6,
+     "z": 4.0,
+     "rz": 170,
+     "ledEvery": 0.5,
+     "screen": "CH 9"
+    }
+   ],
+   "sfx": [
+    "radio_squelch@0.4"
+   ],
+   "look": "rail_night"
+  },
+  {
+   "line": "behind a wall of logs on the rails,",
+   "set": "rail_tunnel",
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": [
+     0,
+     158
+    ],
+    "yaw": 180,
+    "scale": 1.4
+   },
+   "chars": [
+    {
+     "id": "v1",
+     "cast": "viper",
+     "x": -5,
+     "y": 166,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "sneaky"
+      ],
+      [
+       "55%",
+       "keep",
+       "smug"
+      ]
+     ],
+     "rz": [
+      -5,
+      0
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    },
+    {
+     "id": "v2",
+     "cast": "viper",
+     "x": -1.5,
+     "y": 167,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "smug"
+      ],
+      [
+       "55%",
+       "lookaround",
+       "sneaky"
+      ]
+     ],
+     "rz": [
+      -1.5,
+      0
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    },
+    {
+     "id": "v3",
+     "cast": "viper",
+     "x": 2,
+     "y": 166.5,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "sneaky"
+      ],
+      [
+       "55%",
+       "keep",
+       "giggle"
+      ]
+     ],
+     "rz": [
+      2,
+      0
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    },
+    {
+     "id": "v4",
+     "cast": "viper",
+     "x": 5.5,
+     "y": 167.5,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "55%",
+       "nod",
+       "smug"
+      ]
+     ],
+     "rz": [
+      5.5,
+      0
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    },
+    {
+     "type": "radio",
+     "x": -1.0,
+     "y": 165.6,
+     "z": 4.0,
+     "rz": 170,
+     "ledEvery": 0.5,
+     "screen": "CH 9"
+    }
+   ],
+   "look": "rail_night"
+  },
+  {
+   "line": "holding our radio.",
+   "set": "rail_tunnel",
+   "cam": {
+    "preset": "PROP_INSERT",
+    "at": [
+     -1.0,
+     165.6,
+     4.3
+    ],
+    "scale": 2.5
+   },
+   "chars": [
+    {
+     "id": "v2",
+     "cast": "viper",
+     "x": -1.5,
+     "y": 167,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "sneaky",
+       {
+        "look": [
+         -1,
+         165.6,
+         3.7
+        ]
+       }
+      ],
+      [
+       "w:radio",
+       "keep",
+       "smug",
+       {
+        "look": [
+         -1,
+         165.6,
+         3.7
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      -1.5,
+      160
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    },
+    {
+     "type": "radio",
+     "x": -1.0,
+     "y": 165.6,
+     "z": 4.0,
+     "rz": 170,
+     "ledEvery": 0.5,
+     "screen": "CH 9"
+    }
+   ],
+   "insert": true,
+   "freeze": {
+    "t": 0.5,
+    "dur": 0.5,
+    "label": "FAKE RADIO!",
+    "cx": 225,
+    "cy": 420,
+    "r": 120
+   },
+   "sfx": [
+    "radio_static:0.6@0"
+   ],
+   "look": "rail_night"
+  },
+  {
+   "line": "They were the ones who said clear.",
+   "set": "rail_tunnel",
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "hawk",
+    "yaw": 180,
+    "scale": 0.8
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 6.5,
+     "y": 194,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:clear",
+       "keep",
+       "smug",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "rz": "cam",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    },
+    {
+     "type": "radio",
+     "x": -1.0,
+     "y": 165.6,
+     "z": 4.0,
+     "rz": 170,
+     "ledEvery": 0.5,
+     "screen": "CH 9"
+    }
+   ],
+   "look": "rail_night"
+  },
+  {
+   "line": "Then one of them turned around.",
+   "set": "rail_tunnel",
+   "look": "rail_night",
+   "cam": {
+    "preset": "INTRO_PUSH",
+    "at": "v3",
+    "yaw": 180
+   },
+   "chars": [
+    {
+     "id": "v3",
+     "cast": "viper",
+     "x": 2,
+     "y": 166.5,
+     "face": "calm",
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "ready",
+       "calm",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:turned",
+       "flinch",
+       "shocked",
+       {
+        "look": [
+         6.5,
+         194,
+         4
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      2,
+      230
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    }
+   ]
+  },
+  {
+   "line": "Contact! Contact!",
+   "set": "rail_tunnel",
+   "look": "rail_night",
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "v3",
+    "yaw": 180,
+    "shake": [
+     0.2
+    ]
+   },
+   "chars": [
+    {
+     "id": "v3",
+     "cast": "viper",
+     "x": 2,
+     "y": 166.5,
+     "face": "angry",
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "point",
+       "angry",
+       {
+        "look": [
+         6.5,
+         194,
+         4
+        ]
+       }
+      ],
+      [
+       "w:Contact#2",
+       "aim",
+       "angry",
+       {
+        "look": [
+         6.5,
+         194,
+         4
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      2,
+      230
+     ],
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    }
+   ],
+   "sfx": [
+    "alarm_beep_1:0.4@0.0"
+   ]
+  },
+  {
+   "line": "The whole tunnel lit up with gunfire.",
+   "set": "rail_tunnel",
+   "look": "rail_night",
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": [
+     0,
+     166
+    ],
+    "yaw": 180,
+    "scale": 1.3,
+    "shake": [
+     0.3,
+     0.8,
+     1.3
+    ]
+   },
+   "chars": [
+    {
+     "id": "v1",
+     "cast": "viper",
+     "x": -5,
+     "y": 166,
+     "face": "angry",
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "aim",
+       "angry",
+       {
+        "look": [
+         5,
+         194,
+         4
+        ]
+       }
+      ],
+      [
+       "30%",
+       "fire",
+       "angry",
+       {
+        "look": [
+         5,
+         194,
+         4
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      -5,
+      230
+     ]
+    },
+    {
+     "id": "v2",
+     "cast": "viper",
+     "x": -1.5,
+     "y": 167,
+     "face": "angry",
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "aim",
+       "angry",
+       {
+        "look": [
+         5,
+         194,
+         4
+        ]
+       }
+      ],
+      [
+       "30%",
+       "fire",
+       "angry",
+       {
+        "look": [
+         5,
+         194,
+         4
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      -1.5,
+      230
+     ]
+    },
+    {
+     "id": "v3",
+     "cast": "viper",
+     "x": 2,
+     "y": 166.5,
+     "face": "angry",
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "aim",
+       "angry",
+       {
+        "look": [
+         5,
+         194,
+         4
+        ]
+       }
+      ],
+      [
+       "30%",
+       "fire",
+       "angry",
+       {
+        "look": [
+         5,
+         194,
+         4
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      2,
+      230
+     ]
+    },
+    {
+     "id": "v4",
+     "cast": "viper",
+     "x": 5.5,
+     "y": 167.5,
+     "face": "angry",
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "aim",
+       "angry",
+       {
+        "look": [
+         5,
+         194,
+         4
+        ]
+       }
+      ],
+      [
+       "30%",
+       "fire",
+       "angry",
+       {
+        "look": [
+         5,
+         194,
+         4
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      5.5,
+      230
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    }
+   ],
+   "sfx": [
+    "machinegun@0.1",
+    "gunshot@0.6",
+    "gunshot2@1.1"
+   ],
+   "pad": 0.7
+  },
+  {
+   "line": "Brooks! Cover left!",
+   "set": "rail_tunnel",
+   "look": "rail_night",
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": [
+     2,
+     196
+    ],
+    "scale": 1.2,
+    "shake": [
+     0.4,
+     1.0
+    ]
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 5,
+     "y": 194,
+     "face": "angry",
+     "talk": true,
+     "act": [
+      [
+       0,
+       "fire",
+       "angry",
+       {
+        "look": [
+         0,
+         166,
+         4
+        ]
+       }
+      ],
+      [
+       "w:Cover",
+       "point",
+       "determined",
+       {
+        "look": [
+         -8,
+         190,
+         3
+        ]
+       }
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": -2,
+     "y": 197,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "cower",
+       "scared"
+      ],
+      [
+       "w:left",
+       "fire",
+       "determined",
+       {
+        "look": [
+         0,
+         166,
+         4
+        ]
+       }
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    }
+   ],
+   "sfx": [
+    "machinegun:0.7@0.2"
+   ]
+  },
+  {
+   "line": "Bullets sparked off the rails.",
+   "set": "rail_tunnel",
+   "look": "rail_night",
+   "cam": {
+    "preset": "PROP_INSERT",
+    "at": [
+     1,
+     180,
+     0.6
+    ],
+    "scale": 1.8,
+    "blur": false
+   },
+   "insert": true,
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparks",
+     "t": 0.2,
+     "pos": [
+      1,
+      180,
+      0.3
+     ]
+    },
+    {
+     "type": "sparks",
+     "t": 0.7,
+     "pos": [
+      -1,
+      178,
+      0.3
+     ]
+    },
+    {
+     "type": "sparks",
+     "t": 1.1,
+     "pos": [
+      2,
+      182,
+      0.3
+     ]
+    }
+   ],
+   "sfx": [
+    "gunshot@0.2",
+    "gunshot2@0.7",
+    "gunshot@1.1"
+   ],
+   "pad": 0.4
+  },
+  {
+   "line": "Then their leader pulled out a detonator.",
+   "set": "rail_tunnel",
+   "look": "rail_night",
+   "cam": {
+    "preset": "INTRO_PUSH",
+    "at": "v2",
+    "yaw": 180
+   },
+   "chars": [
+    {
+     "id": "v2",
+     "cast": "viper",
+     "x": -1.5,
+     "y": 167,
+     "face": "smug",
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "ready",
+       "angry",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:detonator",
+       "hold",
+       "sneaky",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "rz": [
+      -1.5,
+      230
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    },
+    {
+     "type": "redblink",
+     "x": -2.9,
+     "y": 166.2,
+     "z": 2.0,
+     "every": 0.4
+    }
+   ]
+  },
+  {
+   "line": "If we go down, this tunnel goes with us!",
+   "set": "rail_tunnel",
+   "look": "rail_night",
+   "capY": 1600,
+   "cam": {
+    "preset": "ECU_REVEAL",
+    "at": "v2",
+    "yaw": 180
+   },
+   "chars": [
+    {
+     "id": "v2",
+     "cast": "viper",
+     "x": -1.5,
+     "y": 167,
+     "face": "smug",
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "hold",
+       "smug",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:tunnel",
+       "laugh",
+       "sneaky",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:us",
+       "keep",
+       "angry",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "rz": [
+      -1.5,
+      230
+     ],
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    },
+    {
+     "type": "redblink",
+     "x": -2.9,
+     "y": 166.2,
+     "z": 2.0,
+     "every": 0.25
+    }
+   ]
+  },
+  {
+   "line": "I didn't think. I shot the wire.",
+   "set": "rail_tunnel",
+   "look": "rail_night",
+   "cam": {
+    "preset": "LOW_POWER_ORBIT",
+    "at": "hawk",
+    "shake": [
+     1.2
+    ]
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 5,
+     "y": 194,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "aim",
+       "determined",
+       {
+        "look": [
+         -1.5,
+         167,
+         4
+        ]
+       }
+      ],
+      [
+       "w:shot",
+       "fire",
+       "angry",
+       {
+        "look": [
+         -1.5,
+         167,
+         4
+        ]
+       }
+      ],
+      [
+       "85%",
+       "aim",
+       "smug",
+       {
+        "look": [
+         -1.5,
+         167,
+         4
+        ]
+       }
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    }
+   ],
+   "sfx": [
+    "gunshot@1.15"
+   ],
+   "pad": 0.5
+  },
+  {
+   "line": "But one charge was already burning.",
+   "set": "rail_tunnel",
+   "look": "rail_night",
+   "cam": {
+    "preset": "PROP_INSERT",
+    "at": [
+     0,
+     153,
+     1.5
+    ],
+    "scale": 2.4,
+    "blur": false
+   },
+   "insert": true,
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    },
+    {
+     "type": "vdb",
+     "name": "campfire",
+     "x": 0,
+     "y": 152.5,
+     "z": 0.5,
+     "t": -1,
+     "height": 4,
+     "loop": true,
+     "fire": 5,
+     "flash": 20000.0
+    },
+    {
+     "type": "redblink",
+     "x": 1,
+     "y": 152,
+     "z": 1.2,
+     "every": 0.15
+    }
+   ],
+   "sfx": [
+    "alarm_beep_2:0.5@0.3"
+   ],
+   "pad": 0.4
+  },
+  {
+   "line": "Everybody out! Run!",
+   "set": "rail_tunnel",
+   "look": "rail_night",
+   "cam": {
+    "preset": "INTRO_PUSH",
+    "at": "hawk",
+    "shake": [
+     0.3
+    ]
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 5,
+     "y": 194,
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "beckon",
+       "scared",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:Run",
+       "wave",
+       "terrified",
+       {
+        "look": [
+         0,
+         240,
+         4
+        ]
+       }
+      ]
+     ],
+     "talk": true,
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    }
+   ]
+  },
+  {
+   "line": "We sprinted for the light.",
+   "set": "rail_tunnel",
+   "look": "rail_night",
+   "cam": {
+    "preset": "SQUAD_WALK_TOWARD",
+    "at": [
+     1,
+     212
+    ],
+    "yaw": 180,
+    "travel": 10
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 1,
+     "y": 200,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ],
+      [
+       "w:light",
+       "keep",
+       "scared"
+      ]
+     ],
+     "to": [
+      1,
+      216
+     ],
+     "toDur": 1.6,
+     "pose": "run",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": -4,
+     "y": 197,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "terrified"
+      ],
+      [
+       "w:sprinted",
+       "keep",
+       "scared"
+      ]
+     ],
+     "to": [
+      -4,
+      213
+     ],
+     "toDur": 1.6,
+     "pose": "run",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "reed",
+     "cast": "reed",
+     "x": 5.5,
+     "y": 196,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ],
+      [
+       "w:light",
+       "keep",
+       "scared"
+      ]
+     ],
+     "to": [
+      5.5,
+      212
+     ],
+     "toDur": 1.6,
+     "pose": "run"
+    }
+   ],
+   "props": [
+    {
+     "type": "logs",
+     "y": 152
+    }
+   ],
+   "sfx": [
+    "footsteps_gravel_1@0"
+   ]
+  },
+  {
+   "line": "Behind us, the logs exploded.",
+   "set": "rail_tunnel",
+   "look": "rail_night",
+   "cam": {
+    "p0": [
+     3,
+     236,
+     3.6
+    ],
+    "p1": [
+     3,
+     240,
+     3.2
+    ],
+    "l0": [
+     0,
+     165,
+     7
+    ],
+    "l1": [
+     0,
+     165,
+     7
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "shake": [
+     0.15,
+     0.5,
+     0.9
+    ]
+   },
+   "slow": 0.75,
+   "noFix": true,
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 1,
+     "y": 208,
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "keep",
+       "terrified"
+      ],
+      [
+       "50%",
+       "keep",
+       "scared"
+      ]
+     ],
+     "to": [
+      1,
+      226
+     ],
+     "toDur": 2.4,
+     "pose": "run",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": -5,
+     "y": 205,
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared"
+      ],
+      [
+       "50%",
+       "keep",
+       "terrified"
+      ]
+     ],
+     "to": [
+      -5,
+      223
+     ],
+     "toDur": 2.4,
+     "pose": "run",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "reed",
+     "cast": "reed",
+     "x": 5.5,
+     "y": 204,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "terrified"
+      ],
+      [
+       "50%",
+       "keep",
+       "determined"
+      ]
+     ],
+     "to": [
+      5.5,
+      222
+     ],
+     "toDur": 2.4,
+     "pose": "run"
+    }
+   ],
+   "props": [
+    {
+     "type": "vdb",
+     "name": "ground_explosion",
+     "x": 0,
+     "y": 160,
+     "z": 0,
+     "t": 0.1,
+     "height": 15,
+     "hold": true,
+     "fire": 6,
+     "flash": 300000.0
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "t": 0.12
+    }
+   ],
+   "sfx": [
+    "explosion_2@0.08",
+    "explosion_distant_1:0.6@0.6"
+   ],
+   "pad": 0.9
+  },
+  {
+   "line": "Fire chased us down the tunnel.",
+   "set": "rail_tunnel",
+   "look": "rail_night",
+   "cam": {
+    "p0": [
+     -3,
+     242,
+     2.8
+    ],
+    "p1": [
+     -3,
+     246,
+     2.6
+    ],
+    "l0": [
+     0,
+     190,
+     6
+    ],
+    "l1": [
+     0,
+     190,
+     6
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "shake": [
+     0.4,
+     1.0
+    ]
+   },
+   "noFix": true,
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 1,
+     "y": 222,
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "keep",
+       "terrified"
+      ],
+      [
+       "w:chased",
+       "keep",
+       "scared"
+      ]
+     ],
+     "to": [
+      1,
+      236
+     ],
+     "toDur": 1.9,
+     "pose": "run",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": -5,
+     "y": 219,
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared"
+      ],
+      [
+       "w:tunnel",
+       "keep",
+       "terrified"
+      ]
+     ],
+     "to": [
+      -5,
+      233
+     ],
+     "toDur": 1.9,
+     "pose": "run",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "vdb",
+     "name": "gasoline_explosion",
+     "x": 0,
+     "y": 192,
+     "z": 0,
+     "t": 0.0,
+     "height": 15,
+     "hold": true,
+     "fire": 6,
+     "flash": 200000.0
+    }
+   ],
+   "sfx": [
+    "explosion_3:0.7@0.1"
+   ],
+   "pad": 0.6
+  },
+  {
+   "line": "We hit the platform as the smoke rolled out.",
+   "set": "rail_station",
+   "look": "rail_night",
+   "cam": {
+    "p0": [
+     13,
+     172,
+     3.4
+    ],
+    "p1": [
+     13,
+     176,
+     3.0
+    ],
+    "l0": [
+     2,
+     226,
+     8
+    ],
+    "l1": [
+     2,
+     226,
+     10
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "shake": [
+     0.3
+    ]
+   },
+   "noFix": true,
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 9,
+     "y": 210,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "terrified"
+      ],
+      [
+       "w:platform",
+       "keep",
+       "determined"
+      ]
+     ],
+     "to": [
+      10,
+      194
+     ],
+     "toDur": 1.8,
+     "pose": "run",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": 14,
+     "y": 214,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared"
+      ],
+      [
+       "w:smoke",
+       "keep",
+       "shocked"
+      ]
+     ],
+     "to": [
+      15,
+      198
+     ],
+     "toDur": 1.8,
+     "pose": "run",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "reed",
+     "cast": "reed",
+     "x": 19,
+     "y": 211,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ],
+      [
+       "w:rolled",
+       "keep",
+       "scared"
+      ]
+     ],
+     "to": [
+      19.5,
+      196
+     ],
+     "toDur": 1.8,
+     "pose": "run"
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    },
+    {
+     "type": "vdb",
+     "name": "gasoline_explosion",
+     "x": -2,
+     "y": 238,
+     "z": -3.4,
+     "t": -7,
+     "height": 34,
+     "hold": true,
+     "fire": 2,
+     "light": false
+    }
+   ],
+   "pad": 0.5
+  },
+  {
+   "line": "The Vipers crawled out, coughing, hands up.",
+   "set": "rail_station",
+   "look": "rail_night",
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": [
+     14,
+     206
+    ],
+    "scale": 1.5
+   },
+   "chars": [
+    {
+     "id": "v0",
+     "cast": "viper",
+     "x": 8.0,
+     "y": 205,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "slump",
+       "sad"
+      ],
+      [
+       "w:hands",
+       "armsup",
+       "nervous"
+      ],
+      [
+       "w:coughing",
+       "keep",
+       "teary"
+      ]
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    },
+    {
+     "id": "v1",
+     "cast": "viper",
+     "x": 11.5,
+     "y": 206,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "slump",
+       "sad"
+      ],
+      [
+       "w:hands",
+       "armsup",
+       "nervous"
+      ],
+      [
+       "w:coughing",
+       "keep",
+       "teary"
+      ]
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    },
+    {
+     "id": "v2",
+     "cast": "viper",
+     "x": 15.0,
+     "y": 205,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "slump",
+       "sad"
+      ],
+      [
+       "w:hands",
+       "armsup",
+       "nervous"
+      ],
+      [
+       "w:coughing",
+       "keep",
+       "teary"
+      ]
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    },
+    {
+     "id": "v3",
+     "cast": "viper",
+     "x": 18.5,
+     "y": 206,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "slump",
+       "sad"
+      ],
+      [
+       "w:hands",
+       "armsup",
+       "nervous"
+      ],
+      [
+       "w:coughing",
+       "keep",
+       "teary"
+      ]
+     ],
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "vdb",
+     "name": "gasoline_explosion",
+     "x": -2,
+     "y": 238,
+     "z": -3.4,
+     "t": -8,
+     "height": 34,
+     "hold": true,
+     "fire": 2,
+     "light": false
+    }
+   ],
+   "sfx": [
+    "crowd_cheer_1:0.25@1.2"
+   ]
+  },
+  {
+   "line": "Echo, the tunnel is clear. For real this time.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "hawk",
+    "scale": 0.8
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 12,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "proud",
+       {
+        "look": [
+         0.9,
+         159.2,
+         3.8
+        ]
+       }
+      ],
+      [
+       "w:clear",
+       "keep",
+       "smug",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "talk": true,
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "radio",
+     "x": 10.9,
+     "y": 57.2,
+     "z": 3.8,
+     "rz": 20,
+     "led": [
+      0.4,
+      0.8,
+      1.2
+     ]
+    }
+   ],
+   "sfx": [
+    "radio_squelch@0"
+   ],
+   "look": "rail_night"
+  },
+  {
+   "line": "The train roared through Tunnel Nine,",
+   "set": "rail_station",
+   "cam": {
+    "p0": [
+     12,
+     214,
+     1.4
+    ],
+    "p1": [
+     10,
+     218,
+     1.8
+    ],
+    "l0": [
+     -2,
+     150,
+     6
+    ],
+    "l1": [
+     -2,
+     236,
+     8
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "blur": false
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2,
+     "to": [
+      -2,
+      470
+     ],
+     "toDur": 3.2,
+     "toAt": 0
+    },
+    {
+     "type": "vdb",
+     "name": "gasoline_explosion",
+     "x": -2,
+     "y": 238,
+     "z": -3.4,
+     "t": -9,
+     "height": 30,
+     "hold": true,
+     "fire": 1,
+     "light": false
+    }
+   ],
+   "sfx": [
+    "train_pass@0",
+    "train_horn@0.2"
+   ],
+   "insert": true,
+   "pad": 0.8
+  },
+  {
+   "line": "right through the smoke, right on time.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "reed"
+   },
+   "chars": [
+    {
+     "id": "reed",
+     "cast": "reed",
+     "x": 17.5,
+     "y": 62,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "proud",
+       {
+        "look": [
+         -2,
+         236,
+         6
+        ]
+       }
+      ],
+      [
+       "w:time",
+       "nod",
+       "happy",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "clock",
+     "x": 12,
+     "y": 30,
+     "z": 11,
+     "time": "12:01"
+    }
+   ],
+   "sfx": [
+    "church_bell:0.4@0.1"
+   ]
+  },
+  {
+   "line": "Brooks stared at me. How did you know?",
+   "set": "rail_station",
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "brooks",
+    "scale": 0.85
+   },
+   "chars": [
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": 17,
+     "y": 60,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "shocked",
+       {
+        "look": "hawk"
+       }
+      ],
+      [
+       "w:know",
+       "shrug",
+       "confused",
+       {
+        "look": "hawk"
+       }
+      ]
+     ],
+     "talk": true,
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 13,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:stared",
+       "keep",
+       "smug"
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": []
+  },
+  {
+   "line": "Are you some kind of genius?",
+   "set": "rail_station",
+   "cam": {
+    "preset": "DIALOG_OTS",
+    "at": "hawk",
+    "side": -1
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 15,
+     "y": 54,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "smug"
+      ],
+      [
+       "w:genius",
+       "keep",
+       "proud"
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": 15,
+     "y": 60,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "curious",
+       {
+        "look": "hawk"
+       }
+      ],
+      [
+       "w:genius",
+       "point",
+       "awe",
+       {
+        "look": "hawk"
+       }
+      ]
+     ],
+     "talk": true,
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": []
+  },
+  {
+   "line": "I smiled. No. I'm the guy who feeds the pigeons.",
+   "set": "rail_station",
+   "cam": {
+    "preset": "INTRO_PUSH",
+    "at": "hawk",
+    "ease": "out"
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 12,
+     "y": 58,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "smug",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:smiled",
+       "keep",
+       "happy",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:pigeons",
+       "tiphat",
+       "proud",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "92%",
+       "nod",
+       "proud",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "talk": true,
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": 16.8,
+     "y": 61.5,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "curious",
+       {
+        "look": "hawk"
+       }
+      ],
+      [
+       "w:feeds",
+       "keep",
+       "shocked",
+       {
+        "look": "hawk"
+       }
+      ]
+     ],
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always"
+    }
+   ],
+   "props": [
+    {
+     "type": "birds",
+     "x": 30,
+     "y": 100,
+     "z": 20,
+     "t0": 0.2,
+     "n": 6,
+     "dir": [
+      -1,
+      -2.2,
+      -0.9
+     ],
+     "speed": 9,
+     "spread": 3
+    }
+   ],
+   "sfx": [
+    "laugh@2.2"
+   ],
+   "pad": 1.6
+  }
+ ]
+}

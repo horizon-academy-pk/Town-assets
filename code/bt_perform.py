@@ -159,7 +159,7 @@ def g_hush(t, a, c):
     e = _env(t, 0.22); return {'RUA': (55*e, 52*e, 0), 'RLA': (128*e, 0, 0), 'UT': (-8*e, 0, 0), 'Head': (-4*e, 0, 6*e)}
 def g_aim(t, a, c):   # rifle at the shoulder, both hands on it (bt_vfx guns)
     e = _env(t, 0.18); sway = math.sin(t*1.7)*1.5
-    return {'RUA': (86*e, -12*e, 0), 'RLA': (22*e, 0, 0), 'LUA': (84*e, 38*e, 0), 'LLA': (34*e, 0, 0), 'Head': (4*e, -6*e+sway, 0), 'UT': (0, -8*e, 0)}
+    return {'RUA': (94*e, -14*e, 0), 'RLA': (26*e, 0, 0), 'LUA': (90*e, 40*e, 0), 'LLA': (38*e, 0, 0), 'Head': (8*e, -8*e+sway, 0), 'UT': (0, -8*e, 0)}
 def g_ready(t, a, c):   # low ready: rifle across the body, muzzle down-forward (default for gun holders)
     e = _env(t, 0.25); b = math.sin(t*1.3)*2
     return {'RUA': (48*e+b, -14*e, 0), 'RLA': (30*e, 0, 0), 'LUA': (52*e+b, 34*e, 0), 'LLA': (48*e, 0, 0), 'UT': (0, -5*e, 0)}
@@ -297,6 +297,8 @@ class Performer:
             if t >= self.e.get('propUntil', 1e9): show = False
             bs = self.held.get('bs') or tuple(self.held.scale); self.held['bs'] = bs
             self.held.scale = bs if show else (0.001, 0.001, 0.001)
+            if self.held.get('flash'):
+                import bt_vfx; bt_vfx.muzzle(self.held, show and a == 'fire', t)
 
         # face
         if self.fc:

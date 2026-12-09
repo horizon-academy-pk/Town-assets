@@ -109,4 +109,28 @@ def gun(name, length=2.9):
     rot = {0: Matrix.Rotation(math.radians(-90), 4, 'Z'), 1: Matrix.Rotation(math.radians(180), 4, 'Z'), 2: Matrix.Rotation(math.radians(90), 4, 'X')}[ax]
     if os.environ.get('BT_GUNFLIP'): rot = Matrix.Rotation(math.radians(180), 4, 'Z') @ rot
     bpy.context.view_layer.update(); root.matrix_world = rot @ root.matrix_world; bpy.context.view_layer.update()
+    # muzzle flash at the front end (-Y): emissive star + orange point light, toggled by muzzle(root, on)
+    me = bpy.data.meshes.new('mflash'); r = length*0.09
+    v = [(0, 0, 0)]+[(r*math.cos(a)*(1 if i % 2 else 0.4), -r*1.6*(1 if i % 2 else 0.5), r*math.sin(a)*(1 if i % 2 else 0.4)) for i, a in enumerate([k*math.pi/4 for k in range(8)])]
+    f = [(0, 1+i, 1+(i+1) % 8) for i in range(8)]
+    me.from_pydata(v, [], f); fl = bpy.data.objects.new('mflash', me); bpy.context.scene.collection.objects.link(fl)
+    m = bpy.data.materials.new('mflash_m'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (1, 0.7, 0.3, 1); b.inputs['Emission Color'].default_value = (1, 0.42, 0.08, 1); b.inputs['Emission Strength'].default_value = 22
+    me.materials.append(m)
+    ld = bpy.data.lights.new('mflash_l', 'POINT'); ld.color = (1, 0.6, 0.25); ld.energy = 0; ld.shadow_soft_size = 0.3
+    li = bpy.data.objects.new('mflash_l', ld); bpy.context.scene.collection.objects.link(li)
+    for o in (fl, li):
+        o.location = (0, -length/2-0.05, length*0.03); bpy.context.view_layer.update()
+        mw = o.matrix_world.copy(); o.parent = root; bpy.context.view_layer.update(); o.matrix_world = mw
+    fl.scale = (0.001, 0.001, 0.001); root['flash'] = fl.name; root['flashl'] = li.name
     return root
+
+def muzzle(root, on, t=0.0):
+    fl = bpy.data.objects.get(root.get('flash', '')); li = bpy.data.objects.get(root.get('flashl', ''))
+    if not fl: return
+    k = 1.0 if on else 0.0
+    if on:   # ~9 shots/s: bright on the kick, off between
+        ph = (t*9) % 1.0; k = 1.0 if ph < 0.35 else 0.0
+        fl.rotation_euler = (0, (t*137) % 6.28, 0)
+    s = 0.38+0.3*k if k else 0.001; fl.scale = (s, s, s)
+    if li: li.data.energy = 4000*k
