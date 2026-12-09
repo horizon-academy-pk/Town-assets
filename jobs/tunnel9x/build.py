@@ -86,7 +86,7 @@ end[1]['props'].append({"type": "vdb", "name": "gasoline_explosion", "x": -2, "y
 end[2]['line'] = "right through the smoke, right on time."
 end[2]['cam'] = {"preset": "MEDIUM_PUSH", "at": "reed"}; end[2].pop('insert', None)
 end[2]['chars'] = [{"id": "reed", "cast": "reed", "x": 17.5, "y": 62, "face": "calm", "act": [[0, "keep", "proud", {"look": [-2, 236, 6]}], ["w:time", "nod", "happy", {"look": "cam"}]]}]
-end[5]['chars'][0]['act'].append(['92%', 'nod', 'proud', {'look': 'cam'}])
+end[5]['chars'][0]['act'] += [['w:guy', 'keep', 'smug', {'look': 'cam'}], ['92%', 'nod', 'proud', {'look': 'cam'}]]
 S += [gunify(e) for e in end]
 J = {k: v for k, v in T.items() if k != 'shots'}
 J.update(title="Army Secret Missions: Tunnel Nine", slug="tunnel9x", shots=S)
