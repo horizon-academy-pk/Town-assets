@@ -20,7 +20,8 @@ on:
         default: true
 
 permissions:
-  contents: read
+  contents: write
+  actions: read
 
 concurrency:
   group: town-modal-${{ inputs.job || 'smoke' }}
@@ -88,3 +89,11 @@ jobs:
           path: output/
           retention-days: 7
           if-no-files-found: ignore
+      - name: Publish as pre-release
+        if: always() && inputs.mode != 'smoke'
+        env: { GH_TOKEN: "${{ github.token }}", S: "${{ inputs.job }}" }
+        run: |
+          [ -d output ] || exit 0
+          tag="modal-$S-$(date -u +%m%d-%H%M)"; tar czf /tmp/all.tgz -C output .
+          files=$(find output -type f \( -name 'sheet*.jpg' -o -name 'scan.txt' -o -name 'status.json' -o -name 'log.txt' -o -name 'chk.jpg' -o -name '*.mp4' \))
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --prerelease -t "$tag" -n "modal run ${{ github.run_id }}" /tmp/all.tgz $files

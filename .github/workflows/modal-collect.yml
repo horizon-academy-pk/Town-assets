@@ -1,0 +1,19 @@
+name: modal-collect (artifact -> pre-release)
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: modal-render run id, required: true }
+      slug: { description: job slug, required: true }
+permissions: { contents: write, actions: read }
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", R: "${{ inputs.run_id }}", S: "${{ inputs.slug }}" }
+        run: |
+          gh run download "$R" -R "$GITHUB_REPOSITORY" -D out
+          cd out; find . -type f | head -50
+          tag="modal-$S-$(date -u +%m%d-%H%M)"
+          tar czf all.tgz --exclude=all.tgz . 
+          files=$(find . -type f \( -name 'sheet*.jpg' -o -name 'scan.txt' -o -name 'status.json' -o -name 'log.txt' -o -name 'chk.jpg' -o -name '*.mp4' \))
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --prerelease -t "$tag" -n "from run $R" all.tgz $files
