@@ -1,0 +1,20 @@
+name: vfx-sample (guns + a few VDB frames from Modal -> release vfx-sample, for local tests)
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m venv /tmp/mv && /tmp/mv/bin/pip install -q 'modal==1.7.0'; M=/tmp/mv/bin/modal
+          mkdir -p s && cd s
+          $M volume get --force town-vfx /guns_quaternius guns_quaternius >/dev/null
+          for f in 0000 0030 0060 0120; do mkdir -p ground_explosion; $M volume get --force town-vfx /ground_explosion/pack/ground_explosion/ground_explosion_VDB/ground_explosion_$f.vdb ground_explosion/ >/dev/null; done
+          for f in 0 20 60; do mkdir -p fire; $M volume get --force town-vfx /fire/Fire_01/embergen_fire_a_$f.vdb fire/ >/dev/null; done
+          du -sh *; cd ..; tar czf vfx-sample.tgz s
+          gh release delete vfx-sample -R "$GITHUB_REPOSITORY" -y --cleanup-tag || true
+          gh release create vfx-sample -R "$GITHUB_REPOSITORY" --prerelease -t vfx-sample -n "local test subset of town-vfx" vfx-sample.tgz
