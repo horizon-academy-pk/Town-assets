@@ -99,7 +99,7 @@ def shot(idx):
     else: ground(sh.get('ground', 'asphalt' if look in ('horror', 'night') else 'sand'))
     if not WSET and not NOSET: lights(look)
     MOVERS = []   # props that drive: (obj, start, end, dur, t0)
-    MAILBOXES = []; GSTEPS = []; PORCH = []; BALLS = []; MONSTERS = []; TEDDIES = []; RAIL = []
+    MAILBOXES = []; GSTEPS = []; PORCH = []; BALLS = []; MONSTERS = []; TEDDIES = []; RAIL = []; VFX = []
     SNOWMEN = []  # (root, parts, spec): spec may have to/toDur/toAt, turn [t, deg], sink [t, dur], wobble
     RIMO = rim_light(look) if sh.get('rim', JS.get('rim', True)) else None
     if RIMO: RIMO.visible_glossy = False   # the rim area light showed as white squares mirrored in ice/wet floors
@@ -153,6 +153,9 @@ def shot(idx):
         elif p.get('type') in ('clock', 'radio', 'birds', 'logs', 'crates', 'redblink', 'bulb'):
             import bt_rail; r = bt_rail.make_prop(p)
             if r: RAIL.append(r)
+        elif p.get('type') == 'vdb':   # bt_vfx: real CC0 explosion / fire / smoke VDB sequence
+            import bt_vfx; r = bt_vfx.vdb(p)
+            if r: VFX.append(r)
         elif p.get('type') == 'letter':
             o = bt_lib.envelope_prop(p.get('x', 0), p.get('y', 0), p.get('z', 0.02), p.get('rz', 0), p.get('glow', False), p.get('s', 1))
     cast = dict(JS.get('cast', {})); cast.setdefault('watcher', WATCHER); actors = []
@@ -321,6 +324,8 @@ def shot(idx):
             if fd: fd['mul'].inputs[1].default_value = 0.9*a; fd['bsdf'].inputs['Emission Strength'].default_value = 0.35*a
         if RAIL:
             import bt_rail; bt_rail.frame(RAIL, t)
+        if VFX:
+            import bt_vfx; bt_vfx.frame(VFX, t)
         for o, a0, a1, dd, t0 in MOVERS:   # cars ease out to a stop at 'to'
             k = max(0, min(1, (t-t0)/max(0.1, dd))); k = 1-(1-k)**2; o.location = a0.lerp(a1, k)
         for fx in (sh.get('fx', []) if extras else []):

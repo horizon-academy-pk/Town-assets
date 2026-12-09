@@ -1,0 +1,761 @@
+{
+ "fps": 24,
+ "size": [
+  450,
+  800
+ ],
+ "samples": 3,
+ "gpuSamples": 48,
+ "look": "rail_night",
+ "hdr": "4k/hdri/satara_night.hdr",
+ "hdrStrength": 0.35,
+ "rim": true,
+ "capStyle": "ref",
+ "capY": 1290,
+ "lufs": -14,
+ "tempo": 1.12,
+ "pitch": 4.5,
+ "voice": "kokoro am_liam speed 1.1, tempo 1.12, pitch +4.5",
+ "title": "Army Secret Missions: Tunnel Nine (action sample)",
+ "slug": "armyfx01",
+ "pad": 0.05,
+ "music": "file:music/neon_heist_groove.mp3",
+ "musicVol": 0.18,
+ "cast": {
+  "hawk": {
+   "avatar": "army_cap",
+   "facekit": {
+    "iris": "#3a6a3a",
+    "brow": "#3a2a1a"
+   }
+  },
+  "reed": {
+   "avatar": "army_gen",
+   "facekit": {
+    "iris": "#4a5a6a",
+    "brow": "#a0a0a0"
+   }
+  },
+  "brooks": {
+   "avatar": "army_brooks",
+   "facekit": {
+    "iris": "#4a3020",
+    "brow": "#2a1a10"
+   }
+  },
+  "s1": {
+   "avatar": "army_scout",
+   "facekit": {
+    "iris": "#3a3a2a",
+    "brow": "#3a2a1a"
+   }
+  },
+  "s2": {
+   "avatar": "army_radio",
+   "facekit": {
+    "iris": "#2a4a6a",
+    "brow": "#5a3a1a"
+   }
+  },
+  "viper": {
+   "avatar": "army_rival",
+   "facekit": {
+    "iris": "#5a3a1a",
+    "brow": "#1a1a1a"
+   }
+  }
+ },
+ "shots": [
+  {
+   "cam": {
+    "preset": "SKY_DROP",
+    "at": [
+     15,
+     60
+    ]
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 12,
+     "y": 58,
+     "face": "calm",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:Tunnel",
+       "keep",
+       "curious",
+       {
+        "look": [
+         -2,
+         236,
+         6
+        ]
+       }
+      ],
+      [
+       "w:medicine",
+       "nod",
+       "determined"
+      ]
+     ]
+    },
+    {
+     "id": "reed",
+     "cast": "reed",
+     "x": 17.5,
+     "y": 62,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ],
+      [
+       "w:Nine",
+       "cross",
+       "determined"
+      ]
+     ]
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": 21.5,
+     "y": 58,
+     "face": "calm",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "keep",
+       "bored"
+      ],
+      [
+       "w:train",
+       "shrug",
+       "grumpy"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    },
+    {
+     "type": "redblink",
+     "x": -2,
+     "y": 96,
+     "z": -3.1,
+     "every": 0.8
+    }
+   ],
+   "sfx": [
+    "train_horn_1:0.4@0.2"
+   ],
+   "line": "Midnight. Tunnel Nine. One train full of medicine.",
+   "set": "rail_station"
+  },
+  {
+   "cam": {
+    "preset": "HERO_OTS_TRACK",
+    "at": "hawk"
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 10,
+     "y": 70,
+     "face": "curious",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "keep",
+       "curious",
+       {
+        "look": [
+         -2,
+         96,
+         -3
+        ]
+       }
+      ],
+      [
+       "w:red",
+       "point",
+       "shocked",
+       {
+        "look": [
+         -2,
+         96,
+         -3
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    },
+    {
+     "type": "redblink",
+     "x": -2,
+     "y": 96,
+     "z": -3.1,
+     "every": 0.6
+    }
+   ],
+   "sfx": [
+    "alarm_beep_1:0.5@1.0"
+   ],
+   "line": "Then Hawk saw it, a red light blinking under the rails.",
+   "set": "rail_station"
+  },
+  {
+   "cam": {
+    "preset": "INTRO_PUSH",
+    "at": "hawk",
+    "shake": [
+     0.3
+    ]
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 10,
+     "y": 70,
+     "face": "scared",
+     "talk": true,
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "stop",
+       "terrified",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:bomb",
+       "beckon",
+       "scared"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    },
+    {
+     "type": "redblink",
+     "x": -2,
+     "y": 96,
+     "z": -3.1,
+     "every": 0.25
+    }
+   ],
+   "line": "Get down! It's a bomb!",
+   "set": "rail_station"
+  },
+  {
+   "cam": {
+    "p0": [
+     17,
+     44,
+     3.2
+    ],
+    "p1": [
+     16,
+     50,
+     2.8
+    ],
+    "l0": [
+     0,
+     96,
+     9
+    ],
+    "l1": [
+     0,
+     96,
+     12
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "shake": [
+     0.15,
+     0.4,
+     0.8
+    ]
+   },
+   "slow": 0.75,
+   "chars": [
+    {
+     "id": "reed",
+     "cast": "reed",
+     "x": 12,
+     "y": 60,
+     "face": "shocked",
+     "back": true,
+     "act": [
+      [
+       0,
+       "flinch",
+       "terrified"
+      ],
+      [
+       "60%",
+       "cower",
+       "terrified"
+      ]
+     ]
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "x": 20,
+     "y": 61,
+     "face": "shocked",
+     "back": true,
+     "act": [
+      [
+       0,
+       "handshead",
+       "terrified"
+      ],
+      [
+       "50%",
+       "flinch",
+       "scared"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    },
+    {
+     "type": "vdb",
+     "name": "ground_explosion",
+     "x": -2,
+     "y": 96,
+     "z": -3.4,
+     "t": 0.1,
+     "height": 34,
+     "hold": true,
+     "fire": 7,
+     "flash": 400000.0
+    },
+    {
+     "type": "vdb",
+     "name": "gasoline_explosion",
+     "x": -2,
+     "y": 100,
+     "z": -3.4,
+     "t": 0.25,
+     "height": 26,
+     "hold": true,
+     "fire": 5,
+     "light": false
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "t": 0.12
+    }
+   ],
+   "sfx": [
+    "explosion_1@0.08",
+    "explosion_distant_1:0.6@0.5"
+   ],
+   "noFix": true,
+   "line": "The whole platform exploded.",
+   "set": "rail_station",
+   "pad": 2.2
+  },
+  {
+   "cam": {
+    "preset": "LOW_POWER_ORBIT",
+    "at": [
+     -16,
+     110
+    ]
+   },
+   "chars": [
+    {
+     "id": "v1",
+     "cast": "viper",
+     "x": -13,
+     "y": 106,
+     "face": "angry",
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "fire",
+       "angry",
+       {
+        "look": [
+         14,
+         62,
+         4
+        ]
+       }
+      ],
+      [
+       "w:fire",
+       "fire",
+       "angry",
+       {
+        "look": [
+         14,
+         62,
+         4
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "v2",
+     "cast": "viper",
+     "x": -17,
+     "y": 111,
+     "face": "angry",
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "aim",
+       "determined",
+       {
+        "look": [
+         14,
+         62,
+         4
+        ]
+       }
+      ],
+      [
+       "w:Squad",
+       "fire",
+       "angry",
+       {
+        "look": [
+         14,
+         62,
+         4
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "v3",
+     "cast": "viper",
+     "x": -21,
+     "y": 106,
+     "face": "smug",
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "aim",
+       "smug",
+       {
+        "look": [
+         14,
+         62,
+         4
+        ]
+       }
+      ],
+      [
+       "w:dark",
+       "fire",
+       "angry",
+       {
+        "look": [
+         14,
+         62,
+         4
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    },
+    {
+     "type": "vdb",
+     "name": "fire",
+     "x": -2,
+     "y": 96,
+     "z": -3.4,
+     "t": -2,
+     "height": 12,
+     "loop": true,
+     "fire": 8,
+     "light": true,
+     "flash": 60000.0
+    },
+    {
+     "type": "vdb",
+     "name": "gasoline_explosion",
+     "x": -2,
+     "y": 96,
+     "z": -3.4,
+     "t": -6,
+     "height": 30,
+     "hold": true,
+     "fire": 4,
+     "light": false
+    }
+   ],
+   "sfx": [
+    "machinegun@0.2",
+    "gunshot@0.9",
+    "gunshot2@1.6"
+   ],
+   "line": "And Viper Squad opened fire from the dark.",
+   "set": "rail_station",
+   "pad": 0.8
+  },
+  {
+   "cam": {
+    "preset": "INTRO_PUSH",
+    "at": "hawk",
+    "shake": [
+     0.5,
+     1.1
+    ]
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 10,
+     "y": 70,
+     "face": "determined",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "keep",
+       "angry",
+       {
+        "look": [
+         -16,
+         108,
+         4
+        ]
+       }
+      ],
+      [
+       "w:aimed",
+       "aim",
+       "determined",
+       {
+        "look": [
+         -16,
+         108,
+         4
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    },
+    {
+     "type": "vdb",
+     "name": "fire",
+     "x": -2,
+     "y": 96,
+     "z": -3.4,
+     "t": -2,
+     "height": 12,
+     "loop": true,
+     "fire": 8,
+     "light": true,
+     "flash": 60000.0
+    },
+    {
+     "type": "vdb",
+     "name": "gasoline_explosion",
+     "x": -2,
+     "y": 96,
+     "z": -3.4,
+     "t": -6,
+     "height": 30,
+     "hold": true,
+     "fire": 4,
+     "light": false
+    }
+   ],
+   "sfx": [
+    "gunshot@0.4",
+    "footsteps_gravel_1:0.5@0"
+   ],
+   "line": "Hawk didn't run. He aimed.",
+   "set": "rail_station"
+  },
+  {
+   "cam": {
+    "preset": "ECU_REVEAL",
+    "at": "hawk"
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "x": 10,
+     "y": 70,
+     "face": "angry",
+     "talk": true,
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always",
+     "act": [
+      [
+       0,
+       "aim",
+       "angry",
+       {
+        "look": [
+         -16,
+         108,
+         4
+        ]
+       }
+      ],
+      [
+       "w:touches",
+       "aim",
+       "angry",
+       {
+        "look": [
+         -16,
+         108,
+         4
+        ]
+       }
+      ],
+      [
+       "w:Not",
+       "fire",
+       "determined",
+       {
+        "look": [
+         -16,
+         108,
+         4
+        ]
+       }
+      ],
+      [
+       "w:tonight",
+       "keep",
+       "smug",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "88%",
+       "nod",
+       "proud",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "y": 150,
+     "wagons": 2
+    },
+    {
+     "type": "vdb",
+     "name": "fire",
+     "x": -2,
+     "y": 96,
+     "z": -3.4,
+     "t": -2,
+     "height": 12,
+     "loop": true,
+     "fire": 8,
+     "light": true,
+     "flash": 60000.0
+    },
+    {
+     "type": "vdb",
+     "name": "gasoline_explosion",
+     "x": -2,
+     "y": 96,
+     "z": -3.4,
+     "t": -6,
+     "height": 30,
+     "hold": true,
+     "fire": 4,
+     "light": false
+    }
+   ],
+   "sfx": [
+    "machinegun@1.3"
+   ],
+   "capY": 1600,
+   "line": "Nobody touches this train. Not tonight.",
+   "set": "rail_station",
+   "pad": 1.8
+  }
+ ]
+}

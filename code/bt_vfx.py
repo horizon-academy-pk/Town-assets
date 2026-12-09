@@ -1,0 +1,107 @@
+"""bt_vfx.py - real CC0 VFX in Blender (Dec 9 2026, intense army series).
+VDB sequences (JangaFX EmberGen, Modal Volume town-vfx mounted at /vfx) and Quaternius gun models.
+story prop: {"type":"vdb","name":"ground_explosion","x":0,"y":20,"z":0,"t":1.2,"height":18,"speed":1.0,
+             "density":1.0,"fire":6.0,"rz":0,"hold":true,"light":True}
+  name: ground_explosion | gasoline_explosion | fire | campfire (loop:true for fires)
+  t: when the blast starts (s, in the shot); before t it is hidden; hold = keep the last frame (smoke stays).
+char key: "prop":"gun:AssaultRifle_1" + "propShow":"always" (gun in the right hand), gestures aim / fire."""
+import os, re, glob, math
+import bpy
+from mathutils import Vector, Matrix
+
+ROOT = os.environ.get('BT_VFX') or ('/vfx' if os.path.isdir('/vfx') else os.path.join(os.environ.get('BT_ASSETS', ''), 'vfx'))
+_SEQ = {}
+
+def _num(p):
+    m = re.findall(r'(\d+)', os.path.basename(p)); return int(m[-1]) if m else 0
+
+def seq(name):
+    if name not in _SEQ:
+        fs = sorted(glob.glob(os.path.join(ROOT, name, '**', '*.vdb'), recursive=True), key=_num)
+        _SEQ[name] = fs
+    return _SEQ[name]
+
+def _mat(fire, density, smoke_col=(0.06, 0.055, 0.05)):
+    m = bpy.data.materials.new('vdb_m'); m.use_nodes = True; nt = m.node_tree
+    for n in list(nt.nodes): nt.nodes.remove(n)
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); pv = nt.nodes.new('ShaderNodeVolumePrincipled')
+    pv.inputs['Color'].default_value = (*smoke_col, 1)
+    pv.inputs['Density'].default_value = density
+    pv.density_attribute = 'density'
+    pv.inputs['Blackbody Intensity'].default_value = fire   # temperature grid -> real fire colours
+    pv.temperature_attribute = 'temperature'
+    pv.inputs['Emission Strength'].default_value = 0.0
+    nt.links.new(pv.outputs['Volume'], out.inputs['Volume'])
+    return m, pv
+
+def vdb(p):
+    fs = seq(p.get('name', 'ground_explosion'))
+    if not fs:
+        print('bt_vfx: no VDB files for', p.get('name'), 'under', ROOT, '(skipped)'); return None
+    vol = bpy.data.volumes.new('vdb_' + p.get('name', 'x')); vol.filepath = fs[0]
+    try: vol.grids.load()
+    except Exception as ex: print('bt_vfx: grid load', ex)
+    names = [g.name for g in vol.grids]
+    ob = bpy.data.objects.new('vdb_' + p.get('name', 'x'), vol); bpy.context.scene.collection.objects.link(ob)
+    m, pv = _mat(p.get('fire', 6.0), p.get('density', 1.0))
+    if 'temperature' not in names:
+        for alt in ('flames', 'heat', 'fire', 'flame'):
+            if alt in names: pv.temperature_attribute = alt; break
+    if 'density' not in names:
+        for alt in ('smoke', 'dens'):
+            if alt in names: pv.density_attribute = alt; break
+    vol.materials.append(m)
+    # size: fit the LAST quarter frame's bounds (the grown blast) to 'height' units
+    mid = fs[min(len(fs)-1, int(len(fs)*0.6))]
+    vol.filepath = mid; bpy.context.view_layer.update()
+    bb = [Vector(c) for c in ob.bound_box]; h = max(0.01, max(c.z for c in bb)-min(c.z for c in bb))
+    zmin = min(c.z for c in bb); s = p.get('height', 16)/h
+    ob.scale = (s, s, s); ob.rotation_euler = (0, 0, math.radians(p.get('rz', 0)))
+    ob.location = (p.get('x', 0), p.get('y', 0), p.get('z', 0)-zmin*s)
+    vol.filepath = fs[0]
+    L = None
+    if p.get('light', True):
+        ld = bpy.data.lights.new('vdb_flash', 'POINT'); ld.color = (1.0, 0.55, 0.22); ld.shadow_soft_size = 3.0; ld.energy = 0
+        L = bpy.data.objects.new('vdb_flash', ld); bpy.context.scene.collection.objects.link(L)
+        L.location = (p.get('x', 0), p.get('y', 0), p.get('z', 0)+p.get('height', 16)*0.3)
+    print(f'bt_vfx: {p.get("name")} {len(fs)} frames grids={names} scale={s:.3f}')
+    return {'ob': ob, 'vol': vol, 'fs': fs, 'p': p, 'L': L, 'cur': None}
+
+def frame(V, t, fps=24):
+    for v in V:
+        p = v['p']; t0 = p.get('t', 0.0); fs = v['fs']; n = len(fs)
+        i = int((t-t0)*p.get('vfps', 24)*p.get('speed', 1.0))
+        if p.get('loop'): i %= n
+        if i < 0 or (i >= n and not p.get('hold', True)):
+            v['ob'].hide_render = True; v['ob'].hide_viewport = True
+        else:
+            i = min(i, n-1); v['ob'].hide_render = False; v['ob'].hide_viewport = False
+            if v['cur'] != i: v['vol'].filepath = fs[i]; v['cur'] = i
+        if v['L']:   # bright flash at ignition, decays with the fireball
+            dt = t-t0; e = 0.0 if dt < 0 else (math.exp(-dt*2.2) if not p.get('loop') else 0.6+0.4*math.sin(t*9))
+            v['L'].data.energy = p.get('flash', 2.5e5)*e*(p.get('height', 16)/16)**2
+
+# ---------------- guns (Quaternius Ultimate Gun Pack, CC0) ----------------
+def gun(name, length=2.9):
+    hits = glob.glob(os.path.join(ROOT, 'guns_quaternius', '**', 'Blends', '**', name + '.blend'), recursive=True)
+    if not hits:
+        print('bt_vfx: gun not found', name); return None
+    with bpy.data.libraries.load(hits[0], link=False) as (src, dst):
+        dst.objects = [o for o in src.objects]
+    meshes = [o for o in dst.objects if o and o.type == 'MESH']
+    if not meshes: return None
+    root = bpy.data.objects.new('gun_' + name, None); bpy.context.scene.collection.objects.link(root)
+    for o in meshes:
+        bpy.context.scene.collection.objects.link(o); o.parent = root
+    bpy.context.view_layer.update()
+    pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
+    lo = Vector((min(q.x for q in pts), min(q.y for q in pts), min(q.z for q in pts)))
+    hi = Vector((max(q.x for q in pts), max(q.y for q in pts), max(q.z for q in pts)))
+    ext = hi-lo; ax = max(range(3), key=lambda k: ext[k]); c = (lo+hi)/2
+    for o in meshes: o.location -= c
+    s = length/max(0.01, ext[ax]); root.scale = (s, s, s)
+    # long axis -> -Y (the character's front); Quaternius guns point along -X or +Y in their files
+    rot = {0: Matrix.Rotation(math.radians(-90), 4, 'Z'), 1: Matrix.Rotation(math.radians(180), 4, 'Z'), 2: Matrix.Rotation(math.radians(90), 4, 'X')}[ax]
+    if os.environ.get('BT_GUNFLIP'): rot = Matrix.Rotation(math.radians(180), 4, 'Z') @ rot
+    root.matrix_world = rot @ root.matrix_world
+    return root

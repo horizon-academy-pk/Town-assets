@@ -157,6 +157,12 @@ def g_cry(t, a, c):
     d = both({}, 'RUA', 62*e, 50*e, 0); both(d, 'RLA', 125*e, 0, 0); d['Head'] = (-18*e+s*0.5, 0, 0); d['UT'] = (-10*e+s*0.4, 0, 0); return d
 def g_hush(t, a, c):
     e = _env(t, 0.22); return {'RUA': (55*e, 52*e, 0), 'RLA': (128*e, 0, 0), 'UT': (-8*e, 0, 0), 'Head': (-4*e, 0, 6*e)}
+def g_aim(t, a, c):   # rifle at the shoulder, both hands on it (bt_vfx guns)
+    e = _env(t, 0.18); sway = math.sin(t*1.7)*1.5
+    return {'RUA': (86*e, -12*e, 0), 'RLA': (22*e, 0, 0), 'LUA': (84*e, 38*e, 0), 'LLA': (34*e, 0, 0), 'Head': (4*e, -6*e+sway, 0), 'UT': (0, -8*e, 0)}
+def g_fire(t, a, c):   # aim + recoil kicks (~9 shots/s); pair with fx muzzle + gunshot sfx
+    d = g_aim(t, a, c); k = max(0.0, math.sin(t*2*math.pi*9))**6*4
+    d['RUA'] = (d['RUA'][0]+k, d['RUA'][1], 0); d['LUA'] = (d['LUA'][0]+k, d['LUA'][1], 0); d['UT'] = (-k*0.6, d['UT'][1], 0); return d
 G = {k[2:]: v for k, v in globals().items() if k.startswith('g_')}
 
 def talk_gesture(t, env, ph):
@@ -286,7 +292,8 @@ class Performer:
             if self.e.get('propShow') == 'always': show = True
             if t < self.e.get('propAt', -1): show = False
             if t >= self.e.get('propUntil', 1e9): show = False
-            self.held.scale = (1, 1, 1) if show else (0.001, 0.001, 0.001)
+            bs = self.held.get('bs') or tuple(self.held.scale); self.held['bs'] = bs
+            self.held.scale = bs if show else (0.001, 0.001, 0.001)
         # face
         if self.fc:
             ex = self.pl['faces'][0][1]
@@ -326,6 +333,14 @@ def hand_prop(av, kind):
         k = av['J']['LowerTorso'].z/1.99   # held against the chest (bone UpperTorso), so hug/hold/armsup never put it over the face
         ob = bt_ride.teddy((0, -0.95*k, 2.05*k), 0, 0.8*k, av['arm'].name+'_teddy'); bpy.context.view_layer.update()
         mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'UpperTorso'
+        bpy.context.view_layer.update(); ob.matrix_world = mw
+        return ob
+    if kind and kind.startswith('gun:'):   # real gun (bt_vfx, Quaternius CC0) in the right hand
+        import bt_vfx
+        k = av['J']['LowerTorso'].z/1.99; ob = bt_vfx.gun(kind[4:], 2.9*k)
+        if not ob: return None
+        h = av['J']['RightHand']; ob.location = Vector(h)+Vector((0, -1.0*k, 0.15*k)); bpy.context.view_layer.update()
+        mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'RightHand'
         bpy.context.view_layer.update(); ob.matrix_world = mw
         return ob
     if kind != 'letter': return None
