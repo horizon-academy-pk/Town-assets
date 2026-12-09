@@ -21,8 +21,8 @@ base[27]['cam'] = {"preset": "INTRO_PUSH", "at": "reed"}
 base[28]['cam']['scale'] = 1.3
 base[33]['cam']['scale'] = 0.75
 base[5]['insert'] = True
-for c in base[28]['chars']:
-    if c['id'] == 'hawk': c.update(x=11, y=56)
+base[28]['chars'] = [c for c in base[28]['chars'] if c['id'] != 'hawk']
+base[5]['chars'] = [c for c in base[5]['chars'] if c['id'] != 'hawk']
 S = [gunify(s) for s in base]
 
 def V(i, x, y, face='angry', act=None, look=None):

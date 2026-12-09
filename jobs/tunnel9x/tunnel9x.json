@@ -487,39 +487,7 @@
     "scale": 2.2,
     "chain": true
    },
-   "chars": [
-    {
-     "id": "hawk",
-     "cast": "hawk",
-     "x": 12,
-     "y": 58,
-     "face": "calm",
-     "act": [
-      [
-       0,
-       "keep",
-       "curious",
-       {
-        "look": [
-         10.6,
-         57,
-         3.6
-        ]
-       }
-      ],
-      [
-       "w:speed",
-       "keep",
-       "worried",
-       {
-        "look": "cam"
-       }
-      ]
-     ],
-     "prop": "gun:AssaultRifle_1",
-     "propShow": "always"
-    }
-   ],
+   "chars": [],
    "props": [
     {
      "type": "radio",
@@ -1864,27 +1832,6 @@
       ]
      ],
      "talk": true
-    },
-    {
-     "id": "hawk",
-     "cast": "hawk",
-     "x": 11,
-     "y": 56,
-     "face": "calm",
-     "act": [
-      [
-       0,
-       "keep",
-       "curious"
-      ],
-      [
-       "w:Hawk",
-       "fistpump",
-       "proud"
-      ]
-     ],
-     "prop": "gun:AssaultRifle_1",
-     "propShow": "always"
     }
    ],
    "props": [
