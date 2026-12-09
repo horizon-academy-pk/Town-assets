@@ -1,0 +1,2 @@
+const p=require('puppeteer-core');(async()=>{const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const pg=await b.newPage(); await pg.goto('http://localhost:8770/scene.html'); await pg.waitForFunction('window.READY',{timeout:180000}); console.log(JSON.stringify(await pg.evaluate(()=>window.INFO()))); await b.close()})();
