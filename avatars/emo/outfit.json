@@ -17,18 +17,6 @@
    13905362287,
    43,
    "silver chain"
-  ],
-  [
-   "black hoodie@11",
-   398633584,
-   11,
-   "Denim Jacket with White Hoodie"
-  ],
-  [
-   "black ripped jeans@12",
-   398633812,
-   12,
-   "Black Jeans with White Shoes"
   ]
  ],
  "definition": {
@@ -41,12 +29,6 @@
    },
    {
     "id": 13905362287
-   },
-   {
-    "id": 398633584
-   },
-   {
-    "id": 398633812
    }
   ],
   "bodyColors": {

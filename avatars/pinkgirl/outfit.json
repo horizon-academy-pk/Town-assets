@@ -17,18 +17,6 @@
    139616795083468,
    43,
    "Heart Necklace"
-  ],
-  [
-   "pink crop top@11",
-   5042211670,
-   11,
-   "purple cool crop-top .*+"
-  ],
-  [
-   "white pants@12",
-   398633812,
-   12,
-   "Black Jeans with White Shoes"
   ]
  ],
  "definition": {
@@ -41,12 +29,6 @@
    },
    {
     "id": 139616795083468
-   },
-   {
-    "id": 5042211670
-   },
-   {
-    "id": 398633812
    }
   ],
   "bodyColors": {

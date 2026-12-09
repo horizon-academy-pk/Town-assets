@@ -8,37 +8,9 @@ d 1
 
 Ns 0
 
-map_Ka 1DAY-0ffdebdf5ef7e1e71fd6c2d3c732e59f.png
-map_Kd 1DAY-0ffdebdf5ef7e1e71fd6c2d3c732e59f.png
-map_d 1DAY-0ffdebdf5ef7e1e71fd6c2d3c732e59f.png
-
-newmtl Handle3Mtl
-Material Color
-Ka 0.639216 0.635294 0.647059
-Kd 0.639216 0.635294 0.647059
-Ks 0.0401077 0.0398616 0.0405998 
-
-d 1
-
-Ns 0
-
-map_Ka 1DAY-db3da9a3a0e80da4d47c770d7adcdfd7.png
-map_Kd 1DAY-db3da9a3a0e80da4d47c770d7adcdfd7.png
-map_d 1DAY-db3da9a3a0e80da4d47c770d7adcdfd7.png
-
-newmtl Player1Mtl
-Material Color
-Ka 0.94902 0.788235 0.658824
-Kd 0.94902 0.788235 0.658824
-Ks 0.0595463 0.0494579 0.041338 
-
-d 1
-
-Ns 0
-
-map_Ka 1DAY-0ffdebdf5ef7e1e71fd6c2d3c732e59f.png
-map_Kd 1DAY-0ffdebdf5ef7e1e71fd6c2d3c732e59f.png
-map_d 1DAY-0ffdebdf5ef7e1e71fd6c2d3c732e59f.png
+map_Ka 1DAY-70bca17fa5c5a44291200acddf8aa98c.png
+map_Kd 1DAY-70bca17fa5c5a44291200acddf8aa98c.png
+map_d 1DAY-70bca17fa5c5a44291200acddf8aa98c.png
 
 newmtl Handle1Mtl
 Material Color
@@ -54,6 +26,48 @@ map_Ka 1DAY-4a718f5d2565c625fcedb11389c2b19c.png
 map_Kd 1DAY-4a718f5d2565c625fcedb11389c2b19c.png
 map_d 1DAY-4a718f5d2565c625fcedb11389c2b19c.png
 
+newmtl Player1Mtl
+Material Color
+Ka 0.94902 0.788235 0.658824
+Kd 0.94902 0.788235 0.658824
+Ks 0.0595463 0.0494579 0.041338 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-70bca17fa5c5a44291200acddf8aa98c.png
+map_Kd 1DAY-70bca17fa5c5a44291200acddf8aa98c.png
+map_d 1DAY-70bca17fa5c5a44291200acddf8aa98c.png
+
+newmtl Handle3Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-db3da9a3a0e80da4d47c770d7adcdfd7.png
+map_Kd 1DAY-db3da9a3a0e80da4d47c770d7adcdfd7.png
+map_d 1DAY-db3da9a3a0e80da4d47c770d7adcdfd7.png
+
+newmtl Player2Mtl
+Material Color
+Ka 0.956863 0.941176 0.956863
+Kd 0.956863 0.941176 0.956863
+Ks 0.0600385 0.0590542 0.0600385 
+
+d 1
+
+Ns 0
+
+map_Ka 1DAY-70bca17fa5c5a44291200acddf8aa98c.png
+map_Kd 1DAY-70bca17fa5c5a44291200acddf8aa98c.png
+map_d 1DAY-70bca17fa5c5a44291200acddf8aa98c.png
+
 newmtl Handle2Mtl
 Material Color
 Ka 0.639216 0.635294 0.647059
@@ -67,18 +81,4 @@ Ns 0
 map_Ka 1DAY-990f8587dfd637e255cefb8b77b3bd96.png
 map_Kd 1DAY-990f8587dfd637e255cefb8b77b3bd96.png
 map_d 1DAY-990f8587dfd637e255cefb8b77b3bd96.png
-
-newmtl Player2Mtl
-Material Color
-Ka 0.956863 0.941176 0.956863
-Kd 0.956863 0.941176 0.956863
-Ks 0.0600385 0.0590542 0.0600385 
-
-d 1
-
-Ns 0
-
-map_Ka 1DAY-0ffdebdf5ef7e1e71fd6c2d3c732e59f.png
-map_Kd 1DAY-0ffdebdf5ef7e1e71fd6c2d3c732e59f.png
-map_d 1DAY-0ffdebdf5ef7e1e71fd6c2d3c732e59f.png
 

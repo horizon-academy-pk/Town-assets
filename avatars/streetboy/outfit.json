@@ -23,18 +23,6 @@
    79072126640670,
    46,
    "Black Backpack"
-  ],
-  [
-   "red hoodie@11",
-   398633584,
-   11,
-   "Denim Jacket with White Hoodie"
-  ],
-  [
-   "blue jeans@12",
-   6559275186,
-   12,
-   "\u2705 cute white tank top blue ripped preppy y2k jeans"
   ]
  ],
  "definition": {
@@ -50,12 +38,6 @@
    },
    {
     "id": 79072126640670
-   },
-   {
-    "id": 398633584
-   },
-   {
-    "id": 6559275186
    }
   ],
   "bodyColors": {
