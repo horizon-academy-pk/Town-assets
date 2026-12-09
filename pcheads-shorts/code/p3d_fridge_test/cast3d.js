@@ -39,8 +39,27 @@ function glow(c, paths, col, lw = 8) {
   }
 }
 function rng(seed) { let s = seed | 0; return () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff); }
-export function drawFace(c, who, ex, m, t, blink) {
+function heart(cx, cy, s) { const p = []; for (let k = 0; k <= 24; k++) { const a = k / 24 * 2 * Math.PI; p.push([cx + s * Math.sin(a) ** 3, cy - s * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 16]); } return p; }
+export function drawFace(c, who, ex, m, t, blink, noEyes = false, crumbs = false) {
   const col = who === 'vil' ? RED : BLUE; const P = []; const by = -40;
+  const finish = () => { glow(c, P, col); if (who === 'cop') glow(c, [[[-50, 24], [-20, 16], [0, 22], [20, 16], [50, 24]]], BLUE, 5);
+    if (crumbs) { c.fillStyle = '#f0d39a'; for (const [x, y, r] of [[-20, 70, 6], [12, 78, 5], [30, 64, 6], [-38, 80, 4], [4, 60, 4], [46, 78, 5], [-6, 86, 4]]) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } } };
+  if (ex === 'love' || ex === 'raise' || ex === 'chew') {
+    const o = 6 + 34 * m;
+    if (ex === 'love') {
+      if (!noEyes) { const s = 30 * (1 + 0.15 * Math.sin(t * 14)); P.push(heart(-60, -4, s), heart(60, -4, s)); }
+      P.push([[-58, 38], [58, 38], [42, 44 + o + 16], [-42, 44 + o + 16], [-58, 38]]);
+    } else if (ex === 'raise') {
+      P.push([[-90, by + 6], [-30, by + 6]], [[30, by - 8], [60, by - 30], [92, by - 14]]);
+      if (!noEyes) P.push(...(blink ? [[[-78, -6], [-42, -6]], [[42, -10], [78, -10]]] : [[[-80, -8], [-40, -8], [-44, 2], [-76, 2], [-80, -8]], [[40, -16], [80, -16], [76, 6], [44, 6], [40, -16]]]));
+      P.push(m < 0.15 ? [[-45, 50], [30, 50], [45, 42]] : [[-45, 46], [45, 46], [38, 46 + o], [-38, 46 + o], [-45, 46]]);
+    } else {   // chew
+      P.push([[-90, by + 4], [-30, by - 4]], [[30, by - 4], [90, by + 4]]);
+      if (!noEyes) P.push([[-80, -6], [-40, -6]], [[40, -6], [80, -6]]);
+      const pts = []; for (let x = -42; x <= 42; x += 6) pts.push([x, 50 + 8 * Math.sin(x / 9 + t * 22) * (0.5 + 0.5 * Math.abs(Math.sin(t * 9)))]); P.push(pts);
+    }
+    finish(); return;
+  }
   if (ex === 'angry') P.push([[-90, by + 2], [-30, by + 18]], [[30, by + 18], [90, by + 2]]);
   else if (ex === 'sus') P.push([[-90, by + 10], [-30, by + 10]], [[30, by - 2], [90, by - 14]]);
   else if (ex === 'smug') P.push([[-90, by + 4], [-30, by - 6]], [[30, by - 10], [90, by + 2]]);
@@ -49,7 +68,7 @@ export function drawFace(c, who, ex, m, t, blink) {
   else if (ex === 'dizzy') {}
   if (ex === 'dizzy') {
     for (const sx of [-60, 60]) { const pts = []; for (let a = 0; a < 14; a += 0.4) pts.push([sx + a * 2.2 * Math.cos(a + t * 6), -6 + a * 2.2 * Math.sin(a + t * 6)]); P.push(pts); }
-  } else if (ex !== 'glitch') {
+  } else if (ex !== 'glitch' && !noEyes) {
     if (blink || ex === 'sleep') P.push([[-78, -6], [-42, -6]], [[42, -6], [78, -6]]);
     else if (ex === 'smug' || ex === 'deadpan') P.push([[-80, -8], [-40, -8], [-44, 2], [-76, 2], [-80, -8]], [[40, -8], [80, -8], [76, 2], [44, 2], [40, -8]]);
     else if (ex === 'sus') P.push([[-80, -6], [-40, -6]], [[40, -12], [80, -12], [76, 4], [44, 4], [40, -12]]);
@@ -68,8 +87,33 @@ export function drawFace(c, who, ex, m, t, blink) {
   else if (ex === 'angry') P.push([[-55, 46], [55, 46], [48, 46 + o], [-48, 46 + o], [-55, 46]]);
   else if (ex === 'dizzy') P.push([[-45, 50], [-22, 42], [0, 50], [22, 42], [45, 50]]);
   else P.push(m < 0.15 ? [[-45, 50], [45, 50]] : [[-45, 46], [45, 46], [38, 46 + o], [-38, 46 + o], [-45, 46]]);
-  glow(c, P, col);
-  if (who === 'cop') glow(c, [[[-50, 24], [-20, 16], [0, 22], [20, 16], [50, 24]]], BLUE, 5);
+  finish();
+}
+
+// ---------- FX sprites ----------
+function spriteTex(draw, w = 128, h = 128) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'); draw(c, w, h); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; }
+const TEX = {};
+function texes() {
+  if (TEX.heart) return TEX;
+  TEX.heart = spriteTex((c) => { c.translate(64, 60); c.beginPath(); for (let k = 0; k <= 40; k++) { const a = k / 40 * 2 * Math.PI; c.lineTo(46 * Math.sin(a) ** 3, -46 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 16); } c.closePath(); c.fillStyle = '#ff4d7a'; c.fill(); c.lineWidth = 8; c.strokeStyle = '#111'; c.stroke(); });
+  TEX.sweat = spriteTex((c) => { c.translate(64, 64); c.beginPath(); c.moveTo(0, -50); c.bezierCurveTo(34, -4, 30, 44, 0, 44); c.bezierCurveTo(-30, 44, -34, -4, 0, -50); c.fillStyle = '#8fd6ff'; c.fill(); c.lineWidth = 8; c.strokeStyle = '#111'; c.stroke(); c.fillStyle = 'rgba(255,255,255,0.85)'; c.beginPath(); c.arc(-10, 16, 9, 0, 7); c.fill(); });
+  TEX.z = spriteTex((c) => { c.font = 'bold 110px Poppins, sans-serif'; c.textAlign = 'center'; c.lineWidth = 12; c.strokeStyle = '#111'; c.strokeText('Z', 64, 104); c.fillStyle = '#ffffff'; c.fillText('Z', 64, 104); });
+  TEX.excl = spriteTex((c) => { c.font = 'bold 120px Poppins, sans-serif'; c.textAlign = 'center'; c.lineWidth = 14; c.strokeStyle = '#111'; c.strokeText('!', 64, 112); c.fillStyle = '#ffd21a'; c.fillText('!', 64, 112); });
+  TEX.smoke = spriteTex((c) => { const g = c.createRadialGradient(64, 64, 5, 64, 64, 62); g.addColorStop(0, 'rgba(200,200,205,0.95)'); g.addColorStop(0.6, 'rgba(150,150,158,0.6)'); g.addColorStop(1, 'rgba(120,120,128,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128); });
+  for (const [k, col] of [['eyeR', [255, 38, 38]], ['eyeB', [90, 166, 255]]]) TEX[k] = spriteTex((c) => { c.fillStyle = '#18181b'; c.beginPath(); c.arc(64, 64, 58, 0, 7); c.fill(); glow(c, [[...Array(25)].map((_, i) => [64 + 40 * Math.cos(i / 24 * 6.2832), 64 + 40 * Math.sin(i / 24 * 6.2832)])], col, 9); c.fillStyle = `rgb(${col})`; c.beginPath(); c.arc(64, 64, 12, 0, 7); c.fill(); c.lineWidth = 6; c.strokeStyle = '#0d0d10'; c.beginPath(); c.arc(64, 64, 60, 0, 7); c.stroke(); });
+  return TEX;
+}
+function spr(tex, parent, n = 1) { const a = []; for (let i = 0; i < n; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false })); s.visible = false; parent.add(s); a.push(s); } return a; }
+// deterministic emitter: particles spawn every gap sec from t0 while active, live for life sec
+function emit(pool, t, t0, t1, cfg) {
+  pool.forEach((s, i) => {
+    s.visible = false; if (t0 == null || t < t0) return;
+    const n = pool.length, per = cfg.gap * n; let age = ((t - t0 - i * cfg.gap) % per + per) % per;
+    const born = t - age; if (t - t0 < i * cfg.gap || born > t1 || age > cfg.life) return;
+    const k = age / cfg.life, sd = (i % 2 ? 1 : -1);
+    s.visible = true; s.position.set(cfg.p[0] * (cfg.mirror ? sd : 1) + cfg.v[0] * age * (cfg.mirror ? sd : 1) + (cfg.wob || 0) * Math.sin(age * 9 + i), cfg.p[1] + cfg.v[1] * age, cfg.p[2] + cfg.v[2] * age);
+    s.scale.setScalar(cfg.s0 + (cfg.s1 - cfg.s0) * k); s.material.opacity = k < 0.15 ? k / 0.15 : (k > 0.7 ? (1 - k) / 0.3 : 1) * (cfg.a || 1);
+  });
 }
 
 // ---------- character ----------
@@ -123,8 +167,10 @@ export function makeChar(who) {
     const badge = osphere(0.032, toon(0xf2c636), 1, 1.1, 0.4, 0.008); badge.position.set(0, 0.54, 0.165); head.add(badge);
   }
   // prop slots
-  const prop = new THREE.Group(); arms[1].hand.add(prop);
-  const ch = { who, root, tilt, hips, torso, head, legs, arms, fc, ftex, bc, btex, prop, glowL, phase: 0 };
+  const prop = new THREE.Group(); arms[1].hand.add(prop); const propL = new THREE.Group(); arms[0].hand.add(propL);
+  const T = texes();
+  const fx = { eyes: spr(isV ? T.eyeR : T.eyeB, head, 2), excl: spr(T.excl, head, 1)[0], hearts: spr(T.heart, head, 4), sweat: spr(T.sweat, head, 4), zzz: spr(T.z, head, 3), smoke: spr(T.smoke, torso, 5) };
+  const ch = { who, root, tilt, hips, torso, head, legs, arms, fc, ftex, bc, btex, prop, propL, glowL, neck, fx, phase: 0 };
   return ch;
 }
 
@@ -153,7 +199,7 @@ function drawScreen(ch, st, t) {
   c.fillStyle = '#303035'; c.fillRect(0, 0, 600, 385);
   c.setTransform(k, 0, 0, k, 148 * k, 100 * k);
   c.fillStyle = 'rgba(255,255,255,0.05)'; c.beginPath(); c.moveTo(60, -100); c.lineTo(120, -100); c.lineTo(20, 90); c.lineTo(-40, 90); c.closePath(); c.fill();
-  if (st.screen) st.screen(c, t); else drawFace(c, ch.who, st.ex || 'smug', st.m || 0, t, st.blink);
+  if (st.screen) st.screen(c, t); else drawFace(c, ch.who, st.ex || 'smug', st.m || 0, t, st.blink, (st.eyePop || 0) > 0.04, st.crumbs);
   if (ch.who === 'vil') {
     c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 2; c.beginPath();
     c.moveTo(148, -100); c.lineTo(118, -72); c.lineTo(126, -52); c.moveTo(118, -72); c.lineTo(96, -80); c.stroke();
@@ -201,5 +247,17 @@ export function pose(ch, st, t) {
   });
   ch.head.rotation.set(st.headPitch || 0, st.headYaw || 0, st.headRoll || 0);
   ch.head.scale.setScalar(st.headScale || 1);
+  // squash & stretch of the whole body, neck stretch ("take")
+  const q = st.squash || 1; ch.tilt.scale.set(1 / Math.sqrt(q), q, 1 / Math.sqrt(q));
+  const nk = st.neck || 0; ch.head.position.y = 0.6 + nk; ch.neck.scale.y = (0.1 + nk) / 0.1; ch.neck.position.y = 0.51 + (0.1 + nk) / 2;
+  // popping eyes
+  const ep = st.eyePop || 0;
+  ch.fx.eyes.forEach((e, i) => { e.visible = ep > 0.04; e.position.set((i ? 1 : -1) * 0.1175 * (1 + 0.45 * ep), 0.242 + 0.03 * ep, 0.06 + 0.22 * ep); e.scale.setScalar(0.075 * (1 + 1.3 * ep)); });
+  const ex = st.excl || 0; ch.fx.excl.visible = ex > 0.02; ch.fx.excl.position.set(0.3, 0.62, 0.05); ch.fx.excl.scale.setScalar(0.26 * ex);
+  const F = st.fx || {};
+  emit(ch.fx.hearts, t, F.hearts?.[0], F.hearts?.[1] ?? 1e9, { gap: 0.2, life: 0.8, p: [0.17, 0.42, 0.1], v: [0.05, 0.42, 0.06], s0: 0.05, s1: 0.1, mirror: true, wob: 0.03 });
+  emit(ch.fx.sweat, t, F.sweat?.[0], F.sweat?.[1] ?? 1e9, { gap: 0.13, life: 0.5, p: [0.36, 0.4, 0.04], v: [0.08, -0.55, 0.0], s0: 0.06, s1: 0.075, mirror: true });
+  emit(ch.fx.zzz, t, F.zzz?.[0], F.zzz?.[1] ?? 1e9, { gap: 0.35, life: 1.05, p: [0.22, 0.5, 0.02], v: [0.12, 0.32, 0], s0: 0.05, s1: 0.12, wob: 0.03 });
+  emit(ch.fx.smoke, t, F.smoke?.[0], F.smoke?.[1] ?? 1e9, { gap: 0.14, life: 0.7, p: [0, 0.28, 0.18], v: [0.04, 0.55, 0.12], s0: 0.06, s1: 0.24, wob: 0.05, a: 0.8 });
   drawScreen(ch, st, t); drawBody(ch, t, st.fan || 1);
 }

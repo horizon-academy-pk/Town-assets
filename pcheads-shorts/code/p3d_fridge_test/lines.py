@@ -1,11 +1,11 @@
 import json, numpy as np, soundfile as sf
-FPS=30; TOTAL=16.0
-LINES=[('v1',0.25,"Okay... everyone's asleep.",['asleep.']),
- ('v2',3.55,"Midnight snack time.",['snack']),
- ('v3',6.4,"Hello, gorgeous.",['gorgeous.']),
- ('c1',8.7,"Midnight snack?",['snack?']),
- ('v4',9.72,"I'm... SLEEPWALKING!",['SLEEPWALKING!']),
- ('c2',13.05,"Nice try.",['try.'])]
+FPS=30; TOTAL=15.3
+LINES=[('v1',0.15,"Okay... everyone's asleep.",['asleep.']),
+ ('v2',3.0,"Midnight snack time.",['snack']),
+ ('v3',5.35,"Hello, gorgeous.",['gorgeous.']),
+ ('c1',8.25,"Midnight snack?",['snack?']),
+ ('v4',9.25,"I'm... SLEEPWALKING!",['SLEEPWALKING!']),
+ ('c2',12.05,"Nice try.",['try.'])]
 NF=int(TOTAL*FPS); amp={'vil':[0]*NF,'cop':[0]*NF}; out=[]
 for n,t,txt,key in LINES:
     a,sr=sf.read(f'vo/{n}.wav'); d=len(a)/sr; who='vil' if n[0]=='v' else 'cop'
