@@ -62,7 +62,7 @@ jobs:
           S_KEY: ${{ secrets.KAGGLE_KEY }}
           S_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
-          python -m pip install kaggle kagglehub
+          python -m pip install -q -U kaggle
           python assets/kaggle/auth.py
       - name: Stage story and run scene check
         if: inputs.mode != 'smoke'
@@ -74,7 +74,7 @@ jobs:
         run: |
           pack_args=()
           if [[ "$INCLUDE_PACK" == true ]]; then
-            pack=$(python -c 'import kagglehub, os; print(kagglehub.dataset_download(os.environ["KAGGLE_USERNAME"] + "/town-assets-4k", path="pack.bin"))' | tail -n 1)
+            mkdir -p "$RUNNER_TEMP/pk"; kaggle datasets download "$KAGGLE_USERNAME/town-assets-4k" -f pack.bin -p "$RUNNER_TEMP/pk" --unzip; pack=$(ls "$RUNNER_TEMP"/pk/pack.bin* | head -1); [[ "$pack" == *.zip ]] && (cd "$RUNNER_TEMP/pk" && unzip -o -q "$pack") && pack="$RUNNER_TEMP/pk/pack.bin"
             test -s "$pack"
             pack_args=(--pack "$pack")
           fi
