@@ -17,7 +17,7 @@ on:
       four_k:
         description: Include the private 4K pack
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: read
@@ -55,21 +55,11 @@ jobs:
             exit 1
           fi
       - run: python -m pip install 'modal==1.7.0' pillow
-      - name: Authorize optional 4K download
-        if: inputs.mode != 'smoke' && inputs.four_k
-        env:
-          S_USER: ${{ secrets.KAGGLE_USERNAME }}
-          S_KEY: ${{ secrets.KAGGLE_KEY }}
-          S_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-        run: |
-          # own venv: modal's pinned deps broke the kaggle CLI import
-          python -m venv "$RUNNER_TEMP/kv"
-          "$RUNNER_TEMP/kv/bin/pip" install -q -U kaggle
-          echo "$RUNNER_TEMP/kv/bin" >> "$GITHUB_PATH"
-          PATH="$RUNNER_TEMP/kv/bin:$PATH" "$RUNNER_TEMP/kv/bin/python" assets/kaggle/auth.py
       - name: Stage story and run scene check
         if: inputs.mode != 'smoke'
         env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           JOB: ${{ inputs.job }}
           MODE: ${{ inputs.mode }}
           SHOTS: ${{ inputs.shots }}
@@ -77,7 +67,9 @@ jobs:
         run: |
           pack_args=()
           if [[ "$INCLUDE_PACK" == true ]]; then
-            mkdir -p "$RUNNER_TEMP/pk"; kaggle datasets download "$KAGGLE_USERNAME/town-assets-4k" -f pack.bin -p "$RUNNER_TEMP/pk" --unzip; pack=$(ls "$RUNNER_TEMP"/pk/pack.bin* | head -1); [[ "$pack" == *.zip ]] && (cd "$RUNNER_TEMP/pk" && unzip -o -q "$pack") && pack="$RUNNER_TEMP/pk/pack.bin"
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+            pack="$RUNNER_TEMP/pack.bin"
+            modal volume get --force town-4k /pack.bin "$pack"
             test -s "$pack"
             pack_args=(--pack "$pack")
           fi

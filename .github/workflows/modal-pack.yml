@@ -1,0 +1,30 @@
+name: modal-pack (copy 4K pack from Kaggle to a Modal Volume, once)
+on: workflow_dispatch
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: kaggle }
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - name: Kaggle login
+        env:
+          S_USER: ${{ secrets.KAGGLE_USERNAME }}
+          S_KEY: ${{ secrets.KAGGLE_KEY }}
+          S_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: pip install -q -U kaggle && python3 kaggle/auth.py
+      - name: Download pack.bin
+        run: |
+          mkdir -p /tmp/pk && kaggle datasets download "$KAGGLE_USERNAME/town-assets-4k" -f pack.bin -p /tmp/pk
+          cd /tmp/pk; for z in *.zip; do [ -e "$z" ] && unzip -o -q "$z" && rm "$z"; done; ls -la /tmp/pk; test -s /tmp/pk/pack.bin
+      - name: Upload to Modal Volume town-4k
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          python3 -m venv /tmp/mv && /tmp/mv/bin/pip install -q 'modal==1.7.0'
+          /tmp/mv/bin/modal volume create town-4k || true
+          /tmp/mv/bin/modal volume put --force town-4k /tmp/pk/pack.bin /pack.bin
+          /tmp/mv/bin/modal volume ls town-4k
