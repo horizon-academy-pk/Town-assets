@@ -6,7 +6,7 @@ on:
         description: Render mode
         required: true
         type: choice
-        options: [smoke, stills, final]
+        options: [smoke, stills, final, auto]
         default: smoke
       job:
         description: Job folder under jobs/ (optional for smoke)
@@ -74,13 +74,30 @@ jobs:
             test -s "$pack"
             pack_args=(--pack "$pack")
           fi
-          python adapter/prepare.py assets "$RUNNER_TEMP/town-bundle" "$JOB" "$MODE" --shots "$SHOTS" "${pack_args[@]}"
+          # auto = quality gate: GPU stills first, final only when the scan is clean
+          if [[ "$MODE" == auto ]]; then
+            python adapter/prepare.py assets "$RUNNER_TEMP/gate-bundle" "$JOB" stills --shots "$SHOTS" "${pack_args[@]}"
+            python adapter/prepare.py assets "$RUNNER_TEMP/town-bundle" "$JOB" final --shots "$SHOTS" "${pack_args[@]}"
+          else
+            python adapter/prepare.py assets "$RUNNER_TEMP/town-bundle" "$JOB" "$MODE" --shots "$SHOTS" "${pack_args[@]}"
+          fi
       - name: Run on Modal GPU
         env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           MODE: ${{ inputs.mode }}
-        run: python adapter/launch.py "$MODE" output --bundle "$RUNNER_TEMP/town-bundle"
+        run: |
+          if [[ "$MODE" == auto ]]; then
+            python adapter/launch.py stills output/gate --bundle "$RUNNER_TEMP/gate-bundle"
+            sc=$(find output/gate -name scan.txt | head -1); head -1 "$sc"
+            if ! head -1 "$sc" | grep -q '^0 unresolved'; then
+              echo "::error::QUALITY GATE: $(head -1 "$sc") - final not started, fix the shots in scan.txt"; exit 1
+            fi
+            echo "::notice::QUALITY GATE passed: $(head -1 "$sc")"
+            python adapter/launch.py final output --bundle "$RUNNER_TEMP/town-bundle"
+          else
+            python adapter/launch.py "$MODE" output --bundle "$RUNNER_TEMP/town-bundle"
+          fi
       - name: Save output and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
