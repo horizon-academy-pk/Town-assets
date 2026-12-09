@@ -8,7 +8,7 @@
 import os, math, hashlib
 from PIL import Image, ImageDraw
 
-N = 512            # face texture size (the decal spans the whole head front: 1.2 x 1.2 units)
+N = 768            # face texture size (HD, Dec 9) (the decal spans the whole head front: 1.2 x 1.2 units)
 SS = 3             # supersampling for smooth lines
 
 # expression = (eyes, brows, mouth, extras)
@@ -58,10 +58,51 @@ def hx(h, a=255):
 
 def _ell(d, cx, cy, rx, ry, **kw): d.ellipse([cx-rx, cy-ry, cx+rx, cy+ry], **kw)
 
+def _mix(c, k):   # k < 1 darker, k > 1 lighter
+    return tuple(int(max(0, min(255, (v*k if k <= 1 else v+(255-v)*(k-1))))) for v in c[:3]) + (255,)
+
+def _hd_eye(im, cx, ey, rx, ry, px, py, pr, eyes, st, lw):
+    """premium HD eye (Dec 9 2026): white, gradient iris with ring, pupil, two highlights, soft lid shadow, thick upper lash line"""
+    from PIL import ImageChops, ImageFilter
+    S = im.size[0]; ink = INK; base = hx(st['iris'])
+    em = Image.new('L', (S, S), 0); _ell(ImageDraw.Draw(em), cx, ey, rx, ry, fill=255)
+    lay = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    _ell(d, cx, ey, rx, ry, fill=(255, 255, 255, 255))
+    irx, iry = pr*1.08, pr*1.22
+    grad = Image.new('RGBA', (S, S), (0, 0, 0, 0)); gd = ImageDraw.Draw(grad)
+    top, bot = _mix(base, 0.35), _mix(base, 1.45); y0, y1 = int(py-iry), int(py+iry)
+    for y in range(y0, y1+1):
+        u = (y-y0)/max(1, y1-y0); u = u**1.4
+        gd.line([(px-irx, y), (px+irx, y)], fill=tuple(int(top[i]+(bot[i]-top[i])*u) for i in range(3))+(255,))
+    im_mask = Image.new('L', (S, S), 0); _ell(ImageDraw.Draw(im_mask), px, py, irx, iry, fill=255)
+    lay.paste(grad, (0, 0), im_mask); d = ImageDraw.Draw(lay)
+    _ell(d, px, py, irx, iry, outline=_mix(base, 0.25), width=max(2, int(lw*0.55)))
+    if eyes != 'wide': _ell(d, px, py+iry*0.05, irx*0.45, iry*0.45, fill=(14, 10, 12, 255))
+    else: _ell(d, px, py, irx*0.3, iry*0.3, fill=(14, 10, 12, 255))
+    _ell(d, px, py+iry*0.55, irx*0.55, iry*0.22, fill=_mix(base, 1.75)[:3]+(120,))   # bottom glow
+    _ell(d, px-irx*0.36, py-iry*0.42, irx*0.36, iry*0.27, fill=(255, 255, 255, 255))   # main catch light
+    _ell(d, px+irx*0.38, py+iry*0.3, irx*0.13, irx*0.13, fill=(255, 255, 255, 235))
+    if eyes == 'sparkle':
+        for ox, oy, r in ((-0.05, 0.42, 0.12), (0.42, -0.35, 0.09)): _ell(d, px+irx*ox, py+iry*oy, irx*r, irx*r, fill=(255, 255, 255, 230))
+    sh = Image.new('L', (S, S), 0); _ell(ImageDraw.Draw(sh), cx, ey-ry*0.85, rx*1.1, ry*0.45, fill=70)   # lid shadow on the white
+    sh = sh.filter(ImageFilter.GaussianBlur(S/180)); lay.paste(Image.new('RGBA', (S, S), (90, 60, 70, 255)), (0, 0), sh)
+    out = Image.new('RGBA', (S, S), (0, 0, 0, 0)); out.paste(lay, (0, 0), ImageChops.multiply(em, lay.split()[3]))
+    im.alpha_composite(out); d = ImageDraw.Draw(im)
+    d.arc([cx-rx, ey-ry, cx+rx, ey+ry], 15, 165, fill=_mix(ink, 1.6)[:3]+(200,), width=max(2, int(lw*0.55)))   # soft lower line
+
+def _hd_lash(d, cx, ey, rx, ry, sx, lw, lashes):
+    d.arc([cx-rx*1.04, ey-ry*1.04, cx+rx*1.04, ey+ry*1.04], 195, 345, fill=INK, width=int(lw*2.1))
+    wx, wy = cx+sx*rx*0.98, ey-ry*0.32   # little outer wing
+    d.polygon([(wx, wy-lw*1.2), (wx+sx*rx*0.32, wy-ry*0.26), (wx+sx*rx*0.05, wy+lw*0.6)], fill=INK)
+    if lashes:
+        for a in (205, 222, 240) if sx < 0 else (335, 318, 300):
+            t = math.radians(a); bx, by = cx+rx*math.cos(t), ey+ry*math.sin(t)
+            d.line([(bx, by), (bx+math.cos(t)*rx*0.28, by+math.sin(t)*ry*0.26)], fill=INK, width=int(lw*0.9))
+
 def draw(expr='neutral', blink=0.0, gaze=(0, 0), mouth=None, style=None, skin='#eab892'):
     """-> RGBA PIL image (N x N) of the whole face. blink 0..1 (1 = closed), gaze (-1..1, -1..1) in screen
     terms (+x = screen right, +y = up), mouth = None (expression's own) | 'smallopen' | 'open' | 'laugh' | 'O' | 'o'..."""
-    st = dict(iris='#3b2716', lashes=False, brow='#3a2414', freckles=False, blush=True, eyes=1.22, eyeY=0.56, mouthY=0.285, sep=0.215, mouth=1.3)
+    st = dict(iris='#3b2716', lashes=False, brow='#3a2414', freckles=False, blush=True, eyes=1.22, eyeY=0.56, mouthY=0.285, sep=0.215, mouth=1.3, hd=True)
     st.update(style or {})
     eyes, brows, mth, extras = EXPR.get(expr, EXPR['neutral'])
     if mouth: mth = mouth
@@ -73,7 +114,12 @@ def draw(expr='neutral', blink=0.0, gaze=(0, 0), mouth=None, style=None, skin='#
     gx, gy = gaze
     if eyes == 'look_up': gy = 0.8; gx = 0.5; eyes = 'open'
     # ---- extras behind the eyes
-    if 'blush' in extras and st.get('blush', True):
+    if st.get('hd') and st.get('blush', True):   # soft blush always (stronger on the blush expressions)
+        from PIL import ImageFilter
+        bl = Image.new('L', (S, S), 0); bd = ImageDraw.Draw(bl); a = 120 if 'blush' in extras else 55
+        for sx in (-1, 1): _ell(bd, U(0.5)+sx*sep*1.3, ey+U(0.14), U(0.075), U(0.04), fill=a)
+        im.paste(Image.new('RGBA', (S, S), (255, 105, 120, 255)), (0, 0), bl.filter(ImageFilter.GaussianBlur(S/90))); d = ImageDraw.Draw(im)
+    elif 'blush' in extras and st.get('blush', True):
         for sx in (-1, 1): _ell(d, U(0.5)+sx*sep*1.25, ey+U(0.13), U(0.07), U(0.035), fill=(255, 110, 120, 110))
     if 'nose' in extras:
         _ell(d, U(0.5), ey+U(0.1), U(0.04), U(0.03), fill=(230, 80, 80, 170))
@@ -92,23 +138,29 @@ def draw(expr='neutral', blink=0.0, gaze=(0, 0), mouth=None, style=None, skin='#
         rx, ry = erx, ery
         if eyes == 'wide': rx, ry = erx*1.18, ery*1.22
         if eyes == 'sparkle': rx, ry = erx*1.08, ery*1.1
-        _ell(d, cx, ey, rx, ry, fill=(255, 255, 255, 255), outline=INK, width=lw)
         pr = rx*(0.42 if eyes == 'wide' else 0.62 if eyes == 'sparkle' else 0.55)
+        if st.get('hd'): pr = rx*(0.5 if eyes == 'wide' else 0.7 if eyes == 'sparkle' else 0.64)
         px = cx+gx*(rx-pr)*0.8; py = ey-gy*(ry-pr)*0.7
-        if eyes != 'wide':
+        if st.get('hd'):
+            _hd_eye(im, cx, ey, rx, ry, px, py, pr, eyes, st, lw); d = ImageDraw.Draw(im)
+        else: _ell(d, cx, ey, rx, ry, fill=(255, 255, 255, 255), outline=INK, width=lw)
+        if st.get('hd'): pass
+        elif eyes != 'wide':
             _ell(d, px, py, pr, pr*1.08, fill=hx(st['iris']))
             _ell(d, px, py, pr*0.58, pr*0.62, fill=(12, 8, 8, 255))
         else:
             _ell(d, px, py, pr, pr, fill=(12, 8, 8, 255))
-        _ell(d, px-pr*0.35, py-pr*0.4, pr*0.32, pr*0.32, fill=(255, 255, 255, 255))   # catch light
-        _ell(d, px+pr*0.3, py+pr*0.32, pr*0.14, pr*0.14, fill=(255, 255, 255, 235))
-        if eyes == 'sparkle':
+        if not st.get('hd'):
+            _ell(d, px-pr*0.35, py-pr*0.4, pr*0.32, pr*0.32, fill=(255, 255, 255, 255))   # catch light
+            _ell(d, px+pr*0.3, py+pr*0.32, pr*0.14, pr*0.14, fill=(255, 255, 255, 235))
+        if eyes == 'sparkle' and not st.get('hd'):
             for (ox, oy, r) in ((-0.1, 0.35, 0.16),):
                 _ell(d, px+pr*ox, py+pr*oy, pr*r, pr*r, fill=(255, 255, 255, 220))
         # eyelids (skin) - shape by eye type + blink
         top = {'half': 0.5, 'squint': 0.42, 'angry': 0.3, 'sad': 0.28}.get(eyes, 0.0)
         top = max(top, blink)
         bot = {'squint': 0.3}.get(eyes, 0.0)
+        if st.get('hd') and top <= 0.01: _hd_lash(d, cx, ey, rx, ry, sx, lw, st.get('lashes'))
         if top > 0.01:
             yb = ey-ry+2*ry*top
             if eyes == 'angry':     # slanted: inner corner lower
@@ -118,13 +170,13 @@ def draw(expr='neutral', blink=0.0, gaze=(0, 0), mouth=None, style=None, skin='#
             else:
                 pts = [(cx-rx*1.3, ey-ry*1.4), (cx+rx*1.3, ey-ry*1.4), (cx+rx*1.3, yb), (cx-rx*1.3, yb)]
             lid = Image.new('L', (S, S), 0); ImageDraw.Draw(lid).polygon(pts, fill=255)
-            eyem = Image.new('L', (S, S), 0); _ell(ImageDraw.Draw(eyem), cx, ey, rx+lw, ry+lw, fill=255)
+            eyem = Image.new('L', (S, S), 0); _ell(ImageDraw.Draw(eyem), cx, ey, rx+lw*(2.2 if st.get('hd') else 1), ry+lw*(2.2 if st.get('hd') else 1), fill=255)
             from PIL import ImageChops
             m = ImageChops.multiply(lid, eyem); im.paste(Image.new('RGBA', (S, S), skinc), (0, 0), m); d = ImageDraw.Draw(im)
             if top < 0.97:   # lid edge line
                 a, b = pts[3], pts[2]; d.line([a, b], fill=INK, width=lw) if False else None
                 # draw the lid line clipped to the eye width
-                line = Image.new('L', (S, S), 0); ImageDraw.Draw(line).line([pts[3], pts[2]], fill=255, width=lw)
+                line = Image.new('L', (S, S), 0); ImageDraw.Draw(line).line([pts[3], pts[2]], fill=255, width=int(lw*(2.0 if st.get('hd') else 1)))
                 im.paste(Image.new('RGBA', (S, S), INK), (0, 0), ImageChops.multiply(line, eyem)); d = ImageDraw.Draw(im)
             else:
                 d.arc([cx-rx, ey-ry*0.4, cx+rx, ey+ry*0.5], 20, 160, fill=INK, width=int(lw*1.4))
@@ -134,12 +186,12 @@ def draw(expr='neutral', blink=0.0, gaze=(0, 0), mouth=None, style=None, skin='#
             eyem = Image.new('L', (S, S), 0); _ell(ImageDraw.Draw(eyem), cx, ey, rx+lw, ry+lw, fill=255)
             from PIL import ImageChops
             im.paste(Image.new('RGBA', (S, S), skinc), (0, 0), ImageChops.multiply(low, eyem)); d = ImageDraw.Draw(im)
-        if st.get('lashes') and top < 0.2 and eyes not in ('angry', 'sad'):
+        if st.get('lashes') and not st.get('hd') and top < 0.2 and eyes not in ('angry', 'sad'):
             for j, a in enumerate((25, 45, 65)):
                 ang = math.radians(a); bx = cx+sx*rx*math.cos(ang*0.9); by_ = ey-ry*math.sin(ang*0.9)
                 d.line([(bx, by_), (bx+sx*U(0.03)*math.cos(ang*0.6), by_-U(0.03)*math.sin(ang*0.6)-U(0.006))], fill=INK, width=int(lw*0.9))
     # ---- brows
-    bc = hx(st['brow']); bw = int(U(0.026)); by = ey-ery*1.55
+    bc = hx(st['brow']); bw = int(U(0.019 if st.get('hd') else 0.026)); by = ey-ery*(1.62 if st.get('hd') else 1.55)
     for sx in (-1, 1):
         cx = U(0.5)+sx*sep; inner = cx-sx*erx*0.95; outer = cx+sx*erx*1.05
         if brows == 'none': continue

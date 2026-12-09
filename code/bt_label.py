@@ -88,4 +88,4 @@ def frame(L, top, cam_p, t, f):
         q = (cam_p - p).to_track_quat('Z', 'Y')
         o.location = p; o.rotation_euler = q.to_euler()
         back = (p - cam_p).normalized()
-        sh.location = p + back*0.06 + right*0.05*it['s'] - Vector((0, 0, 0.05*it['s'])); sh.rotation_euler = q.to_euler()
+        sh.location = p + back*0.04 + (right*0.022 - Vector((0, 0, 0.026)))*it['s']*g; sh.rotation_euler = q.to_euler()   # tight drop shadow (a big offset read as double text)
