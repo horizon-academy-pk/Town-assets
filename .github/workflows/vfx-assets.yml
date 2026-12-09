@@ -21,7 +21,7 @@ jobs:
           - "guns_quaternius|https://opengameart.org/sites/default/files/ultimate_gun_pack_by_quaternius.zip"
     steps:
       - name: Free disk
-        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; sudo apt-get -qq install -y unar >/dev/null; df -h /
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; sudo apt-get -qq update >/dev/null; sudo apt-get -qq install -y unar >/dev/null || true; which unar 7z; df -h /
       - name: Download + extract
         env: { IT: "${{ matrix.item }}" }
         run: |
@@ -33,7 +33,7 @@ jobs:
             url="$direct"
           fi
           curl -sL -A 'Mozilla/5.0' --retry 3 -o pack "$url"; ls -la pack; file pack
-          mkdir -p out/$name; unar -q -f -o out/$name pack; rm pack
+          mkdir -p out/$name; ( unar -q -f -o out/$name pack || 7z x -y -oout/$name pack ) >/dev/null; rm pack
           find out -type f | head -20; du -sh out/$name
           (cd out/$name; find . -type f | sort) > out/$name/_files.txt
       - name: Upload to Modal Volume town-vfx
