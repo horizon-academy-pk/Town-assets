@@ -41,7 +41,7 @@ def pick(kw, used_types):
     words = [w for w in re.findall(r'[a-z]+', kw.lower()) if len(w) > 2 and w not in ('shirt', 'pants', 'top', 'tee', 'with', 'and', 'the', 'classic')]
     def score(nm): n = (nm or '').lower(); return sum(w in n for w in words)
     classic = bool(want and want & {2, 11, 12})
-    tries = [None] if not classic else [dict(q, SortType=srt) for srt in (0, 2) for t in want for q in CLASSIC_Q.get(t, [])] + [None]
+    tries = [None] if not classic else [None] + [dict(q, SortType=0) for t in want for q in CLASSIC_Q.get(t, [])[:2]]
     best = None
     for extra in tries:
         res = search(kw, extra)
@@ -51,9 +51,9 @@ def pick(kw, used_types):
             if not classic: return it['id'], at, it.get('name')
             sc = score(it.get('name'))   # classic clothes: the name must match the keyword (Dec 9: bestselling sort gave everyone the same denim jacket)
             if sc and (best is None or sc > best[0]): best = (sc, it['id'], at, it.get('name'))
-        if best and best[0] >= max(1, len(words)-1): break
+        if best and best[0] >= len(words): break
         time.sleep(1.2)
-    if best and best[0] >= max(1, len(words)-1): return best[1], best[2], best[3]
+    if best and best[0] >= len(words): return best[1], best[2], best[3]   # every word must match ('red hoodie' != 'Denim Jacket with White Hoodie')
     if best: print(f'  ({kw}: best match only "{best[3]}")')
     print(f'  ({kw}: no matching {want} item -> body colours, Max style)')
     return None, None, None
@@ -74,10 +74,10 @@ def render(defn):
     raise SystemExit(f'render never completed: {j}')
 names = [n for n in (sys.argv[1].split(',') if len(sys.argv) > 1 and sys.argv[1] else SPEC)]
 import signal
-def _timeout(*a): raise TimeoutError('avatar took > 5 min (stuck CDN/render): skipped')
+def _timeout(*a): raise TimeoutError('avatar took > 8 min (stuck CDN/render): skipped')
 signal.signal(signal.SIGALRM, _timeout)
 for name in names:
-  signal.alarm(300)   # Dec 9: one stuck item hung a 20-avatar run for 2 h
+  signal.alarm(480)   # Dec 9: one stuck item hung a 20-avatar run for 2 h
   try:
     s = SPEC[name]; print('==', name, flush=True); time.sleep(20)   # Roblox rate limits catalog + render
     assets = [{'id': i} for i in body(s.get('body'))]; used = set(); chosen = []
