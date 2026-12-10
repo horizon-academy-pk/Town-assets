@@ -14,12 +14,13 @@ TRAIN = {"type": "train", "y": 110, "rz": 180, "wagons": 2, "lights": False}
 CRATE = {"type": "crates", "x": 8.5, "y": 146, "n": 1}
 RADIO = {"type": "radio", "x": 8.5, "y": 145.6, "z": 3.15, "screen": "CH 9", "ledEvery": 0.5}
 RAD = [8.5, 145.6, 3.4]
-BOOTS = {"type": "boots", "x": 6.6, "y": 192, "n": 40, "dy": 0.88, "s": 0.42}
-PRINTS = {"type": "prints", "p0": [6.8, 227.5], "p1": [5.2, 239], "tracks": 5, "gap": 0.75}
-STP = [TRAIN, CRATE, RADIO, BOOTS, PRINTS]
+BOOTS = {"type": "boots", "x": 8.4, "y": 176, "n": 20, "dy": 1.3, "s": 0.6}
+BOOTS2 = {"type": "boots", "x": 10.0, "y": 176.6, "n": 20, "dy": 1.3, "s": 0.6}
+PRINTS = {"type": "prints", "p0": [9.2, 203.5], "p1": [5.2, 239], "tracks": 5, "gap": 0.75}
+STP = [TRAIN, CRATE, RADIO, BOOTS, BOOTS2, PRINTS]
 # ---------- service tunnel geography ----------
 SOLP = [(-5.2, 148), (-1.75, 148.6), (1.75, 148), (5.2, 148.6), (-3.5, 153), (0, 153.6), (3.5, 153), (-5.2, 158), (-1.75, 158.6), (1.75, 158), (5.2, 158.6)]
-SCAST = ['s1', 's2', 'reed', 's1', 's2', 's1', 's2', 'reed', 's1', 's2', 's1']
+SCAST = ['s1', 's2', 'reed', 's1', 's2', 's1', 's2', 's1', 's2', 's1', 's2']
 SFACE = ['panic', 'scared', 'worried', 'cringe', 'scared', 'panic', 'worried', 'scared', 'cringe', 'panic', 'worried']
 BOMB = {"type": "bomb", "x": -3.6, "y": 142.5, "s": 1.5, "rz": 0}
 WIRE2 = {"type": "wire", "pts": [[1.2, 88], [0.6, 110], [-1.5, 132], [-3.6, 140.6]]}
@@ -32,7 +33,7 @@ def soldiers(n=11, act=None, faces=None, tied=True):
     for i, ((x, y), cs) in enumerate(zip(SOLP[:n], SCAST)):
         f = (faces or SFACE)[i]
         a = act(i, f) if act else [[0, 'tremble' if i % 2 else 'shiver', f, {'look': 'hawk'}], [f'{30+i*5}%', 'keep', 'scared' if f != 'scared' else 'panic', {'look': 'hawk'}]]
-        out.append(dict(id=f'sol{i}', cast=cs, x=x, y=y, face=f, act=a))
+        out.append(dict(id=f'sol{i}' if i < 4 else f'crowd{i}', cast=cs, x=x, y=y, face=f, act=a))
     return out
 HV = dict(x=1.8, y=127); BV = dict(x=-2.6, y=126)          # heroes after the trap closes (facing -Y)
 BOSS = dict(id='boss', cast='viper', x=1.6, y=110.5)
@@ -65,18 +66,18 @@ S = [
  dict(line="Bring everyone? That felt wrong.", **ST, props=STP, cam={"preset": "INTRO_PUSH", "at": "hawk", "roll": [9, 12]},
       chars=[c(H, **HP, face='think', act=[[0, 'think', 'think', {'look': 'cam'}], ['w:felt', 'keep', 'cringe', {'look': 'cam'}]])]),
  dict(line="Then I saw the boots.", **ST, props=STP, cam={"preset": "MEDIUM_PUSH", "at": "hawk", "yaw": 30},
-      chars=[c(H, **HP, face='think', act=[[0, 'keep', 'think', {'look': 'cam'}], ['w:saw', 'flinch', 'gasp', {'look': [6.6, 200, 0.4]}]])]),
- dict(line="Forty pairs, lined up by the tunnel.", **ST, insert=True, props=STP, overlays=[{"type": "ring", "t": 0.3, "dur": 1.6, "on": [6.6, 194, 0.4], "r": 0.1}],
-      cam={"p0": [10, 184, 1.5], "p1": [9.4, 187, 1.4], "l0": [5.6, 214, 0.2], "l1": [5.6, 214, 0.3], "lens": 26, "dist": 1.0}),
+      chars=[c(H, **HP, face='think', act=[[0, 'keep', 'think', {'look': 'cam'}], ['w:saw', 'flinch', 'gasp', {'look': [9.2, 186, 0.4]}]])]),
+ dict(line="Forty pairs, lined up by the tunnel.", **ST, insert=True, props=STP, overlays=[{"type": "ring", "t": 0.3, "dur": 1.6, "on": [9.2, 181, 0.5], "r": 0.12}],
+      cam={"p0": [13.2, 167, 1.9], "p1": [12.8, 169, 1.8], "l0": [9.2, 190, 0.3], "l1": [9.2, 191, 0.3], "lens": 26, "dist": 1.0}),
  dict(line="And wet, bare footprints, going in.", **ST, insert=True, props=STP, pad=0.45,
-      cam={"p0": [7.6, 223.5, 1.5], "p1": [7.2, 225.5, 2.2], "l0": [6.2, 230, 0], "l1": [1, 246, 3.5], "lens": 24, "dist": 1.0}),
+      cam={"p0": [11.5, 199, 1.6], "p1": [11.0, 202, 2.2], "l0": [9.0, 207, 0], "l1": [4, 240, 3.5], "lens": 24, "dist": 1.0}),
  dict(line="Maybe they went swimming.", voice='brooks', punch=True, **ST, props=STP, sfx=["boing:0.6@1.15"], cam={"preset": "MEDIUM_PUSH", "at": "brooks", "scale": 1.1},
       chars=[c(B, **BP, face='smugcat', talk=True, act=[[0, 'point', 'smugcat', {'look': [6, 230, 1]}], ['w:swimming', 'hips', 'proud', {'look': 'cam'}]])]),
  dict(line="In a tunnel. Sure.", pad=0.55, **ST, props=STP, cam={"preset": "INTRO_PUSH", "at": "hawk", "scale": 1.15},
       chars=[c(H, **HP, face='deadpan', act=[[0, 'keep', 'deadpan', {'look': 'brooks'}], ['w:Sure', 'sigh', 'bored', {'look': 'cam'}]])]),
- dict(line="They wanted everyone. They got two.", **ST, props=STP, cam={"p0": [13.5, 208, 3.6], "p1": [13.5, 206, 3.6], "l0": [13, 190, 4.8], "l1": [13, 191, 4.8], "lens": 26, "dist": 1.0},
-      chars=[c(H, x=11, y=188, to=[11, 197], toDur=2.4, face='determined', act=[[0, 'keep', 'determined'], ['w:two', 'keep', 'smug']]),
-             c(B, x=15, y=185, to=[15, 194], toDur=2.4, face='nervous', act=[[0, 'keep', 'nervous'], ['w:everyone', 'keep', 'worried']])]),
+ dict(line="They wanted everyone. They got two.", **ST, props=STP, cam={"p0": [15, 208, 3.6], "p1": [15, 206, 3.6], "l0": [14.6, 190, 4.8], "l1": [14.6, 191, 4.8], "lens": 26, "dist": 1.0},
+      chars=[c(H, x=12.6, y=188, to=[12.6, 197], toDur=2.4, face='determined', act=[[0, 'keep', 'determined'], ['w:two', 'keep', 'smug']]),
+             c(B, x=16.6, y=185, to=[16.6, 194], toDur=2.4, face='nervous', act=[[0, 'keep', 'nervous'], ['w:everyone', 'keep', 'worried']])]),
  # ================= ACT 2: THE TUNNEL =================
  dict(line="Inside, it was too quiet.", **TU, sfx=["cave_ambience:0.7@0"], props=[{"type": "wire", "pts": [[3, 56], [4, 64], [8, 71], [11.4, 74]]}, {"type": "box", "sx": 1.2, "sy": 6, "sz": 8, "x": 12.0, "y": 74, "z": 4, "c": "#050505"}],
       cam={"p0": [5, 62, 3.4], "p1": [5, 61, 3.3], "l0": [0, 42, 5.6], "l1": [0, 44, 5.6], "lens": 20, "dist": 1.0},
@@ -91,10 +92,9 @@ S = [
  dict(line="We followed it in.", **SV, props=SVP, cam={"p0": [3.8, 120, 3.4], "p1": [3.6, 119, 3.3], "l0": [0, 100, 5.6], "l1": [0, 103, 5.6], "lens": 20, "dist": 1.0},
       chars=[c(H, x=1.6, y=96, to=[1.6, 106], toDur=1.2, face='determined', act=[[0, 'keep', 'determined'], ['w:in', 'keep', 'worried']]),
              c(B, x=-2.6, y=93, to=[-2.6, 103], toDur=1.2, face='nervous', act=[[0, 'keep', 'nervous'], ['w:followed', 'keep', 'scared']])]),
- dict(line="And there they were.", **SV, props=SVP, overlays=[{"type": "alert", "t": 0.25, "dur": 1.0, "on": "hawk", "s": 0.7}],
-      cam={"p0": [-4.5, 116, 7.4], "p1": [-4.2, 118, 7.2], "l0": [0.5, 150, 3.0], "l1": [0.5, 150, 3.1], "lens": 24, "dist": 1.0},
-      chars=[c(H, x=1.8, y=128, back=True, rz=[0, 150], face='gasp', act=[[0, 'flinch', 'gasp', {'look': [0, 152, 4]}]]),
-             c(B, x=-2.6, y=126, back=True, rz=[0, 150], face='shocked', act=[[0, 'keep', 'shocked', {'look': [0, 152, 4]}]])] + soldiers()),
+ dict(line="And there they were.", **SV, props=SVP, overlays=[{"type": "alert", "t": 0.25, "dur": 1.0, "on": "sol1", "s": 0.7}],
+      cam={"p0": [2.6, 127, 5.2], "p1": [2.3, 129, 5.0], "l0": [0, 152, 5.0], "l1": [0, 152, 5.1], "lens": 22, "dist": 1.0},
+      chars=soldiers()),
  dict(line="The missing soldiers. Tied up.", **SV, props=SVP, cam={"p0": [2.4, 133, 7.6], "p1": [1.8, 134.5, 7.3], "l0": [0, 153, 3.4], "l1": [0, 153, 3.5], "lens": 24, "dist": 1.0}, chars=soldiers()),
  dict(line="Next to a giant bomb.", **SV, props=SVP, sfx=["alarm_beep:0.35@0.2"], overlays=[{"type": "ring", "t": 0.35, "dur": 1.2, "on": [-3.6, 142.5, 1.5], "r": 0.2}],
       cam={"preset": "PROP_INSERT", "at": [-3.6, 142.5, 1.6], "scale": 5.0, "blur": False}),
@@ -126,7 +126,7 @@ S = [
              c(VR[0], face='evil', act=[[0, 'ready', 'smug', {'look': 'brooks'}], ['w:raised', 'aim', 'evil', {'at': 'brooks'}]]),
              c(VR[1], face='evil', act=[[0, 'ready', 'smug', {'look': 'hawk'}], ['w:Vipers', 'aim', 'evil', {'at': 'hawk'}]]),
              c(VR[2], face='evil', act=[[0, 'ready', 'smug', {'look': 'hawk'}], ['w:rifles', 'aim', 'rage', {'at': 'hawk'}]])]),
- dict(line="They fired first.", **SV, props=SVP, sfx=["machinegun@0.15", "shell_casings@0.6"], cam={"p0": [4.8, 122.5, 3.8], "p1": [4.4, 121.8, 3.8], "l0": [-1.2, 116.5, 3.9], "l1": [-1.2, 116.5, 3.9], "lens": 26, "dist": 1.0},
+ dict(line="They fired first.", **SV, props=SVP, keyE=0.4, sfx=["machinegun@0.15", "shell_casings@0.6"], cam={"p0": [4.8, 122.5, 3.8], "p1": [4.4, 121.8, 3.8], "l0": [-1.2, 116.5, 3.9], "l1": [-1.2, 116.5, 3.9], "lens": 26, "dist": 1.0},
       chars=[c(VR[1], face='rage', act=[[0, 'aim', 'rage', {'at': 'hawk'}], ['w:fired', 'fire', 'furious', {'at': 'hawk'}]]),
              c(VR[0], face='evil', act=[[0, 'aim', 'evil', {'at': 'brooks'}], ['w:first', 'fire', 'rage', {'at': 'brooks'}]])]),
  dict(line="And missed. Barely.", **SV, props=SVP, sfx=["gunshot:0.6@0.05", "gunshot2:0.6@0.3", "pop:0.4@0.8"],
@@ -134,7 +134,7 @@ S = [
       cam={"preset": "TWO_SHOT_ORBIT", "at": [-0.4, 126.5], "scale": 0.95},
       chars=[c(H, **HV, face='gasp', act=[[0, 'cower', 'gasp', {'look': 'v2'}], ['w:Barely', 'ready', 'determined', {'look': 'v2'}]]),
              c(B, **BV, face='panic', act=[[0, 'cower', 'panic', {'look': 'v1'}], ['w:missed', 'tremble', 'scared', {'look': 'v1'}]])]),
- dict(line="My turn!", voice='brooks', **SV, props=SVP, sfx=["machinegun@0.2", "shell_casings@0.6"], cam={"preset": "MEDIUM_PUSH", "at": "brooks"},
+ dict(line="My turn!", voice='brooks', **SV, props=SVP, sfx=["machinegun@0.2", "shell_casings@0.6"], cam={"p0": [2.4, 120.2, 3.8], "p1": [2.1, 120.8, 3.8], "l0": [-2.4, 125.6, 3.9], "l1": [-2.4, 125.6, 3.9], "lens": 26, "dist": 1.0},
       chars=[c(B, **BV, face='rage', talk=True, act=[[0, 'aim', 'rage', {'at': 'v1'}], ['w:turn', 'fire', 'furious', {'at': 'v1'}]])]),
  dict(line="Brooks missed too. Every single shot.", **SV, props=SVP, sfx=["gunshot:0.5@0.05", "gunshot2:0.5@0.35", "pop:0.5@1.1", "cartoon_thunk:0.4@1.6"],
       fx=[{"type": "sparks", "t": 0.05, "pos": [-6.4, 114, 5.5]}, {"type": "sparks", "t": 0.3, "pos": [-3.0, 113, 0.3]}, {"type": "sparks", "t": 0.55, "pos": [-5.5, 112, 7.8]}, {"type": "sparks", "t": 0.85, "pos": [-2.8, 114.5, 6.8]}],
@@ -148,15 +148,15 @@ S = [
  dict(line="It burst into sparks.", **SV, props=SVP, overlays=[{"type": "redcard", "t": 0.0, "dur": 0.12}], fx=[{"type": "sparks", "t": 0.05, "pos": DET}, {"type": "sparks", "t": 0.2, "pos": DET}],
       sfx=["clang_wobble:0.5@0.05", "pop:0.5@0.15"], cam={"preset": "MEDIUM_PUSH", "at": "boss", "yaw": 160, "scale": 1.1},
       chars=[c(BOSS, face='gasp', prop='detonator', propShow='always', propUntil=0.1, act=[[0, 'hit', 'hurt', {'look': 'cam'}], ['w:sparks', 'shake', 'panic', {'look': [2, 113, 0]}]])]),
- dict(line="Now it was just junk.", **SV, insert=True, props=SVP + [{"type": "detonator", "x": 2.6, "y": 114, "z": 0.18, "rz": 30, "off": 0, "s": 1.0}],
+ dict(line="Now it was just junk.", **SV, insert=True, props=SVP + [{"type": "detonator", "x": 2.6, "y": 114, "z": 0.18, "rz": 30, "tilt": 90, "off": 0, "s": 1.0}],
       overlays=[{"type": "xmark", "t": 0.4, "dur": 1.0, "on": [2.6, 114, 0.3], "r": 0.16}], sfx=["cartoon_thunk:0.5@0.4"],
-      cam={"preset": "PROP_INSERT", "at": [2.6, 114, 0.2], "yaw": 180, "scale": 1.6, "blur": False}),
- dict(line="Brooks cut the ropes.", **SV, props=[BOMB, dict(ROPE, z=0.15)], sfx=["crowd_cheer:0.35@0.6"], cam={"p0": [3.0, 130, 7.8], "p1": [2.4, 131.5, 7.5], "l0": [0, 151, 3.3], "l1": [0, 151, 3.4], "lens": 24, "dist": 1.0},
+      cam={"preset": "PROP_INSERT", "at": [2.6, 114, 0.2], "yaw": 180, "scale": 2.4, "blur": False}),
+ dict(line="Brooks cut the ropes.", **SV, props=[dict(ROPE, z=0.15)], sfx=["crowd_cheer:0.35@0.6"], cam={"p0": [2.0, 128, 7.8], "p1": [1.6, 129.5, 7.5], "l0": [0, 151, 3.3], "l1": [0, 151, 3.4], "lens": 20, "dist": 1.0},
       chars=[c(B, x=-1.0, y=143.5, rz=[-1.75, 148.6], face='happy', act=[[0, 'reach', 'determined', {'look': 'sol1'}], ['w:ropes', 'fistpump', 'happy', {'look': 'cam'}]])] +
             soldiers(act=lambda i, f: [[0, 'keep', 'relieved', {'look': 'brooks'}], [f'{40+i*4}%', 'armsup' if i % 2 else 'cheer', 'happy', {'look': 'brooks'}]], faces=['relieved']*11)),
- dict(line="Forty very angry soldiers.", **SV, props=[BOMB], cam={"p0": [-2.0, 134, 7.0], "p1": [-1.6, 135.5, 6.8], "l0": [0, 153, 3.5], "l1": [0, 153, 3.6], "lens": 24, "dist": 1.0, "roll": [-8, -10]}, sfx=["punch:0.5@1.0"],
+ dict(line="Forty very angry soldiers.", **SV, props=[], cam={"p0": [-2.0, 134, 7.0], "p1": [-1.6, 135.5, 6.8], "l0": [0, 153, 3.5], "l1": [0, 153, 3.6], "lens": 20, "dist": 1.0, "roll": [-8, -10]}, sfx=["punch:0.5@1.0"],
       chars=soldiers(act=lambda i, f: [[0, 'cross' if i % 3 else 'hips', 'rage', {'look': [0, 112, 4]}], [f'{35+i*5}%', 'fistpump' if i % 2 else 'keep', 'furious', {'look': [0, 112, 4]}]], faces=['rage']*11)),
- dict(line="The Vipers dropped their guns.", **SV, props=SVP[:2], sfx=["clang_wobble:0.5@0.7", "slide_whistle:0.5@0.9"], cam={"preset": "TWO_SHOT_ORBIT", "at": [0, 113.5], "yaw": 180, "scale": 1.6},
+ dict(line="The Vipers dropped their guns.", **SV, props=[BOMB], sfx=["clang_wobble:0.5@0.7", "slide_whistle:0.5@0.9"], cam={"preset": "TWO_SHOT_ORBIT", "at": [0, 113.5], "yaw": 180, "scale": 1.6},
       chars=[c(VR[0], face='panic', propUntil=0.8, act=[[0, 'keep', 'gasp', {'look': [0, 150, 4]}], ['w:dropped', 'armsup', 'panic', {'look': [0, 150, 4]}]]),
              c(VR[1], face='panic', propUntil=0.75, act=[[0, 'keep', 'panic', {'look': [0, 150, 4]}], ['w:dropped', 'armsup', 'cringe', {'look': [0, 150, 4]}]]),
              c(VR[2], face='panic', propUntil=0.85, act=[[0, 'keep', 'gasp', {'look': [0, 150, 4]}], ['w:guns', 'armsup', 'panic', {'look': [0, 150, 4]}]]),
@@ -169,8 +169,8 @@ S = [
              dict(id='sb', cast='s1', x=14, y=221, to=[14, 213], toDur=1.6, face='happy', act=[[0, 'keep', 'happy'], ['w:sun', 'keep', 'relieved']]),
              dict(id='sc', cast='s2', x=18.5, y=220, to=[18.5, 212], toDur=1.6, face='relieved', act=[[0, 'keep', 'relieved'], ['w:into', 'keep', 'happy']])]),
  dict(line="Forty in. Forty out.", **ST, props=STP, pad=0.45, overlays=[{"type": "title", "text": "40 IN.|40 OUT.", "t": 0.1, "dur": 1.6, "y": 0.15}],
-      cam={"preset": "TWO_SHOT_ORBIT", "at": [13, 200], "yaw": 25, "scale": 1.5},
-      chars=[dict(id=f'w{i}', cast=['s1', 's2', 'reed', 's1', 's2'][i], x=9.5+i*3.2, y=199+(i % 2)*2.5, face='happy',
+      cam={"p0": [12.5, 187, 3.4], "p1": [12.8, 188, 3.4], "l0": [19, 200.5, 4.8], "l1": [19, 200.5, 4.8], "lens": 24, "dist": 1.0},
+      chars=[dict(id=f'crowdw{i}', cast=['s1', 's2', 'reed', 's1', 's2'][i], x=12.5+i*3.2, y=199+(i % 2)*2.5, face='happy',
                   act=[[0, 'cheer' if i % 2 else 'armsup', 'happy', {'look': 'cam'}], [f'{40+i*8}%', 'fistpump', 'starstruck' if i == 2 else 'happy', {'look': 'cam'}]]) for i in range(5)]),
  dict(line="See? They went swimming.", voice='brooks', punch=True, **ST, props=STP, sfx=["slide_whistle:0.5@1.0"], cam={"preset": "MEDIUM_PUSH", "at": "brooks", "scale": 1.1},
       chars=[c(B, **BP, face='smugcat', talk=True, act=[[0, 'hips', 'smugcat', {'look': 'cam'}], ['w:swimming', 'nod', 'proud', {'look': 'cam'}]])]),

@@ -327,7 +327,7 @@ def detonator(p):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.1, location=(-0.12, -0.15, 0.33)); led = bpy.context.object
     lm = noise_mat('detled', '#ff2010', None, 1, 0.3, 0, emit='#ff1008', es=30); led.data.materials.append(lm); led.parent = root
     L = light((0, -0.6, 0.4), p.get('e', 60), (1, 0.05, 0.03), 0.2, 'detL'); L.parent = root
-    s = p.get('s', 1.0); root.scale = (s, s, s); root.location = (p.get('x', 0), p.get('y', 0), p.get('z', 3)); root.rotation_euler = (0, 0, math.radians(p.get('rz', 0)))
+    s = p.get('s', 1.0); root.scale = (s, s, s); root.location = (p.get('x', 0), p.get('y', 0), p.get('z', 3)); root.rotation_euler = (math.radians(p.get('tilt', 0)), 0, math.radians(p.get('rz', 0)))
     return {'root': root, 'm': lm, 'L': L, 'p0': root.location.copy(), 'p': dict(p, every=p.get('every', 0.5))}
 
 def prints(p):
