@@ -81,7 +81,7 @@ def rails(y0, y1, z, m_rail, m_sleeper, x=TRACK_X, step=2.4):
 
 # ---------------- outdoor station ----------------
 BRIGHT = {   # Dec 10 (user: 'andhera andhera sa feel'): army_* looks use a sunlit, saturated palette (competitor look)
-    'dirt': ('#7a6448', '#9a8160'), 'grass': ('#4f7d2a', '#6e9a38'), 'platform': ('#a29d92', '#bdb8ac'), 'ballast': ('#8c8478', '#aaa294'),
+    'dirt': ('#7a6448', '#9a8160'), 'grass': ('#4f7d2a', '#6e9a38'), 'platform': ('#7b756a', '#928b7e'), 'ballast': ('#8c8478', '#aaa294'),
     'rock': ('#7a6e5e', '#958774'), 'portal': ('#b0a898', '#cbc3b2'), 'sleeper': ('#6e4c30', '#8a6440'), 'wall': ('#8a7f70', '#a89c8a')}
 def _pal(look, name, a, b):
     if look.startswith('army') and name in BRIGHT: return BRIGHT[name]
