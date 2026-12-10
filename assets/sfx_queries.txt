@@ -57,3 +57,7 @@ pigeon_coo | pigeon cooing | 5 | 2
 wing_flap | pigeon wings flapping | 4 | 2
 bullet_ricochet | bullet ricochet | 2 | 3
 shell_casings | bullet shell casings falling | 3 | 2
+tap_water | water tap running sink | 20 | 2
+water_pour | water pouring splash | 12 | 2
+water_splash | water splash | 4 | 3
+faucet_squeak | squeaky valve squeak | 3 | 2

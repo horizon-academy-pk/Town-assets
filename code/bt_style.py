@@ -235,7 +235,7 @@ def rim_light(look):
     col, e = RIM.get(look, ((1, 1, 1), 1400))
     L = bpy.data.lights.new('rimcam', 'AREA'); L.energy = e; L.size = 5; L.color = col; L.use_shadow = False; L.specular_factor = 0.12  # no big white blob in wet puddles
     o = bpy.data.objects.new('rimcam', L); bpy.context.scene.collection.objects.link(o); return o
-KEY_E = {'army_blue': 1100, 'army_golden': 380, 'army_day': 300, 'rail_night': 1100, 'night': 900, 'horror': 800, 'mafia': 900, 'toon_night': 700, 'winter_night': 800}
+KEY_E = {'tiny_day': 320, 'army_blue': 1100, 'army_golden': 380, 'army_day': 300, 'rail_night': 1100, 'night': 900, 'horror': 800, 'mafia': 900, 'toon_night': 700, 'winter_night': 800}
 def key_light(look, e=None):
     """Dec 10 (Tunnel Nine faces were unreadable in the dark): a soft camera-side key on the main faces, like a film
     set's key light. Warm-neutral, soft, low specular; strength by look (night sets get more)."""

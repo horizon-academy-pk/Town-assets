@@ -4,7 +4,7 @@ import bpy, math, os, random, json
 from mathutils import Vector
 from bt_lib import AS, mat, hexc, _cube, _cyl
 M = 3.4   # units per metre
-WORLDS = ('elm_street', 'frozen_lake', 'max_room', 'toon_street', 'rail_station', 'rail_tunnel')
+WORLDS = ('elm_street', 'frozen_lake', 'max_room', 'toon_street', 'rail_station', 'rail_tunnel', 'tiny_sink')
 SF = f'{AS}/4k/models/sf'; PH = f'{AS}/4k/models/ph'; TX = f'{AS}/4k/tex'
 _CACHE = {}
 
@@ -280,7 +280,7 @@ def max_room(look='winter_night', opts=None):
 
 def winter_lights(look):
     """moonlit night: cool sun + soft sky; warm practicals come from the sets"""
-    if look.startswith('toon'): return   # bt_toon lights its own sets
+    if look.startswith(('toon', 'tiny')): return   # bt_toon / bt_tiny light their own sets
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(55), 0, math.radians(-35))); s = bpy.context.object; s.data.energy = 0.75 if 'night' in look else 3.5
     s.data.color = (0.72, 0.8, 1.0) if 'night' in look else (1, 0.96, 0.9); s.data.angle = 0.03
     if look.startswith('rail'): s.data.energy = 0.35 if 'night' in look else 2.5   # army night sets: moon only as a soft rim, lamps carry the light
@@ -293,6 +293,8 @@ def build(name, look='winter_night', opts=None):
     _CACHE.clear()   # setup() opened a new .blend: old materials/collections are gone
     if name == 'toon_street':
         import bt_toon; bt_toon.toon_street(look, opts); return
+    if name == 'tiny_sink':   # Tiny Blocks (bt_tiny, Dec 10 2026)
+        import bt_tiny; bt_tiny.tiny_sink(look, opts); return
     if name in ('rail_station', 'rail_tunnel'):   # Army Secret Missions (bt_rail, Dec 9 2026)
         import bt_rail; getattr(bt_rail, name)(look, opts); return
     {'elm_street': elm_street, 'frozen_lake': frozen_lake, 'max_room': max_room}[name](look, opts)

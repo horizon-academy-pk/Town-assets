@@ -102,7 +102,7 @@ def shot(idx):
     look = sh.get('look', JS.get('look', 'day'))
     look = {'mafia': 'night'}.get(look, look)   # 'mafia' = night set + warm noir grade in bt_post
     SET = sh.get('set', JS.get('set')); WSET = SET in bt_world.WORLDS
-    NOSET = os.environ.get('BT_NOSET')
+    NOSET = os.environ.get('BT_NOSET') and SET != 'tiny_sink'   # the coded tiny set is cheap: keep it in previews
     if NOSET: world(None, 0, 1.0)
     else: world(sh.get('hdr', JS.get('hdr') if WSET else None), sh.get('hdrRot', JS.get('hdrRot', 0)), sh.get('hdrStrength', JS.get('hdrStrength', {'horror': 0.65, 'night': 0.4, 'winter_night': 0.35}.get(look, 1.0))))
     if NOSET:   # acting preview: characters + props only (the CPU can't raster the 4K set fast)
@@ -342,6 +342,8 @@ def shot(idx):
             import bt_rail; bt_rail.frame(RAIL, t)
         if VFX:
             import bt_vfx; bt_vfx.frame(VFX, t)
+        if SET == 'tiny_sink':
+            import bt_tiny; bt_tiny.frame(t, actors)
         for o, a0, a1, dd, t0 in MOVERS:   # cars ease out to a stop at 'to'
             k = max(0, min(1, (t-t0)/max(0.1, dd))); k = 1-(1-k)**2; o.location = a0.lerp(a1, k)
         for fx in (sh.get('fx', []) if extras else []):

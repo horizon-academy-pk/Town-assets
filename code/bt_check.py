@@ -56,6 +56,8 @@ def cam_forbidden(set_name, p):
     if set_name == 'elm_street' and abs(x) > 30: return 'inside a house (|x| > 30)'
     if set_name == 'frozen_lake' and math.hypot(x, y) > 148: return 'inside the pine forest (r > 148)'
     if set_name == 'max_room' and not (-21.5 < x < 21.5 and -25.5 < y < 13.8 and z < 25.5) and not (y > 14.5): return 'outside the room walls'
+    if set_name == 'tiny_sink' and z < 31 and not (abs(x) < 35 and abs(y) < 29): return 'inside the counter / basin wall'
+    if set_name == 'tiny_sink' and (abs(x) > 140 or y > 58 or y < -300 or z > 320): return 'outside the kitchen'
     if set_name == 'hollowmere' and abs(x) > 9: return 'inside a facade (|x| > 9)'
     if set_name in ('office', 'bar', 'warehouse') and not (abs(x) < 14 and y > -24 and z < 13): return 'outside the interior'
     return None
