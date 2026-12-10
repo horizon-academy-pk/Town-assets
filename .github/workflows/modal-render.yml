@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: horizon-academy-pk/Town-modal-render
-          ref: 4707f8e7c0223fcd028187a30d7f6f65ca436853
+          ref: 31abd297cedeba3b2abe4c0af41c3d423c0e7d04
           path: adapter
           persist-credentials: false
       - uses: actions/setup-python@v5
