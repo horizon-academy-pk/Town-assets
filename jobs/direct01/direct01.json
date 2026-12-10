@@ -1,0 +1,691 @@
+{
+ "title": "Director test: one shot",
+ "slug": "direct01",
+ "voice": "kokoro am_liam speed 1.1, tempo 1.12, pitch +4.5",
+ "tempo": 1.02,
+ "pitch": 4.5,
+ "pad": 0.2,
+ "fps": 24,
+ "size": [
+  450,
+  800
+ ],
+ "samples": 3,
+ "gpuSamples": 48,
+ "look": "rail_night",
+ "hdr": "4k/hdri/satara_night.hdr",
+ "hdrStrength": 0.35,
+ "rim": true,
+ "capStyle": "ref",
+ "capY": 1290,
+ "lufs": -14,
+ "music": "file:music/neon_heist_groove.mp3",
+ "musicVol": 0.2,
+ "musicChanges": [],
+ "cast": {
+  "hawk": {
+   "avatar": "army_cap",
+   "facekit": {
+    "iris": "#3a6a3a",
+    "brow": "#3a2a1a"
+   }
+  },
+  "reed": {
+   "avatar": "army_gen",
+   "facekit": {
+    "iris": "#4a5a6a",
+    "brow": "#a0a0a0"
+   }
+  },
+  "brooks": {
+   "avatar": "army_brooks",
+   "facekit": {
+    "iris": "#4a3020",
+    "brow": "#2a1a10"
+   }
+  },
+  "s1": {
+   "avatar": "army_scout",
+   "facekit": {
+    "iris": "#3a3a2a",
+    "brow": "#3a2a1a"
+   }
+  },
+  "s2": {
+   "avatar": "army_radio",
+   "facekit": {
+    "iris": "#2a4a6a",
+    "brow": "#5a3a1a"
+   }
+  },
+  "viper": {
+   "avatar": "army_rival",
+   "facekit": {
+    "iris": "#5a3a1a",
+    "brow": "#1a1a1a"
+   }
+  }
+ },
+ "shots": [
+  {
+   "line": "Two Vipers on the far platform. Ninety seconds left.",
+   "voice": "hawk",
+   "cam": {
+    "p0": [
+     24,
+     38,
+     10
+    ],
+    "p1": [
+     22,
+     42,
+     9
+    ],
+    "l0": [
+     -3,
+     88,
+     2.5
+    ],
+    "l1": [
+     -4,
+     90,
+     2.5
+    ],
+    "lens": 22,
+    "dist": 1.0
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always",
+     "x": 10,
+     "y": 60,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "ready",
+       "determined",
+       {
+        "look": "v1"
+       }
+      ],
+      [
+       "w:Ninety",
+       "keep",
+       "worried",
+       {
+        "look": "v1"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always",
+     "x": 14.5,
+     "y": 62,
+     "face": "bored",
+     "act": [
+      [
+       0,
+       "ready",
+       "bored",
+       {
+        "look": "v1"
+       }
+      ],
+      [
+       "w:left",
+       "keep",
+       "smug",
+       {
+        "look": "hawk"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "v1",
+     "cast": "viper",
+     "x": -12,
+     "y": 100,
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "face": "evil",
+     "act": [
+      [
+       0,
+       "aim",
+       "evil",
+       {
+        "at": "hawk"
+       }
+      ],
+      [
+       "w:platform",
+       "keep",
+       "smug",
+       {
+        "look": "hawk"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "v2",
+     "cast": "viper",
+     "x": -17.5,
+     "y": 104,
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "face": "smug",
+     "act": [
+      [
+       0,
+       "ready",
+       "smug",
+       {
+        "look": "brooks"
+       }
+      ],
+      [
+       "w:seconds",
+       "aim",
+       "evil",
+       {
+        "at": "brooks"
+       }
+      ]
+     ]
+    }
+   ],
+   "set": "rail_station",
+   "look": "rail_night"
+  },
+  {
+   "line": "Relax. I never miss.",
+   "voice": "brooks",
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "brooks"
+   },
+   "chars": [
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always",
+     "x": 14.5,
+     "y": 62,
+     "face": "smug",
+     "talk": true,
+     "act": [
+      [
+       0,
+       "hips",
+       "smugcat",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:never",
+       "point",
+       "proud",
+       {
+        "at": "v1"
+       }
+      ]
+     ]
+    }
+   ],
+   "set": "rail_station",
+   "look": "rail_night"
+  },
+  {
+   "line": "He fired the whole magazine.",
+   "voice": "hawk",
+   "sfx": [
+    "machinegun@0.15",
+    "bullet_ricochet_1@0.7",
+    "bullet_ricochet_2@1.3"
+   ],
+   "cam": {
+    "p0": [
+     19.5,
+     55.5,
+     5.0
+    ],
+    "p1": [
+     19,
+     57,
+     4.9
+    ],
+    "l0": [
+     -12,
+     100,
+     4.2
+    ],
+    "l1": [
+     -12,
+     100,
+     4.2
+    ],
+    "lens": 30,
+    "dist": 1.0
+   },
+   "noFix": true,
+   "chars": [
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always",
+     "x": 14.5,
+     "y": 62,
+     "face": "excited",
+     "back": true,
+     "act": [
+      [
+       0,
+       "fire",
+       "excited",
+       {
+        "at": "v1"
+       }
+      ],
+      [
+       "w:magazine",
+       "fire",
+       "laugh",
+       {
+        "at": "v1"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "v1",
+     "cast": "viper",
+     "x": -12,
+     "y": 100,
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "face": "evil",
+     "act": [
+      [
+       0,
+       "ready",
+       "evil",
+       {
+        "look": "brooks"
+       }
+      ],
+      [
+       "w:whole",
+       "keep",
+       "smug",
+       {
+        "look": "brooks"
+       }
+      ]
+     ]
+    }
+   ],
+   "set": "rail_station",
+   "look": "rail_night"
+  },
+  {
+   "line": "Not one bullet hit.",
+   "voice": "hawk",
+   "sfx": [
+    "bullet_ricochet_3@0.2",
+    "gunshot@0.9"
+   ],
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": [
+     -14.5,
+     102
+    ],
+    "yaw": -40,
+    "scale": 0.9
+   },
+   "chars": [
+    {
+     "id": "v1",
+     "cast": "viper",
+     "x": -12,
+     "y": 100,
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "face": "smug",
+     "act": [
+      [
+       0,
+       "shrug",
+       "smugcat",
+       {
+        "look": "brooks"
+       }
+      ],
+      [
+       "w:hit",
+       "laugh",
+       "evil",
+       {
+        "look": "brooks"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "v2",
+     "cast": "viper",
+     "x": -17.5,
+     "y": 104,
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "face": "evil",
+     "act": [
+      [
+       0,
+       "cross",
+       "smug",
+       {
+        "look": "brooks"
+       }
+      ],
+      [
+       "w:bullet",
+       "keep",
+       "deadpan",
+       {
+        "look": "brooks"
+       }
+      ]
+     ]
+    }
+   ],
+   "set": "rail_station",
+   "look": "rail_night"
+  },
+  {
+   "line": "Hawk took one slow breath.",
+   "voice": "hawk",
+   "cam": {
+    "preset": "INTRO_PUSH",
+    "at": "hawk",
+    "yaw": 25
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always",
+     "x": 10,
+     "y": 60,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "ready",
+       "calm",
+       {
+        "look": "v1"
+       }
+      ],
+      [
+       "w:slow",
+       "aim",
+       "determined",
+       {
+        "at": "v1"
+       }
+      ]
+     ]
+    }
+   ],
+   "set": "rail_station",
+   "look": "rail_night"
+  },
+  {
+   "line": "One shot.",
+   "voice": "hawk",
+   "sfx": [
+    "gunshot@0.35"
+   ],
+   "pad": 0.25,
+   "cam": {
+    "p0": [
+     12.6,
+     56.4,
+     4.6
+    ],
+    "p1": [
+     12.4,
+     56.8,
+     4.6
+    ],
+    "l0": [
+     -12,
+     100,
+     3.8
+    ],
+    "l1": [
+     -12,
+     100,
+     3.8
+    ],
+    "lens": 28,
+    "dist": 1.0
+   },
+   "noFix": true,
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always",
+     "x": 10,
+     "y": 60,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "aim",
+       "determined",
+       {
+        "at": "v1"
+       }
+      ],
+      [
+       "w:shot",
+       "fire",
+       "determined",
+       {
+        "at": "v1",
+        "hit": true
+       }
+      ]
+     ]
+    }
+   ],
+   "set": "rail_station",
+   "look": "rail_night"
+  },
+  {
+   "line": "The Viper went down like a sack of potatoes.",
+   "voice": "hawk",
+   "sfx": [
+    "thud@0.55",
+    "boing_1:0.6@0.6"
+   ],
+   "pad": 0.5,
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": [
+     -14.5,
+     102
+    ],
+    "yaw": -40,
+    "scale": 0.9
+   },
+   "chars": [
+    {
+     "id": "v1",
+     "cast": "viper",
+     "x": -12,
+     "y": 100,
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "hit",
+       "hurt"
+      ],
+      [
+       0.35,
+       "fall",
+       "ko"
+      ]
+     ]
+    },
+    {
+     "id": "v2",
+     "cast": "viper",
+     "x": -17.5,
+     "y": 104,
+     "prop": "gun:AssaultRifle2_1",
+     "propShow": "always",
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "keep",
+       "gasp",
+       {
+        "look": "v1"
+       }
+      ],
+      [
+       "w:sack",
+       "handshead",
+       "panic",
+       {
+        "look": "v1"
+       }
+      ]
+     ]
+    }
+   ],
+   "set": "rail_station",
+   "look": "rail_night"
+  },
+  {
+   "line": "See? I softened him up.",
+   "voice": "brooks",
+   "punch": true,
+   "sfx": [
+    "rimshot_1:0.5@1.2"
+   ],
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "brooks",
+    "scale": 1.1
+   },
+   "chars": [
+    {
+     "id": "brooks",
+     "cast": "brooks",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always",
+     "x": 14.5,
+     "y": 62,
+     "face": "smugcat",
+     "talk": true,
+     "act": [
+      [
+       0,
+       "hips",
+       "smugcat",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "w:softened",
+       "nod",
+       "proud",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "set": "rail_station",
+   "look": "rail_night"
+  },
+  {
+   "line": "Hawk said nothing.",
+   "voice": "hawk",
+   "pad": 1.2,
+   "sfx": [
+    "crickets_1:0.7@0.1"
+   ],
+   "cam": {
+    "preset": "INTRO_PUSH",
+    "at": "hawk",
+    "scale": 1.15
+   },
+   "chars": [
+    {
+     "id": "hawk",
+     "cast": "hawk",
+     "prop": "gun:AssaultRifle_1",
+     "propShow": "always",
+     "x": 10,
+     "y": 60,
+     "face": "deadpan",
+     "act": [
+      [
+       0,
+       "keep",
+       "deadpan",
+       {
+        "look": "brooks"
+       }
+      ],
+      [
+       "50%",
+       "keep",
+       "deadpan",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       "85%",
+       "sigh",
+       "bored",
+       {
+        "look": "cam"
+       }
+      ]
+     ]
+    }
+   ],
+   "set": "rail_station",
+   "look": "rail_night"
+  }
+ ]
+}

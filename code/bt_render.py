@@ -104,6 +104,8 @@ def shot(idx):
     SNOWMEN = []  # (root, parts, spec): spec may have to/toDur/toAt, turn [t, deg], sink [t, dur], wobble
     RIMO = rim_light(look) if sh.get('rim', JS.get('rim', True)) else None
     if RIMO: RIMO.visible_glossy = False   # the rim area light showed as white squares mirrored in ice/wet floors
+    import bt_style as _bs
+    KEYO = _bs.key_light(look, sh.get('keyE', JS.get('keyE'))) if sh.get('key', JS.get('key', True)) else None
     for p in sh.get('props', []):
         if p.get('type') == 'speakers': speakers(p.get('y', 3), p.get('x', 4.5))
         elif p.get('type') == 'rule_board': rule_board(p.get('text', 'NEW RULE'), p.get('num', 'RULE #01'), (p.get('x', 3), p.get('y', 2), 0), p.get('rz', -20), p.get('s', 1))
@@ -358,6 +360,8 @@ def shot(idx):
             if ch.get('label'): bt_label.frame(ch['label'], ch['arm'].location+Vector((0, 0, ch['tagtop'])), p, t, f)
         if RIMO and actors:
             grp = actors[:3]; cen = sum((c['arm'].location for c in grp), Vector((0, 0, 0)))/len(grp); place_rim(RIMO, cen, p)
+        if KEYO and actors:
+            grp = actors[:3]; cen = sum((c['arm'].location for c in grp), Vector((0, 0, 0)))/len(grp); _bs.place_key(KEYO, cen, p, side=1 if idx % 2 else -1)
         if extras and sh.get('dust', JS.get('dust')): dust(p, tr)
         if extras and not NOSET and sh.get('snow', JS.get('snow')): bt_world.snowfall(p, tr+idx*3.1, sh.get('snowN', JS.get('snowN', 160)))
         if actors: C.data.dof.focus_distance = max(1, (actors[0]['arm'].location+Vector((0, 0, 3))-p).length)

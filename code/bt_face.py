@@ -45,11 +45,25 @@ EXPR = {
     'shy':       ('open', 'sad', 'smile', ('blush',)),
     'bored':     ('half', 'neutral', 'flat', ()),
     'squeeze':   ('sadclosed', 'worried', 'teeth', ('sweat',)),   # eyes squeezed shut in fear (cycle01)
+    # Dec 10 (user: 'facial expressions koi khas achy nahi'): exaggerated cartoon reactions like the big Roblox story channels
+    'panic':     ('pin', 'worried', 'scream', ('bigsweat', 'gloom')),
+    'gasp':      ('pin', 'up', 'O', ('shock',)),
+    'rage':      ('angry', 'angry', 'scream', ('vein',)),
+    'furious':   ('angry', 'angry', 'teeth', ('vein', 'bigsweat')),
+    'ko':        ('x', 'worried', 'wavy', ('stars',)),
+    'dizzy':     ('swirl', 'worried', 'wavy', ('stars',)),
+    'deadpan':   ('dot', 'neutral', 'flat', ('gloom',)),
+    'embarrassed': ('open', 'worried', 'wavy', ('bigblush', 'sweat')),
+    'smugcat':   ('half', 'skeptic', 'cat', ('blush',)),
+    'hurt':      ('sadclosed', 'angry', 'teeth', ('bigsweat',)),
+    'relieved':  ('happy', 'sad', 'smile', ('sweat',)),
+    'evil':      ('squint', 'angry', 'grin', ('vein',)),
+    'starstruck':('star', 'up', 'laugh', ('blush',)),
 }
 OPEN_FOR = {   # mouth shapes used while talking (lip flap), by the expression's closed mouth
     'smile': ('smallopen', 'open'), 'bigsmile': ('open', 'laugh'), 'laugh': ('open', 'laugh'), 'grin': ('open', 'laugh'),
     'flat': ('smallopen', 'open'), 'frown': ('smallopen', 'cryopen'), 'wavy': ('o', 'O'), 'teeth': ('teethopen', 'O'),
-    'o': ('o', 'O'), 'O': ('o', 'O'), 'smirk': ('smallopen', 'open'), 'side': ('smallopen', 'open'), 'cryopen': ('cryopen', 'cryopen'),
+    'o': ('o', 'O'), 'O': ('o', 'O'), 'scream': ('O', 'scream'), 'cat': ('smallopen', 'open'), 'smirk': ('smallopen', 'open'), 'side': ('smallopen', 'open'), 'cryopen': ('cryopen', 'cryopen'),
 }
 INK = (34, 24, 22, 255)
 
@@ -135,6 +149,24 @@ def draw(expr='neutral', blink=0.0, gaze=(0, 0), mouth=None, style=None, skin='#
             d.arc([cx-erx, ey-ery*0.55, cx+erx, ey+ery*0.95], 200, 340, fill=INK, width=int(lw*1.6)); continue
         if eyes == 'sadclosed':           # squeezed shut, tears
             d.arc([cx-erx, ey-ery*0.9, cx+erx, ey+ery*0.4], 20, 160, fill=INK, width=int(lw*1.6)); continue
+        if eyes == 'x':                   # knocked out: X X
+            for a, b in (((-1, -1), (1, 1)), ((-1, 1), (1, -1))):
+                d.line([(cx+a[0]*erx*0.8, ey+a[1]*ery*0.6), (cx+b[0]*erx*0.8, ey+b[1]*ery*0.6)], fill=INK, width=int(lw*2.2))
+            continue
+        if eyes == 'swirl':               # dizzy spiral
+            pts = [(cx+math.cos(a*0.35)*erx*0.95*a/40, ey+math.sin(a*0.35)*ery*0.95*a/40) for a in range(41)]
+            _ell(d, cx, ey, erx*1.05, ery*1.05, fill=(255, 255, 255, 255), outline=INK, width=lw); d.line(pts, fill=INK, width=int(lw*1.3), joint='curve'); continue
+        if eyes == 'dot':                 # deadpan: small black dots, no whites
+            _ell(d, cx, ey, erx*0.22, erx*0.22, fill=INK); continue
+        if eyes == 'pin':                 # shock: big white eyes, tiny pupils
+            _ell(d, cx, ey, erx*1.3, ery*1.3, fill=(255, 255, 255, 255), outline=INK, width=int(lw*1.6))
+            _ell(d, cx+gx*erx*0.3, ey-gy*ery*0.3, erx*0.16, erx*0.16, fill=INK); continue
+        if eyes == 'star':                # star-struck
+            for k2 in range(2):
+                r1, r2 = erx*(1.15-0.45*k2), erx*(0.5-0.2*k2)
+                pts = [(cx+(r1 if j % 2 == 0 else r2)*math.sin(j*math.pi/5), ey-(r1 if j % 2 == 0 else r2)*math.cos(j*math.pi/5)) for j in range(10)]
+                d.polygon(pts, fill=(255, 205, 40, 255) if k2 == 0 else (255, 250, 200, 255), outline=INK if k2 == 0 else None)
+            continue
         rx, ry = erx, ery
         if eyes == 'wide': rx, ry = erx*1.18, ery*1.22
         if eyes == 'sparkle': rx, ry = erx*1.08, ery*1.1
@@ -191,14 +223,14 @@ def draw(expr='neutral', blink=0.0, gaze=(0, 0), mouth=None, style=None, skin='#
                 ang = math.radians(a); bx = cx+sx*rx*math.cos(ang*0.9); by_ = ey-ry*math.sin(ang*0.9)
                 d.line([(bx, by_), (bx+sx*U(0.03)*math.cos(ang*0.6), by_-U(0.03)*math.sin(ang*0.6)-U(0.006))], fill=INK, width=int(lw*0.9))
     # ---- brows
-    bc = hx(st['brow']); bw = int(U(0.019 if st.get('hd') else 0.026)); by = ey-ery*(1.62 if st.get('hd') else 1.55)
+    bc = hx(st['brow']); bw = int(U(0.026 if st.get('hd') else 0.03)); by = ey-ery*(1.62 if st.get('hd') else 1.55)
     for sx in (-1, 1):
         cx = U(0.5)+sx*sep; inner = cx-sx*erx*0.95; outer = cx+sx*erx*1.05
         if brows == 'none': continue
         if brows == 'neutral': p = [(inner, by), (cx, by-U(0.012)), (outer, by+U(0.004))]
         elif brows == 'up': p = [(inner, by-U(0.03)), (cx, by-U(0.055)), (outer, by-U(0.03))]
-        elif brows == 'angry': p = [(inner, by+U(0.035)), (cx, by+U(0.0)), (outer, by-U(0.03))]
-        elif brows in ('sad', 'worried'): p = [(inner, by-U(0.04)), (cx, by-U(0.02)), (outer, by+U(0.02))]
+        elif brows == 'angry': p = [(inner, by+U(0.05)), (cx, by+U(0.005)), (outer, by-U(0.04))]
+        elif brows in ('sad', 'worried'): p = [(inner, by-U(0.055)), (cx, by-U(0.025)), (outer, by+U(0.025))]
         elif brows == 'skeptic':
             p = [(inner, by-U(0.04)), (cx, by-U(0.06)), (outer, by-U(0.035))] if sx > 0 else [(inner, by+U(0.015)), (cx, by+U(0.01)), (outer, by+U(0.015))]
         elif brows == 'up1':
@@ -216,8 +248,13 @@ def draw(expr='neutral', blink=0.0, gaze=(0, 0), mouth=None, style=None, skin='#
     elif mth == 'wavy':
         pts = [(mx-mw*0.8+i*mw*1.6/8, my+math.sin(i*math.pi/2)*U(0.012)) for i in range(9)]; d.line(pts, fill=INK, width=int(lw*1.2), joint='curve')
     elif mth == 'o': _ell(d, mx, my+U(0.01), U(0.035), U(0.042), fill=mo, outline=INK, width=lw)
+    elif mth == 'scream':   # huge open scream (cartoon panic / rage)
+        _ell(d, mx, my+U(0.05), U(0.1), U(0.12), fill=mo, outline=INK, width=int(lw*1.3))
+        d.rectangle([mx-U(0.075), my-U(0.06), mx+U(0.075), my-U(0.035)], fill=teeth); _ell(d, mx, my+U(0.12), U(0.06), U(0.035), fill=tongue)
+    elif mth == 'cat':      # :3
+        for sx in (-1, 1): d.arc([mx+(sx-1)*U(0.035), my-U(0.03), mx+(sx+1)*U(0.035), my+U(0.03)], 0, 180, fill=INK, width=int(lw*1.3))
     elif mth == 'O':
-        _ell(d, mx, my+U(0.025), U(0.06), U(0.085), fill=mo, outline=INK, width=lw); _ell(d, mx, my+U(0.075), U(0.035), U(0.022), fill=tongue)
+        _ell(d, mx, my+U(0.035), U(0.075), U(0.1), fill=mo, outline=INK, width=int(lw*1.2)); _ell(d, mx, my+U(0.095), U(0.045), U(0.026), fill=tongue)
     elif mth in ('bigsmile', 'laugh', 'open', 'smallopen', 'cryopen'):
         h = {'bigsmile': 0.075, 'laugh': 0.12, 'open': 0.085, 'smallopen': 0.05, 'cryopen': 0.07}[mth]
         w = {'bigsmile': mw*1.05, 'laugh': mw*1.25, 'open': mw*0.8, 'smallopen': mw*0.6, 'cryopen': mw*0.85}[mth]
@@ -249,6 +286,32 @@ def draw(expr='neutral', blink=0.0, gaze=(0, 0), mouth=None, style=None, skin='#
         for sx in ((1,) if 'tear' in extras else (-1, 1)):
             x0 = U(0.5)+sx*sep*1.05; y0 = ey+ery*0.9
             d.polygon([(x0, y0), (x0-U(0.02), y0+U(0.05)), (x0+U(0.02), y0+U(0.05))], fill=(120, 190, 255, 240)); _ell(d, x0, y0+U(0.055), U(0.021), U(0.024), fill=(120, 190, 255, 240))
+    if 'bigsweat' in extras:
+        for sx, sc in ((1, 1.0), (-1, 0.6)):
+            x0, y0 = U(0.5)+sx*sep*1.7, ey-ery*1.5
+            d.polygon([(x0, y0-U(0.09)*sc), (x0-U(0.045)*sc, y0+U(0.02)*sc), (x0+U(0.045)*sc, y0+U(0.02)*sc)], fill=(140, 200, 255, 240))
+            _ell(d, x0, y0+U(0.02)*sc, U(0.046)*sc, U(0.05)*sc, fill=(140, 200, 255, 240), outline=(60, 120, 200, 255), width=max(2, lw//2))
+    if 'vein' in extras:      # anger cross vein on the forehead
+        x0, y0, r = U(0.5)+sep*1.2, ey-ery*2.5, U(0.075)
+        for a in range(4):
+            ang = a*math.pi/2+math.pi/4; ox, oy = math.cos(ang)*r*0.55, math.sin(ang)*r*0.55
+            d.arc([x0+ox-r*0.6, y0+oy-r*0.6, x0+ox+r*0.6, y0+oy+r*0.6], math.degrees(ang)+100, math.degrees(ang)+260, fill=(215, 30, 40, 255), width=int(lw*1.4))
+    if 'gloom' in extras:     # blue vertical gloom lines on the forehead
+        for j in range(5):
+            x0 = U(0.5)+(j-2)*sep*0.42; d.line([(x0, U(0.04)), (x0, ey-ery*1.9-((j % 2)*U(0.03)))], fill=(90, 110, 200, 170), width=int(lw*0.9))
+    if 'shock' in extras:     # surprise lines around the head
+        for a in (-60, -35, -10, 190, 215, 240):
+            ang = math.radians(a); c0 = (U(0.5)+math.cos(ang)*U(0.44), ey-ery*1.2+math.sin(ang)*U(0.3))
+            d.line([c0, (c0[0]+math.cos(ang)*U(0.06), c0[1]+math.sin(ang)*U(0.06))], fill=INK, width=int(lw*1.2))
+    if 'stars' in extras:     # cartoon stars circling (KO / dizzy)
+        for j in range(3):
+            x0 = U(0.3)+j*U(0.2); y0 = ey-ery*2.4+(j % 2)*U(0.03); r1 = U(0.048)
+            pts = [(x0+(r1 if q % 2 == 0 else r1*0.45)*math.sin(q*math.pi/5), y0-(r1 if q % 2 == 0 else r1*0.45)*math.cos(q*math.pi/5)) for q in range(10)]
+            d.polygon(pts, fill=(255, 215, 40, 255), outline=INK)
+    if 'bigblush' in extras:
+        for sx in (-1, 1):
+            _ell(d, U(0.5)+sx*sep*1.15, ey+U(0.12), U(0.1), U(0.05), fill=(255, 80, 95, 150))
+            for j in range(3): d.line([(U(0.5)+sx*sep*1.15+(j-1)*U(0.03)-U(0.01), ey+U(0.1)), (U(0.5)+sx*sep*1.15+(j-1)*U(0.03)+U(0.01), ey+U(0.14))], fill=(200, 40, 60, 200), width=max(2, lw//2))
     return im.resize((N, N), Image.LANCZOS)
 
 class FaceCache:

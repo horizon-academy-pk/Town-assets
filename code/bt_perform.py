@@ -157,9 +157,17 @@ def g_cry(t, a, c):
     d = both({}, 'RUA', 62*e, 50*e, 0); both(d, 'RLA', 125*e, 0, 0); d['Head'] = (-18*e+s*0.5, 0, 0); d['UT'] = (-10*e+s*0.4, 0, 0); return d
 def g_hush(t, a, c):
     e = _env(t, 0.22); return {'RUA': (55*e, 52*e, 0), 'RLA': (128*e, 0, 0), 'UT': (-8*e, 0, 0), 'Head': (-4*e, 0, 6*e)}
-def g_aim(t, a, c):   # rifle at the shoulder, both hands on it (bt_vfx guns)
-    e = _env(t, 0.18); sway = math.sin(t*1.7)*1.5
-    return {'RUA': (94*e, -14*e, 0), 'RLA': (26*e, 0, 0), 'LUA': (90*e, 40*e, 0), 'LLA': (38*e, 0, 0), 'Head': (8*e, -8*e+sway, 0), 'UT': (0, -8*e, 0)}
+def g_aim(t, a, c):   # rifle at the shoulder, both hands on it, torso + arms turned/tilted onto the target (Dec 10)
+    e = _env(t, 0.18); sway = math.sin(t*1.7)*0.8
+    yw = max(-60, min(60, c.get('yaw', 0.0)*0.65)); pt = max(-25, min(25, c.get('pitch', 0.0)))
+    return {'RUA': ((94+pt*0.8)*e, -14*e, 0), 'RLA': (26*e, 0, 0), 'LUA': ((90+pt*0.8)*e, 40*e, 0), 'LLA': (38*e, 0, 0),
+            'Head': (6*e, -6*e+sway, 0), 'UT': (0, (yw-8)*e, 0)}
+def g_hit(t, a, c):   # struck: snaps back, arms fly out, then sags
+    k = _kern(t, 0.07, 0.5) if t < 0.6 else 0.0; s2 = 1-_kern(t-0.25, 0.2, 0.4)*0.0
+    return {'UT': (20*k, 0, 6*k), 'Head': (26*k, 0, -8*k), 'RUA': (10*k, 0, 70*k), 'LUA': (10*k, 0, -70*k), 'RLA': (20*k, 0, 0), 'LLA': (20*k, 0, 0)}
+def g_fall(t, a, c):   # arms flail up while the body tips over (the tip itself is done on the armature in Performer.frame)
+    e = _env(t, 0.15); w = math.sin(t*14)*12*max(0.0, 1-t/0.7)
+    return {'RUA': (40*e, 0, (120+w)*e), 'LUA': (40*e, 0, (-120-w)*e), 'RLA': (30*e, 0, 0), 'LLA': (30*e, 0, 0), 'Head': (10*e, 0, 0)}
 def g_ready(t, a, c):   # low ready: rifle across the body, muzzle down-forward (default for gun holders)
     e = _env(t, 0.25); b = math.sin(t*1.3)*2
     return {'RUA': (48*e+b, -14*e, 0), 'RLA': (30*e, 0, 0), 'LUA': (52*e+b, 34*e, 0), 'LLA': (48*e, 0, 0), 'UT': (0, -5*e, 0)}
@@ -279,7 +287,8 @@ class Performer:
         base, moving = self._base(st, t)
         # target yaw for pointing etc.
         tgt = self._target(t, cam_p, pos)
-        ctx = {'yaw': self._yaw_pitch(tgt)[0] if tgt is not None else 0.0}
+        yp = self._yaw_pitch(tgt) if tgt is not None else (0.0, 0.0)
+        ctx = {'yaw': yp[0], 'pitch': yp[1]}
         if os.environ.get('BT_DEBUG'): print('DBG', self.e.get('id'), round(t, 2), 'yaw', round(ctx['yaw'], 1), 'tgt', tuple(round(v, 1) for v in tgt) if tgt is not None else None, 'rz', round(math.degrees(self.av['arm'].rotation_euler.z), 1))
         i = max([k for k, b in enumerate(beats) if b[0] <= t] or [0])
         cur = self._beat_pose(beats[i], t, base, moving, ctx)
@@ -331,6 +340,11 @@ class Performer:
             k = 0.0 if beats[i][1] in ('emote', 'dance', 'cower', 'nod', 'shake', 'lookaround') else 1.0
             cur = _add(cur, {'Head': (hp*0.75*k, hy*0.72*k, 0), 'UT': (0, hy*0.25*k, 0)})
         bt_avatar.apply(av, cur)
+        fb = [b for b in beats if b[1] == 'fall' and b[0] <= t]
+        if fb:   # tip over backwards around the feet, a small bounce, lie flat face up (Roblox 'oof')
+            u = (t-fb[-1][0])/0.55; k = sm(u) if u < 1 else 1.0+0.06*math.sin(min(1.0, u-1)*math.pi*2)*max(0.0, 1-(u-1)*2)
+            ang = -86*k; arm.rotation_euler = (math.radians(ang), 0, arm.rotation_euler.z)
+            arm.location = (arm.location.x, arm.location.y, 0.5*self.av['J']['LowerTorso'].z/1.99*min(1.0, k))
         if self.held:   # letter in the hand only while reading / holding / posting it
             a = beats[i][1]; show = a in ('read', 'hold', 'post', 'reach', 'present', 'hug') and not (a == 'post' and tl > 0.62)
             if self.e.get('propShow') == 'always': show = True
@@ -339,7 +353,13 @@ class Performer:
             bs = self.held.get('bs') or tuple(self.held.scale); self.held['bs'] = bs
             self.held.scale = bs if show else (0.001, 0.001, 0.001)
             if self.held.get('flash'):
-                import bt_vfx; bt_vfx.muzzle(self.held, show and a == 'fire', t)
+                import bt_vfx
+                firing = show and a == 'fire'; bt_vfx.muzzle(self.held, firing, t)
+                o = beats[i][3] if len(beats[i]) > 3 else {}
+                if tgt is not None or not firing:   # visible bullet streak muzzle -> target + impact flash
+                    aim_pt = Vector(tgt) if tgt is not None else None
+                    if aim_pt is not None: aim_pt = Vector((aim_pt.x, aim_pt.y, 3.3 if o.get('hit') else aim_pt.z))
+                    bt_vfx.tracer(self.held, aim_pt, firing, t, hit=bool(o.get('hit')), seed=int(self.ph*1000))
 
         # face
         if self.fc:

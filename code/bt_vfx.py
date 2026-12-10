@@ -134,3 +134,44 @@ def muzzle(root, on, t=0.0):
         fl.rotation_euler = (0, (t*137) % 6.28, 0)
     s = 0.38+0.3*k if k else 0.001; fl.scale = (s, s, s)
     if li: li.data.energy = 4000*k
+
+
+def tracer(root, target, on, t, hit=False, seed=0):
+    """Dec 10 (user: 'gun kis par chali pata chale'): a hot bullet streak flies from the muzzle to the target on every
+    shot pulse (same 9/s rhythm as the muzzle flash) and an impact flash lands there. Misses scatter within ~1 unit."""
+    import random
+    tr = bpy.data.objects.get(root.get('tracer', ''))
+    if not tr:
+        me = bpy.data.meshes.new('tracer'); r = 0.045; L = 1.0
+        v = [(r*math.cos(a*math.pi/3), r*math.sin(a*math.pi/3), z) for z in (0, L) for a in range(6)]
+        f = [(i, (i+1) % 6, 6+(i+1) % 6, 6+i) for i in range(6)]
+        me.from_pydata(v, [], f); tr = bpy.data.objects.new('tracer', me); bpy.context.scene.collection.objects.link(tr)
+        m = bpy.data.materials.new('tracer_m'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+        b.inputs['Emission Color'].default_value = (1.0, 0.75, 0.35, 1); b.inputs['Emission Strength'].default_value = 40
+        me.materials.append(m)
+        im = bpy.data.objects.new('impact', bpy.data.meshes.new('impact')); bpy.context.scene.collection.objects.link(im)
+        bm = im.data; pts = [(math.sin(j*math.pi/4)*(0.5 if j % 2 else 0.18), 0, math.cos(j*math.pi/4)*(0.5 if j % 2 else 0.18)) for j in range(8)]
+        bm.from_pydata([(0, 0, 0)]+pts, [], [(0, 1+j, 1+(j+1) % 8) for j in range(8)]); bm.materials.append(m)
+        ld = bpy.data.lights.new('impact_l', 'POINT'); ld.color = (1, 0.7, 0.35); ld.energy = 0; li = bpy.data.objects.new('impact_l', ld); bpy.context.scene.collection.objects.link(li)
+        root['tracer'] = tr.name; root['impact'] = im.name; root['impactl'] = li.name
+    im = bpy.data.objects.get(root['impact']); li = bpy.data.objects.get(root['impactl'])
+    def off():
+        tr.hide_render = tr.hide_viewport = True; im.hide_render = im.hide_viewport = True; li.data.energy = 0
+    if not on or target is None: off(); return
+    ph = (t*9) % 1.0; n = int(t*9)
+    fl = bpy.data.objects.get(root.get('flash', ''))
+    bpy.context.view_layer.update(); m0 = (fl.matrix_world.translation.copy() if fl else root.matrix_world.translation.copy())
+    rnd = random.Random(seed*31+n)
+    end = Vector(target)+(Vector((0, 0, 0)) if hit else Vector((rnd.uniform(-1, 1), rnd.uniform(-0.4, 0.4), rnd.uniform(-0.6, 0.9))))
+    seg = end-m0; Ltot = seg.length
+    if Ltot < 0.5: off(); return
+    u = ph/0.3   # the streak crosses the gap in 0.3 of a pulse (~33 ms), then the impact shows
+    if u < 1.0:
+        sl = min(3.5, Ltot*0.35); head = m0+seg*min(1.0, u+0.15); tail = head-seg.normalized()*sl
+        tr.location = tail; tr.rotation_euler = seg.to_track_quat('Z', 'Y').to_euler(); tr.scale = (1, 1, sl)
+        tr.hide_render = tr.hide_viewport = False
+    else: tr.hide_render = tr.hide_viewport = True
+    if 0.85 < u < 2.2:
+        k = 1-abs(u-1.4)/0.8; im.location = end; im.rotation_euler = (0, 0, rnd.uniform(0, 6.28)); s = 0.4+0.6*k
+        im.scale = (s, s, s); im.hide_render = im.hide_viewport = False; li.location = end; li.data.energy = 2500*k
+    else: im.hide_render = im.hide_viewport = True; li.data.energy = 0

@@ -11,6 +11,7 @@ import os, re, json, math, random
 
 ACTIONS = {   # action -> (kind, default face, one-shot length s or None = holds until the next beat)
     'idle': ('base', None, None), 'talk': ('base', None, None),
+    'hit': ('g', 'hurt', 0.7), 'fall': ('g', 'ko', None),   # Dec 10: shot -> jerks back / falls flat (Roblox 'oof', no gore)
     'gasp': ('g', 'shocked', None), 'handshead': ('g', 'shocked', None), 'facepalm': ('g', 'grumpy', None),
     'think': ('g', 'thinking', None), 'shrug': ('g', 'confused', None), 'point': ('g', None, None),
     'wave': ('g', 'happy', None), 'fistpump': ('g', 'excited', 0.9), 'hips': ('g', 'proud', None),
@@ -137,7 +138,7 @@ def plan(e, sh, W, dur, ids, seed=0):
     # gaze
     looks = [(0.0, e.get('look', 'cam'))]
     for t, a, f, o in beats:
-        if o.get('look'): looks.append((t, o['look']))
+        if o.get('look') or o.get('at'): looks.append((t, o.get('at') or o['look']))
     named = []
     me = (e.get('cast') or e.get('id') or '').lower()
     for cid in ids:
@@ -156,17 +157,19 @@ def plan(e, sh, W, dur, ids, seed=0):
     elif isinstance(tk, list): talk = [(when(a, W, dur), when(b, W, dur)) for a, b in tk]
     # life: fill holes > 2.0 s with micro beats (look switch / nod / weight shift)
     events = sorted([b[0] for b in beats] + [f[0] for f in faces] + [l[0] for l in looks])
+    # Dec 10 (user: 'characters hilte hi ja rahe hain'): stillness reads as confidence. Only holes > 3.2 s get ONE
+    # subtle weight shift; nobody glances around at random. A listener looks at whoever is talking in this shot.
     micro = []; prev = 0.0
     for t in events + [dur]:
-        while t-prev > 2.0:
-            prev += 1.3+rnd.random()*0.5; micro.append(prev)
+        while t-prev > 3.2:
+            prev += 2.4+rnd.random()*0.6; micro.append(prev)
         prev = max(prev, t)
-    others = [i for i in ids if i != e.get('id')]
     for t in micro:
         if e.get('to') and t < e.get('toAt', 0)+e.get('toDur', 2): continue   # walking is already motion
-        k = rnd.random()
-        if k < 0.5 or not others: looks.append((t, 'cam' if looks[-1][1] != 'cam' or not others else rnd.choice(others)))
-        else: beats.append((t, '_shift', None, {}))
+        beats.append((t, '_shift', None, {}))
+    spk = [c.get('id') for c in sh.get('chars', []) if c.get('talk') and c.get('id') != e.get('id')]
+    if spk and not e.get('talk') and not e.get('look') and not any(o.get('look') or o.get('at') for _, _, _, o in beats):
+        looks[0] = (0.0, spk[0])
     looks.sort(key=lambda x: x[0]); beats.sort(key=lambda b: b[0])
     # blinks: random + one on every face change
     bl = []; t = rnd.uniform(0.4, 1.6)
@@ -191,7 +194,7 @@ def lint(e, pl, dur, visible=True):
     if dur > 1.6 and len(real) < 2 and not e.get('to'): probs.append('only one action for the whole shot (add an act beat on a word)')
     if dur > 1.4 and len(pl['faces']) < 2: probs.append('face never changes (add a face change on a word)')
     gaps = [b-a for a, b in zip([0]+ev, ev+[dur])]
-    if gaps and max(gaps) > 2.6 and not e.get('to'): probs.append(f'{max(gaps):.1f}s with no new action or face')
+    if gaps and max(gaps) > 3.4 and not e.get('to'): probs.append(f'{max(gaps):.1f}s with no new action or face')
     return probs
 
 def unresolved(e, W):

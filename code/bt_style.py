@@ -1,3 +1,4 @@
+import math
 # bt_style.py - v3 "top creator" character look for the blocky rig (import AFTER bt_lib).
 # Layered outfits (jacket, suit, trench coat, hoodie, vest, dress, police, apron-chef), hair styles,
 # shoes + belt, soft bevelled edges, toy-plastic skin + fabric materials, look-at head turns,
@@ -234,6 +235,21 @@ def rim_light(look):
     col, e = RIM.get(look, ((1, 1, 1), 1400))
     L = bpy.data.lights.new('rimcam', 'AREA'); L.energy = e; L.size = 5; L.color = col; L.use_shadow = False; L.specular_factor = 0.12  # no big white blob in wet puddles
     o = bpy.data.objects.new('rimcam', L); bpy.context.scene.collection.objects.link(o); return o
+KEY_E = {'rail_night': 1100, 'night': 900, 'horror': 800, 'mafia': 900, 'toon_night': 700, 'winter_night': 800}
+def key_light(look, e=None):
+    """Dec 10 (Tunnel Nine faces were unreadable in the dark): a soft camera-side key on the main faces, like a film
+    set's key light. Warm-neutral, soft, low specular; strength by look (night sets get more)."""
+    L = bpy.data.lights.new('keycam', 'AREA'); L.energy = e or KEY_E.get(look, 450); L.size = 6; L.color = (1.0, 0.95, 0.88)
+    L.specular_factor = 0.08; L.use_shadow = True
+    o = bpy.data.objects.new('keycam', L); bpy.context.scene.collection.objects.link(o); o.visible_glossy = False; return o
+def place_key(o, hero_loc, cam_loc, side=1, dist=8, h=3.0):
+    """35 deg to the side of the camera axis, a bit above the eyes, aimed at the head."""
+    d = Vector((cam_loc.x-hero_loc.x, cam_loc.y-hero_loc.y, 0))
+    d = d.normalized() if d.length > 1e-3 else Vector((0, -1, 0))
+    a = math.radians(35*side); r = Vector((d.x*math.cos(a)-d.y*math.sin(a), d.x*math.sin(a)+d.y*math.cos(a), 0))
+    o.location = Vector(hero_loc)+r*dist+Vector((0, 0, 4.4+h))
+    o.rotation_euler = (Vector(hero_loc)+Vector((0, 0, 4.0))-o.location).to_track_quat('-Z', 'Y').to_euler()
+
 def place_rim(o, hero_loc, cam_loc, dist=9, h=7):
     """put the rim light behind the hero, opposite the camera, aimed at the head."""
     d = Vector((hero_loc.x-cam_loc.x, hero_loc.y-cam_loc.y, 0))

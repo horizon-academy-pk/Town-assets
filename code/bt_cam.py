@@ -178,6 +178,18 @@ def pace(cam, D, k=1.0):
         cam[a] = [round(cam[b][i]+(cam[a][i]-cam[b][i])*f, 3) for i in range(3)]
     return f
 
+INTENT_K = {'dialogue': 0.45, 'normal': 1.0, 'action': 1.4, 'reveal': 0.35}
+def intent(sh):
+    """why the camera moves (Dec 10 director pass): dialogue = near still (slow push), reveal/punch = still, action =
+    handheld + faster follow. A move without a reason is noise."""
+    if sh.get('intent'): return sh['intent']
+    if sh.get('punch') or sh.get('cam', {}).get('preset') == 'ECU_REVEAL': return 'reveal'
+    acts = {b[1] for c in sh.get('chars', []) for b in c.get('act', []) if len(b) > 1}
+    if acts & {'fire', 'fall', 'hit', 'jump', 'flinch'} or any(c.get('to') for c in sh.get('chars', [])) \
+            or any(p.get('type') == 'vdb' for p in sh.get('props', [])): return 'action'
+    if any(c.get('talk') for c in sh.get('chars', [])): return 'dialogue'
+    return 'normal'
+
 def prepare(js, durs=None):
     """expand presets and chained cameras for the whole story (idempotent). Call right after loading the json.
     durs (list of shot seconds) turns on the pace limiter (story key "camPace": 1.0 = default speed budget, 0 = off)."""
@@ -186,6 +198,13 @@ def prepare(js, durs=None):
         durs = json.load(open(os.path.join(js['_work'], 'durs.json')))
     prev = None
     for sh in js.get('shots', []):
+        ids = {c.get('id') for c in sh.get('chars', [])}
+        for c in sh.get('chars', []):   # shooters turn three-quarter onto their target (face still readable, gun points at it)
+            for b in c.get('act', []):
+                o = b[3] if len(b) > 3 and isinstance(b[3], dict) else {}
+                tg = o.get('at') or o.get('look')
+                if len(b) > 1 and b[1] in ('fire', 'aim') and isinstance(tg, str) and tg in ids and 'rz' not in c:
+                    c['rz'] = '3q:' + tg; break
         cam = sh.setdefault('cam', {})
         if cam.get('_prepared'): prev = cam; continue
         expand(cam, sh)
@@ -202,7 +221,8 @@ def prepare(js, durs=None):
             if key not in cam: raise ValueError(f'shot "{sh.get("line", "")[:30]}": cam needs {key} or a preset')
         if durs and js.get('camPace', 1.0) and not sh.get('noPace'):
             i = js['shots'].index(sh)
-            if i < len(durs): cam['_pace'] = round(pace(cam, durs[i], js.get('camPace', 1.0)), 3)
+            if i < len(durs): cam['_pace'] = round(pace(cam, durs[i], js.get('camPace', 1.0)*INTENT_K[intent(sh)]), 3)
+            if intent(sh) == 'action' and 'hand' not in cam: cam['hand'] = 0.07   # handheld energy in action, not speed
         cam['_prepared'] = True; prev = cam
     return js
 
