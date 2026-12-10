@@ -11,7 +11,7 @@ Set: code/xmas.html (police room + tree, lights, wreath, stockings, presents, sn
 1. [x] DONE, HOLD FOR DEC 24-25 (made Dec 5, ep_xmas_early) Opened the presents early ("I didn't OPEN it, I PREVIEWED it" / Santa texted from YOUR phone / previewed the cop's gift too: SOCKS) - ep_xmas_early
 2. [ ] Ate Santa's cookies and milk (crumbs on screen, "Santa is on a DIET", Santa cam evidence)
 3. [ ] Regifting the cop's own gift back to him (tag still says "To: Red")
-4. [ ] Untangling the Christmas lights (villain is tangled in them, "I'm DECORATED")
+4. [x] DONE Dec 10, code/p3d_xmas_lights (FULL 3D): 'Two minutes. EASY.' -> 2 HOURS LATER burrito -> DECORATED -> plug in ZAP -> RGB: MAX 'GAMING PC' -> star 'I'm the TREE, saves MONEY' -> 'We HAVE a tree' bare tree + bauble falls + crickets -> 'BACKUP' -> 'WHO packed these?' 'Me.' 'HOW?!' -> sepia LAST YEAR flashback 'Two seconds. EASY.' -> BSOD TANGLE_OVERFLOW -> WHO'S WORSE? TEAM TANGLER or TEAM SHOVER?, 38 s
 5. [ ] Ugly Christmas sweater contest cheating (sweater = his screen saver)
 6. [ ] Fake "Out of Office" to skip the family dinner
 7. [ ] Wrapped the present in the cop's printer paper (warrant)

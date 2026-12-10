@@ -1,0 +1,5 @@
+# Christmas Lights (Dec 10 2026, 38.3 s, full 3D, ElevenLabs Golubhai villain + Adam cop)
+'When You Untangle the Christmas Lights'. Bright daytime living room (code walls/windows + Quaternius Couch_Large1, Carpet_Round, Fireplace, Bookshelf, Door_1, NightStand_1, Light_Floor1, Houseplant_1/3), code-built bare tree, presents, XMAS LIGHTS box with hinged flaps, power strip.
+Light strings: makeString(points,parent) = CatmullRom tube + bulbs + additive glow sprites; setString(S,vis,frac,mode,t) with mode 0 off / 1 on / 2 RGB cycle / 3 flicker; tube drawRange grows the wrap. Body wrap on V.tilt, head strand on V.head, floor cord rebuilt each frame from the wrap to the plug.
+Setup: mkdir ~/p3d; copy this folder; ln -s ~/pcheads_ep/node_modules node_modules; ln -s ~/pcheads_assets/qm qm (download the GLBs listed in head.js); mkdir el vo; cp ../../audio/voice/p3d_xmas_lights/*.wav el/
+Run: python3 lines_l.py; cat head.js body.js > scene.html; node server.js & ; SCENE=scene.html TLF=timeline.json node render.js all fr a b (3 jobs); python3 post_l.py
