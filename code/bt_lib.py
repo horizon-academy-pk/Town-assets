@@ -293,6 +293,7 @@ def cycles_gpu(s, js):
     except Exception: pass
     c.max_bounces = 6; c.diffuse_bounces = 3; c.glossy_bounces = 3; c.transmission_bounces = 6; c.volume_bounces = 0; c.transparent_max_bounces = 8
     c.caustics_reflective = False; c.caustics_refractive = False; c.blur_glossy = 1.0; c.sample_clamp_indirect = 8
+    for k, v in (js.get('bounces') or {}).items(): setattr(c, k+'_bounces' if k != 'max' else 'max_bounces', v)   # water/glass stories need more (tiny01: black blotches in the tap stream)
     c.volume_step_rate = 4; c.volume_max_steps = 96; c.use_fast_gi = False
     s.render.use_persistent_data = True
 def render_setup(js):

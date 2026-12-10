@@ -78,9 +78,9 @@ def water_mat(name='water', foam=True):
     b.inputs['Base Color'].default_value = (0.85, 0.95, 1.0, 1); b.inputs['Roughness'].default_value = 0.02; b.inputs['IOR'].default_value = 1.33
     _set(b, 'Transmission Weight', 1.0)
     out = N['Material Output']
+    if not foam: return m, None   # drops / stream / splash: open or tiny meshes, no volume (EEVEE fills the bounding box)
     va = N.new('ShaderNodeVolumeAbsorption'); va.inputs['Color'].default_value = (0.55, 0.85, 0.9, 1); va.inputs['Density'].default_value = 0.03
     L.new(va.outputs[0], out.inputs['Volume'])
-    if not foam: return m, None
     tc = N.new('ShaderNodeTexCoord')
     nz = N.new('ShaderNodeTexNoise'); nz.noise_dimensions = '4D'; nz.inputs['Scale'].default_value = 0.35; nz.inputs['Detail'].default_value = 3; nz.name = 'wnoise'
     L.new(tc.outputs['Object'], nz.inputs['Vector'])
@@ -115,7 +115,7 @@ def quartz():
     tc = N.new('ShaderNodeTexCoord'); v = N.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = 0.9; L.new(tc.outputs['Object'], v.inputs['Vector'])
     nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.05; nz.inputs['Detail'].default_value = 6; L.new(tc.outputs['Object'], nz.inputs['Vector'])
     r = N.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = 0.0; r.color_ramp.elements[0].color = (*_hex('#4a4038'), 1)
-    r.color_ramp.elements[1].position = 0.09; r.color_ramp.elements[1].color = (*_hex('#ece4d6'), 1)
+    r.color_ramp.elements[1].position = 0.09; r.color_ramp.elements[1].color = (*_hex('#e2cfae'), 1)
     L.new(v.outputs['Distance'], r.inputs[0])
     mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 0.25
     L.new(r.outputs[0], mx.inputs[6]); L.new(nz.outputs['Color'], mx.inputs[7]); L.new(mx.outputs[2], b.inputs['Base Color'])
@@ -126,7 +126,7 @@ def tiles():
     tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (math.radians(90), 0, 0)
     L.new(tc.outputs['Object'], mp.inputs[0])
     br = N.new('ShaderNodeTexBrick'); br.inputs['Scale'].default_value = 0.04; br.inputs['Mortar Size'].default_value = 0.015
-    br.inputs['Color1'].default_value = (*_hex('#e9f1f1'), 1); br.inputs['Color2'].default_value = (*_hex('#d6e6e8'), 1); br.inputs['Mortar'].default_value = (*_hex('#9aa4a6'), 1)
+    br.inputs['Color1'].default_value = (*_hex('#5cc2b4'), 1); br.inputs['Color2'].default_value = (*_hex('#4fb3a6'), 1); br.inputs['Mortar'].default_value = (*_hex('#e8efe8'), 1)
     br.offset = 0.5; L.new(mp.outputs[0], br.inputs['Vector']); L.new(br.outputs['Color'], b.inputs['Base Color'])
     bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.5; bp.invert = True; L.new(br.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs[0], b.inputs['Normal'])
     return m
@@ -309,9 +309,9 @@ def droplets(mw, n=110, seed=3):
 def lights():
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(38), 0, math.radians(180+20))); s = bpy.context.object; s.name = 'sun_window'
     s.data.energy = 4.2; s.data.color = (1.0, 0.92, 0.8); s.data.angle = math.radians(3)
-    bpy.ops.object.light_add(type='AREA', location=(0, -40, 300)); a = bpy.context.object; a.name = 'ceiling_soft'; a.data.size = 260; a.data.energy = 4.0e5; a.data.color = (1.0, 0.97, 0.93)
+    bpy.ops.object.light_add(type='AREA', location=(0, -40, 300)); a = bpy.context.object; a.name = 'ceiling_soft'; a.data.size = 260; a.data.energy = 9.0e4; a.data.color = (1.0, 0.97, 0.93)
     a.rotation_euler = (math.radians(12), 0, 0)
-    bpy.ops.object.light_add(type='AREA', location=(0, 58, 160)); w = bpy.context.object; w.name = 'window_glow'; w.data.size = 120; w.data.energy = 1.6e5; w.data.color = (0.92, 0.97, 1.0)
+    bpy.ops.object.light_add(type='AREA', location=(0, 58, 160)); w = bpy.context.object; w.name = 'window_glow'; w.data.size = 120; w.data.energy = 4.0e4; w.data.color = (0.92, 0.97, 1.0)
     w.rotation_euler = (math.radians(-75), 0, 0)
 
 # ---------------- build + per-frame ----------------
@@ -330,7 +330,7 @@ def tiny_sink(look='tiny_day', opts=None):
     so = _link(bpy.data.objects.new('stream', me)); so.data.materials.append(mw); so.location = SPOUT; so.scale = (1, 1, 0.001)
     tx = bpy.data.textures.new('streamnz', 'CLOUDS'); tx.noise_scale = 1.4
     em = bpy.data.objects.new('streamtex', None); _link(em)
-    dm = so.modifiers.new('wob', 'DISPLACE'); dm.texture = tx; dm.texture_coords = 'OBJECT'; dm.texture_coords_object = em; dm.strength = 0.5; dm.mid_level = 0.5
+    dm = so.modifiers.new('wob', 'DISPLACE'); dm.texture = tx; dm.texture_coords = 'OBJECT'; dm.texture_coords_object = em; dm.strength = 0.15; dm.mid_level = 0.5
     STATE['stream'] = so; STATE['stex'] = em
     # splash droplets (one shared mesh)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=1, location=(0, 0, -900)); sd = bpy.context.object; sd.data.materials.append(mw)
