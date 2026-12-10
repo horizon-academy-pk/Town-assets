@@ -252,8 +252,8 @@
    "voice": "hawk",
    "sfx": [
     "machinegun@0.15",
-    "bullet_ricochet_1@0.7",
-    "bullet_ricochet_2@1.3"
+    "ricochet@0.7",
+    "ricochet@1.3"
    ],
    "cam": {
     "p0": [
@@ -344,7 +344,7 @@
    "line": "Not one bullet hit.",
    "voice": "hawk",
    "sfx": [
-    "bullet_ricochet_3@0.2",
+    "ricochet@0.2",
     "gunshot@0.9"
    ],
    "cam": {
@@ -524,8 +524,8 @@
    "line": "The Viper went down like a sack of potatoes.",
    "voice": "hawk",
    "sfx": [
-    "thud@0.55",
-    "boing_1:0.6@0.6"
+    "body_fall@0.55",
+    "boing:0.6@0.75"
    ],
    "pad": 0.5,
    "cam": {
@@ -595,7 +595,8 @@
    "voice": "brooks",
    "punch": true,
    "sfx": [
-    "rimshot_1:0.5@1.2"
+    "rimshot:0.5@1.2",
+    "snare_roll:0.4@1.2"
    ],
    "cam": {
     "preset": "MEDIUM_PUSH",
@@ -640,7 +641,7 @@
    "voice": "hawk",
    "pad": 1.2,
    "sfx": [
-    "crickets_1:0.7@0.1"
+    "crickets:0.7@0.1"
    ],
    "cam": {
     "preset": "INTRO_PUSH",

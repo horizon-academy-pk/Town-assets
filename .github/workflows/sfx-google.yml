@@ -1,0 +1,55 @@
+name: sfx-google (Google Sound Library, CC BY 4.0 -> sfx/army/<name>_N.mp3)
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: sfx }
+      - name: Scrape categories and download matching sounds
+        run: |
+          sudo apt-get -qq update >/dev/null; sudo apt-get -qq install -y ffmpeg >/dev/null
+          mkdir -p /tmp/g sfx/army; : > /tmp/urls
+          for cat in cartoon animals weapons impacts human_voices household foley sports_and_recreation alarms_and_sirens transportation; do
+            curl -sL "https://developers.google.com/assistant/tools/sound-library/$cat" | grep -oE 'https://actions\.google\.com/sounds/v1/[a-z_]+/[a-z0-9_]+\.ogg' >> /tmp/urls || true
+          done
+          sort -u /tmp/urls -o /tmp/urls; echo "::notice::$(wc -l < /tmp/urls) sounds listed"
+          # name|regex on the file name (first matches win, max 3 per name)
+          cat > /tmp/map <<'M'
+          boing|boing
+          slide_whistle|slide_whistle
+          clown_horn|clown_horn|honk
+          clang_wobble|clang_and_wobble|wobble
+          snare_roll|snare_roll
+          cowbell|cowbell
+          cartoon_thunk|metal_thunk|thunk
+          crickets|cricket
+          ricochet|ricochet
+          shell_casings|shell|casing
+          body_fall|body_fall|bodyfall|fall_on|thud
+          punch|punch
+          gulp|gulp|swallow
+          laugh_crowd|crowd_laugh|laughter|laugh
+          gasp|gasp
+          rimshot|rimshot|drum_hit
+          pop|pop
+          whistle_fall|falling|bomb_drop
+          M
+          n=0
+          while IFS='|' read -r name rest; do
+            name=$(echo $name | xargs); [ -z "$name" ] && continue
+            pat=$(echo "$rest" | tr '|' '\n' | xargs | tr ' ' '|')
+            k=0
+            for u in $(grep -E "/[a-z0-9_]*($pat)[a-z0-9_]*\.ogg$" /tmp/urls | head -3); do
+              k=$((k+1)); out=sfx/army/${name}_g$k.mp3
+              curl -sL "$u" -o /tmp/g/x.ogg && ffmpeg -v error -y -i /tmp/g/x.ogg -t 6 -ac 1 -b:a 128k "$out" && n=$((n+1)) \
+                && echo "${name}_g$k: $(basename $u) - Google Sound Library - CC BY 4.0 - $u" >> sfx/army/CREDITS.txt
+            done
+          done < <(sed 's/^ *//' /tmp/map)
+          echo "::notice::downloaded $n files: $(ls sfx/army/*_g*.mp3 2>/dev/null | xargs -n1 basename | tr '\n' ' ')"
+      - name: Commit
+        run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add sfx/army; git commit -qm "sfx-google: comedy + action sfx (Google Sound Library, CC BY 4.0)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
