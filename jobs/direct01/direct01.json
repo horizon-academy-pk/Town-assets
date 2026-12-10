@@ -88,28 +88,29 @@
    ],
    "cam": {
     "p0": [
-     23.6,
-     68.5,
-     5.2
+     21.3,
+     70.4,
+     6.4
     ],
     "p1": [
-     22.9,
-     69.1,
-     5.0
+     20.6,
+     71.2,
+     6.2
     ],
     "l0": [
-     -0.4,
-     87.7,
-     3.5
+     -15,
+     99.4,
+     3.0
     ],
     "l1": [
-     -0.6,
-     87.9,
-     3.4
+     -15,
+     99.4,
+     3.0
     ],
-    "lens": 24,
+    "lens": 30,
     "dist": 1.0
    },
+   "allowFloor": true,
    "chars": [
     {
      "id": "hawk",
@@ -437,8 +438,9 @@
    "line": "Hawk took one slow breath.",
    "voice": "hawk",
    "cam": {
-    "preset": "MEDIUM_PUSH",
-    "at": "hawk"
+    "preset": "INTRO_PUSH",
+    "at": "hawk",
+    "yaw": -110
    },
    "chars": [
     {
@@ -460,10 +462,18 @@
       ],
       [
        "w:slow",
-       "aim",
+       "ready",
        "determined",
        {
-        "at": "v1"
+        "look": "v1"
+       }
+      ],
+      [
+       "w:breath",
+       "keep",
+       "determined",
+       {
+        "look": "v1"
        }
       ]
      ]

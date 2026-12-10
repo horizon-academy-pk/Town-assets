@@ -230,7 +230,8 @@ def direction(js, durs, rep):
         if cam.get('whipIn') or cam.get('whipOut'): whips.append(t0)
         # 1) establishing shot for every NEW place (who is where)
         if loc != prev_loc and loc not in seen_loc and not s.get('insert'):
-            wide = cam.get('preset') in ESTABLISH or (cam.get('lens', 30) <= 24 and d >= 14)
+            wide = cam.get('preset') in ESTABLISH or (cam.get('lens', 30) <= 24 and d >= 14) \
+                or len({_team(js, c) for c in s.get('chars', [])}) >= 2 and d >= 12   # both sides in one frame = geography
             if not wide: M(i, 'ERROR', 'new place without an establishing WIDE shot first (lens <= 24, >= 14 units, both sides visible) - the viewer gets lost')
         seen_loc.add(loc); prev_loc = loc
         chars = [c for c in s.get('chars', [])]

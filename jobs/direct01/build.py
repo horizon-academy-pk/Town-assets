@@ -9,7 +9,7 @@ V1 = dict(id='v1', cast='viper', x=-13, y=100, prop=GV, propShow='always'); V2 =
 def c(base, **k): d = dict(base); d.update(k); return d
 S = [
  dict(line="Two Vipers on the far platform. Ninety seconds left.", voice='hawk', overlays=[{"type": "title", "text": "HE NEVER MISSES?", "t": 0, "dur": 1.4, "y": 0.15}, {"type": "alert", "t": 1.0, "dur": 1.2, "on": "v1", "s": 0.7}],
-      cam={"p0": [23.6, 68.5, 5.2], "p1": [22.9, 69.1, 5.0], "l0": [-0.4, 87.7, 3.5], "l1": [-0.6, 87.9, 3.4], "lens": 24, "dist": 1.0},
+      cam={"p0": [21.3, 70.4, 6.4], "p1": [20.6, 71.2, 6.2], "l0": [-15, 99.4, 3.0], "l1": [-15, 99.4, 3.0], "lens": 30, "dist": 1.0}, allowFloor=True,
       chars=[c(H, x=12, y=75, back=True, rz='v1', face='determined', act=[[0, 'ready', 'determined', {'look': 'v1'}], ['w:Ninety', 'ready', 'worried', {'look': 'v1'}]]),
              c(B, x=16.5, y=77, back=True, rz='v1', face='bored', act=[[0, 'ready', 'bored', {'look': 'v1'}], ['w:left', 'keep', 'smug', {'look': 'hawk'}]]),
              c(V1, face='evil', act=[[0, 'aim', 'evil', {'at': 'hawk'}], ['w:platform', 'keep', 'smug', {'look': 'hawk'}]]),
@@ -25,8 +25,8 @@ S = [
       chars=[c(V1, face='nervous', act=[[0, 'flinch', 'nervous', {'look': 'brooks'}], ['w:bullet', 'shrug', 'smugcat', {'look': 'brooks'}], ['w:hit', 'laugh', 'evil', {'look': 'brooks'}]]),
              c(V2, face='evil', act=[[0, 'cross', 'smug', {'look': 'brooks'}], ['w:bullet', 'keep', 'deadpan', {'look': 'brooks'}]])]),
  dict(line="Hawk took one slow breath.", voice='hawk',
-      cam={"preset": "MEDIUM_PUSH", "at": "hawk"},
-      chars=[c(H, x=12, y=75, face='calm', act=[[0, 'ready', 'calm', {'look': 'v1'}], ['w:slow', 'aim', 'determined', {'at': 'v1'}]])]),
+      cam={"preset": "INTRO_PUSH", "at": "hawk", "yaw": -110},
+      chars=[c(H, x=12, y=75, face='calm', act=[[0, 'ready', 'calm', {'look': 'v1'}], ['w:slow', 'ready', 'determined', {'look': 'v1'}], ['w:breath', 'keep', 'determined', {'look': 'v1'}]])]),
  dict(line="One shot.", voice='hawk', sfx=["gunshot@0.35"], pad=0.25,
       cam={"preset": "INTRO_PUSH", "at": "hawk", "scale": 0.85},
       chars=[c(H, x=12, y=75, face='determined', act=[[0, 'aim', 'determined', {'at': 'v1'}], ['w:shot', 'fire', 'determined', {'at': 'v1', 'hit': True}]])]),
