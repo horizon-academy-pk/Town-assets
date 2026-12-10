@@ -123,7 +123,24 @@ def gun(name, length=2.9):
         o.location = (0, -length/2-0.05, length*0.03); bpy.context.view_layer.update()
         mw = o.matrix_world.copy(); o.parent = root; bpy.context.view_layer.update(); o.matrix_world = mw
     fl.scale = (0.001, 0.001, 0.001); root['flash'] = fl.name; root['flashl'] = li.name
+    # Dec 10 exact aim: remember the barrel and up axes in the gun's own space, so the gun can be pointed at a target
+    inv = root.matrix_world.inverted().to_3x3()
+    root['_barrel'] = list((inv @ Vector((0, -1, 0))).normalized()); root['_upv'] = list((inv @ Vector((0, 0, 1))).normalized())
+    root['_ws'] = root.matrix_world.to_scale()[0]; root['_len'] = length
     return root
+
+def point_gun(root, hand, target):
+    """set the gun's WORLD transform: grip at the hand, barrel exactly on the target, gun upright (no roll).
+    The rifle is the thing the viewer reads; arms only have to be near it."""
+    lb = Vector(root['_barrel']).normalized(); lu = Vector(root['_upv']); lu = (lu-lu.dot(lb)*lb).normalized(); lc = lb.cross(lu)
+    d = (Vector(target)-Vector(hand))
+    if d.length < 0.5: return
+    wb = d.normalized(); z = Vector((0, 0, 1)); wu = (z-z.dot(wb)*wb)
+    wu = wu.normalized() if wu.length > 1e-4 else Vector((0, 1, 0)); wc = wb.cross(wu)
+    F = Matrix((wb, wu, wc)).transposed(); L = Matrix((lb, lu, lc))
+    R = (F @ L).to_4x4(); ws = root['_ws']
+    centre = Vector(hand)+wb*(0.22*root['_len'])-wu*(0.06*root['_len'])
+    root.matrix_world = Matrix.Translation(centre) @ R @ Matrix.Diagonal((ws, ws, ws, 1.0))
 
 def muzzle(root, on, t=0.0):
     fl = bpy.data.objects.get(root.get('flash', '')); li = bpy.data.objects.get(root.get('flashl', ''))

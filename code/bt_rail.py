@@ -97,7 +97,11 @@ def rail_station(look='rail_night', opts=None):
     W.plane((1400, 1400), (0, 0, FLOOR-0.02), dirt, 'lowland')
     box('trench', (-8, -420, FLOOR-0.6), (4, 236, FLOOR), ballast)
     box('platform', (4, -420, FLOOR), (120, 236, 0), conc); box('edge', (4, -420, 0), (4.9, 236, 0.03), yellow)
-    box('farside', (-200, -420, FLOOR), (-8, 236, 0), grass); box('field', (120, -420, FLOOR), (400, 236, 0), grass)
+    box('farside', (-200, -420, FLOOR), (-30, 236, 0), grass); box('field', (120, -420, FLOOR), (400, 236, 0), grass)
+    # Dec 10: a real FAR PLATFORM across the tracks (concrete + yellow edge + lamps), so 'the far platform' reads on screen
+    box('farplat', (-30, -420, FLOOR), (-8, 236, 0), conc); box('faredge', (-8.9, -420, 0), (-8, 236, 0.03), yellow)
+    for i, y in enumerate(range(-90, 120, 30)):
+        W.place(f'{SF}/{LAMP}', (-24, y, 0), 180, height=15, name='lamp', snow=False); light((-24, y+0.6, 14.4), 1500, (1, 0.66, 0.34), 0.6, 'lamp_')
     rails(-420, 470, FLOOR, steel, wood)
     # station building on the platform, facing the track
     W.place(f'{SF}/{STATION}', (52, 10, 0), opts.get('stationRz', 0), length=64, name='station', snow=False)

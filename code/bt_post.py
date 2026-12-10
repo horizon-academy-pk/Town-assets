@@ -309,7 +309,19 @@ GRADE={'horror':'eq=saturation=0.74:contrast=1.15:gamma=1.03,colorbalance=bs=0.0
        'army_golden':'eq=saturation=1.22:contrast=1.08:brightness=0.0:gamma=1.0,colorbalance=rs=-0.03:bs=0.05:rh=0.07:gh=0.03:bh=-0.04,'+GLOW.replace('0.45','0.28')+',vignette=PI/6.5',
        'army_day':'eq=saturation=1.28:contrast=1.05:brightness=0.03:gamma=1.04,colorbalance=bs=0.04:rh=0.04:bh=-0.02,'+GLOW.replace('0.45','0.2')+',vignette=PI/7',
        'army_blue':'eq=saturation=1.15:contrast=1.06:brightness=0.035:gamma=1.14,colorbalance=bs=0.07:rh=0.04,'+GLOW.replace('0.45','0.35')+',vignette=PI/6'}
-def overlays(im,ov,t):
+_PREP=[False]
+def _anchor(o,sh,t,D):
+    """'on': '<char id>' -> screen x,y of a point above that character's head (same camera math as bt_check)"""
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+    import bt_cam,bt_orient as O
+    if not _PREP[0]:S.setdefault('_work',W);bt_cam.prepare(S);_PREP[0]=True
+    e=next((c for c in sh.get('chars',[]) if c.get('id')==o['on']),None)
+    if not e:return None
+    x,y,*_=O.travel(e,t*sh.get('slow',1.0));p,l=O.cam_at(sh['cam'],max(0,min(1,t/max(D,0.01))))
+    pr=O.project(p,l,sh['cam'].get('lens',30),[x,y,o.get('z',6.6 if o['type']=='alert' else 3.6)])
+    if not pr:return None
+    return (pr[0]+1)/2,(1-pr[1])/2
+def overlays(im,ov,t,sh=None,D=1.0):
     """Dec 10 (reference study): bold graphic storytelling on top of the frame. x,y = 0..1 of the frame.
     alert   {t,dur,x,y}      red '!' that pops above a head (someone NOTICES)
     xmark   {t,dur,x,y,r}    red scribbled X drawn on (dead / wrong / crossed out)
@@ -321,6 +333,9 @@ def overlays(im,ov,t):
     for o in ov:
         u=t-o.get('t',0);D=o.get('dur',0.8)
         if u<0 or u>D:continue
+        if o.get('on') and sh is not None:
+            a=_anchor(o,sh,t,D)
+            if a:o=dict(o,x=a[0],y=a[1])
         x,y=o.get('x',0.5)*w,o.get('y',0.4)*h;ty=o['type']
         if ty=='alert':
             k=min(1,u/0.12);s=(1.35-0.35*k)*q*o.get('s',1.0);bob=math.sin(u*9)*6*q
@@ -379,7 +394,7 @@ def prep(i,FR,pat,fps,n):
         for t in fl:
             q=k-round(t*fps)
             if 0<=q<3:im=Image.blend(im,Image.new('RGB',im.size,(255,255,255)),[0.85,0.5,0.2][q])
-        if ov:im=overlays(im,ov,k/fps)
+        if ov:im=overlays(im,ov,k/fps,sh,n/fps)
         im.save(os.path.join(d,f'{k:04d}.png'))
     return d,'%04d.png'
 

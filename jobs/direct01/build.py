@@ -8,8 +8,8 @@ H = dict(id='hawk', cast='hawk', prop=G, propShow='always'); B = dict(id='brooks
 V1 = dict(id='v1', cast='viper', x=-13, y=100, prop=GV, propShow='always'); V2 = dict(id='v2', cast='viper', x=-17, y=98.8, prop=GV, propShow='always')
 def c(base, **k): d = dict(base); d.update(k); return d
 S = [
- dict(line="Two Vipers on the far platform. Ninety seconds left.", voice='hawk',
-      cam={"p0": [21, 54, 7.5], "p1": [20.5, 56, 7.0], "l0": [-1, 90, 2.8], "l1": [-2, 92, 2.8], "lens": 22, "dist": 1.0},
+ dict(line="Two Vipers on the far platform. Ninety seconds left.", voice='hawk', overlays=[{"type": "title", "text": "HE NEVER MISSES?", "t": 0, "dur": 1.4, "y": 0.15}, {"type": "alert", "t": 1.0, "dur": 1.2, "on": "v1", "s": 0.7}],
+      cam={"p0": [19, 58, 5.2], "p1": [18.6, 59.5, 5.0], "l0": [-6, 92, 0.5], "l1": [-7, 93, 0.6], "lens": 22, "dist": 1.0},
       chars=[c(H, x=12, y=75, back=True, rz='v1', face='determined', act=[[0, 'ready', 'determined', {'look': 'v1'}], ['w:Ninety', 'ready', 'worried', {'look': 'v1'}]]),
              c(B, x=16.5, y=77, back=True, rz='v1', face='bored', act=[[0, 'ready', 'bored', {'look': 'v1'}], ['w:left', 'keep', 'smug', {'look': 'hawk'}]]),
              c(V1, face='evil', act=[[0, 'aim', 'evil', {'at': 'hawk'}], ['w:platform', 'keep', 'smug', {'look': 'hawk'}]]),
@@ -20,9 +20,9 @@ S = [
  dict(line="He fired the whole magazine.", voice='hawk', sfx=["machinegun@0.15", "shell_casings@0.7", "cartoon_thunk:0.4@1.3"],
       cam={"preset": "MEDIUM_PUSH", "at": "brooks"},
       chars=[c(B, x=16.5, y=77, face='excited', act=[[0, 'fire', 'excited', {'at': 'v1'}], ['w:magazine', 'fire', 'laugh', {'at': 'v1'}]])]),
- dict(line="Not one bullet hit.", voice='hawk', sfx=["shell_casings@0.2", "pop:0.5@0.9"],
+ dict(line="Not one bullet hit.", voice='hawk', fx=[{"type": "sparks", "t": 0.1, "pos": [-11.0, 98.5, 0.3]}, {"type": "sparks", "t": 0.35, "pos": [-15.5, 97.0, 0.2]}, {"type": "sparks", "t": 0.6, "pos": [-19.5, 99.5, 0.3]}, {"type": "sparks", "t": 0.9, "pos": [-14.0, 102.5, 0.4]}], sfx=["gunshot:0.5@0.05", "gunshot2:0.5@0.3", "shell_casings@0.2", "pop:0.5@0.9"],
       cam={"preset": "TWO_SHOT_ORBIT", "at": [-15, 99.4], "scale": 1.25},
-      chars=[c(V1, face='smug', act=[[0, 'shrug', 'smugcat', {'look': 'brooks'}], ['w:hit', 'laugh', 'evil', {'look': 'brooks'}]]),
+      chars=[c(V1, face='nervous', act=[[0, 'flinch', 'nervous', {'look': 'brooks'}], ['w:bullet', 'shrug', 'smugcat', {'look': 'brooks'}], ['w:hit', 'laugh', 'evil', {'look': 'brooks'}]]),
              c(V2, face='evil', act=[[0, 'cross', 'smug', {'look': 'brooks'}], ['w:bullet', 'keep', 'deadpan', {'look': 'brooks'}]])]),
  dict(line="Hawk took one slow breath.", voice='hawk',
       cam={"preset": "MEDIUM_PUSH", "at": "hawk"},
@@ -30,7 +30,7 @@ S = [
  dict(line="One shot.", voice='hawk', sfx=["gunshot@0.35"], pad=0.25,
       cam={"preset": "INTRO_PUSH", "at": "hawk", "scale": 0.85},
       chars=[c(H, x=12, y=75, face='determined', act=[[0, 'aim', 'determined', {'at': 'v1'}], ['w:shot', 'fire', 'determined', {'at': 'v1', 'hit': True}]])]),
- dict(line="The Viper went down like a sack of potatoes.", voice='hawk', sfx=["body_fall@0.55", "boing:0.6@0.75"], pad=0.5,
+ dict(line="The Viper went down like a sack of potatoes.", voice='hawk', overlays=[{"type": "redcard", "t": 0.0, "dur": 0.12}, {"type": "alert", "t": 1.3, "dur": 1.2, "on": "v2", "s": 0.8}], sfx=["body_fall@0.55", "boing:0.6@0.75"], pad=0.5,
       cam={"preset": "TWO_SHOT_ORBIT", "at": [-15, 99.4], "scale": 1.25},
       chars=[c(V1, face='shocked', act=[[0, 'hit', 'hurt'], [0.35, 'fall', 'ko']]),
              c(V2, face='shocked', act=[[0, 'keep', 'gasp', {'look': 'v1'}], ['w:sack', 'handshead', 'panic', {'look': 'v1'}]])]),

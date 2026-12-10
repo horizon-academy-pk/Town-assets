@@ -204,6 +204,8 @@ def shooter_yaw(cam, sh, prev):
         if best is None or s_ == side: best = a
         if s_ == side: break
     cam['yaw'] = round(((best+90+180) % 360)-180, 1)   # preset default looks from -90 deg (south): yaw = direction + 90
+    L = math.hypot(tx-sx, ty-sy) or 1.0   # lead room: frame centre moves toward the target, the rifle points INTO the frame
+    cam['_lead'] = [round((tx-sx)/L, 4), round((ty-sy)/L, 4)]   # unit direction; size set after expand (0.12 x distance)
 
 INTENT_K = {'dialogue': 0.45, 'normal': 1.0, 'action': 1.4, 'reveal': 0.35}
 def intent(sh):
@@ -247,6 +249,9 @@ def prepare(js, durs=None):
         if cam.get('_prepared'): prev = cam; continue
         shooter_yaw(cam, sh, prev)
         expand(cam, sh)
+        if cam.get('_lead'):
+            K_ = cam.get('dist', 1.0); dd = math.dist(cam['p1'], cam['l1'])*K_; m = cam.get('lead', 0.12)*dd
+            for k in ('l0', 'l1'): cam[k] = [cam[k][0]+cam['_lead'][0]*m, cam[k][1]+cam['_lead'][1]*m, cam[k][2]]
         if cam.get('path'):
             K = cam['path']; cam.update(p0=K[0][0], p1=K[-1][0], l0=K[0][1], l1=K[-1][1], dist=1.0); sh.setdefault('noFix', True)
         if cam.get('chain') and prev is not None:

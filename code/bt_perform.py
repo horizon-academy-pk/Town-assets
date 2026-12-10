@@ -351,15 +351,27 @@ class Performer:
             if self.e.get('propShow') == 'always': show = True
             if t < self.e.get('propAt', -1): show = False
             if t >= self.e.get('propUntil', 1e9): show = False
-            bs = self.held.get('bs') or tuple(self.held.scale); self.held['bs'] = bs
-            self.held.scale = bs if show else (0.001, 0.001, 0.001)
+            if self.held.get('_barrel'):   # real gun: relaxed in the hand, or pointed EXACTLY at the target while aiming
+                from mathutils import Matrix as _M
+                self.held.matrix_basis = _M([self.held['_basis'][r*4:r*4+4] for r in range(4)])
+                if show and a in ('aim', 'fire') and tgt is not None:
+                    import bpy as _b, bt_vfx as _v
+                    _b.context.view_layer.update(); pb = arm.pose.bones['RightHand']
+                    hand = arm.matrix_world @ ((pb.head+pb.tail)/2)
+                    o_ = beats[i][3] if len(beats[i]) > 3 else {}
+                    aimz = 3.3 if (o_.get('hit') or isinstance(self._look_now(t), str)) else Vector(tgt).z
+                    _v.point_gun(self.held, hand, (tgt[0], tgt[1], aimz))
+                if not show: self.held.scale = (0.001, 0.001, 0.001)
+            else:
+                bs = self.held.get('bs') or tuple(self.held.scale); self.held['bs'] = bs
+                self.held.scale = bs if show else (0.001, 0.001, 0.001)
             if self.held.get('flash'):
                 import bt_vfx
                 firing = show and a == 'fire'; bt_vfx.muzzle(self.held, firing, t)
                 o = beats[i][3] if len(beats[i]) > 3 else {}
                 if tgt is not None or not firing:   # visible bullet streak muzzle -> target + impact flash
                     aim_pt = Vector(tgt) if tgt is not None else None
-                    if aim_pt is not None: aim_pt = Vector((aim_pt.x, aim_pt.y, 3.3 if o.get('hit') else aim_pt.z))
+                    if aim_pt is not None: aim_pt = Vector((aim_pt.x, aim_pt.y, 3.3 if (o.get('hit') or isinstance(self._look_now(t), str)) else aim_pt.z))
                     bt_vfx.tracer(self.held, aim_pt, firing, t, hit=bool(o.get('hit')), seed=int(self.ph*1000))
 
         # face
@@ -377,6 +389,11 @@ class Performer:
                 ev = self._env(t); cl = bt_face.EXPR.get(ex, bt_face.EXPR['neutral'])[2]; op = bt_face.OPEN_FOR.get(cl, ('smallopen', 'open'))
                 mouth = op[1] if ev > 0.6 else op[0] if ev > 0.22 else None
             self.fc['tex'].image = self.faces.get(self.sk, self.fc['skincol'], ex, bl, (gx, gy), mouth)
+    def _look_now(self, t):
+        tg = self.pl['looks'][0][1]
+        for tl, x in self.pl['looks']:
+            if tl <= t: tg = x
+        return tg
     def _resolve(self, tg, cam_p, pos):
         if tg in (None, 'cam'): return Vector(cam_p)
         if isinstance(tg, str): return Vector(pos[tg]) if tg in pos else Vector(cam_p)
@@ -415,6 +432,7 @@ def hand_prop(av, kind):
         h = av['J']['RightHand']; ob.location = Vector(h)+dvec*(0.85*k)+Vector((0, -0.25*k, 0)); bpy.context.view_layer.update()
         mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'RightHand'
         bpy.context.view_layer.update(); ob.matrix_world = mw
+        ob['_basis'] = [v for row in ob.matrix_basis for v in row]   # the relaxed in-hand pose (restored when not aiming)
         return ob
     if kind != 'letter': return None
     J = av['J']; h = J['RightHand']

@@ -38,7 +38,7 @@ def obstacles(set_name):
     elif set_name == 'max_room':
         ob.append(('bed', -14, -2, 6.5, 4.5))
     elif set_name == 'rail_station':   # Dec 10: direct01 stood Hawk inside a lamp post at (9,60)
-        for y in range(-90, 120, 30): ob.append(('lamp post', 9, y, 0.9, 16))
+        for y in range(-90, 120, 30): ob.append(('lamp post', 9, y, 0.9, 16)); ob.append(('lamp post', -24, y, 0.9, 16))
     elif set_name in (None, 'hollowmere'):
         if set_name == 'hollowmere':
             for (x, y) in ((-5.2, -40), (5.2, -20), (-5.2, 24), (5.2, 32), (-5.2, 80), (5.2, 96), (-5.2, 120)):
