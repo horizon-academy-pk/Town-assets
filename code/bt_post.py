@@ -53,12 +53,14 @@ def split(mp3):
         print(f'{idx[n]:2d} {L(a,b):5.2f}s exp {exp[n]:5.2f}  {SH[idx[n]]["line"]}')
     os.remove(wav);durs()
 VOICE={'natural':(1.0,0.0),'funny':(1.18,1.0),'chipmunk':(1.3,3.0)}
-def voice_settings():
+def voice_settings(sh=None):
     t,p=VOICE.get(S.get('voiceFx','funny'),VOICE['funny'])
-    return S.get('tempo',t),S.get('pitch',p)
-def voice_af(sr):
+    t,p=S.get('tempo',t),S.get('pitch',p)
+    if sh:t,p=sh.get('vtempo',t),sh.get('vpitch',p)   # per-shot override (Dec 10: villain keeps a deep voice)
+    return t,p
+def voice_af(sr,sh=None):
     """ffmpeg filter: speed x tempo (pitch kept by atempo) and +pitch semitones (asetrate), funny TikTok delivery"""
-    t,p=voice_settings();f=''
+    t,p=voice_settings(sh);f=''
     if p:r=2**(p/12);f+=f',asetrate={int(sr)}*{r:.5f},aresample={int(sr)}';t=t/r
     if abs(t-1)>1e-3:f+=f',atempo={t:.5f}'
     return f
@@ -69,7 +71,7 @@ def voicefx():
         p=f'{AUD}/s{i:02d}.wav';o=f'{od}/s{i:02d}.wav'
         if not os.path.exists(p):continue
         if not os.path.exists(o):os.replace(p,o)
-        sr=sf.info(o).samplerate;af=voice_af(sr).lstrip(',') or 'anull'
+        sr=sf.info(o).samplerate;af=voice_af(sr,SH[i]).lstrip(',') or 'anull'
         run(['ffmpeg','-v','error','-y','-i',o,'-af',af,'-ar',str(sr),p])
     t,pt=voice_settings();print(f'voice tempo {t} pitch {pt:+} st');durs()
 def clip(i):
@@ -315,10 +317,13 @@ def _anchor(o,sh,t,D):
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
     import bt_cam,bt_orient as O
     if not _PREP[0]:S.setdefault('_work',W);bt_cam.prepare(S);_PREP[0]=True
-    e=next((c for c in sh.get('chars',[]) if c.get('id')==o['on']),None)
-    if not e:return None
-    x,y,*_=O.travel(e,t*sh.get('slow',1.0));p,l=O.cam_at(sh['cam'],max(0,min(1,t/max(D,0.01))))
-    pr=O.project(p,l,sh['cam'].get('lens',30),[x,y,o.get('z',6.6 if o['type']=='alert' else 3.6)])
+    if isinstance(o['on'],list):x,y,z=o['on']   # a world point (a clue on the ground, a bomb)
+    else:
+        e=next((c for c in sh.get('chars',[]) if c.get('id')==o['on']),None)
+        if not e:return None
+        x,y,*_=O.travel(e,t*sh.get('slow',1.0));z=o.get('z',6.6 if o['type']=='alert' else 3.6)
+    p,l=O.cam_at(sh['cam'],max(0,min(1,t/max(D,0.01))))
+    pr=O.project(p,l,sh['cam'].get('lens',30),[x,y,z])
     if not pr:return None
     return (pr[0]+1)/2,(1-pr[1])/2
 def overlays(im,ov,t,sh=None,D=1.0):

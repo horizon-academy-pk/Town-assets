@@ -16,6 +16,12 @@ Props (shot "props"):
   crates     {x, y, n, rz}                                          white medicine crates with a red cross
   redblink   {x, y, z, t:[..] | every}                              small blinking red light (deep in the tunnel)
   bulb       {x, y, z, flicker:[t0,t1]}                             hanging work bulb
+  bomb       {x, y, z, s, rz, off:t}                                dynamite bundle + timer box, LED blinks until 'off'
+  wire       {pts:[[x,y],..], z, r}                                 black cable lying on the floor along the points
+  rope       {pts:[[x,y],..], z, r}                                 rope ring round each tied character + rope between them
+  detonator  {x, y, z, fly:[t, [x,y,z], dur], off:t}               hand detonator (red LED); flies out of the hand and lands
+  boots      {x, y, n, dy, rz, s}                                   n pairs of boots lined up along +Y
+  prints     {p0:[x,y], p1:[x,y], z, tracks, gap, step}             wet bare footprints, several tracks
 """
 import bpy, math, os, random
 from mathutils import Vector
@@ -178,7 +184,7 @@ def train(p):
         o = W.place(f'{SF}/{f}', (0, yy-L/2, 0), rz, length=L, name=f'train{i}', snow=False)
         if o: o.parent = root
         yy -= L+2.5
-    root.location = (x, y, z)
+    root.location = (x, y, z); root.rotation_euler = (0, 0, math.radians(p.get('rz', 0)))   # rz 180 = nose to -Y, wagons back into the tunnel
     if p.get('lights', True):
         bpy.ops.object.light_add(type='SPOT', location=(0, 1.0, 9.5)); L = bpy.context.object; L.name = 'headlight'; L.data.energy = 60000; L.data.spot_size = math.radians(40)
         L.data.color = (1, 0.9, 0.7); L.rotation_euler = (math.radians(86), 0, 0); L.parent = root   # spot -Z turned to +Y, slightly down
@@ -278,6 +284,80 @@ def bulb(p):
     m = noise_mat('bulbm', '#ffd08a', None, 1, 0.3, 0, emit='#ffb060', es=8); o.data.materials.append(m)
     return {'L': L, 'm': m, 'p': p}
 
+def bomb(p):
+    s = p.get('s', 1.0); x, y, z = p.get('x', 0), p.get('y', 0), p.get('z', 0); rz = math.radians(p.get('rz', 0))
+    root = bpy.data.objects.new('bomb', None); bpy.context.scene.collection.objects.link(root)
+    red = noise_mat('dynamite', '#c8281e', '#e04030', 4, 0.6, 0.1); tape = noise_mat('bombtape', '#151515', '#262626', 6, 0.5, 0.1)
+    for r in range(3):
+        for k in range(6 - r):
+            c = cyl('dyn', ((k - (5 - r)/2)*0.62*s, 0, (0.32 + r*0.56)*s), 0.3*s, 2.4*s, red, rot=(math.pi/2, 0, 0), v=14); c.parent = root
+    for yy in (-0.7, 0.7):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, yy*s, 0.95*s)); t = bpy.context.object; t.scale = (4.0*s, 0.22*s, 1.9*s); t.data.materials.append(tape); t.parent = root
+    bx = box('bombbox', (-0.9*s, -1.45*s, 1.9*s), (0.9*s, -0.45*s, 2.7*s), tape); bx.parent = root
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.16*s, location=(0, -1.48*s, 2.35*s)); led = bpy.context.object
+    lm = noise_mat('bombled', '#ff2010', None, 1, 0.3, 0, emit='#ff1008', es=30); led.data.materials.append(lm); led.parent = root
+    L = light((0, -2.0*s, 2.4*s), p.get('e', 150), (1, 0.05, 0.03), 0.3, 'bombL'); L.parent = root
+    root.location = (x, y, z); root.rotation_euler = (0, 0, rz)
+    for o in root.children: o['world'] = 1
+    return {'m': lm, 'L': L, 'p': dict(p, every=p.get('every', 0.6))}
+
+def _seg(name, a, b, r, m, v=8):
+    a, b = Vector(a), Vector(b); d = b - a
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=d.length, location=(a + b)/2, vertices=v); o = bpy.context.object
+    o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); o.data.materials.append(m); o['world'] = 1; return o
+
+def wire(p):
+    m = noise_mat('wirem', '#0c0c0c', '#1e1e1e', 4, 0.5, 0); z = p.get('z', 0.12); pts = p['pts']
+    for a, b in zip(pts, pts[1:]): _seg('wire', (a[0], a[1], z), (b[0], b[1], z), p.get('r', 0.09), m)
+
+def rope(p):
+    m = noise_mat('ropem', '#b08850', '#d0ac70', 8, 0.9, 0.5); z = p.get('z', 3.0); R = p.get('r', 1.75)
+    for x, y in p['pts']:
+        for dz in (0, -0.55):
+            bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=0.1, location=(x, y, z + dz), major_segments=28, minor_segments=8); o = bpy.context.object
+            o.scale = (1.0, 0.62, 1.0); o.rotation_euler = (0, 0, math.radians(p.get('rz', 0))); o.data.materials.append(m); o['world'] = 1
+    for a, b in zip(p['pts'], p['pts'][1:]): _seg('ropel', (a[0], a[1], z - 0.3), (b[0], b[1], z - 0.3), 0.09, m)
+
+def detonator(p):
+    root = bpy.data.objects.new('detonator', None); bpy.context.scene.collection.objects.link(root)
+    body = noise_mat('detbody', '#1a1a1a', '#303030', 6, 0.5, 0.1); yel = noise_mat('detyel', '#e8c020', '#f0d040', 4, 0.5, 0)
+    b = box('det_b', (-0.28, -0.14, -0.45), (0.28, 0.14, 0.45), yel); b.parent = root
+    a = cyl('det_ant', (0.17, 0, 0.75), 0.05, 0.6, body, v=8); a.parent = root
+    bt = cyl('det_btn', (0, -0.16, 0.15), 0.13, 0.08, body, rot=(math.pi/2, 0, 0), v=12); bt.parent = root
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.1, location=(-0.12, -0.15, 0.33)); led = bpy.context.object
+    lm = noise_mat('detled', '#ff2010', None, 1, 0.3, 0, emit='#ff1008', es=30); led.data.materials.append(lm); led.parent = root
+    L = light((0, -0.6, 0.4), p.get('e', 60), (1, 0.05, 0.03), 0.2, 'detL'); L.parent = root
+    s = p.get('s', 1.0); root.scale = (s, s, s); root.location = (p.get('x', 0), p.get('y', 0), p.get('z', 3)); root.rotation_euler = (0, 0, math.radians(p.get('rz', 0)))
+    return {'root': root, 'm': lm, 'L': L, 'p0': root.location.copy(), 'p': dict(p, every=p.get('every', 0.5))}
+
+def prints(p):
+    """wet bare footprints (dark glossy sole + 5 toes), several tracks side by side from p0 to p1"""
+    m = noise_mat('wetprint', '#2a2420', '#3a3028', 6, 0.15, 0.1); z = p.get('z', 0.03); rnd = random.Random(11)
+    p0, p1 = Vector((*p['p0'], 0)), Vector((*p['p1'], 0)); d = p1 - p0; L = d.length; dn = d.normalized(); side = Vector((-dn.y, dn.x, 0))
+    ang = math.atan2(dn.y, dn.x) - math.pi/2; step = p.get('step', 1.3); n = p.get('tracks', 6)
+    for k in range(n):
+        off = side*((k - (n - 1)/2)*p.get('gap', 0.9)) + dn*rnd.uniform(0, step)
+        for i in range(int(L/step)):
+            c = p0 + off + dn*i*step + side*(0.22 if i % 2 else -0.22) + side*rnd.uniform(-0.06, 0.06)
+            bpy.ops.mesh.primitive_cylinder_add(radius=0.16, depth=0.02, location=(c.x, c.y, z), vertices=12); o = bpy.context.object
+            o.scale = (1.0, 1.9, 1.0); o.rotation_euler = (0, 0, ang); o.data.materials.append(m); o['world'] = 1
+            for t in range(5):
+                tx = (t - 2)*0.075; tp = c + dn*(0.4 - abs(t - 2)*0.03) + side*tx
+                bpy.ops.mesh.primitive_uv_sphere_add(radius=0.055 if t else 0.075, location=(tp.x, tp.y, z), segments=8, ring_count=4); q = bpy.context.object
+                q.scale = (1, 1, 0.25); q.data.materials.append(m); q['world'] = 1
+
+def boots(p):
+    x, y, s = p.get('x', 6), p.get('y', 200), p.get('s', 0.42); dy = p.get('dy', 1.5); rz = p.get('rz', 90); rnd = random.Random(7)
+    for i in range(p.get('n', 20)):
+        for j, dx in enumerate((-0.32, 0.32)):
+            W.boot((x + dx*s*2.2 + rnd.uniform(-0.03, 0.03), y + i*dy, 0), rz + rnd.uniform(-4, 4), s)
+
+def _blink(obj, t):
+    p = obj['p']; off = p.get('off')
+    on = (off is None or t < off) and ((t % p.get('every', 0.6)) < 0.3)
+    obj['m'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 30 if on else 0.3
+    obj['L'].data.energy = p.get('e', 150) if on else 0
+
 # ---------------- per-frame ----------------
 def frame(state, t):
     for kind, obj in state:
@@ -296,6 +376,13 @@ def frame(state, t):
             on = any(0 <= t-tt < 0.3 for tt in p.get('t', [])) or ((t % p.get('every', 0.9)) < 0.35 if 'every' in p or not p.get('t') else False)
             obj['m'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 30 if on else 0.5
             obj['L'].data.energy = p.get('e', 250) if on else 0
+        elif kind == 'bomb': _blink(obj, t)
+        elif kind == 'detonator':
+            _blink(obj, t); fl = p.get('fly')
+            if fl:
+                t0, to, du = fl[0], Vector(fl[1]), fl[2] if len(fl) > 2 else 0.6; k = min(1.0, max(0.0, (t - t0)/du))
+                q = obj['p0'].lerp(to, k); q.z += math.sin(k*math.pi)*2.2; obj['root'].location = q
+                obj['root'].rotation_euler = (k*9.0, k*4.0, math.radians(p.get('rz', 0)) + k*3.0) if k < 1 else (math.pi/2, 0, 0.6)
         elif kind == 'bulb':
             fl = p.get('flicker'); e = p.get('e', 500)
             if fl and fl[0] <= t <= fl[1]: e *= 0.15 if (int(t*13) % 3 == 0) else 1.0
@@ -310,4 +397,10 @@ def make_prop(p):
     if k == 'birds': return ('birds', birds(p))
     if k == 'redblink': return ('redblink', redblink(p))
     if k == 'bulb': return ('bulb', bulb(p))
+    if k == 'bomb': return ('bomb', bomb(p))
+    if k == 'wire': wire(p); return None
+    if k == 'rope': rope(p); return None
+    if k == 'boots': boots(p); return None
+    if k == 'prints': prints(p); return None
+    if k == 'detonator': return ('detonator', detonator(p))
     return None

@@ -166,7 +166,7 @@ def shot(idx):
         elif p.get('type') == 'train':   # bt_rail: loco + wagons, drives along +Y with 'to'
             import bt_rail; o = bt_rail.train(p)
             if p.get('to'): MOVERS.append((o, o.location.copy(), Vector((p['to'][0], p['to'][1], o.location.z)), p.get('toDur', 2.0), p.get('toAt', 0.0)))
-        elif p.get('type') in ('clock', 'radio', 'birds', 'logs', 'crates', 'redblink', 'bulb'):
+        elif p.get('type') in ('clock', 'radio', 'birds', 'logs', 'crates', 'redblink', 'bulb', 'bomb', 'wire', 'rope', 'boots', 'detonator', 'prints'):
             import bt_rail; r = bt_rail.make_prop(p)
             if r: RAIL.append(r)
         elif p.get('type') == 'vdb':   # bt_vfx: real CC0 explosion / fire / smoke VDB sequence

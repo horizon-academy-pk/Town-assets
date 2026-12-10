@@ -359,19 +359,21 @@ class Performer:
                     _b.context.view_layer.update(); pb = arm.pose.bones['RightHand']
                     hand = arm.matrix_world @ ((pb.head+pb.tail)/2)
                     o_ = beats[i][3] if len(beats[i]) > 3 else {}
-                    aimz = 3.3 if (o_.get('hit') or isinstance(self._look_now(t), str)) else Vector(tgt).z
+                    aimz = 3.3 if isinstance(self._look_now(t), str) else Vector(tgt).z   # a point target (detonator) is hit exactly
                     _v.point_gun(self.held, hand, (tgt[0], tgt[1], aimz))
                 if not show: self.held.scale = (0.001, 0.001, 0.001)
             else:
                 bs = self.held.get('bs') or tuple(self.held.scale); self.held['bs'] = bs
                 self.held.scale = bs if show else (0.001, 0.001, 0.001)
+            if os.environ.get('BT_PROBE') and not self.held.get('_barrel'):
+                import bpy as _b; _b.context.view_layer.update(); print('PROBE', self.e.get('id'), round(t, 2), [round(v, 2) for v in self.held.matrix_world.translation])
             if self.held.get('flash'):
                 import bt_vfx
                 firing = show and a == 'fire'; bt_vfx.muzzle(self.held, firing, t)
                 o = beats[i][3] if len(beats[i]) > 3 else {}
                 if tgt is not None or not firing:   # visible bullet streak muzzle -> target + impact flash
                     aim_pt = Vector(tgt) if tgt is not None else None
-                    if aim_pt is not None: aim_pt = Vector((aim_pt.x, aim_pt.y, 3.3 if (o.get('hit') or isinstance(self._look_now(t), str)) else aim_pt.z))
+                    if aim_pt is not None: aim_pt = Vector((aim_pt.x, aim_pt.y, 3.3 if isinstance(self._look_now(t), str) else aim_pt.z))
                     bt_vfx.tracer(self.held, aim_pt, firing, t, hit=bool(o.get('hit')), seed=int(self.ph*1000))
 
         # face
@@ -418,6 +420,13 @@ def hand_prop(av, kind):
         k = av['J']['LowerTorso'].z/1.99   # held against the chest (bone UpperTorso), so hug/hold/armsup never put it over the face
         ob = bt_ride.teddy((0, -0.95*k, 2.05*k), 0, 0.8*k, av['arm'].name+'_teddy'); bpy.context.view_layer.update()
         mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'UpperTorso'
+        bpy.context.view_layer.update(); ob.matrix_world = mw
+        return ob
+    if kind == 'detonator':   # Dec 10 (ep2): yellow hand detonator, red LED, held up in the right hand
+        import bt_rail
+        k = av['J']['LowerTorso'].z/1.99; d = bt_rail.detonator({'s': 0.9*k}); ob = d['root']
+        h = av['J']['RightHand']; ob.location = Vector(h)+Vector((0, -0.35*k, 0.25*k)); bpy.context.view_layer.update()
+        mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'RightHand'
         bpy.context.view_layer.update(); ob.matrix_world = mw
         return ob
     if kind and kind.startswith('gun:'):   # real gun (bt_vfx, Quaternius CC0) in the right hand
