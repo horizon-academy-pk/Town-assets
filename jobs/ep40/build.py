@@ -186,7 +186,7 @@ for s in S:
     if s['voice'] != 'hawk' and s['voice'] not in ('brooks',): s.setdefault('vpitch', 1.0)
 J = {k: v for k, v in T.items() if k not in ('shots',)}
 J.update(title="Army Secret Missions: 40 In. 0 Out.", slug="ep40", shots=S, tempo=1.02, pitch=4.5, pad=0.2, music="file:music/neon_heist_groove.mp3",
-         look='army_golden', hdr='4k/hdri/spruit_sunrise.hdr', hdrStrength=1.0, hdrRot=140)
+         look='army_golden', gpuSamples=32, hdr='4k/hdri/spruit_sunrise.hdr', hdrStrength=1.0, hdrRot=140)
 J['musicChanges'] = [{"shot": 30, "music": "file:music/cartoon_chase_trap.mp3"}]
 assert len(S) == len(open('lines.txt').read().strip().split('\n')), (len(S))
 for s, ln in zip(S, open('lines.txt').read().strip().split('\n')):

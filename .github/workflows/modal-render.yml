@@ -18,6 +18,11 @@ on:
         description: Include the private 4K pack
         type: boolean
         default: true
+      gpu:
+        description: Modal GPU (L4 = cheap stills, L40S = ~2x faster finals)
+        type: choice
+        options: [L4, L40S, A100]
+        default: L4
 
 permissions:
   contents: write
@@ -40,7 +45,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: horizon-academy-pk/Town-modal-render
-          ref: 4076bb39c2ca99ccbf96da1ae0ef3757b76269e8
+          ref: 4707f8e7c0223fcd028187a30d7f6f65ca436853
           path: adapter
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -88,6 +93,7 @@ jobs:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           MODE: ${{ inputs.mode }}
+          TOWN_GPU: ${{ inputs.gpu }}
         run: |
           if [[ "$MODE" == auto ]]; then
             python adapter/launch.py stills output/gate --bundle "$RUNNER_TEMP/gate-bundle"
