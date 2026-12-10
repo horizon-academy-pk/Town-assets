@@ -5,6 +5,7 @@ alarm_siren_1: "Civil defense siren and missile explosions sounds.ogg" by יור
 alarm_siren_2: "Motorsirene - Feuerwehralarm.ogg" by Nallchen - Public domain - https://commons.wikimedia.org/wiki/File:Motorsirene_-_Feuerwehralarm.ogg
 binocular_zoom_1: "BigSoundBank 0688" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0688.html
 birds_forest_1: "BigSoundBank 0136" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0136.html
+birds_forest_2: "BigSoundBank 0136" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0136.html
 camera_shutter_1: "Holga shuttersound.ogg" by Doitashimashite at Dutch Wikipedia - Public domain - https://commons.wikimedia.org/wiki/File:Holga_shuttersound.ogg
 cave_ambience_1: "BigSoundBank 2136" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-2136.html
 cave_ambience_2: "BigSoundBank 2135" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-2135.html
@@ -17,6 +18,7 @@ explosion_2: "Blast beat.ogg" by Quirk - Public domain - https://commons.wikimed
 explosion_3: "Explosion-LS100155.ogg" by Fg2 - Public domain - https://commons.wikimedia.org/wiki/File:Explosion-LS100155.ogg
 explosion_distant_1: "Wilhelm Scream.ogg" by likely Sheb Wooley - CC0 - https://commons.wikimedia.org/wiki/File:Wilhelm_Scream.ogg
 explosion_distant_2: "BigSoundBank 1806" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1806.html
+explosion_distant_3: "NASA 14209.wav" by NASA's Scientific Visualization Studio - KBR Wyle Services, LLC/Scott Wiessinger, University of Maryland College Park/Francis Reddy, University of Maryland, College Park/Cecilia Chirenti, University of Southampton/Peter Hammond - Public domain - https://commons.wikimedia.org/wiki/File:NASA_14209.wav
 footsteps_concrete_1: "BigSoundBank 1318" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1318.html
 footsteps_concrete_2: "BigSoundBank 0611" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0611.html
 footsteps_gravel_1: "Footstep on Gravel (Gravity Sound).mp3" by Gravity Sound - CC BY 4.0 - https://commons.wikimedia.org/wiki/File:Footstep_on_Gravel_(Gravity_Sound).mp3
@@ -33,10 +35,14 @@ horse_gallop_1: "Six Horses Galloping By.ogg" by Freesound Community https://pix
 Bruno Auzet https://pixabay.com/sound-effects/nature-6-horses-gallopwav-14467/ - CC0 - https://commons.wikimedia.org/wiki/File:Six_Horses_Galloping_By.ogg
 horse_gallop_2: "BigSoundBank 0611" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0611.html
 jeep_engine_1: "Jeep Wrangler (1992) - engine and exhaust sound (YouTube gSgrlqsHQOw).opus" by Luciano's Classics (YouTube) - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Jeep_Wrangler_(1992)_-_engine_and_exhaust_sound_(YouTube_gSgrlqsHQOw).opus
+jeep_engine_2: "Jeep Cherokee - engine and exhaust sound (YouTube wTBJUpfoVWs).opus" by Luciano's Classics (YouTube) - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Jeep_Cherokee_-_engine_and_exhaust_sound_(YouTube_wTBJUpfoVWs).opus
 keypad_1: "BigSoundBank 0590" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0590.html
+marching_1: "The Melody Shop March.ogg" by Karl King - Public domain - https://commons.wikimedia.org/wiki/File:The_Melody_Shop_March.ogg
+marching_2: "When Johnny Comes Marching Home, U.S. Military Academy Band.oga" by unknown - Public domain - https://commons.wikimedia.org/wiki/File:When_Johnny_Comes_Marching_Home,_U.S._Military_Academy_Band.oga
 medieval_market_1: "BigSoundBank 2728" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-2728.html
 medieval_market_2: "BigSoundBank 3379" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-3379.html
 morse_1: "Psalm 23 1 Morse Code.wav" by HamRadioOperator73 - CC0 - https://commons.wikimedia.org/wiki/File:Psalm_23_1_Morse_Code.wav
+parachute_1: "Guy Byam - D-Day parachute drop.flac" by Guy Byam - Public domain - https://commons.wikimedia.org/wiki/File:Guy_Byam_-_D-Day_parachute_drop.flac
 radio_beep_1: "BigSoundBank 0589" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0589.html
 radio_beep_2: "BigSoundBank 0591" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0591.html
 radio_beep_3: "BigSoundBank 0590" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0590.html
@@ -48,6 +54,8 @@ radio_static_1: "BergenBelsenHatikva.ogg" by Lyrics: Naftali Herz Imber (1856–
 Music: Samuel Cohen (1870–1940)
 Singers: Jewish survivors of the Bergen-Belsen concentration camp - Public domain - https://commons.wikimedia.org/wiki/File:BergenBelsenHatikva.ogg
 radio_static_2: "BigSoundBank 0313" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0313.html
+radio_static_3: "BigSoundBank 0313" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0313.html
+record_scratch_1: "Pencil scratchings.ogg" by gypsygirl - Public domain - https://commons.wikimedia.org/wiki/File:Pencil_scratchings.ogg
 reload_1: "BigSoundBank 1987" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1987.html
 reload_2: "BigSoundBank 1988" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1988.html
 river_1: "Shallow small river with stony riverbed.ogg" by stephan - Public domain - https://commons.wikimedia.org/wiki/File:Shallow_small_river_with_stony_riverbed.ogg
@@ -70,3 +78,4 @@ whoosh_3: "BigSoundBank 1796" by Joseph Sardin (bigsoundbank.com) - BigSoundBank
 whoosh_4: "BigSoundBank 1795" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1795.html
 wind_strong_1: "BigSoundBank 1450" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1450.html
 wind_strong_2: "BigSoundBank 0625" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0625.html
+wing_flap_1: "BigSoundBank 0840" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0840.html

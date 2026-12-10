@@ -502,5 +502,77 @@
   "url": "https://bigsoundbank.com/sound-3446.html",
   "dur": 7.32,
   "query": "church bell"
+ },
+ "radio_static_3": {
+  "title": "File:BigSoundBank 0313",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0313.html",
+  "dur": 3.84,
+  "query": "radio static noise"
+ },
+ "marching_1": {
+  "title": "File:The Melody Shop March.ogg",
+  "license": "Public domain",
+  "artist": "Karl King",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Melody_Shop_March.ogg",
+  "dur": 15.0,
+  "query": "marching soldiers"
+ },
+ "marching_2": {
+  "title": "File:When Johnny Comes Marching Home, U.S. Military Academy Band.oga",
+  "license": "Public domain",
+  "artist": "unknown",
+  "url": "https://commons.wikimedia.org/wiki/File:When_Johnny_Comes_Marching_Home,_U.S._Military_Academy_Band.oga",
+  "dur": 15.0,
+  "query": "marching soldiers"
+ },
+ "birds_forest_2": {
+  "title": "File:BigSoundBank 0136",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0136.html",
+  "dur": 40.0,
+  "query": "birds forest morning"
+ },
+ "explosion_distant_3": {
+  "title": "File:NASA 14209.wav",
+  "license": "Public domain",
+  "artist": "NASA's Scientific Visualization Studio - KBR Wyle Services, LLC/Scott Wiessinger, University of Maryland College Park/Francis Reddy, University of Maryland, College Park/Cecilia Chirenti, University of Southampton/Peter Hammond",
+  "url": "https://commons.wikimedia.org/wiki/File:NASA_14209.wav",
+  "dur": 8.0,
+  "query": "distant explosion"
+ },
+ "jeep_engine_2": {
+  "title": "File:Jeep Cherokee - engine and exhaust sound (YouTube wTBJUpfoVWs).opus",
+  "license": "CC BY 3.0",
+  "artist": "Luciano's Classics (YouTube)",
+  "url": "https://commons.wikimedia.org/wiki/File:Jeep_Cherokee_-_engine_and_exhaust_sound_(YouTube_wTBJUpfoVWs).opus",
+  "dur": 20.0,
+  "query": "jeep engine"
+ },
+ "parachute_1": {
+  "title": "File:Guy Byam - D-Day parachute drop.flac",
+  "license": "Public domain",
+  "artist": "Guy Byam",
+  "url": "https://commons.wikimedia.org/wiki/File:Guy_Byam_-_D-Day_parachute_drop.flac",
+  "dur": 8.0,
+  "query": "parachute"
+ },
+ "record_scratch_1": {
+  "title": "File:Pencil scratchings.ogg",
+  "license": "Public domain",
+  "artist": "gypsygirl",
+  "url": "https://commons.wikimedia.org/wiki/File:Pencil_scratchings.ogg",
+  "dur": 3.0,
+  "query": "record scratch"
+ },
+ "wing_flap_1": {
+  "title": "File:BigSoundBank 0840",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0840.html",
+  "dur": 2.16,
+  "query": "pigeon wings flapping"
  }
 }
