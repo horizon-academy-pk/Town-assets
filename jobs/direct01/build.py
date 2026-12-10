@@ -9,7 +9,7 @@ V1 = dict(id='v1', cast='viper', x=-13, y=100, prop=GV, propShow='always'); V2 =
 def c(base, **k): d = dict(base); d.update(k); return d
 S = [
  dict(line="Two Vipers on the far platform. Ninety seconds left.", voice='hawk', overlays=[{"type": "title", "text": "HE NEVER MISSES?", "t": 0, "dur": 1.4, "y": 0.15}, {"type": "alert", "t": 1.0, "dur": 1.2, "on": "v1", "s": 0.7}],
-      cam={"p0": [19, 58, 5.2], "p1": [18.6, 59.5, 5.0], "l0": [-6, 92, 0.5], "l1": [-7, 93, 0.6], "lens": 22, "dist": 1.0},
+      cam={"p0": [23.6, 68.5, 5.2], "p1": [22.9, 69.1, 5.0], "l0": [-0.4, 87.7, 3.5], "l1": [-0.6, 87.9, 3.4], "lens": 24, "dist": 1.0},
       chars=[c(H, x=12, y=75, back=True, rz='v1', face='determined', act=[[0, 'ready', 'determined', {'look': 'v1'}], ['w:Ninety', 'ready', 'worried', {'look': 'v1'}]]),
              c(B, x=16.5, y=77, back=True, rz='v1', face='bored', act=[[0, 'ready', 'bored', {'look': 'v1'}], ['w:left', 'keep', 'smug', {'look': 'hawk'}]]),
              c(V1, face='evil', act=[[0, 'aim', 'evil', {'at': 'hawk'}], ['w:platform', 'keep', 'smug', {'look': 'hawk'}]]),

@@ -160,7 +160,7 @@ def g_hush(t, a, c):
 def g_aim(t, a, c):   # rifle at the shoulder, both hands on it, torso + arms turned/tilted onto the target (Dec 10)
     e = _env(t, 0.18); sway = math.sin(t*1.7)*0.8
     yw = max(-60, min(60, c.get('yaw', 0.0)*0.65)); pt = max(-25, min(25, c.get('pitch', 0.0)))
-    return {'RUA': ((76+pt*0.8)*e, -8*e, 0), 'RLA': (18*e, 0, 0), 'LUA': ((58+pt*0.8)*e, 16*e, 0), 'LLA': (64*e, 0, 0),
+    return {'RUA': ((76+pt*0.8)*e, -8*e, 0), 'RLA': (18*e, 0, 0), 'LUA': ((52+pt*0.8)*e, 14*e, 0), 'LLA': (70*e, 0, 0),
             'Head': (6*e, -6*e+sway, 0), 'UT': (0, (yw-8)*e, 0)}
 def g_hit(t, a, c):   # struck: snaps back, arms fly out, then sags
     k = _kern(t, 0.07, 0.5) if t < 0.6 else 0.0; s2 = 1-_kern(t-0.25, 0.2, 0.4)*0.0

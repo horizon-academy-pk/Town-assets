@@ -86,6 +86,13 @@ BRIGHT = {   # Dec 10 (user: 'andhera andhera sa feel'): army_* looks use a sunl
 def _pal(look, name, a, b):
     if look.startswith('army') and name in BRIGHT: return BRIGHT[name]
     return a, b
+from bt_dress import DRESS
+def dress_station():
+    for d in DRESS:
+        path, x, y, rz, h = d[:5]; z = d[5] if len(d) > 5 else 0
+        if isinstance(h, tuple): W.place(path, (x, y, z), rz, length=h[1], name='dress', snow=False)
+        else: W.place(path, (x, y, z), rz, height=h, name='dress', snow=False)
+
 def rail_station(look='rail_night', opts=None):
     opts = opts or {}; rnd = random.Random(9)
     P = lambda n, a, b: _pal(look, n, a, b)
@@ -102,6 +109,7 @@ def rail_station(look='rail_night', opts=None):
     box('farplat', (-30, -420, FLOOR), (-8, 236, 0), conc); box('faredge', (-8.9, -420, 0), (-8, 236, 0.03), yellow)
     for i, y in enumerate(range(-90, 120, 30)):
         W.place(f'{SF}/{LAMP}', (-24, y, 0), 180, height=15, name='lamp', snow=False); light((-24, y+0.6, 14.4), 1500, (1, 0.66, 0.34), 0.6, 'lamp_')
+    if look.startswith('army') and opts.get('dress', True): dress_station()
     rails(-420, 470, FLOOR, steel, wood)
     # station building on the platform, facing the track
     W.place(f'{SF}/{STATION}', (52, 10, 0), opts.get('stationRz', 0), length=64, name='station', snow=False)

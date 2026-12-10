@@ -39,6 +39,12 @@ def obstacles(set_name):
         ob.append(('bed', -14, -2, 6.5, 4.5))
     elif set_name == 'rail_station':   # Dec 10: direct01 stood Hawk inside a lamp post at (9,60)
         for y in range(-90, 120, 30): ob.append(('lamp post', 9, y, 0.9, 16)); ob.append(('lamp post', -24, y, 0.9, 16))
+        try:   # army set dressing (bt_rail.DRESS): sandbags, crates, barrels, tents, tower
+            import bt_dress as _br
+            for d in _br.DRESS:
+                r = (d[4][1]/2 if isinstance(d[4], tuple) else max(1.2, d[4]*0.55)); hgt = (4.0 if isinstance(d[4], tuple) else d[4])
+                ob.append(('set dressing', d[1], d[2], r, hgt))
+        except Exception: pass
     elif set_name in (None, 'hollowmere'):
         if set_name == 'hollowmere':
             for (x, y) in ((-5.2, -40), (5.2, -20), (-5.2, 24), (5.2, 32), (-5.2, 80), (5.2, 96), (-5.2, 120)):
@@ -85,7 +91,7 @@ def check(js, durs, only=None):
         def M(level, text):
             if (level, text) not in msgs: msgs.append((level, text))
         cam = sh['cam']; lens = cam.get('lens', 30); SET = sh.get('set', js.get('set')); ob = obstacles(SET)
-        A = actors_of(sh, js.get('cast', {})); seen = set(); back_all = {}; small = {}
+        A = actors_of(sh, js.get('cast', {})); seen = set(); back_all = {}; small = {}; lowfeet = {}
         snaps = []
         for u in [k/8 for k in range(9)]:
             t = u*D*sh.get('slow', 1.0); p, l = O.cam_at(cam, u)
@@ -122,6 +128,7 @@ def check(js, durs, only=None):
                 inframe = pr is not None and abs(pr[0]) < 0.95 and abs(pr[1]) < 0.97
                 if inframe:
                     seen.add(nm)
+                    if feet: lowfeet[u] = min(lowfeet.get(u, 2.0), feet[1])   # screen y (up = +1) of the lowest feet in frame
                     if tp and tp[1] > 1.0 and pr[1] < 0.95 and e['kind'] != 'crowd': M('WARN' if pr[1] > 0.55 else 'ERROR', f'{nm}: top of head cut off by the frame (u={u:.2f})')
                     if feet and tp: small.setdefault(nm, []).append(tp[1]-feet[1])
                     if abs(pr[1]-(1-2*sh.get('capY', capY)/1920)) < 0.11 and abs(pr[0]) < 0.45 and e['kind'] != 'crowd': M('WARN', f'{nm}: caption sits on the face (move camera/capY)')
@@ -162,6 +169,13 @@ def check(js, durs, only=None):
         for nm, hs in small.items():
             if max(hs) < 0.09: M('WARN', f'{nm}: tiny on screen ({max(hs)*50:.0f}% of frame height)')
         if A and not seen and not sh.get('insert'): M('WARN', 'nobody in frame (empty shot)')
+        # Dec 10 (direct01 v2: the establishing shot was 60% empty floor): subjects must anchor the lower part of the frame
+        if lowfeet and not sh.get('insert') and not cam.get('back') and not sh.get('allowFloor'):
+            vals = sorted(lowfeet.values()); fy = vals[len(vals)//2]   # median over the shot
+            empty = max(0.0, min(100.0, (fy+1)*50))
+            if empty > 30:
+                lvl = 'WARN' if cam.get('preset') in ('SKY_DROP', 'TOWN_FLYOVER', 'DRONE_RISE', 'OVERWATCH_HIGH', 'TOPDOWN_DESCEND') else 'ERROR'
+                M(lvl, f'empty floor: the bottom {empty:.0f}% of the frame has nobody in it - camera lower/closer or a foreground character')
         if not A and not sh.get('insert'): M('WARN', 'no character in this shot (reference rule: every shot has a character)')
         if cam.get('p0') == cam.get('p1') and cam.get('l0') == cam.get('l1') and not cam.get('orbit'): M('WARN', 'camera does not move')
         # acting check (Dec 5 2026, mailbox01: avatars stood in one loop with a fixed face for whole shots)
