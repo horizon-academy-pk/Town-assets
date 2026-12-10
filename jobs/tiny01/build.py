@@ -24,7 +24,7 @@ S = [
       cam={"p0": [0.5, -28.4, 5.8], "p1": [1.5, -26.8, 5.2], "l0": [1.2, -14, 3.8], "l1": [1.6, -14, 3.6], "lens": 22, "dist": 1.0, "fstop": MAC*1.5},
       chars=[c(x=-0.5, y=-16, rz='cam', face='proud', act=[[0, 'keep', 'proud', {'look': 'cam'}], ['w:bed', 'present', 'love', {'look': 'cam'}], ['w:sponge', 'hips', 'smugcat', {'look': 'cam'}]])]),
  dict(line="Then, the tap handle moved.", insert=True, pad=0.35, tiny=T(lever=[[0, 0], [0.75, 0], [1.2, 40]], stream={"on": 1.45}),
-      sfx=["faucet_squeak:0.8@0.8", "tap_water:0.7@1.45"],
+      sfx=["pop:0.6@0.8", "tap_water:0.7@1.45"],
       overlays=[{"type": "alert", "on": [20, 44, 60], "t": 0.85, "dur": 1.0, "s": 0.8}],
       cam={"p0": [46, -6, 72], "p1": [42, -2, 70], "l0": [6, 36, 58], "l1": [6, 36, 59], "lens": 26, "dist": 1.0, "fstop": 1.2, "hand": 0.05}, chars=[]),
  dict(line="A waterfall crashed down.", tiny=T(stream={"on": 0.1}, water=[[0, 0], [0.4, 0], [2.0, 0.35]]),
@@ -51,7 +51,7 @@ S = [
       cam={"p0": [-25, -27.5, 5.2], "p1": [-24.8, -27.2, 5.3], "l0": [-4, 2, 13], "l1": [-4, 2, 13], "lens": 17, "dist": 1.0, "fstop": 1.4},
       chars=[c(x=LID['x'], y=LID['y'], float='lid', face='curious', act=[[0, 'keep', 'curious', {'look': [6, 10, 30]}], ['w:Mom', 'gasp', 'gasp', {'look': [4, 11, 12]}], ['w:spoon', 'keep', 'shocked', {'look': [4, 11, 12]}]])]),
  dict(line="Jake said nothing.", pad=1.1, capY=1800, tiny=T(stream={"on": -9, "off": 0.5}, water=[[0, 2.0], [2, 2.0]]),
-      sfx=["faucet_squeak:0.6@0.4", "crickets:0.7@0.9"],
+      sfx=["pop:0.5@0.4", "crickets:0.7@0.9"],
       cam={"p0": [-11.4, -26.4, 6.4], "p1": [-12.0, -25.0, 6.5], "l0": [-13, -18, 6.6], "l1": [-13, -18, 6.7], "lens": 28, "dist": 1.0, "fstop": MAC},
       chars=[c(x=LID['x'], y=LID['y'], float='lid', face='deadpan', act=[[0, 'keep', 'deadpan', {'look': 'cam'}], ['45%', 'keep', 'stare', {'look': 'cam'}], ['85%', 'sigh', 'bored', {'look': 'cam'}]])]),
 ]

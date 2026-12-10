@@ -318,7 +318,7 @@
     }
    },
    "sfx": [
-    "faucet_squeak:0.8@0.8",
+    "pop:0.6@0.8",
     "tap_water:0.7@1.45"
    ],
    "overlays": [
@@ -1003,7 +1003,7 @@
     ]
    },
    "sfx": [
-    "faucet_squeak:0.6@0.4",
+    "pop:0.5@0.4",
     "crickets:0.7@0.9"
    ],
    "cam": {
