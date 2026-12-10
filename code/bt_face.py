@@ -59,11 +59,14 @@ EXPR = {
     'relieved':  ('happy', 'sad', 'smile', ('sweat',)),
     'evil':      ('squint', 'angry', 'grin', ('vein',)),
     'starstruck':('star', 'up', 'laugh', ('blush',)),
+    'troll':     ('squint', 'skeptic', 'troll', ()),        # reference (Dec 10): huge toothy meme grin for the creepy/funny reveal
+    'stare':     ('pin', 'neutral', 'flat', ()),            # blank wide stare, tiny pupils (unsettling)
+    'cringe':    ('squint', 'worried', 'teeth', ('sweat',)),
 }
 OPEN_FOR = {   # mouth shapes used while talking (lip flap), by the expression's closed mouth
     'smile': ('smallopen', 'open'), 'bigsmile': ('open', 'laugh'), 'laugh': ('open', 'laugh'), 'grin': ('open', 'laugh'),
     'flat': ('smallopen', 'open'), 'frown': ('smallopen', 'cryopen'), 'wavy': ('o', 'O'), 'teeth': ('teethopen', 'O'),
-    'o': ('o', 'O'), 'O': ('o', 'O'), 'scream': ('O', 'scream'), 'cat': ('smallopen', 'open'), 'smirk': ('smallopen', 'open'), 'side': ('smallopen', 'open'), 'cryopen': ('cryopen', 'cryopen'),
+    'o': ('o', 'O'), 'O': ('o', 'O'), 'scream': ('O', 'scream'), 'cat': ('smallopen', 'open'), 'troll': ('open', 'laugh'), 'smirk': ('smallopen', 'open'), 'side': ('smallopen', 'open'), 'cryopen': ('cryopen', 'cryopen'),
 }
 INK = (34, 24, 22, 255)
 
@@ -251,6 +254,13 @@ def draw(expr='neutral', blink=0.0, gaze=(0, 0), mouth=None, style=None, skin='#
     elif mth == 'scream':   # huge open scream (cartoon panic / rage)
         _ell(d, mx, my+U(0.05), U(0.1), U(0.12), fill=mo, outline=INK, width=int(lw*1.3))
         d.rectangle([mx-U(0.075), my-U(0.06), mx+U(0.075), my-U(0.035)], fill=teeth); _ell(d, mx, my+U(0.12), U(0.06), U(0.035), fill=tongue)
+    elif mth == 'troll':    # giant grin: wide curved mouth full of teeth
+        w = U(0.28); h = U(0.16)
+        lay = Image.new('L', (S, S), 0); ImageDraw.Draw(lay).chord([mx-w, my-h*1.3, mx+w, my+h], 0, 180, fill=255)
+        im.paste(Image.new('RGBA', (S, S), teeth), (0, 0), lay); d = ImageDraw.Draw(im)
+        d.chord([mx-w, my-h*1.3, mx+w, my+h], 0, 180, outline=INK, width=int(lw*1.4))
+        for j in range(-4, 5): d.line([(mx+j*w*0.21, my-h*0.15), (mx+j*w*0.19, my+h*(0.95-0.07*abs(j)))], fill=INK, width=max(2, lw//2))
+        d.line([(mx-w*0.97, my-h*0.15), (mx+w*0.97, my-h*0.15)], fill=INK, width=max(2, lw//2))
     elif mth == 'cat':      # :3
         for sx in (-1, 1): d.arc([mx+(sx-1)*U(0.035), my-U(0.03), mx+(sx+1)*U(0.035), my+U(0.03)], 0, 180, fill=INK, width=int(lw*1.3))
     elif mth == 'O':

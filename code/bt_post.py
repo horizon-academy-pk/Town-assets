@@ -8,7 +8,7 @@ Voice (story keys): "tempo" speed x (pitch kept, default 1.18 = quick funny TikT
   or "voiceFx":"natural" (tempo 1.0, pitch 0) | "funny" (1.18, +1) | "chipmunk" (1.3, +3).
 Options: --frames DIR (default fr), --pattern 's%02d_%04d.png'
 """
-import sys,os,json,subprocess,numpy as np,soundfile as sf
+import sys,os,json,math,subprocess,numpy as np,soundfile as sf
 from scipy.signal import resample_poly,butter,lfilter
 A=sys.argv[1:];SP=os.path.abspath(A[0]);W=os.path.dirname(SP);S=json.load(open(SP));SH=S['shots']
 AUD=os.path.join(W,'audio');os.makedirs(AUD,exist_ok=True)
@@ -309,10 +309,57 @@ GRADE={'horror':'eq=saturation=0.74:contrast=1.15:gamma=1.03,colorbalance=bs=0.0
        'army_golden':'eq=saturation=1.24:contrast=1.06:brightness=0.025:gamma=1.06,colorbalance=rs=-0.03:bs=0.05:rh=0.07:gh=0.03:bh=-0.04,'+GLOW.replace('0.45','0.28')+',vignette=PI/6.5',
        'army_day':'eq=saturation=1.28:contrast=1.05:brightness=0.03:gamma=1.04,colorbalance=bs=0.04:rh=0.04:bh=-0.02,'+GLOW.replace('0.45','0.2')+',vignette=PI/7',
        'army_blue':'eq=saturation=1.15:contrast=1.06:brightness=0.035:gamma=1.14,colorbalance=bs=0.07:rh=0.04,'+GLOW.replace('0.45','0.35')+',vignette=PI/6'}
+def overlays(im,ov,t):
+    """Dec 10 (reference study): bold graphic storytelling on top of the frame. x,y = 0..1 of the frame.
+    alert   {t,dur,x,y}      red '!' that pops above a head (someone NOTICES)
+    xmark   {t,dur,x,y,r}    red scribbled X drawn on (dead / wrong / crossed out)
+    redcard {t,dur}          red frame with the scene as a black silhouette (a kill / shock beat, 2-5 frames)
+    ring    {t,dur,x,y,r}    red circle that draws on (look here)
+    arrow   {t,dur,x,y,dx,dy} red arrow pointing at x,y from the direction dx,dy"""
+    from PIL import Image,ImageDraw,ImageFont
+    w,h=im.size;dr=ImageDraw.Draw(im);q=w/1080
+    for o in ov:
+        u=t-o.get('t',0);D=o.get('dur',0.8)
+        if u<0 or u>D:continue
+        x,y=o.get('x',0.5)*w,o.get('y',0.4)*h;ty=o['type']
+        if ty=='alert':
+            k=min(1,u/0.12);s=(1.35-0.35*k)*q*o.get('s',1.0);bob=math.sin(u*9)*6*q
+            f=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',int(320*s))
+            dr.text((x,y+bob),'!',font=f,fill=(235,25,30),anchor='mm',stroke_width=int(10*s),stroke_fill=(255,255,255))
+        elif ty in ('xmark','ring'):
+            r=o.get('r',0.12)*w;k=min(1,u/0.25);lw=int(16*q)
+            if ty=='ring':dr.arc([x-r,y-r,x+r,y+r],-90,-90+360*k,fill=(235,30,30),width=lw);continue
+            for a,(p0,p1) in enumerate((((-1,-1),(1,1)),((1,-1),(-1,1)))):
+                kk=max(0,min(1,k*2-a))
+                if kk<=0:continue
+                xa,ya=x+p0[0]*r,y+p0[1]*r;xb,yb=xa+(p1[0]-p0[0])*r*kk,ya+(p1[1]-p0[1])*r*kk
+                dr.line([(xa,ya),(xb,yb)],fill=(225,25,30),width=lw);dr.line([(xa+lw*0.4,ya+lw*0.6),(xb+lw*0.4,yb+lw*0.6)],fill=(190,10,20),width=max(2,lw//2))
+        elif ty=='redcard':
+            from PIL import ImageFilter
+            g=im.convert('L').filter(ImageFilter.GaussianBlur(3*q)).point(lambda v:255 if v>o.get('thr',105) else 0).filter(ImageFilter.ModeFilter(7))
+            card=Image.new('RGB',im.size,(215,20,24));card.paste((10,8,8),(0,0),Image.eval(g,lambda v:255-v));im=card;dr=ImageDraw.Draw(im)
+        elif ty=='title':   # thumb-stopping hook text in the first second: big, bold, pops in, slight shake
+            k=min(1,u/0.14);sc=(1.25-0.25*k)*q*o.get('s',1.0);jx=math.sin(u*31)*4*q*(1-k)
+            lines=o.get('text','').split('|');fs_=int(o.get('size',120)*sc)
+            while fs_>30:
+                f=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',fs_)
+                if max(dr.textlength(l,font=f) for l in lines)<=w*0.9:break
+                fs_=int(fs_*0.92)
+            sc=sc*fs_/max(1,int(o.get('size',120)*sc))
+            for j,line in enumerate(lines):
+                col=tuple(o.get('color',[255,214,10])) if j==0 else (255,255,255)
+                dr.text((w/2+jx,y+j*o.get('size',120)*1.1*sc),line,font=f,fill=col,anchor='mm',stroke_width=int(12*sc),stroke_fill=(0,0,0))
+        elif ty=='arrow':
+            dx,dy=o.get('dx',-1),o.get('dy',-1);L=math.hypot(dx,dy) or 1;dx,dy=dx/L,dy/L;ln=0.16*w*min(1,u/0.15)
+            xa,ya=x+dx*(ln+30*q),y+dy*(ln+30*q);xb,yb=x+dx*30*q,y+dy*30*q;lw=int(18*q)
+            dr.line([(xa,ya),(xb,yb)],fill=(235,30,30),width=lw);px,py=-dy,dx
+            dr.polygon([(x,y),(xb+px*40*q+dx*20*q,yb+py*40*q+dy*20*q),(xb-px*40*q+dx*20*q,yb-py*40*q+dy*20*q)],fill=(235,30,30))
+    return im
+
 def prep(i,FR,pat,fps,n):
     """freeze-frame callout + white flash done on the frames themselves (keeps shot timing). returns (dir, pattern)."""
-    sh=SH[i];fz=sh.get('freeze');fl=[f['t'] for f in sh.get('fx',[]) if f['type']=='flash']
-    if not fz and not fl:return FR,pat
+    sh=SH[i];fz=sh.get('freeze');fl=[f['t'] for f in sh.get('fx',[]) if f['type']=='flash'];ov=sh.get('overlays',[])
+    if not fz and not fl and not ov:return FR,pat
     from PIL import Image,ImageDraw,ImageFont
     d=os.path.join(W,'pf',f'{i:02d}');os.makedirs(d,exist_ok=True);src=lambda k:os.path.join(FR,pat%(i,k)) if pat.count('%')==2 else os.path.join(FR,pat%k)
     ks=sorted(int(x.split('_')[-1][:4]) for x in os.listdir(FR) if x.startswith(f's{i:02d}_'));last=ks[-1] if ks else 0
@@ -332,6 +379,7 @@ def prep(i,FR,pat,fps,n):
         for t in fl:
             q=k-round(t*fps)
             if 0<=q<3:im=Image.blend(im,Image.new('RGB',im.size,(255,255,255)),[0.85,0.5,0.2][q])
+        if ov:im=overlays(im,ov,k/fps)
         im.save(os.path.join(d,f'{k:04d}.png'))
     return d,'%04d.png'
 

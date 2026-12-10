@@ -64,10 +64,23 @@ def avatar_actor(spec, tag, cid):
     hb = av['arm'].data.bones['Head']; fm.parent = av['arm']
     fm.location = (hb.head_local+hb.tail_local)/2+Vector((0, -0.45, 0))   # rest head centre, toward the face (-Y); close enough for rays + rim
     ch = {'arm': av['arm'], 'av': av, 'face': fm}
+    if spec.get('silhouette'):   # Dec 10 (reference: the black stalker with a white outline): mystery figure, no face
+        silhouette(av['mesh']); return ch
     if spec.get('facekit', True) is not False:   # drawn expressive face replaces the avatar's fixed one
         fk = spec.get('facekit') if isinstance(spec.get('facekit'), dict) else {}
         bt_face.FACESTYLES[cid] = fk; ch['facedecal'] = bt_avatar.add_face(av, FACES.folder, cid)
     return ch
+
+def silhouette(me):
+    """pure black figure with a thin bright rim (Fresnel), like the horror reveal silhouettes of the big story channels"""
+    m = bpy.data.materials.new('silhouette'); m.use_nodes = True; nt = m.node_tree
+    for n in list(nt.nodes): nt.nodes.remove(n)
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission'); fr = nt.nodes.new('ShaderNodeLayerWeight')
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].position = 0.82; ramp.color_ramp.elements[0].color = (0, 0, 0, 1)
+    ramp.color_ramp.elements[1].position = 0.9; ramp.color_ramp.elements[1].color = (1, 1, 1, 1)
+    nt.links.new(fr.outputs['Facing'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], em.inputs['Color']); em.inputs['Strength'].default_value = 2.0
+    nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
+    for i in range(len(me.data.materials)): me.data.materials[i] = m
 
 def ghostify(me, col):
     """see-through glowing ghost: every material gets alpha + a cool emission tint (Henry the mailman)"""
