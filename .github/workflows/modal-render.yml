@@ -29,7 +29,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: town-modal-${{ inputs.job || 'smoke' }}
+  group: town-modal-${{ inputs.job || 'smoke' }}-${{ inputs.shots }}
   cancel-in-progress: false
 
 jobs:
