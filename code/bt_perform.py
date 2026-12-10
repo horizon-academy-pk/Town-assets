@@ -74,7 +74,7 @@ def g_shiver(t, a, c):
     d = both({}, 'RUA', 40*e, 56*e, 0); both(d, 'RLA', 110*e, 0, 0); d['Head'] = (-6*e+j*0.6, j*0.8, 0); d['UT'] = (-5*e, j*0.5, j*0.6)
     d['RUL'] = (6*e, 6*e, 0); d['LUL'] = (6*e, -6*e, 0); d['RLL'] = (-10*e, 0, 0); d['LLL'] = (-10*e, 0, 0); d['root'] = (0, -0.08*e, 0); return d
 def g_hold(t, a, c):
-    e = _env(t, 0.3); d = both({}, 'RUA', 45*e, 32*e, 0); both(d, 'RLA', 75*e, 0, 0); d['Head'] = (-10*e, 0, 0); return d
+    e = _env(t, 0.3); d = both({}, 'RUA', 45*e, 32*e, 0); both(d, 'RLA', 75*e, 0, 0); d['Head'] = (-3*e, 0, 0); return d
 def g_read(t, a, c):
     e = _env(t, 0.3); d = both({}, 'RUA', 34*e, 30*e, 0); both(d, 'RLA', 62*e, 0, 0); d['Head'] = (-6*e, math.sin(t*1.3)*5, 0); return d   # letter at chest height: the face stays visible
 def g_present(t, a, c):
@@ -168,10 +168,46 @@ def g_fire(t, a, c):   # aim + recoil kicks (~9 shots/s); pair with fx muzzle + 
     d['RUA'] = (d['RUA'][0]+k, d['RUA'][1], 0); d['LUA'] = (d['LUA'][0]+k, d['LUA'][1], 0); d['UT'] = (-k*0.6, d['UT'][1], 0); return d
 G = {k[2:]: v for k, v in globals().items() if k.startswith('g_')}
 
-def talk_gesture(t, env, ph):
-    """small beat gestures while a character speaks (hands follow the voice)"""
-    k = env; s = math.sin(t*2.1+ph); s2 = math.sin(t*1.6+ph*2)
-    return {'RUA': (22+18*k*(s > 0), 10, 6), 'RLA': (55+25*k, 0, 0), 'LUA': (14+14*k*(s2 > 0), -8, -6), 'LLA': (40+20*k, 0, 0), 'Head': (-5*k+2*s, 3*s2, 2*s)}
+def stress_peaks(env, talk):
+    """Dec 10 acting v2: syllable peaks of the voice (local maxima of the envelope inside talk windows), strongest ~40% = stressed.
+    Head nods and hand beats land ONLY on these, so movement follows the words instead of a sine wobble."""
+    if not env: return []
+    e, r = env; pk = []
+    for i in range(2, len(e)-2):
+        t = i/r
+        if not any(a <= t <= b for a, b in talk): continue
+        v = float(e[i])
+        if v > 0.42 and v >= max(e[i-2:i+3]):
+            if pk and t-pk[-1][0] < 0.24:
+                if v > pk[-1][1]: pk[-1] = (t, v)
+                continue
+            pk.append((t, v))
+    if not pk: return []
+    vs = sorted(v for _, v in pk); thr = vs[int(len(vs)*0.6)] if len(vs) > 2 else 0
+    return [(t, v) for t, v in pk if v >= thr]
+
+def _kern(dt, rise=0.1, fall=0.32):
+    """0 -> 1 at dt=rise -> back to 0 at rise+fall (smooth); 0 outside"""
+    if dt < 0 or dt > rise+fall: return 0.0
+    return sm(dt/rise) if dt < rise else 1-sm((dt-rise)/fall)
+
+def talk_gesture(t, peaks, ph):
+    """beat gestures while speaking: a small hand lift + chin dip on each STRESSED syllable, alternating hands; still between"""
+    d = {'RUA': (22, 10, 6), 'RLA': (55, 0, 0), 'LUA': (14, -8, -6), 'LLA': (40, 0, 0)}
+    for n, (tp, v) in enumerate(peaks):
+        k = _kern(t-tp+0.06)*min(1.0, v)
+        if k <= 0: continue
+        side = 'RUA' if (n+int(ph)) % 2 == 0 else 'LUA'; lo = 'RLA' if side == 'RUA' else 'LLA'
+        a = d[side]; d[side] = (a[0]+16*k, a[1], a[2]); b = d[lo]; d[lo] = (b[0]+22*k, 0, 0)
+    return d
+
+def head_beats(t, peaks):
+    """chin dip on stressed syllables (down 3.5 deg, back up with a 1 deg overshoot) - the only talk head motion"""
+    x = 0.0
+    for tp, v in peaks:
+        dt = t-tp+0.05
+        if -0.05 < dt < 0.6: x += -3.5*min(1.0, v)*_kern(dt, 0.09, 0.2) + 1.0*_kern(dt-0.29, 0.1, 0.2)
+    return max(-5.0, min(3.0, x))
 
 # ---------------- performer ----------------
 def _blend(A, Bp, w):
@@ -210,6 +246,7 @@ class Performer:
         self.walk = {}; self.amt = e.get('amt', 1.0)
         self.look = Vector((0, 0, 0)); self.fc = ch.get('face')
         self.held = hand_prop(self.av, e.get('prop')) if e.get('prop') else None
+        self.peaks = stress_peaks(env, self.pl['talk'])
     def _base(self, st, t):
         if st['pose'] in ('walk', 'run', 'holdwalk', 'zwalk'):
             slug = bt_avatar.act(st['pose']); return bt_avatar.sample(bt_avatar.emote(slug), t*st['ts']+self.ph), True
@@ -225,7 +262,7 @@ class Performer:
             return bt_avatar.sample(bt_avatar.emote(slug), tl, speed=o.get('speed', 1.0))
         g = G.get(a)
         if not g:
-            if a == 'talk' or self._talking(t): return _add(base, talk_gesture(t, self._env(t), self.ph), 1.0)
+            if a == 'talk' or self._talking(t): return _add(base, talk_gesture(t, self.peaks, self.ph), 1.0)
             return base
         d = g(tl, o.get('amt', self.amt), ctx); w = o.get('amt', self.amt)
         L = bt_act.ACTIONS.get(a, ('', None, None))[2]
@@ -270,12 +307,12 @@ class Performer:
         add = {'UT': (math.sin(t*2.3+self.ph)*1.2, 0, 0)}
         for tb, a, f, o in self.pl['beats']:
             if a == '_shift' and 0 <= t-tb < 1.2:
-                k = math.sin((t-tb)/1.2*math.pi); add['root'] = (0.08*k, 0, 0); add['UT'] = (add['UT'][0], 0, -3*k); add['Head'] = (0, 0, 4*k)
+                k = math.sin((t-tb)/1.2*math.pi); add['root'] = (0.08*k, 0, 0); add['UT'] = (add['UT'][0], 0, -2*k); add['Head'] = (0, 0, 1.2*k)
         for tf, fx in self.pl['faces'][1:]:
             if 0 <= t-tf < 0.35:
-                k = math.sin((t-tf)/0.35*math.pi); h = add.get('Head', (0, 0, 0)); add['Head'] = (h[0]+6*k, h[1], h[2])
+                k = math.sin((t-tf)/0.35*math.pi); h = add.get('Head', (0, 0, 0)); add['Head'] = (h[0]+3.5*k, h[1], h[2])
         if self._talking(t):
-            ev = self._env(t); h = add.get('Head', (0, 0, 0)); add['Head'] = (h[0]-5*ev+1.5*math.sin(t*7), h[1], h[2]+2*math.sin(t*3.1))
+            h = add.get('Head', (0, 0, 0)); add['Head'] = (h[0]+head_beats(t, self.peaks), h[1], h[2])
         cur = _add(cur, add)
         yaw = pitch = 0.0
         if tgt is not None and not self.e.get('noLook'):
@@ -286,7 +323,11 @@ class Performer:
                 pt = self._resolve(lt[-2][1], cam_p, pos)
                 if pt is not None:
                     y0, p0 = self._yaw_pitch(pt); u = sm((t-lt[-1][0])/0.35); yaw = y0+(yaw-y0)*u; pitch = p0+(pitch-p0)*u
-            hy = max(-55, min(55, yaw)); hp = max(-25, min(30, pitch))
+            tg_now = ([l for l in self.pl['looks'] if l[0] <= t] or self.pl['looks'][:1])[-1][1] if self.pl['looks'] else 'cam'
+            # Dec 10: low cameras (z 2-3.5) made every 'look cam' a head-down stare. Looking at the lens/a person = eye-line:
+            # pitch -6..+10. Only an explicit low point (a clue on the ground, z < 2.5) may pull the head down, max -18.
+            low = isinstance(tg_now, (list, tuple)) and len(tg_now) > 2 and tg_now[2] < 2.5
+            hy = max(-55, min(55, yaw)); hp = max(-18 if low else -6, min(10 if tg_now in (None, 'cam') else 18, pitch))
             k = 0.0 if beats[i][1] in ('emote', 'dance', 'cower', 'nod', 'shake', 'lookaround') else 1.0
             cur = _add(cur, {'Head': (hp*0.75*k, hy*0.72*k, 0), 'UT': (0, hy*0.25*k, 0)})
         bt_avatar.apply(av, cur)

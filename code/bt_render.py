@@ -17,7 +17,8 @@ import bt_act, bt_perform, bt_face   # acting: word-timed beats, gestures, drawn
 argv = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 SP = os.path.abspath(argv[0]); WORK = os.path.dirname(SP); JS = json.load(open(SP))
 from mathutils import Quaternion
-import bt_cam; bt_cam.prepare(JS)   # named camera presets, chain, path, whips (Dec 9 2026)
+JS['_work'] = WORK
+import bt_cam; bt_cam.prepare(JS)   # named camera presets, chain, path, whips (Dec 9 2026) + pace limiter (Dec 10)
 STILL = '--still' in argv or os.environ.get('MID')
 ONLY = [int(x) for x in argv[argv.index('--shots')+1].split(',')] if '--shots' in argv else None
 PART = tuple(int(v) for v in argv[argv.index('--part')+1].split('/')) if '--part' in argv else (0, 1)   # k/n: this process renders frames with f % n == k (one process per GPU)

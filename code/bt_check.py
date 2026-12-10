@@ -171,6 +171,92 @@ def check(js, durs, only=None):
         rep.append((i, sh.get('line', '')[:48], msgs)); frames.append((i, SET, ob, snaps, msgs))
     return rep, nerr, frames
 
+# ---------------- direction checks (Dec 10 2026, Tunnel Nine review) ----------------
+# user: 'speed zyada, camera tez, andar jaate hain to kon gun chala raha hai pata nahi, humour feel nahi hua'
+ESTABLISH = ('SKY_DROP', 'TOWN_FLYOVER', 'DRONE_RISE', 'OVERWATCH_HIGH', 'TWO_SHOT_ORBIT', 'SQUAD_WALK_TOWARD', 'TOPDOWN_DESCEND', 'CREST_PEEK')
+COMEDY_SFX = ('record_scratch', 'boing', 'crickets', 'rimshot', 'slide_whistle', 'cartoon', 'gulp', 'squeak', 'honk', 'sad_trombone', 'pop')
+def _team(js, c):
+    cn = c.get('cast', c.get('id', '')); spec = js.get('cast', {}).get(cn, {})
+    if spec.get('team'): return spec['team']
+    return 'enemy' if any(k in str(cn)+str(spec.get('avatar', '')) for k in ('viper', 'rival', 'enemy', 'zombie')) else 'hero'
+def _fires(c):
+    out = []
+    for b in c.get('act', []):
+        if len(b) > 1 and b[1] == 'fire': out.append(((b[3] if len(b) > 3 and isinstance(b[3], dict) else {}).get('look', c.get('look', 'cam'))))
+    return out
+def _syl(line):
+    import re
+    n = 0
+    for w in re.findall(r"[A-Za-z']+", line.lower()):
+        w = w.replace("'", '')
+        if len(w) > 2 and w.endswith('e') and not w.endswith(('le', 'ee')): w = w[:-1]
+        n += max(1, len(re.findall(r'[aeiouy]+', w)))
+    return n
+def direction(js, durs, rep):
+    """story-level clarity: pacing, establishing shots, who-shoots-whom, 180-degree rule, comedy timing. Adds to rep."""
+    R = {i: msgs for i, _, msgs in rep}; nerr = 0
+    def M(i, lv, t):
+        nonlocal nerr
+        if i in R and (lv, t) not in R[i]: R[i].append((lv, t)); nerr += lv == 'ERROR'
+    sh = js['shots']; seen_loc = set(); prev_loc = None; side = {}; cent = {}; whips = []; tt = 0.0
+    for i, s in enumerate(sh):
+        D = durs[i] if i < len(durs) else 2.5; cam = s['cam']; t0 = tt; tt += D
+        loc = (s.get('set', js.get('set')), bool(s.get('service')))
+        P0, L0 = O.cam_at(cam, 0.0); P1, L1 = O.cam_at(cam, 1.0); d = (math.dist(P0, L0)+math.dist(P1, L1))/2
+        if cam.get('_pace', 1) < 0.999: M(i, 'FIXED', f"camera move slowed to {cam['_pace']*100:.0f}% (pace rule: the viewer must read the shot)")
+        sps = _syl(s.get('line', ''))/max(0.5, D)
+        if sps > 4.6: M(i, 'ERROR' if sps > 5.2 else 'WARN', f'line too fast ({sps:.1f} syllables/s, keep <= 4.3): slower voice (tempo 1.0), fewer words or more pad')
+        if cam.get('whipIn') or cam.get('whipOut'): whips.append(t0)
+        # 1) establishing shot for every NEW place (who is where)
+        if loc != prev_loc and loc not in seen_loc and not s.get('insert'):
+            wide = cam.get('preset') in ESTABLISH or (cam.get('lens', 30) <= 24 and d >= 14)
+            if not wide: M(i, 'ERROR', 'new place without an establishing WIDE shot first (lens <= 24, >= 14 units, both sides visible) - the viewer gets lost')
+        seen_loc.add(loc); prev_loc = loc
+        chars = [c for c in s.get('chars', [])]
+        teams = {}
+        for c in chars: teams.setdefault(_team(js, c), []).append(c)
+        for tm, cs in teams.items():
+            xs = [c.get('to', [c.get('x', 0), c.get('y', 0)]) for c in cs]
+            cent[(loc, tm)] = (sum(x[0] for x in xs)/len(xs), sum(x[1] for x in xs)/len(xs))
+        # 2) who shoots whom
+        shooters = [(c, lk) for c in chars for lk in _fires(c)]
+        for c, lk in shooters:
+            if lk in (None, 'cam'): M(i, 'ERROR', f"{c.get('id')} fires at the camera: aim (look) at a character or point so the target is clear")
+        if shooters:
+            mine = {_team(js, c) for c, _ in shooters}
+            nb = [j for j in (i-1, i+1) if 0 <= j < len(sh)]
+            if not any(_team(js, c) not in mine for j in nb+[i] for c in sh[j].get('chars', [])):
+                M(i, 'ERROR', 'shooting with no target/reaction shot next to it: cut to who is being shot at (shot before or after)')
+            if len({c.get('id') for c, _ in shooters}) > 2 and d < 14: M(i, 'WARN', 'more than 2 shooters in a close shot: hard to read who fires')
+            if not any(str(x).split('@')[0].split(':')[0].startswith(('gunshot', 'machinegun', 'rifle')) for x in s.get('sfx', [])):
+                M(i, 'WARN', 'shooting without a gunshot sfx in this shot')
+        # 3) 180-degree rule between the two teams in one place
+        if len([1 for k in cent if k[0] == loc]) >= 2 and (shooters or len(teams) >= 1):
+            tms = sorted(tm for (lc, tm) in cent if lc == loc)[:2]
+            A, B = cent[(loc, tms[0])], cent[(loc, tms[1])]
+            cr = (B[0]-A[0])*(P0[1]-A[1])-(B[1]-A[1])*(P0[0]-A[0])
+            sg = 1 if cr > 0 else -1
+            last = side.get(loc)
+            if last and last[0] != sg and i-last[1] <= 3 and not s.get('crossLine') and (shooters or sh[last[1]].get('_fight')):
+                M(i, 'ERROR', f"camera crossed the line between {tms[0]} and {tms[1]} (180 rule): screen sides flip, who fires where gets confusing")
+            side[loc] = (sg, i)
+            if shooters: s['_fight'] = True
+        # 4) comedy timing
+        if s.get('punch'):
+            if i == 0 or sh[i-1].get('pad', js.get('pad', 0.4)) < 0.35: M(i, 'ERROR', 'punchline: give the shot before it "pad" >= 0.35 (a beat of silence before the joke)')
+            if math.dist(P0, P1) > 0.12*max(d, 2): M(i, 'WARN', 'punchline camera should be nearly still (let the joke land)')
+            nx = sh[i+1] if i+1 < len(sh) else None
+            spk = {c.get('id') for c in chars if c.get('talk')}
+            ok = nx and any(c.get('id') not in spk for c in nx.get('chars', [])) and (durs[i+1] if i+1 < len(durs) else 0) >= 1.2
+            if not ok: M(i, 'ERROR', 'punchline needs a REACTION shot right after (another character, >= 1.2 s, big face change) - show the laugh, do not tell it')
+            sx = (nx or {}).get('sfx', [])+s.get('sfx', [])
+            if not any(any(k in str(x) for k in COMEDY_SFX) for x in sx): M(i, 'WARN', 'no comedy sfx on the punchline/reaction (record_scratch, boing, crickets, rimshot...)')
+    if js.get('kind') != 'dance' and not any(s.get('punch') for s in sh) and len(sh) > 20:
+        M(len(sh)-1, 'WARN', 'no punchline marked ("punch": true on the joke shot) - comedy timing is not checked')
+    for k, t in enumerate(whips):
+        if sum(1 for u in whips if t <= u < t+12) > 1: M(0, 'WARN', f'{sum(1 for u in whips if t <= u < t+12)} whips within 12 s from {t:.0f}s: max 1 (fast moves kill clarity)'); break
+    return nerr
+
 def draw_map(frames, path, cols=6, W=300):
     from PIL import Image, ImageDraw
     rows = -(-len(frames)//cols); img = Image.new('RGB', (cols*W, rows*W), (18, 20, 26)); dr = ImageDraw.Draw(img)
@@ -203,6 +289,7 @@ if __name__ == '__main__':
     dp = os.path.join(os.path.dirname(os.path.abspath(sp)), 'durs.json'); durs = json.load(open(dp)) if os.path.exists(dp) else [2.5]*len(js['shots'])
     only = [int(x) for x in argv[argv.index('--shots')+1].split(',')] if '--shots' in argv else None
     rep, nerr, frames = check(js, durs, only)
+    if only is None: nerr += direction(js, durs, rep)
     nw = 0
     for i, line, msgs in rep:
         if not msgs: continue

@@ -44,3 +44,16 @@ medieval_market | market crowd | 40 | 2
 church_bell | church bell | 10 | 2
 fanfare | fanfare trumpet | 8 | 2
 level_up | level up chime | 3 | 2
+# comedy timing (Dec 10 2026: punchlines need a sound, not just words)
+record_scratch | record scratch | 3 | 2
+boing | boing cartoon spring | 3 | 3
+crickets | crickets chirping night | 5 | 2
+rimshot | rimshot drum | 3 | 2
+slide_whistle | slide whistle | 3 | 2
+sad_trombone | sad trombone wah wah | 4 | 2
+cartoon_gulp | cartoon gulp swallow | 2 | 2
+squeak | rubber squeak toy | 2 | 2
+pigeon_coo | pigeon cooing | 5 | 2
+wing_flap | pigeon wings flapping | 4 | 2
+bullet_ricochet | bullet ricochet | 2 | 3
+shell_casings | bullet shell casings falling | 3 | 2

@@ -20,7 +20,7 @@ Shot "cam" keys added here (all optional, the old p0/p1/l0/l1/orbit keys still w
   roll    : [deg0, deg1] camera roll over the shot (top-down descents, handheld inserts)
   blur    : true/false force Cycles/EEVEE motion blur (auto when the camera moves fast or whips)
 """
-import math, copy
+import math, os, json, copy
 
 # rig ~5.1 units tall, head centre z ~4.4, chest ~3.2; 1 m ~ 3.4 units
 PRESETS = {
@@ -154,9 +154,36 @@ def roll_at(cam, e):
 def wants_blur(cam):
     return bool(cam.get('blur') or cam.get('whipIn') or cam.get('whipOut') or cam.get('path'))
 
-def prepare(js):
-    """expand presets and chained cameras for the whole story (idempotent). Call right after loading the json."""
+FAST_OK = ('SKY_DROP', 'TOWN_FLYOVER', 'DRONE_RISE', 'TOPDOWN_DESCEND', 'CREST_PEEK', 'HEAD_FLIP')
+PACE = 0.2      # Dec 10 (user: 'camera bohat tez, clarity nahi'): max camera travel per second = PACE x distance to the subject
+ORBIT_DPS = 12  # max orbit speed in deg/s
+
+def pace(cam, D, k=1.0):
+    """slow a camera down so the viewer can read the shot: shrink the move around its END (presets land on the face).
+    returns the factor used (1 = unchanged). cam['fast']=true or a FAST_OK preset gets 2.5x the budget."""
     import bt_orient
+    if cam.get('path') or cam.get('chain') or not D: return 1.0
+    kk = k*(2.5 if cam.get('fast') or cam.get('preset') in FAST_OK else 1.0)
+    if cam.get('orbit'):
+        a0, a1 = cam['orbit']; lim = ORBIT_DPS*kk*D
+        if abs(a1-a0) > lim:
+            f = lim/abs(a1-a0); cam['orbit'] = [round(a1+(a0-a1)*f, 2), a1]; return f
+        return 1.0
+    P0, L0 = bt_orient.cam_at(cam, 0.0); P1, L1 = bt_orient.cam_at(cam, 1.0)
+    d = max(2.0, (math.dist(P0, L0)+math.dist(P1, L1))/2)
+    mv = max(math.dist(P0, P1), 0.8*math.dist(L0, L1)); lim = PACE*kk*d*D
+    if mv <= lim: return 1.0
+    f = lim/mv
+    for a, b in (('p0', 'p1'), ('l0', 'l1')):
+        cam[a] = [round(cam[b][i]+(cam[a][i]-cam[b][i])*f, 3) for i in range(3)]
+    return f
+
+def prepare(js, durs=None):
+    """expand presets and chained cameras for the whole story (idempotent). Call right after loading the json.
+    durs (list of shot seconds) turns on the pace limiter (story key "camPace": 1.0 = default speed budget, 0 = off)."""
+    import bt_orient
+    if durs is None and js.get('_work') and os.path.exists(os.path.join(js['_work'], 'durs.json')):
+        durs = json.load(open(os.path.join(js['_work'], 'durs.json')))
     prev = None
     for sh in js.get('shots', []):
         cam = sh.setdefault('cam', {})
@@ -173,6 +200,9 @@ def prepare(js):
                 sh.setdefault('noFix', True)   # the auto-fix would break the join
         for key in ('p0', 'p1', 'l0', 'l1'):
             if key not in cam: raise ValueError(f'shot "{sh.get("line", "")[:30]}": cam needs {key} or a preset')
+        if durs and js.get('camPace', 1.0) and not sh.get('noPace'):
+            i = js['shots'].index(sh)
+            if i < len(durs): cam['_pace'] = round(pace(cam, durs[i], js.get('camPace', 1.0)), 3)
         cam['_prepared'] = True; prev = cam
     return js
 
