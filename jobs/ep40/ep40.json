@@ -1,9 +1,9 @@
 {
  "title": "Army Secret Missions: 40 In. 0 Out.",
  "slug": "ep40",
- "voice": "kokoro am_liam speed 1.1, tempo 1.12, pitch +4.5",
- "tempo": 1.02,
- "pitch": 4.5,
+ "voice": "elevenlabs v3: hawk=Little Dude II, brooks/soldier=Quibble, viper=Golubhai Desi Villain (x1.1 tempo)",
+ "tempo": 1.0,
+ "pitch": 0.0,
  "pad": 0.2,
  "fps": 24,
  "size": [
