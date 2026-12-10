@@ -178,6 +178,33 @@ def pace(cam, D, k=1.0):
         cam[a] = [round(cam[b][i]+(cam[a][i]-cam[b][i])*f, 3) for i in range(3)]
     return f
 
+SHOOT_ANGLE = 55   # deg between the camera direction and the target direction (seen from the shooter): face 3/4 + rifle reads
+def shooter_yaw(cam, sh, prev):
+    """Dec 10 director rule: a preset aimed at a SHOOTER (aim/fire at a target) and no explicit yaw gets the camera
+    55 deg off the shooter->target line, on the same side of that line as the previous camera (180 rule). Drawn faces
+    are decals: a profile (90 deg) hides them, a frontal camera hides the rifle; 55 deg shows both."""
+    if not cam.get('preset') or not isinstance(cam.get('at'), str) or ('yaw' in cam and cam['yaw'] != 'auto'): return
+    ch = next((c for c in sh.get('chars', []) if c.get('id') == cam['at']), None)
+    if not ch: return
+    pos = {c.get('id'): (c.get('x', 0), c.get('y', 0)) for c in sh.get('chars', []) if c.get('id')}
+    pos.update({k: (v[0], v[1]) for k, v in sh.get('_offscreen', {}).items()})
+    tg = None
+    for b in ch.get('act', []):
+        o = b[3] if len(b) > 3 and isinstance(b[3], dict) else {}
+        if len(b) > 1 and b[1] in ('aim', 'fire') and isinstance(o.get('at') or o.get('look'), str): tg = o.get('at') or o.get('look')
+    if tg not in pos: cam.pop('yaw', None) if cam.get('yaw') == 'auto' else None; return
+    sx, sy = ch.get('x', 0), ch.get('y', 0); tx, ty = pos[tg]; ta = math.degrees(math.atan2(ty-sy, tx-sx))
+    side = None
+    if prev and prev.get('p0'):
+        px, py = prev['p0'][0], prev['p0'][1]; side = 1 if (tx-sx)*(py-sy)-(ty-sy)*(px-sx) > 0 else -1
+    best = None
+    for sg in (1, -1):
+        a = ta+sg*SHOOT_ANGLE; cx, cy = sx+math.cos(math.radians(a))*10, sy+math.sin(math.radians(a))*10
+        s_ = 1 if (tx-sx)*(cy-sy)-(ty-sy)*(cx-sx) > 0 else -1
+        if best is None or s_ == side: best = a
+        if s_ == side: break
+    cam['yaw'] = round(((best+90+180) % 360)-180, 1)   # preset default looks from -90 deg (south): yaw = direction + 90
+
 INTENT_K = {'dialogue': 0.45, 'normal': 1.0, 'action': 1.4, 'reveal': 0.35}
 def intent(sh):
     """why the camera moves (Dec 10 director pass): dialogue = near still (slow push), reveal/punch = still, action =
@@ -218,6 +245,7 @@ def prepare(js, durs=None):
                     c['rz'] = tg if c.get('back') else '3q:' + tg; break   # OTS (back to camera): square onto the target
         cam = sh.setdefault('cam', {})
         if cam.get('_prepared'): prev = cam; continue
+        shooter_yaw(cam, sh, prev)
         expand(cam, sh)
         if cam.get('path'):
             K = cam['path']; cam.update(p0=K[0][0], p1=K[-1][0], l0=K[0][1], l1=K[-1][1], dist=1.0); sh.setdefault('noFix', True)

@@ -37,6 +37,8 @@ def obstacles(set_name):
         for k in range(-2, 3): ob.append(('fallen log', 44+math.cos(math.radians(110))*k*8, -138+math.sin(math.radians(110))*k*8, 3.2, 4))
     elif set_name == 'max_room':
         ob.append(('bed', -14, -2, 6.5, 4.5))
+    elif set_name == 'rail_station':   # Dec 10: direct01 stood Hawk inside a lamp post at (9,60)
+        for y in range(-90, 120, 30): ob.append(('lamp post', 9, y, 0.9, 16))
     elif set_name in (None, 'hollowmere'):
         if set_name == 'hollowmere':
             for (x, y) in ((-5.2, -40), (5.2, -20), (-5.2, 24), (5.2, 32), (-5.2, 80), (5.2, 96), (-5.2, 120)):
@@ -110,6 +112,10 @@ def check(js, durs, only=None):
                     if e.get('to') and e.get('pose', 'idle') not in O.MOVE_POSES and e['kind'] == 'char' and st['note'] == 'travel': M('FIXED', f"{e.get('id')}: moving with pose {e.get('pose', 'idle')} -> walk/run while moving")
                 st['e'] = e; S.append(st)
                 head = [st['x'], st['y'], hz]; pr = O.project(p, l, lens, head)
+                if st.get('e', e).get('kind', 'char') != 'crowd':
+                    for o in ob:
+                        if math.hypot(st['x']-o[1], st['y']-o[2]) < o[3]+0.7: M('ERROR', f"{e.get('id')} stands inside the {o[0]} at ({o[1]:.0f},{o[2]:.0f})")
+                        elif o[4] > hz and seg_dist((p[0], p[1]), (st['x'], st['y']), (o[1], o[2])) < o[3]*0.9 and math.hypot(p[0]-o[1], p[1]-o[2]) > o[3]: M('ERROR', f"{e.get('id')}'s face blocked by the {o[0]} at ({o[1]:.0f},{o[2]:.0f}) u={u:.2f}")
                 feet = O.project(p, l, lens, [st['x'], st['y'], 0.2]); tp = O.project(p, l, lens, [st['x'], st['y'], top])
                 dist = math.dist(p, head); nm = e.get('id', e['kind'])
                 if dist < 2.2: M('ERROR', f'camera inside {nm} (dist {dist:.1f})')
