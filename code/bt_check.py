@@ -91,7 +91,7 @@ def check(js, durs, only=None):
             if why: M('ERROR', f'camera {why} at u={u:.2f} p=({p[0]:.1f},{p[1]:.1f},{p[2]:.1f})')
             for o in ob:
                 if math.hypot(p[0]-o[1], p[1]-o[2]) < o[3]+0.8 and p[2] < o[4]+1: M('ERROR', f'camera inside the {o[0]} at ({o[1]:.0f},{o[2]:.0f})')
-            others = {}
+            others = dict(sh.get('_offscreen', {}))
             for e in A:
                 if e.get('id'): x_, y_, *_ = O.travel(e, t); others[e['id']] = [x_, y_, 4.4]
             S = []
@@ -182,7 +182,8 @@ def _team(js, c):
 def _fires(c):
     out = []
     for b in c.get('act', []):
-        if len(b) > 1 and b[1] == 'fire': out.append(((b[3] if len(b) > 3 and isinstance(b[3], dict) else {}).get('look', c.get('look', 'cam'))))
+        if len(b) > 1 and b[1] == 'fire':
+            o = b[3] if len(b) > 3 and isinstance(b[3], dict) else {}; out.append(o.get('at') or o.get('look') or c.get('look', 'cam'))
     return out
 def _syl(line):
     import re

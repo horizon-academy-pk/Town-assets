@@ -241,7 +241,7 @@ def shot(idx):
         """put the whole scene (camera, actors, snowmen, cars, fx) at frame f; returns camera position + look point"""
         tr = f/FPS; t = tr*sh.get('slow', 1.0); clear_fx()
         p, l, rl = cam_pose(f)
-        others = {}
+        others = dict(sh.get('_offscreen', {}))   # off-screen characters (targets of aims / looks / points)
         for ch in actors:
             e = ch['e']
             if e.get('id'): x_, y_, *_ = bt_orient.travel(e, t); others[e['id']] = [x_, y_, 4.4]

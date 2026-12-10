@@ -80,12 +80,19 @@ def rails(y0, y1, z, m_rail, m_sleeper, x=TRACK_X, step=2.4):
     mod = s.modifiers.new('arr', 'ARRAY'); mod.count = n; mod.relative_offset_displace = (0, step/0.9, 0)
 
 # ---------------- outdoor station ----------------
+BRIGHT = {   # Dec 10 (user: 'andhera andhera sa feel'): army_* looks use a sunlit, saturated palette (competitor look)
+    'dirt': ('#7a6448', '#9a8160'), 'grass': ('#4f7d2a', '#6e9a38'), 'platform': ('#a29d92', '#bdb8ac'), 'ballast': ('#8c8478', '#aaa294'),
+    'rock': ('#7a6e5e', '#958774'), 'portal': ('#b0a898', '#cbc3b2'), 'sleeper': ('#6e4c30', '#8a6440'), 'wall': ('#8a7f70', '#a89c8a')}
+def _pal(look, name, a, b):
+    if look.startswith('army') and name in BRIGHT: return BRIGHT[name]
+    return a, b
 def rail_station(look='rail_night', opts=None):
     opts = opts or {}; rnd = random.Random(9)
-    dirt = noise_mat('dirt', '#1e1b16', '#2c2a22', 0.15, 0.95, 0.5); grass = noise_mat('grass', '#1d2a16', '#2f3d1e', 0.08, 0.95, 0.3)
-    conc = noise_mat('platform', '#3e3d3a', '#55534e', 0.4, 0.8, 0.25); ballast = noise_mat('ballast', '#3b3833', '#5a554c', 2.5, 0.95, 0.9)
-    rock = noise_mat('rock', '#24231f', '#3e3a33', 0.05, 0.9, 0.8); stone = noise_mat('portal', '#55524c', '#7a756b', 0.6, 0.85, 0.6)
-    steel = noise_mat('rail', '#5a5650', '#8a847a', 8, 0.35, 0.1, 0.9); wood = noise_mat('sleeper', '#2e2218', '#4a3828', 3, 0.9, 0.4)
+    P = lambda n, a, b: _pal(look, n, a, b)
+    dirt = noise_mat('dirt', *P('dirt', '#1e1b16', '#2c2a22'), 0.15, 0.95, 0.5); grass = noise_mat('grass', *P('grass', '#1d2a16', '#2f3d1e'), 0.08, 0.95, 0.3)
+    conc = noise_mat('platform', *P('platform', '#3e3d3a', '#55534e'), 0.4, 0.8, 0.25); ballast = noise_mat('ballast', *P('ballast', '#3b3833', '#5a554c'), 2.5, 0.95, 0.9)
+    rock = noise_mat('rock', *P('rock', '#24231f', '#3e3a33'), 0.05, 0.9, 0.8); stone = noise_mat('portal', *P('portal', '#55524c', '#7a756b'), 0.6, 0.85, 0.6)
+    steel = noise_mat('rail', '#5a5650', '#8a847a', 8, 0.35, 0.1, 0.9); wood = noise_mat('sleeper', *P('sleeper', '#2e2218', '#4a3828'), 3, 0.9, 0.4)
     yellow = noise_mat('edge', '#c89a1a', '#e0b030', 2, 0.6, 0.1)
     W.plane((1400, 1400), (0, 0, FLOOR-0.02), dirt, 'lowland')
     box('trench', (-8, -420, FLOOR-0.6), (4, 236, FLOOR), ballast)
@@ -124,9 +131,10 @@ def rail_station(look='rail_night', opts=None):
 # ---------------- tunnel interior ----------------
 def rail_tunnel(look='rail_night', opts=None):
     opts = opts or {}; svc = opts.get('service')
-    wet = noise_mat('wetstone', '#2a2b2c', '#45464a', 0.5, 0.35, 0.6); brick = noise_mat('brick', '#4a2e24', '#6a4434', 1.2, 0.8, 0.7)
-    ballast = noise_mat('ballast', '#3b3833', '#5a554c', 2.5, 0.95, 0.9); steel = noise_mat('rail', '#5a5650', '#8a847a', 8, 0.35, 0.1, 0.9)
-    wood = noise_mat('sleeper', '#2e2218', '#4a3828', 3, 0.9, 0.4); water = noise_mat('puddle', '#0c1214', '#1a2428', 2, 0.05, 0.05)
+    P = lambda n, a, b: _pal(look, n, a, b)
+    wet = noise_mat('wetstone', *P('wall', '#2a2b2c', '#45464a'), 0.5, 0.35, 0.6); brick = noise_mat('brick', *(('#8a5440', '#a86a50') if look.startswith('army') else ('#4a2e24', '#6a4434')), 1.2, 0.8, 0.7)
+    ballast = noise_mat('ballast', *P('ballast', '#3b3833', '#5a554c'), 2.5, 0.95, 0.9); steel = noise_mat('rail', '#5a5650', '#8a847a', 8, 0.35, 0.1, 0.9)
+    wood = noise_mat('sleeper', *P('sleeper', '#2e2218', '#4a3828'), 3, 0.9, 0.4); water = noise_mat('puddle', '#0c1214', '#1a2428', 2, 0.05, 0.05)
     R = 7.5 if svc else 12.5; H = 11 if svc else 16; m = brick if svc else wet
     # vault: half cylinder shell + walls, built in code (clean, any length); floor z 0
     bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=R, depth=440, location=(0, 170, H-R), rotation=(math.pi/2, 0, 0)); v = bpy.context.object
@@ -141,7 +149,7 @@ def rail_tunnel(look='rail_night', opts=None):
         for i, y in enumerate((10, 60, 115, 170)): box(f'puddle{i}', (-3+i % 2*2, y, 0.01), (1+i % 2*2, y+7, 0.03), water)
     rnd = random.Random(4)
     for i, y in enumerate(range(0, 380, 24)):   # dim work bulbs along the wall
-        light((R-1.5 if i % 2 else -R+1.5, y, H-R+2), 650 if svc else 520, (1, 0.64, 0.32), 0.4, 'lamp_')
+        light((R-1.5 if i % 2 else -R+1.5, y, H-R+2), (650 if svc else 520)*(2.8 if look.startswith('army') else 1), (1, 0.7, 0.4), 0.4, 'lamp_')
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.35, location=(R-1.5 if i % 2 else -R+1.5, y, H-R+2)); bb = bpy.context.object
         bb.data.materials.append(noise_mat('bulbglass', '#ffd08a', None, 1, 0.3, 0, emit='#ffb060', es=8)); bb['world'] = 1
     for i in range(3):   # cable runs along the wall

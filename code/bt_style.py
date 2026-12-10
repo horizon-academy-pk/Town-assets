@@ -230,12 +230,12 @@ def look_at(ch, target, strength=1.0, limit=1.1):
     u = pb['Uppertorso']; u.rotation_mode = 'XYZ'; u.rotation_euler = (u.rotation_euler[0], u.rotation_euler[1]+HEAD_SIGN*yaw*0.2, u.rotation_euler[2])
 
 # ---------------- camera-relative rim light ----------------
-RIM = {'horror': ((0.55, 0.8, 1.0), 2200), 'night': ((0.6, 0.75, 1.0), 2000), 'day': ((1.0, 0.92, 0.8), 1200), 'sunset': ((1.0, 0.6, 0.3), 1800)}
+RIM = {'army_golden': ((1.0, 0.72, 0.42), 1700), 'army_day': ((1.0, 0.95, 0.85), 1100), 'army_blue': ((0.6, 0.76, 1.0), 2100), 'horror': ((0.55, 0.8, 1.0), 2200), 'night': ((0.6, 0.75, 1.0), 2000), 'day': ((1.0, 0.92, 0.8), 1200), 'sunset': ((1.0, 0.6, 0.3), 1800)}
 def rim_light(look):
     col, e = RIM.get(look, ((1, 1, 1), 1400))
     L = bpy.data.lights.new('rimcam', 'AREA'); L.energy = e; L.size = 5; L.color = col; L.use_shadow = False; L.specular_factor = 0.12  # no big white blob in wet puddles
     o = bpy.data.objects.new('rimcam', L); bpy.context.scene.collection.objects.link(o); return o
-KEY_E = {'rail_night': 1100, 'night': 900, 'horror': 800, 'mafia': 900, 'toon_night': 700, 'winter_night': 800}
+KEY_E = {'army_blue': 1100, 'army_golden': 380, 'army_day': 300, 'rail_night': 1100, 'night': 900, 'horror': 800, 'mafia': 900, 'toon_night': 700, 'winter_night': 800}
 def key_light(look, e=None):
     """Dec 10 (Tunnel Nine faces were unreadable in the dark): a soft camera-side key on the main faces, like a film
     set's key light. Warm-neutral, soft, low specular; strength by look (night sets get more)."""

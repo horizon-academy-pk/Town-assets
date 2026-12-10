@@ -197,14 +197,25 @@ def prepare(js, durs=None):
     if durs is None and js.get('_work') and os.path.exists(os.path.join(js['_work'], 'durs.json')):
         durs = json.load(open(os.path.join(js['_work'], 'durs.json')))
     prev = None
+    # Dec 10: off-screen characters keep their place. A shooter in a close-up aims at an enemy who is not in this shot:
+    # every shot gets _offscreen = {id: [x, y, 4.4]} from the nearest shot of the same set that has that character.
+    sl = js.get('shots', [])
+    for i, sh in enumerate(sl):
+        st = sh.get('set', js.get('set')); here = {c.get('id') for c in sh.get('chars', [])}; off = {}
+        for j in sorted(range(len(sl)), key=lambda j: abs(j-i)):
+            if sl[j].get('set', js.get('set')) != st: continue
+            for c in sl[j].get('chars', []):
+                cid = c.get('id')
+                if cid and cid not in here and cid not in off and 'x' in c: off[cid] = [c.get('x', 0), c.get('y', 0), 4.4]
+        sh['_offscreen'] = off
     for sh in js.get('shots', []):
-        ids = {c.get('id') for c in sh.get('chars', [])}
+        ids = {c.get('id') for c in sh.get('chars', [])} | set(sh.get('_offscreen', {}))
         for c in sh.get('chars', []):   # shooters turn three-quarter onto their target (face still readable, gun points at it)
             for b in c.get('act', []):
                 o = b[3] if len(b) > 3 and isinstance(b[3], dict) else {}
                 tg = o.get('at') or o.get('look')
                 if len(b) > 1 and b[1] in ('fire', 'aim') and isinstance(tg, str) and tg in ids and 'rz' not in c:
-                    c['rz'] = '3q:' + tg; break
+                    c['rz'] = tg if c.get('back') else '3q:' + tg; break   # OTS (back to camera): square onto the target
         cam = sh.setdefault('cam', {})
         if cam.get('_prepared'): prev = cam; continue
         expand(cam, sh)

@@ -284,6 +284,10 @@ def winter_lights(look):
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(55), 0, math.radians(-35))); s = bpy.context.object; s.data.energy = 0.75 if 'night' in look else 3.5
     s.data.color = (0.72, 0.8, 1.0) if 'night' in look else (1, 0.96, 0.9); s.data.angle = 0.03
     if look.startswith('rail'): s.data.energy = 0.35 if 'night' in look else 2.5   # army night sets: moon only as a soft rim, lamps carry the light
+    if look.startswith('army'):   # Dec 10 bright army looks: golden hour (default), clear day, readable blue night
+        cfg = {'army_golden': (4.2, (1.0, 0.78, 0.52), 22), 'army_day': (4.8, (1.0, 0.97, 0.92), 50), 'army_blue': (1.6, (0.62, 0.76, 1.0), 40)}
+        e, col, elev = cfg.get(look, cfg['army_golden'])
+        s.data.energy = e; s.data.color = col; s.data.angle = 0.06; s.rotation_euler = (math.radians(90-elev), 0, math.radians(-35))
 
 def build(name, look='winter_night', opts=None):
     _CACHE.clear()   # setup() opened a new .blend: old materials/collections are gone

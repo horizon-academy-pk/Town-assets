@@ -12,9 +12,9 @@
  ],
  "samples": 3,
  "gpuSamples": 48,
- "look": "rail_night",
- "hdr": "4k/hdri/satara_night.hdr",
- "hdrStrength": 0.35,
+ "look": "army_golden",
+ "hdr": "4k/hdri/spruit_sunrise.hdr",
+ "hdrStrength": 1.0,
  "rim": true,
  "capStyle": "ref",
  "capY": 1290,
@@ -72,24 +72,24 @@
    "voice": "hawk",
    "cam": {
     "p0": [
-     24,
-     38,
-     10
+     20,
+     46,
+     7.5
     ],
     "p1": [
-     22,
-     42,
-     9
+     19.5,
+     48,
+     7.0
     ],
     "l0": [
-     -3,
-     88,
-     2.5
+     -1,
+     84,
+     2.8
     ],
     "l1": [
-     -4,
-     90,
-     2.5
+     -2,
+     86,
+     2.8
     ],
     "lens": 22,
     "dist": 1.0
@@ -102,6 +102,8 @@
      "propShow": "always",
      "x": 10,
      "y": 60,
+     "back": true,
+     "rz": "v1",
      "face": "determined",
      "act": [
       [
@@ -114,7 +116,7 @@
       ],
       [
        "w:Ninety",
-       "keep",
+       "ready",
        "worried",
        {
         "look": "v1"
@@ -129,6 +131,8 @@
      "propShow": "always",
      "x": 14.5,
      "y": 62,
+     "back": true,
+     "rz": "v1",
      "face": "bored",
      "act": [
       [
@@ -152,7 +156,7 @@
     {
      "id": "v1",
      "cast": "viper",
-     "x": -12,
+     "x": -13,
      "y": 100,
      "prop": "gun:AssaultRifle2_1",
      "propShow": "always",
@@ -179,8 +183,8 @@
     {
      "id": "v2",
      "cast": "viper",
-     "x": -17.5,
-     "y": 104,
+     "x": -17,
+     "y": 98.8,
      "prop": "gun:AssaultRifle2_1",
      "propShow": "always",
      "face": "smug",
@@ -205,7 +209,7 @@
     }
    ],
    "set": "rail_station",
-   "look": "rail_night"
+   "look": "army_golden"
   },
   {
    "line": "Relax. I never miss.",
@@ -235,17 +239,17 @@
       ],
       [
        "w:never",
-       "point",
+       "nod",
        "proud",
        {
-        "at": "v1"
+        "look": "cam"
        }
       ]
      ]
     }
    ],
    "set": "rail_station",
-   "look": "rail_night"
+   "look": "army_golden"
   },
   {
    "line": "He fired the whole magazine.",
@@ -256,30 +260,10 @@
     "ricochet@1.3"
    ],
    "cam": {
-    "p0": [
-     19.5,
-     55.5,
-     5.0
-    ],
-    "p1": [
-     19,
-     57,
-     4.9
-    ],
-    "l0": [
-     -12,
-     100,
-     4.2
-    ],
-    "l1": [
-     -12,
-     100,
-     4.2
-    ],
-    "lens": 30,
-    "dist": 1.0
+    "preset": "MEDIUM_PUSH",
+    "at": "brooks",
+    "yaw": -55
    },
-   "noFix": true,
    "chars": [
     {
      "id": "brooks",
@@ -289,7 +273,6 @@
      "x": 14.5,
      "y": 62,
      "face": "excited",
-     "back": true,
      "act": [
       [
        0,
@@ -312,7 +295,7 @@
     {
      "id": "v1",
      "cast": "viper",
-     "x": -12,
+     "x": -13,
      "y": 100,
      "prop": "gun:AssaultRifle2_1",
      "propShow": "always",
@@ -338,7 +321,7 @@
     }
    ],
    "set": "rail_station",
-   "look": "rail_night"
+   "look": "army_golden"
   },
   {
    "line": "Not one bullet hit.",
@@ -350,17 +333,16 @@
    "cam": {
     "preset": "TWO_SHOT_ORBIT",
     "at": [
-     -14.5,
-     102
+     -15,
+     99.4
     ],
-    "yaw": -40,
-    "scale": 0.9
+    "scale": 1.25
    },
    "chars": [
     {
      "id": "v1",
      "cast": "viper",
-     "x": -12,
+     "x": -13,
      "y": 100,
      "prop": "gun:AssaultRifle2_1",
      "propShow": "always",
@@ -387,8 +369,8 @@
     {
      "id": "v2",
      "cast": "viper",
-     "x": -17.5,
-     "y": 104,
+     "x": -17,
+     "y": 98.8,
      "prop": "gun:AssaultRifle2_1",
      "propShow": "always",
      "face": "evil",
@@ -413,7 +395,7 @@
     }
    ],
    "set": "rail_station",
-   "look": "rail_night"
+   "look": "army_golden"
   },
   {
    "line": "Hawk took one slow breath.",
@@ -421,7 +403,7 @@
    "cam": {
     "preset": "INTRO_PUSH",
     "at": "hawk",
-    "yaw": 25
+    "yaw": -50
    },
    "chars": [
     {
@@ -453,7 +435,7 @@
     }
    ],
    "set": "rail_station",
-   "look": "rail_night"
+   "look": "army_golden"
   },
   {
    "line": "One shot.",
@@ -463,30 +445,11 @@
    ],
    "pad": 0.25,
    "cam": {
-    "p0": [
-     12.6,
-     56.4,
-     4.6
-    ],
-    "p1": [
-     12.4,
-     56.8,
-     4.6
-    ],
-    "l0": [
-     -12,
-     100,
-     3.8
-    ],
-    "l1": [
-     -12,
-     100,
-     3.8
-    ],
-    "lens": 28,
-    "dist": 1.0
+    "preset": "INTRO_PUSH",
+    "at": "hawk",
+    "yaw": -65,
+    "scale": 0.85
    },
-   "noFix": true,
    "chars": [
     {
      "id": "hawk",
@@ -518,7 +481,7 @@
     }
    ],
    "set": "rail_station",
-   "look": "rail_night"
+   "look": "army_golden"
   },
   {
    "line": "The Viper went down like a sack of potatoes.",
@@ -531,17 +494,16 @@
    "cam": {
     "preset": "TWO_SHOT_ORBIT",
     "at": [
-     -14.5,
-     102
+     -15,
+     99.4
     ],
-    "yaw": -40,
-    "scale": 0.9
+    "scale": 1.25
    },
    "chars": [
     {
      "id": "v1",
      "cast": "viper",
-     "x": -12,
+     "x": -13,
      "y": 100,
      "prop": "gun:AssaultRifle2_1",
      "propShow": "always",
@@ -562,8 +524,8 @@
     {
      "id": "v2",
      "cast": "viper",
-     "x": -17.5,
-     "y": 104,
+     "x": -17,
+     "y": 98.8,
      "prop": "gun:AssaultRifle2_1",
      "propShow": "always",
      "face": "shocked",
@@ -588,7 +550,7 @@
     }
    ],
    "set": "rail_station",
-   "look": "rail_night"
+   "look": "army_golden"
   },
   {
    "line": "See? I softened him up.",
@@ -634,7 +596,7 @@
     }
    ],
    "set": "rail_station",
-   "look": "rail_night"
+   "look": "army_golden"
   },
   {
    "line": "Hawk said nothing.",
@@ -686,7 +648,8 @@
     }
    ],
    "set": "rail_station",
-   "look": "rail_night"
+   "look": "army_golden"
   }
- ]
+ ],
+ "hdrRot": 140
 }

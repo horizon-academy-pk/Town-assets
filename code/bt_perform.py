@@ -160,7 +160,7 @@ def g_hush(t, a, c):
 def g_aim(t, a, c):   # rifle at the shoulder, both hands on it, torso + arms turned/tilted onto the target (Dec 10)
     e = _env(t, 0.18); sway = math.sin(t*1.7)*0.8
     yw = max(-60, min(60, c.get('yaw', 0.0)*0.65)); pt = max(-25, min(25, c.get('pitch', 0.0)))
-    return {'RUA': ((94+pt*0.8)*e, -14*e, 0), 'RLA': (26*e, 0, 0), 'LUA': ((90+pt*0.8)*e, 40*e, 0), 'LLA': (38*e, 0, 0),
+    return {'RUA': ((90+pt*0.8)*e, -10*e, 0), 'RLA': (6*e, 0, 0), 'LUA': ((84+pt*0.8)*e, 38*e, 0), 'LLA': (40*e, 0, 0),
             'Head': (6*e, -6*e+sway, 0), 'UT': (0, (yw-8)*e, 0)}
 def g_hit(t, a, c):   # struck: snaps back, arms fly out, then sags
     k = _kern(t, 0.07, 0.5) if t < 0.6 else 0.0; s2 = 1-_kern(t-0.25, 0.2, 0.4)*0.0
@@ -406,7 +406,12 @@ def hand_prop(av, kind):
         import bt_vfx
         k = av['J']['LowerTorso'].z/1.99; ob = bt_vfx.gun(kind[4:], 3.6*k)
         if not ob: return None
-        h = av['J']['RightHand']; ob.location = Vector(h)+Vector((0, -1.0*k, 0.15*k)); bpy.context.view_layer.update()
+        # Dec 10: the rifle lies ALONG the forearm (rest = arm down -> muzzle down, 15 deg forward). Raising the arm to
+        # aim then points the muzzle at the target; before, a forward-pointing rest gun ended up vertical when aiming.
+        from mathutils import Matrix
+        ob.matrix_world = Matrix.Rotation(math.radians(75), 4, 'X') @ ob.matrix_world
+        dvec = Vector((0, -math.sin(math.radians(15)), -math.cos(math.radians(15))))
+        h = av['J']['RightHand']; ob.location = Vector(h)+dvec*(0.85*k)+Vector((0, -0.25*k, 0)); bpy.context.view_layer.update()
         mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'RightHand'
         bpy.context.view_layer.update(); ob.matrix_world = mw
         return ob

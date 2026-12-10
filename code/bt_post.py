@@ -304,7 +304,11 @@ GRADE={'horror':'eq=saturation=0.74:contrast=1.15:gamma=1.03,colorbalance=bs=0.0
        'winter_night':'eq=saturation=1.18:contrast=1.07:gamma=1.06,colorbalance=bs=0.0:rh=0.05:gh=0.02:rm=0.03,'+GLOW.replace('0.45','0.35')+',vignette=PI/5',
        'winter_day':'eq=saturation=1.12:contrast=1.05,colorbalance=bs=0.03,vignette=PI/6',
        'rail_night':'eq=saturation=0.95:contrast=1.1:gamma=1.05,colorbalance=bs=0.06:rh=0.05:gh=0.02,'+GLOW.replace('0.45','0.4')+',vignette=PI/4.8',
-       'rail_dawn':'eq=saturation=1.05:contrast=1.06:gamma=1.03,colorbalance=bs=0.05:rh=0.04,'+GLOW.replace('0.45','0.3')+',vignette=PI/5.5'}
+       'rail_dawn':'eq=saturation=1.05:contrast=1.06:gamma=1.03,colorbalance=bs=0.05:rh=0.04,'+GLOW.replace('0.45','0.3')+',vignette=PI/5.5',
+       # Dec 10 (user: 'zyada dark, andhera andhera'): bright, saturated teal-orange film looks like the big Roblox story channels
+       'army_golden':'eq=saturation=1.24:contrast=1.06:brightness=0.025:gamma=1.06,colorbalance=rs=-0.03:bs=0.05:rh=0.07:gh=0.03:bh=-0.04,'+GLOW.replace('0.45','0.28')+',vignette=PI/6.5',
+       'army_day':'eq=saturation=1.28:contrast=1.05:brightness=0.03:gamma=1.04,colorbalance=bs=0.04:rh=0.04:bh=-0.02,'+GLOW.replace('0.45','0.2')+',vignette=PI/7',
+       'army_blue':'eq=saturation=1.15:contrast=1.06:brightness=0.035:gamma=1.14,colorbalance=bs=0.07:rh=0.04,'+GLOW.replace('0.45','0.35')+',vignette=PI/6'}
 def prep(i,FR,pat,fps,n):
     """freeze-frame callout + white flash done on the frames themselves (keeps shot timing). returns (dir, pattern)."""
     sh=SH[i];fz=sh.get('freeze');fl=[f['t'] for f in sh.get('fx',[]) if f['type']=='flash']
