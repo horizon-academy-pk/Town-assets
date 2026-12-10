@@ -574,5 +574,85 @@
   "url": "https://bigsoundbank.com/sound-0840.html",
   "dur": 2.16,
   "query": "pigeon wings flapping"
+ },
+ "wind_mountain_1": {
+  "title": "File:Woodland Acres Junior High School Bands - 1965...Roland A. Brinkley, director.opus",
+  "license": "Public domain",
+  "artist": "Roland A. Brinkley",
+  "url": "https://commons.wikimedia.org/wiki/File:Woodland_Acres_Junior_High_School_Bands_-_1965...Roland_A._Brinkley,_director.opus",
+  "dur": 40.0,
+  "query": "wind mountain"
+ },
+ "wind_mountain_2": {
+  "title": "File:Earth From Orbit- Extreme Heat Wave is Fueling Fires Across Europe (NESDIS 2022-07-21 GOES17 ABI Media Call 052318).mp3",
+  "license": "Public domain",
+  "artist": "NOAA",
+  "url": "https://commons.wikimedia.org/wiki/File:Earth_From_Orbit-_Extreme_Heat_Wave_is_Fueling_Fires_Across_Europe_(NESDIS_2022-07-21_GOES17_ABI_Media_Call_052318).mp3",
+  "dur": 40.0,
+  "query": "wind mountain"
+ },
+ "plane_flyby_1": {
+  "title": "File:428086 inspectorj airplane-boeing-flyby-right-to-left-a.wav",
+  "license": "CC BY 4.0",
+  "artist": "InspectorJ",
+  "url": "https://commons.wikimedia.org/wiki/File:428086_inspectorj_airplane-boeing-flyby-right-to-left-a.wav",
+  "dur": 15.0,
+  "query": "airplane flyby"
+ },
+ "rimshot_1": {
+  "title": "File:Kevin MacLeod assorted rimshots - Bah-dum.wav",
+  "license": "CC BY 3.0",
+  "artist": "Kevin MacLeod",
+  "url": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_assorted_rimshots_-_Bah-dum.wav",
+  "dur": 3.0,
+  "query": "rimshot drum"
+ },
+ "cartoon_gulp_1": {
+  "title": "File:Swallowing gulp.ogg",
+  "license": "Public domain",
+  "artist": "gregoryweir",
+  "url": "https://commons.wikimedia.org/wiki/File:Swallowing_gulp.ogg",
+  "dur": 0.3,
+  "query": "cartoon gulp swallow"
+ },
+ "wing_flap_2": {
+  "title": "File:BigSoundBank 0840",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0840.html",
+  "dur": 2.16,
+  "query": "pigeon wings flapping"
+ },
+ "tap_water_1": {
+  "title": "File:BigSoundBank 1028",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1028.html",
+  "dur": 6.26,
+  "query": "water tap running sink"
+ },
+ "water_splash_1": {
+  "title": "File:Bathtub water splashes.ogg",
+  "license": "Public domain",
+  "artist": "gradha",
+  "url": "https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg",
+  "dur": 4.0,
+  "query": "water splash"
+ },
+ "water_splash_2": {
+  "title": "File:Emptying syringe in water slow.ogg",
+  "license": "Public domain",
+  "artist": "ezwa",
+  "url": "https://commons.wikimedia.org/wiki/File:Emptying_syringe_in_water_slow.ogg",
+  "dur": 1.22,
+  "query": "water splash"
+ },
+ "water_splash_3": {
+  "title": "File:Pouring water in mug in sink.ogg",
+  "license": "Public domain",
+  "artist": "earthcalling",
+  "url": "https://commons.wikimedia.org/wiki/File:Pouring_water_in_mug_in_sink.ogg",
+  "dur": 4.0,
+  "query": "water splash"
  }
 }
