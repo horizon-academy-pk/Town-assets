@@ -654,5 +654,109 @@
   "url": "https://commons.wikimedia.org/wiki/File:Pouring_water_in_mug_in_sink.ogg",
   "dur": 4.0,
   "query": "water splash"
+ },
+ "sword_clash_3": {
+  "title": "File:Sword Clash 5 (Gravity Sound).mp3",
+  "license": "CC BY 4.0",
+  "artist": "Gravity Sound",
+  "url": "https://commons.wikimedia.org/wiki/File:Sword_Clash_5_(Gravity_Sound).mp3",
+  "dur": 1.03,
+  "query": "sword clash"
+ },
+ "sword_draw_1": {
+  "title": "File:LL-Q1860 (eng)-Mathmitch7-unsheathe.wav",
+  "license": "CC0",
+  "artist": "Speaker: Mathmitch7\nRecorder: Mathmitch7",
+  "url": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Mathmitch7-unsheathe.wav",
+  "dur": 0.82,
+  "query": "sword unsheathe"
+ },
+ "sword_draw_2": {
+  "title": "File:Fr-inciser.ogg",
+  "license": "CC BY 2.0 fr",
+  "artist": "Vion Nicolas",
+  "url": "https://commons.wikimedia.org/wiki/File:Fr-inciser.ogg",
+  "dur": 1.3,
+  "query": "sword unsheathe"
+ },
+ "tap_water_2": {
+  "title": "File:BigSoundBank 1028",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1028.html",
+  "dur": 6.26,
+  "query": "water tap running sink"
+ },
+ "rain_window_1": {
+  "title": "File:BigSoundBank 1295",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1295.html",
+  "dur": 20.0,
+  "query": "rain on window glass"
+ },
+ "rain_window_2": {
+  "title": "File:BigSoundBank 1296",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1296.html",
+  "dur": 20.0,
+  "query": "rain on window glass"
+ },
+ "thunder_1": {
+  "title": "File:BigSoundBank 3113",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-3113.html",
+  "dur": 4.87,
+  "query": "thunder rumble"
+ },
+ "thunder_2": {
+  "title": "File:BigSoundBank 3114",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-3114.html",
+  "dur": 8.0,
+  "query": "thunder rumble"
+ },
+ "door_slam_1": {
+  "title": "File:BigSoundBank 1501",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1501.html",
+  "dur": 0.76,
+  "query": "door slam"
+ },
+ "door_slam_2": {
+  "title": "File:BigSoundBank 0103",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0103.html",
+  "dur": 2.91,
+  "query": "door slam"
+ },
+ "kid_laugh_1": {
+  "title": "File:BigSoundBank 0980",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0980.html",
+  "dur": 3.98,
+  "query": "child laughing"
+ },
+ "kid_laugh_2": {
+  "title": "File:BigSoundBank 1420",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1420.html",
+  "dur": 2.31,
+  "query": "child laughing"
+ },
+ "clock_tick_1": {
+  "title": "File:Alarm clock ticking.ogg",
+  "license": "Public domain",
+  "artist": "ezwa",
+  "url": "https://commons.wikimedia.org/wiki/File:Alarm_clock_ticking.ogg",
+  "dur": 8.0,
+  "query": "clock ticking"
  }
 }
