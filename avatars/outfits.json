@@ -677,5 +677,127 @@
    "proportion": 0,
    "bodyType": 0
   }
+ },
+ "pov_kid": {
+  "body": "",
+  "colors": {
+   "head": "#F0D2B0",
+   "leftArm": "#F0D2B0",
+   "rightArm": "#F0D2B0",
+   "torso": "#7FA6CF",
+   "leftLeg": "#E8E6E2",
+   "rightLeg": "#E8E6E2"
+  },
+  "items": [
+   "blonde messy hair@41",
+   "white headphones@43|8",
+   "denim jacket white hoodie@11",
+   "white pants@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "pov_mom": {
+  "body": "",
+  "colors": {
+   "head": "#F0D2B0",
+   "leftArm": "#F0D2B0",
+   "rightArm": "#F0D2B0",
+   "torso": "#F2C4CE",
+   "leftLeg": "#A9C4E2",
+   "rightLeg": "#A9C4E2"
+  },
+  "items": [
+   "blonde long hair@41",
+   "pink shirt@11",
+   "light blue jeans@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "pov_dad": {
+  "body": "",
+  "colors": {
+   "head": "#EDC9A6",
+   "leftArm": "#EDC9A6",
+   "rightArm": "#EDC9A6",
+   "torso": "#1E1E22",
+   "leftLeg": "#1E1E22",
+   "rightLeg": "#1E1E22"
+  },
+  "items": [
+   "black messy hair@41",
+   "black suit tie@11",
+   "black suit pants@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "pov_sister": {
+  "body": "",
+  "colors": {
+   "head": "#E9BE98",
+   "leftArm": "#E9BE98",
+   "rightArm": "#E9BE98",
+   "torso": "#F4C542",
+   "leftLeg": "#3A4A7A",
+   "rightLeg": "#3A4A7A"
+  },
+  "items": [
+   "brown pigtails hair@41",
+   "yellow hoodie@11",
+   "blue jeans@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "pov_grandpa": {
+  "body": "",
+  "colors": {
+   "head": "#E2B796",
+   "leftArm": "#E2B796",
+   "rightArm": "#E2B796",
+   "torso": "#7A5A3A",
+   "leftLeg": "#4A4A50",
+   "rightLeg": "#4A4A50"
+  },
+  "items": [
+   "white hair@41",
+   "round glasses@42",
+   "brown cardigan@11",
+   "grey pants@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
  }
 }
