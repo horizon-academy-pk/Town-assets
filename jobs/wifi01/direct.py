@@ -43,7 +43,7 @@ shots = [
       chars=[ch('mom', 'sad', [[0.3, 'sigh', 'sad', {'look': 'cam'}], [1.1, 'keep', 'teary', {'look': [SEAT['mom']-0.5, SY+3, 2.8]}]]), phone('sis', 'bored', [[0.8, 'keep', 'smug']])]),
  dict(k=(16, 19), look=cold, allowFloor=True, cam={'preset': 'WIDE_GROUP_DOLLY', 'at': [0, SY, HZ], 'yaw': 180, 'scale': 0.75}, sfx=['thunder:0.4@0.6'],
       chars=all4(lambda i: phone(i, {'dad': 'sleepy', 'leo': 'sad', 'sis': 'bored', 'mom': 'sad'}[i], [[0.5+0.2*'dlsm'.index(i[0]), 'keep', {'dad': 'bored', 'leo': 'bored', 'sis': 'smug', 'mom': 'teary'}[i]]]))),
- dict(k=(19, 21), look=cold, insert=True, routerRed=0.45, cam={'preset': 'PROP_INSERT', 'at': [9.6, -6.4, 2.8], 'yaw': 200}, sfx=['phonedie@0.45'], chars=[]),
+ dict(k=(19, 21), look=cold, insert=True, routerRed=0.45, cam={'p0': [7.0, -1.6, 4.6], 'p1': [7.7, -2.7, 4.1], 'l0': [9.6, -6.4, 3.0], 'l1': [9.6, -6.4, 2.95], 'lens': 30, 'fstop': 2.8, 'dist': 1.0, 'hand': 0.04}, sfx=['phonedie@0.45'], chars=[]),
  dict(k=(21, 24), look=cold, routerRed=-1, cam={'preset': 'TWO_SHOT_ORBIT', 'at': [0, SY, HZ], 'yaw': 180, 'scale': 1.25},
       chars=all4(lambda i: ch(i, 'confused', [[0.0, 'hold', 'confused'], [0.55, 'keep', 'shocked', {'look': 'cam'}],
                                              [1.05, 'gasp', 'gasp', {'look': tw({'dad': 'leo', 'leo': 'dad', 'sis': 'mom', 'mom': 'sis'}[i])}]],
@@ -84,6 +84,11 @@ shots = [
              ch('mom', 'love', [[0.5, 'clap', 'laugh'], [1.8, 'keep', 'happy', {'look': tw('dad')}]])]),
 ]
 out = []; durs = []
+for s in shots:   # close-ups: only the hero is a framing subject; neighbours are background, and the scan may not move the camera
+    if s['cam'].get('size') == 'close':
+        s['noFix'] = True; hero = min(s['chars'], key=lambda c: abs(c['x']-s['cam']['l0'][0]))
+        for c in s['chars']:
+            if c is not hero: c['bg'] = True
 for s in shots:
     k0, k1 = s.pop('k'); t0 = 0.0 if k0 == 0 else B(k0); t1 = B(k1); d = round(t1-t0, 3)
     s.setdefault('props', []); s.setdefault('sfx', []); s['dur'] = d; s['line'] = ''; s['caption'] = False

@@ -45,7 +45,7 @@ def subjects(actors, snowmen):
     out = []
     for ch in actors:
         e = ch['e']
-        if e.get('back') or e.get('anim') == 'crowd' or str(e.get('id', '')).startswith('crowd') or ch['arm'].name.startswith('watcher'): continue
+        if e.get('bg') or e.get('back') or e.get('anim') == 'crowd' or str(e.get('id', '')).startswith('crowd') or ch['arm'].name.startswith('watcher'): continue
         if not ch.get('face'): continue
         out.append((e.get('id', ch['arm'].name), {ch['arm'].name}, lambda ch=ch: ch['face'].matrix_world.translation.copy(), 1.25, lambda ch=ch: ch['arm'].scale.x > 0.01))
     for root, parts, sp in snowmen:

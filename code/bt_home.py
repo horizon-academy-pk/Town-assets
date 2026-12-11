@@ -86,10 +86,10 @@ def router(loc):
     wh = mat('pov_router', '#eeeeea', 0.4)
     o = _cube((1.6, 1.0, 0.32), (loc[0], loc[1], loc[2]+0.16), wh); o['world'] = 1
     for dx in (-0.6, 0.6):
-        o = _cube((0.09, 0.09, 1.2), (loc[0]+dx, loc[1]+0.35, loc[2]+0.9), wh); o['world'] = 1
+        o = _cube((0.09, 0.09, 1.2), (loc[0]+dx, loc[1]-0.35, loc[2]+0.9), wh); o['world'] = 1
     leds = []
     for k in range(3):
-        m = _emit(f'pov_led{k}', '#2aff5a', 6.0); bpy.ops.mesh.primitive_uv_sphere_add(radius=0.07, location=(loc[0]-0.4+k*0.4, loc[1]-0.52, loc[2]+0.18))
+        m = _emit(f'pov_led{k}', '#2aff5a', 6.0); bpy.ops.mesh.primitive_uv_sphere_add(radius=0.055, location=(loc[0]-0.4+k*0.4, loc[1]+0.52, loc[2]+0.18))
         bpy.context.object.data.materials.append(m); leds.append(m)
     STATE['leds'] = leds
 
@@ -137,6 +137,6 @@ def frame(t, opts=None):
     for k, m in enumerate(STATE.get('leds', [])):
         b = m.node_tree.nodes['Principled BSDF']
         if red is not None and t >= red + k*0.08:
-            c = (1.0, 0.08, 0.05, 1); e = 9.0 if (k == 0 or int(t*4) % 2 == 0) else 1.0
-        else: c = (0.16, 1.0, 0.35, 1); e = 6.0
+            c = (1.0, 0.03, 0.02, 1); e = 3.0 if (k == 0 or int(t*4) % 2 == 0) else 0.6
+        else: c = (0.1, 1.0, 0.25, 1); e = 2.5
         b.inputs['Base Color'].default_value = c; b.inputs['Emission Color'].default_value = c; b.inputs['Emission Strength'].default_value = e
