@@ -300,13 +300,16 @@ def build(name, look='winter_night', opts=None):
     {'elm_street': elm_street, 'frozen_lake': frozen_lake, 'max_room': max_room}[name](look, opts)
 
 def ice_hole(loc, r=4.5):
-    """broken ice: black water disc with jagged white ice chunks around it"""
+    """broken ice: black water disc with jagged white ice chunks around it (returns the objects)"""
+    _n0 = set(bpy.data.objects.keys())
     w = mat('blackwater', '#02060c', 0.02); bpy.ops.mesh.primitive_circle_add(radius=r, vertices=14, fill_type='NGON', location=(loc[0], loc[1], 0.06)); o = bpy.context.object; o.data.materials.append(w); o['world'] = 1
     rnd = random.Random(int(loc[0]*7+loc[1])); ice = mat('icechunk', '#c8dcec', 0.1)
     for k in range(10):
         a = k/10*2*math.pi+rnd.uniform(-0.2, 0.2); rr = r+rnd.uniform(-0.3, 0.6)
         bpy.ops.mesh.primitive_cube_add(size=1, location=(loc[0]+math.cos(a)*rr, loc[1]+math.sin(a)*rr, 0.15)); c = bpy.context.object
         c.scale = (rnd.uniform(0.8, 1.8), rnd.uniform(0.6, 1.4), 0.25); c.rotation_euler = (rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3), a); c.data.materials.append(ice); c['world'] = 1
+    return [o for k, o in bpy.data.objects.items() if k not in _n0]
+
 def scarf_prop(loc, rz=0, s=1.0):
     """the red scarf lying / floating (a long flat strip with a fold)"""
     red = bpy.data.materials.get('scarf_red') or mat('scarf_red', '#b01818', 0.85)
@@ -365,6 +368,23 @@ def ghost_steps(p0, p1, step=1.6, name='gstep'):
         bpy.ops.mesh.primitive_cylinder_add(radius=0.3, depth=0.05, location=(p.x, p.y, 0.06), vertices=12); o = bpy.context.object
         o.rotation_euler = (0, 0, math.atan2(d.y, d.x)-math.pi/2); o.data.materials.append(m); o['world'] = 1; o.scale = (0.001,)*3; out.append(o)
     return out
+
+def back_prints(p0, p1, step=1.5, s=1.0):
+    """Dec 11 (snow03 'The Second Snowman'): boot prints whose toes point to p1 (away from the base) but with a little
+    pile of pushed snow BEHIND every heel = the walker came in backwards from p1 to p0"""
+    m = bpy.data.materials.get('bprint') or mat('bprint', '#8e9db4', 0.9); sn = bpy.data.materials.get('snowball') or mat('snowball', '#e8eef5', 0.6)
+    a, b = Vector((*p0, 0)), Vector((*p1, 0)); d = b-a; n = int(d.length/step); dn = d.normalized(); side = Vector((-dn.y, dn.x, 0))
+    ang = math.atan2(dn.y, dn.x)-math.pi/2
+    for i in range(n):
+        c = a+dn*(i*step)+side*(0.42*s if i % 2 else -0.42*s)
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.3*s, depth=0.04, location=(c.x, c.y, 0.06), vertices=14); o = bpy.context.object   # heel
+        o.scale = (1.0, 0.9, 1); o.rotation_euler = (0, 0, ang); o.data.materials.append(m); o['world'] = 1
+        q = c+dn*0.62*s
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.36*s, depth=0.04, location=(q.x, q.y, 0.06), vertices=14); o = bpy.context.object   # toe (points to p1)
+        o.scale = (1.0, 1.35, 1); o.rotation_euler = (0, 0, ang); o.data.materials.append(m); o['world'] = 1
+        h = c-dn*0.52*s
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.27*s, location=(h.x, h.y, 0.05), segments=14, ring_count=8); o = bpy.context.object   # pushed-up snow behind the heel
+        o.scale = (1.25, 0.7, 0.42); o.rotation_euler = (0, 0, ang); o.data.materials.append(sn); o['world'] = 1
 
 def boot(loc, rz=0, s=1.0):
     br = mat('bootbr', '#5a3418', 0.7); so = mat('bootsole', '#1a1a1a', 0.8)

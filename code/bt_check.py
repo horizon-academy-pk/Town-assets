@@ -81,7 +81,7 @@ def actors_of(sh, cast):
             if 'to_dy' in cr or 'to_dx' in cr: e['to'] = [e['x']+cr.get('to_dx', 0), e['y']+cr.get('to_dy', 0)]; e['toDur'] = cr.get('toDur', 2.0)
             out.append(e)
     for k, p in enumerate(sh.get('props', [])):
-        if p.get('type') == 'snowman': out.append(dict(p, kind='snowman', id=p.get('id', f'snowman{k}')))
+        if p.get('type') == 'snowman' and not p.get('burst'): out.append(dict(p, kind='snowman', id=p.get('id', f'snowman{k}')))   # a bursting snowman is a costume (snow03): the actor inside is checked
     return out
 
 def check(js, durs, only=None):

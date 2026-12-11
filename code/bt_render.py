@@ -114,6 +114,7 @@ def shot(idx):
     if not WSET and not NOSET: lights(look)
     MOVERS = []   # props that drive: (obj, start, end, dur, t0)
     MAILBOXES = []; GSTEPS = []; PORCH = []; BALLS = []; MONSTERS = []; TEDDIES = []; RAIL = []; VFX = []
+    HOLES = []
     SNOWMEN = []  # (root, parts, spec): spec may have to/toDur/toAt, turn [t, deg], sink [t, dur], wobble
     RIMO = rim_light(look) if sh.get('rim', JS.get('rim', True)) else None
     if RIMO: RIMO.visible_glossy = False   # the rim area light showed as white squares mirrored in ice/wet floors
@@ -133,7 +134,19 @@ def shot(idx):
         elif p.get('type') == 'envelope': envelope_prop(p.get('x', 0), p.get('y', 0), p.get('z', 0.02), p.get('rz', 0), True, p.get('s', 1))
         elif p.get('glb'): glb(p['glb'], (p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('s', 1), p.get('rz', 0), p.get('recolor'))
         elif p.get('type') == 'model': bt_world.place(p['path'], (p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0), p.get('height'), p.get('length'), name=p.get('name', 'model'), snow=p.get('snow', True))
-        elif p.get('type') == 'hole': bt_world.ice_hole((p.get('x', 0), p.get('y', 0)), p.get('r', 4.5))
+        elif p.get('type') == 'hole':
+            objs = bt_world.ice_hole((p.get('x', 0), p.get('y', 0)), p.get('r', 4.5))
+            if p.get('at') is not None:   # Dec 11: the ice breaks open at t (scales out from the centre)
+                hr = bpy.data.objects.new('holeroot', None); s.collection.objects.link(hr); hr.location = (p.get('x', 0), p.get('y', 0), 0); bpy.context.view_layer.update()
+                for o in objs: mw = o.matrix_world.copy(); o.parent = hr; o.matrix_world = mw
+                HOLES.append((hr, p))
+        elif p.get('type') == 'thinice':   # Dec 11: darker, glassy thin-ice patch with white cracks
+            r_ = p.get('r', 10); bpy.ops.mesh.primitive_circle_add(radius=r_, vertices=40, fill_type='NGON', location=(p.get('x', 0), p.get('y', 0), 0.045)); o = bpy.context.object
+            o.data.materials.append(mat('thinice', p.get('c', '#3f6688'), 0.04)); o['world'] = 1; cm = mat('icecrack', '#f2f8ff', 0.3)
+            for k_ in range(int(p.get('cracks', 9))):
+                a_ = k_*2.39996; L_ = r_*random.Random(k_).uniform(0.45, 0.95)
+                o = _cube((0.12, L_, 0.03), (p.get('x', 0)+math.cos(a_)*L_/2, p.get('y', 0)+math.sin(a_)*L_/2, 0.06), cm); o.rotation_euler = (0, 0, a_-math.pi/2); o['world'] = 1
+        elif p.get('type') == 'bprints': bt_world.back_prints(p['p0'], p['p1'], p.get('step', 1.5), p.get('s', 1.0))
         elif p.get('type') == 'scarf': bt_world.scarf_prop((p.get('x', 0), p.get('y', 0), p.get('z', 0.12)), p.get('rz', 0), p.get('s', 1.0))
         elif p.get('type') == 'snowman':
             root, parts = bt_world.snowman((p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0), p.get('scarf', True), p.get('goggles', False), p.get('hat', True), p.get('s', 1.0))
@@ -268,6 +281,12 @@ def shot(idx):
                 av = ch['av']; av['arm'].location = (x, y, 0); av['arm'].rotation_euler = (0, 0, math.radians(rz))
                 if e.get('emote'): bt_avatar.pose(av, bt_avatar.emote(e['emote']), t*st['ts']+ch['ph'], speed=e.get('animSpeed', 1.0))
                 else: ch['perf'].frame(t, st, list(p), others)
+                if e.get('z') or e.get('sink'):   # Dec 11: stand lower (in water) / sink through broken ice [t, dur, depth]
+                    dz = e.get('z', 0.0)
+                    if e.get('sink'):
+                        sk = list(e['sink'])+[3.2]; kk = max(0, min(1, (t-sk[0])/max(0.05, sk[1]))); dz -= sk[2]*kk*kk*(3-2*kk)
+                        if kk >= 1: dz += math.sin(t*4.2+ch['ph'])*0.12
+                    av['arm'].location.z += dz
                 if ch.get('bike'):
                     import bt_ride; _x, _y, _m, kk, dd = bt_orient.travel(e, t); dist = kk*math.hypot(dd[0], dd[1]) if dd else 0.0
                     bt_ride.spin(ch['bike'], dist+t*e.get('pedal', 0), ch['bike']['k'])
@@ -297,6 +316,17 @@ def shot(idx):
             if sp.get('turn'):
                 k = max(0, min(1, (t-sp['turn'][0])/0.6)); parts['head'].rotation_euler = (0, 0, math.radians(sp['turn'][1]*k*k*(3-2*k)))
             if sp.get('wobble'): root.rotation_euler.x = math.radians(math.sin(t*7)*sp['wobble'])
+            for ts_ in sp.get('sneeze', []):   # Dec 11: a big comic sneeze (whole body jolts, head snaps forward)
+                k = t-ts_
+                if 0 <= k < 0.6: root.rotation_euler.x += math.radians(math.sin(k*30)*16*(1-k/0.6)); root.location.z += math.sin(min(k, 0.25)/0.25*math.pi)*0.8
+            if sp.get('burst'):   # Dec 11: the snow falls off (balls roll/fall outwards) and the snowman is gone
+                k = (t-sp['burst'][0])/max(0.05, sp['burst'][1])
+                if '_b' not in sp: sp['_b'] = {nm: tuple(o.location) for nm, o in parts.items()}
+                for j_, (nm, o) in enumerate(parts.items()):
+                    bx, by, bz = sp['_b'][nm]; kk = max(0, min(1, k))
+                    a_ = j_*2.4; o.location = (bx+math.cos(a_)*kk*2.6, by+math.sin(a_)*kk*2.6, max(0.4 if nm in ('b0', 'b1', 'head') else 0.1, bz-kk*kk*bz))
+                    o.scale = (max(1e-3, 1-kk*0.55),)*3
+                if k >= 1.6: root.scale = (1e-3,)*3
             if not sp.get('turn') and not sp.get('still'): parts['head'].rotation_euler = (0, math.radians(math.sin(t*1.7+x0)*4), math.radians(math.sin(t*0.9+y0)*8))   # alive: slow head sway
         for R, sp in MONSTERS:
             import bt_ride; bt_ride.monster_frame(R, sp, t, list(p), others)
@@ -321,6 +351,8 @@ def shot(idx):
                     u = min(1, (k-1)*sh_[1]/0.6); b.location = tgt+Vector((0, 0, -u*u*11.6)) if sp.get('make', True) else tgt+Vector((1.5*u, -2*u, -u*u*11.6)); b.location.z = max(0.62, b.location.z)
             else:
                 ph = (t*rate) % 1.0; z = 0.62+(1-(2*ph-1)**2)*h; b.location = (x0, y0, z); b.rotation_euler = (t*6, 0, 0)
+        for hr, hp_ in HOLES:
+            kk = max(0, min(1, (t-hp_['at'])/0.22)); hr.scale = (max(1e-3, kk), max(1e-3, kk), 1)
         for (bulb, L), sp in PORCH:
             k = 1.0 if 'off' not in sp else 1-max(0, min(1, (t-sp['off'])/0.35))
             L.data.energy = 900*k; bs = bulb.node_tree.nodes.get('Principled BSDF')   # bulb = its material

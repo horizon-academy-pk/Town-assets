@@ -429,6 +429,14 @@ def hand_prop(av, kind):
         mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'RightHand'
         bpy.context.view_layer.update(); ob.matrix_world = mw
         return ob
+    if kind == 'radio':   # Dec 11 (snow03): walkie-talkie in the right hand, LED on, screen 'TX ON'
+        import bt_rail
+        k = av['J']['LowerTorso'].z/1.99; d = bt_rail.radio({'s': 0.6*k, 'screen': 'TX ON', 'x': 0, 'y': 0, 'z': 0}); ob = d['root']
+        d['ledmat'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 12.0
+        h = av['J']['RightHand']; ob.location = Vector(h)+Vector((0, -0.4*k, -0.75*k)); bpy.context.view_layer.update()
+        mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'RightHand'
+        bpy.context.view_layer.update(); ob.matrix_world = mw
+        return ob
     if kind and kind.startswith('gun:'):   # real gun (bt_vfx, Quaternius CC0) in the right hand
         import bt_vfx
         k = av['J']['LowerTorso'].z/1.99; ob = bt_vfx.gun(kind[4:], 3.6*k)
