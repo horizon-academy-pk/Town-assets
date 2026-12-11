@@ -12,8 +12,8 @@ H = dict(id='hawk', cast='hawk', prop=G, propShow='always'); B = dict(id='brooks
 R = dict(id='reed', cast='reed'); S1 = dict(id='s1', cast='s1', prop=G, propShow='always')
 HP = dict(x=0, y=-126.5); BP = dict(x=3.3, y=-126.5); RP = dict(x=-3.3, y=-126.5)
 SM1 = [-6.2, -131.5]; SM2 = [6.2, -131.5]
-SNOW1 = {"type": "snowman", "x": SM1[0], "y": SM1[1], "scarf": True, "hat": False, "still": True}
-SNOW2 = {"type": "snowman", "x": SM2[0], "y": SM2[1], "scarf": False, "hat": True, "still": True}
+SNOW1 = {"type": "snowman", "x": SM1[0], "y": SM1[1], "scarf": True, "hat": False, "still": True, "scenery": True}
+SNOW2 = {"type": "snowman", "x": SM2[0], "y": SM2[1], "scarf": False, "hat": True, "still": True, "scenery": True}
 BOOTS = [{"type": "boot", "x": SM2[0]-0.75, "y": SM2[1]-1.1, "rz": 0, "s": 0.75}, {"type": "boot", "x": SM2[0]+0.75, "y": SM2[1]-1.1, "rz": 0, "s": 0.75}]
 TRAIL = {"type": "bprints", "p0": [6.4, -128.6], "p1": [9.6, -40], "step": 1.5}
 import math as _m
@@ -138,7 +138,7 @@ S = [
       chars=vipers(-38, -48, 3.0, act=lambda i: [[0, 'keep', 'evil', {'look': 'cam'}], [f'{30+i*5}%', 'keep', 'smug' if i % 2 else 'evil', {'look': 'cam'}]])),
  dict(line="Ten? We are only four!", voice='brooks', **L, props=LAKE, cam={"preset": "MEDIUM_PUSH", "at": "brooks"},
       chars=[c(B, **BF, face='panic', talk=True, act=[[0, 'handshead', 'panic', {'look': 'cam'}], ['w:four', 'shake', 'terrified', {'look': 'cam'}]])]),
- dict(line="They had more men. We had the ice.", **L, props=LAKE, cam={"preset": "LOW_POWER_ORBIT", "at": "hawk"},
+ dict(line="They had more men. We had the ice.", **L, props=LAKE, cam={"preset": "MEDIUM_PUSH", "at": "hawk", "scale": 1.15},
       chars=[c(H, **HF, face='determined', act=[[0, 'ready', 'determined', {'look': LOOKLAKE}], ['w:ice', 'keep', 'smug', {'look': 'cam'}]])]),
  dict(line="The lake was thin in the middle.", **L, insert=True, props=LAKE, pad=0.35, overlays=[{"type": "ring", "t": 0.5, "dur": 1.2, "on": [0, -84, 0.2], "r": 0.2}],
       cam={"p0": [-6, -104, 4.5], "p1": [-5, -100, 3.8], "l0": [0, -84, 0], "l1": [0, -84, 0], "lens": 26, "dist": 1.0}),
@@ -155,7 +155,7 @@ S = [
       cam={"p0": [-24, -116, 5.0], "p1": [-23, -117, 4.8], "l0": [-10, -120, 3.4], "l1": [-10, -120, 3.4], "lens": 26, "dist": 1.0},
       chars=[c(H, **HF, face='gasp', act=[[0, 'cower', 'gasp', {'look': LOOKLAKE}], ['w:around', 'keep', 'determined', {'look': LOOKLAKE}]]),
              c(B, **BF, face='panic', act=[[0, 'cower', 'panic', {'look': LOOKLAKE}], ['w:sandbags', 'tremble', 'scared', {'look': 'hawk'}]])]),
- dict(line="My turn!", voice='brooks', **L, props=LAKE, sfx=["machinegun@0.15", "shell_casings@0.5"], cam={"preset": "MEDIUM_PUSH", "at": "brooks", "scale": 1.1},
+ dict(line="My turn!", voice='brooks', **L, props=LAKE, sfx=["machinegun@0.15", "shell_casings@0.5"], cam={"p0": [-20, -112.5, 4.0], "p1": [-19.6, -113, 4.0], "l0": [-12.5, -121.5, 4.3], "l1": [-12.5, -121.5, 4.3], "lens": 30, "dist": 1.0},
       chars=[c(B, **BF, face='rage', talk=True, act=[[0, 'aim', 'rage', {'at': 'v1'}], ['w:turn', 'fire', 'furious', {'at': 'v1'}]])],
       _off={'v1': [-4, -84, 4.4]}),
  dict(line="Brooks missed. Again.", **L, props=LAKE, pad=0.3, sfx=["pop:0.4@0.1", "pop:0.4@0.4", "whistle_fall:0.5@0.95", "cartoon_thunk:0.4@1.2"],
@@ -165,7 +165,7 @@ S = [
  dict(line="I aimed at the ice, right at their feet.", **L, props=LAKE, cam={"preset": "MEDIUM_PUSH", "at": "hawk", "scale": 1.05},
       chars=[c(H, **HF, face='determined', act=[[0, 'aim', 'determined', {'at': 'v1'}], ['w:ice', 'aim', 'determined', {'at': [0, -84, 0.1]}]])],
       _off={'v1': [-4, -84, 4.4]}),
- dict(line="One shot.", **L, props=LAKE, pad=0.25, sfx=["gunshot@0.45"], cam={"p0": [-15, -116.5, 3.9], "p1": [-14.6, -116.8, 3.9], "l0": [-8, -121, 4.3], "l1": [-8, -121, 4.3], "lens": 30, "dist": 1.0},
+ dict(line="One shot.", **L, props=LAKE, pad=0.25, sfx=["gunshot@0.45"], cam={"p0": [-14.5, -112.5, 4.1], "p1": [-14.2, -113, 4.1], "l0": [-8, -121, 4.4], "l1": [-8, -121, 4.4], "lens": 30, "dist": 1.0},
       chars=[c(H, **HF, face='determined', act=[[0, 'aim', 'determined', {'at': [0, -84, 0.1]}], ['w:shot', 'fire', 'determined', {'at': [0, -84, 0.1], 'hit': True}]])]),
  dict(line="The ice split wide open.", **L, props=LAKE+[dict(HOLE, at=0.25)], sfx=["glass:0.7@0.2", "water_splash@0.6"], overlays=[{"type": "redcard", "t": 0.18, "dur": 0.1}],
       fx=[{"type": "sparks", "t": 0.2, "pos": [0, -84, 0.4]}],
@@ -175,13 +175,13 @@ S = [
       cam={"p0": [-16, -96, 6.5], "p1": [-15, -94.5, 6.0], "l0": [0, -84, 1.8], "l1": [0, -84, 1.8], "lens": 24, "dist": 1.0},
       chars=swimmers(face='cold', act=lambda i: [[0, 'shiver', 'cold', {'look': 'cam'}], [f'{30+i*5}%', 'keep', 'panic' if i % 2 else 'cold', {'look': 'cam'}]])),
  dict(line="Their rifles sank to the bottom.", **L, props=LAKE+[HOLE], pad=0.4, sfx=["water_splash:0.5@0.4", "cartoon_gulp@1.0"],
-      cam={"preset": "MEDIUM_PUSH", "at": "v1", "yaw": -40, "scale": 1.0},
+      cam={"p0": [-9, -92, 2.4], "p1": [-8.6, -91.6, 2.4], "l0": [-3, -82, 3.4], "l1": [-3, -82, 3.4], "lens": 26, "dist": 1.0},
       chars=swimmers(face='gasp', propUntil=0.5, act=lambda i: [[0, 'armsup', 'gasp', {'look': [-4, -82, -3]}], ['w:bottom', 'keep', 'cry' if i % 2 else 'teary', {'look': [-4, -82, -3]}]])[:3]),
  dict(line="Cold today, huh?", voice='brooks', punch=True, **L, props=LAKE+[HOLE], sfx=["rimshot@1.1"],
       cam={"p0": [-14, -106, 4.8], "p1": [-14, -106.3, 4.8], "l0": [-7, -94, 3.6], "l1": [-7, -94, 3.6], "lens": 26, "dist": 1.0},
       chars=[c(B, x=-8, y=-97.5, face='smugcat', talk=True, act=[[0, 'hips', 'smugcat', {'look': [-4, -84, 2]}], ['w:huh', 'keep', 'smug', {'look': 'cam'}]])]),
  dict(line="We pulled them out. Wet and shivering.", **L, props=LAKE+[HOLE], sfx=["crickets:0.5@0.2"],
-      cam={"p0": [-2, -108, 5.2], "p1": [-2, -106.5, 5.0], "l0": [0, -97, 3.8], "l1": [0, -97, 3.8], "lens": 24, "dist": 1.0},
+      cam={"p0": [0, -113, 5.2], "p1": [0, -111.5, 5.0], "l0": [0, -97, 3.8], "l1": [0, -97, 3.8], "lens": 22, "dist": 1.0},
       chars=[dict(id=f'v{i}' if i < 3 else f'crowdv{i}', cast='viper', x=-6+i*4, y=-97, face='cold',
                   act=[[0, 'shiver', 'deadpan' if i == 1 else 'cold', {'look': 'cam'}], [f'{35+i*10}%', 'tremble', 'cold', {'look': 'cam'}]]) for i in range(4)]),
  # ================= ENDING =================
@@ -209,7 +209,7 @@ for s in S:
     if off: s['_offscreen'] = off
 J = dict(title="Army Secret Missions: The Second Snowman", slug="snow03", fps=24, size=[450, 800], samples=3, gpuSamples=32,
          voice='ElevenLabs v4: hawk Little Dude II, brooks Quibble, viper Golubhai villain, reed Jacob L.',
-         tempo=0.93, pitch=0, pad=0.2, look='army_golden', set='frozen_lake', hdr='4k/hdri/spruit_sunrise.hdr', hdrStrength=0.9, hdrRot=140,
+         tempo=0.93, pitch=0, pad=0.2, look='army_golden', set='frozen_lake', hdr='4k/hdri/kloofendal_48d_partly_cloudy_puresky.hdr', hdrStrength=0.9, hdrRot=140,
          rim=True, capStyle='ref', capY=1290, lufs=-14, music="file:music/neon_heist_groove.mp3", musicVol=0.2,
          musicChanges=[{"shot": 22, "music": "file:music/cartoon_chase_trap.mp3"}],
          cast={'hawk': {'avatar': 'army_cap', 'facekit': {'iris': '#3a6a3a', 'brow': '#3a2a1a'}},

@@ -372,7 +372,7 @@ def ghost_steps(p0, p1, step=1.6, name='gstep'):
 def back_prints(p0, p1, step=1.5, s=1.0):
     """Dec 11 (snow03 'The Second Snowman'): boot prints whose toes point to p1 (away from the base) but with a little
     pile of pushed snow BEHIND every heel = the walker came in backwards from p1 to p0"""
-    m = bpy.data.materials.get('bprint') or mat('bprint', '#8e9db4', 0.9); sn = bpy.data.materials.get('snowball') or mat('snowball', '#e8eef5', 0.6)
+    m = bpy.data.materials.get('bprint') or mat('bprint', '#4e5e7a', 0.9); sn = bpy.data.materials.get('snowball') or mat('snowball', '#e8eef5', 0.6)
     a, b = Vector((*p0, 0)), Vector((*p1, 0)); d = b-a; n = int(d.length/step); dn = d.normalized(); side = Vector((-dn.y, dn.x, 0))
     ang = math.atan2(dn.y, dn.x)-math.pi/2
     for i in range(n):
@@ -383,8 +383,8 @@ def back_prints(p0, p1, step=1.5, s=1.0):
         bpy.ops.mesh.primitive_cylinder_add(radius=0.36*s, depth=0.04, location=(q.x, q.y, 0.06), vertices=14); o = bpy.context.object   # toe (points to p1)
         o.scale = (1.0, 1.35, 1); o.rotation_euler = (0, 0, ang); o.data.materials.append(m); o['world'] = 1
         h = c-dn*0.52*s
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.27*s, location=(h.x, h.y, 0.05), segments=14, ring_count=8); o = bpy.context.object   # pushed-up snow behind the heel
-        o.scale = (1.25, 0.7, 0.42); o.rotation_euler = (0, 0, ang); o.data.materials.append(sn); o['world'] = 1
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.24*s, location=(h.x, h.y, 0.05), segments=10, ring_count=6); o = bpy.context.object   # pushed-up snow behind the heel
+        o.scale = (1.35, 0.6, 0.55); o.rotation_euler = (0, 0, ang); o.data.materials.append(sn); o['world'] = 1
 
 def boot(loc, rz=0, s=1.0):
     br = mat('bootbr', '#5a3418', 0.7); so = mat('bootsole', '#1a1a1a', 0.8)

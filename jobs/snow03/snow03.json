@@ -14,7 +14,7 @@
  "pad": 0.2,
  "look": "army_golden",
  "set": "frozen_lake",
- "hdr": "4k/hdri/spruit_sunrise.hdr",
+ "hdr": "4k/hdri/kloofendal_48d_partly_cloudy_puresky.hdr",
  "hdrStrength": 0.9,
  "hdrRot": 140,
  "rim": true,
@@ -133,7 +133,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -141,7 +142,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -372,7 +374,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -380,7 +383,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -522,7 +526,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -530,7 +535,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -723,7 +729,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -731,7 +738,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -868,7 +876,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -876,7 +885,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -1017,7 +1027,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -1025,7 +1036,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -1163,7 +1175,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -1171,7 +1184,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -1312,7 +1326,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -1320,7 +1335,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -1442,7 +1458,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -1450,7 +1467,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -1590,7 +1608,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -1598,7 +1617,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -1737,7 +1757,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -1745,7 +1766,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -1885,7 +1907,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -1893,7 +1916,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -2029,7 +2053,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -2037,7 +2062,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -2254,7 +2280,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -2262,7 +2289,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -2399,7 +2427,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -2407,7 +2436,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -2569,7 +2599,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -2577,7 +2608,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -2699,7 +2731,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -2707,7 +2740,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -2833,7 +2867,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -2841,7 +2876,8 @@
      "y": -131.5,
      "scarf": false,
      "hat": true,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -2998,7 +3034,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -3007,6 +3044,7 @@
      "scarf": false,
      "hat": true,
      "still": true,
+     "scenery": true,
      "sneeze": [
       1.05
      ]
@@ -3136,7 +3174,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "snowman",
@@ -3145,6 +3184,7 @@
      "scarf": false,
      "hat": true,
      "still": true,
+     "scenery": true,
      "burst": [
       0.05,
       0.45
@@ -3309,7 +3349,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -3473,7 +3514,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "boot",
@@ -4187,8 +4229,9 @@
     }
    ],
    "cam": {
-    "preset": "LOW_POWER_ORBIT",
-    "at": "hawk"
+    "preset": "MEDIUM_PUSH",
+    "at": "hawk",
+    "scale": 1.15
    },
    "chars": [
     {
@@ -5351,9 +5394,28 @@
     "shell_casings@0.5"
    ],
    "cam": {
-    "preset": "MEDIUM_PUSH",
-    "at": "brooks",
-    "scale": 1.1
+    "p0": [
+     -20,
+     -112.5,
+     4.0
+    ],
+    "p1": [
+     -19.6,
+     -113,
+     4.0
+    ],
+    "l0": [
+     -12.5,
+     -121.5,
+     4.3
+    ],
+    "l1": [
+     -12.5,
+     -121.5,
+     4.3
+    ],
+    "lens": 30,
+    "dist": 1.0
    },
    "chars": [
     {
@@ -5855,24 +5917,24 @@
    ],
    "cam": {
     "p0": [
-     -15,
-     -116.5,
-     3.9
+     -14.5,
+     -112.5,
+     4.1
     ],
     "p1": [
-     -14.6,
-     -116.8,
-     3.9
+     -14.2,
+     -113,
+     4.1
     ],
     "l0": [
      -8,
      -121,
-     4.3
+     4.4
     ],
     "l1": [
      -8,
      -121,
-     4.3
+     4.4
     ],
     "lens": 30,
     "dist": 1.0
@@ -6916,10 +6978,28 @@
     "cartoon_gulp@1.0"
    ],
    "cam": {
-    "preset": "MEDIUM_PUSH",
-    "at": "v1",
-    "yaw": -40,
-    "scale": 1.0
+    "p0": [
+     -9,
+     -92,
+     2.4
+    ],
+    "p1": [
+     -8.6,
+     -91.6,
+     2.4
+    ],
+    "l0": [
+     -3,
+     -82,
+     3.4
+    ],
+    "l1": [
+     -3,
+     -82,
+     3.4
+    ],
+    "lens": 26,
+    "dist": 1.0
    },
    "chars": [
     {
@@ -7277,13 +7357,13 @@
    ],
    "cam": {
     "p0": [
-     -2,
-     -108,
+     0,
+     -113,
      5.2
     ],
     "p1": [
-     -2,
-     -106.5,
+     0,
+     -111.5,
      5.0
     ],
     "l0": [
@@ -7296,7 +7376,7 @@
      -97,
      3.8
     ],
-    "lens": 24,
+    "lens": 22,
     "dist": 1.0
    },
    "chars": [
@@ -7471,7 +7551,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "bprints",
@@ -7594,7 +7675,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "bprints",
@@ -7719,7 +7801,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "bprints",
@@ -7842,7 +7925,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "bprints",
@@ -8015,7 +8099,8 @@
      "y": -131.5,
      "scarf": true,
      "hat": false,
-     "still": true
+     "still": true,
+     "scenery": true
     },
     {
      "type": "bprints",

@@ -49,6 +49,7 @@ def subjects(actors, snowmen):
         if not ch.get('face'): continue
         out.append((e.get('id', ch['arm'].name), {ch['arm'].name}, lambda ch=ch: ch['face'].matrix_world.translation.copy(), 1.25, lambda ch=ch: ch['arm'].scale.x > 0.01))
     for root, parts, sp in snowmen:
+        if sp.get('scenery'): continue   # snow03: snowmen that are set dressing, not subjects (scan reframed shots onto them)
         s = sp.get('s', 1.0)
         out.append((sp.get('id', 'snowman'), {root.name}, lambda parts=parts: parts['head'].matrix_world.translation.copy(), 2.3*s,
                     lambda root=root: root.scale.x > 0.3 and root.location.z > -3))
