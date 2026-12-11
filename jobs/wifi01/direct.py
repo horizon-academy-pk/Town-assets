@@ -93,7 +93,7 @@ durs[-1] = round(durs[-1]+1.3, 3); out[-1]['dur'] = durs[-1]
 story = {'title': 'No Signal Today', 'slug': 'wifi01', 'fps': 24, 'size': [450, 800], 'samples': 3, 'gpuSamples': 32,
          'set': 'pov_living', 'look': 'pov_cold', 'cast': CAST, 'shots': out, 'kind': 'pov',
          'musicFile': 'song.mp3', 'musicStart': 0.0, 'musicVol': 0.8, 'sfxVol': 0.22, 'fadeOut': 1.4, 'lufs': -14, 'camPace': 1.0,
-         'povText': {'lines': ['POV: the WiFi died and we', 'finally became a family'], 'hot': ['finally', 'family'], 'hotAt': B(24), 'y': 330, 'handle': '@intown'}}
+         'povText': {'lines': ['POV: the WiFi died and we', 'finally became a family'], 'hot': ['finally', 'family'], 'hotAt': B(24), 'y': 330}}
 d = os.path.dirname(os.path.abspath(__file__))
 json.dump(story, open(f'{d}/wifi01.json', 'w'), indent=1); json.dump(durs, open(f'{d}/durs.json', 'w'))
 print(len(out), 'shots', round(sum(durs), 2), 's')
