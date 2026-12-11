@@ -10,7 +10,7 @@ from mathutils import Vector
 import bt_world as W
 from bt_lib import mat, hexc, _cube
 
-SEAT = 1.55; SIT_Z = 0.15
+SEAT = 2.0; SIT_Z = 0.3
 STATE = {}
 
 def _emit(name, col, e):
@@ -55,14 +55,15 @@ def pov_living(look='pov_cold', opts=None):
         for k in range(5):
             o = _cube((0.7, 0.5, 13.5), (x+(k-2)*0.62, -9.4+0.18*(k % 2), 7.6), cur); o['world'] = 1
     # outside: sky + trees + (cold) rain
-    if warm: _sky('#8ec8ff', '#ffd59a', 3.2)
+    if warm: _sky('#5aa8ff', '#ffb85a', 1.5)
     else: _sky('#7d8a9c', '#aab4c0', 1.1)
     for k, (x, y) in enumerate(((-30, -34), (-12, -40), (8, -36), (26, -42), (40, -33))):
         W.place(f'{W.AS}/glb/lite/pine_sapling_medium.glb', (x, y, -2), k*50, height=26+k*3, name=f'tree{k}', snow=False)
     W.plane((200, 60), (0, -40, -2.5), mat('pov_lawn', '#5f9a3a' if warm else '#4a6a48', 0.9), 'lawn')
     if not warm: rain()
     # furniture (real Poly Haven models)
-    W.place(f'{W.PH}/sofa_02', (0, -7.0, 0), 0, length=16, name='sofa', snow=False)
+    so = W.place(f'{W.PH}/sofa_02', (0, -7.2, 0), 180, s=1.0, name='sofa', snow=False)
+    if so: so.scale = (8.2, 5.5, 5.0)   # Roblox-proportioned: 14.8 long (4 seats at x +-1.45/+-4.35), seat top z ~2.0, front edge y ~-5
     rug = mat('pov_rug', '#c0504a' if warm else '#6a5a7a', 0.95); o = _cube((16, 10, 0.12), (0, -0.5, 0.06), rug); o['world'] = 1
     wood = mat('pov_wood', '#7a5434', 0.55)
     for sz, loc in (((7, 3.6, 0.35), (0, 0, 1.6)), ((0.35, 0.35, 1.45), (-3.2, -1.5, 0.72)), ((0.35, 0.35, 1.45), (3.2, -1.5, 0.72)), ((0.35, 0.35, 1.45), (-3.2, 1.5, 0.72)), ((0.35, 0.35, 1.45), (3.2, 1.5, 0.72))):
@@ -101,22 +102,24 @@ def rain(n=420):
         drops.append((o, o.location.z, rnd.uniform(0, 1)))
     STATE['rain'] = drops
 
-def dust(n=140):
+def dust(n=90):
     """golden dust motes in the sun beams (slow drift, per frame)"""
     m = _emit('pov_dust', '#ffe3a0', 6.0); rnd = random.Random(3); ds = []
     for i in range(n):
-        bpy.ops.mesh.primitive_ico_sphere_add(radius=0.045, subdivisions=1, location=(rnd.uniform(-12, 12), rnd.uniform(-8, 10), rnd.uniform(2, 13)))
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=0.03, subdivisions=1, location=(rnd.uniform(-12, 12), rnd.uniform(-9, -2), rnd.uniform(2.5, 13)))
         o = bpy.context.object; o.data.materials.append(m); ds.append((o, Vector(o.location), rnd.uniform(0, 6.28)))
     STATE['dust'] = ds
 
 def lights(look):
     warm = look == 'pov_warm'
     if warm:
-        bpy.ops.object.light_add(type='SUN', rotation=(math.radians(68), 0, math.radians(180+18))); s = bpy.context.object
-        s.data.energy = 7.5; s.data.color = (1.0, 0.74, 0.45); s.data.angle = 0.05
+        bpy.ops.object.light_add(type='SUN', rotation=(math.radians(66), 0, math.radians(16))); s = bpy.context.object   # light travels from the window (-Y) into the room (+Y)
+        s.data.energy = 9.0; s.data.color = (1.0, 0.74, 0.45); s.data.angle = 0.05
         bpy.ops.object.light_add(type='AREA', location=(0, -12, 9)); a = bpy.context.object; a.data.energy = 9000; a.data.size = 18; a.data.color = (1.0, 0.82, 0.6)
         a.rotation_euler = (math.radians(-90), 0, 0)
         bpy.ops.object.light_add(type='POINT', location=(-13, 12, 10)); p = bpy.context.object; p.data.energy = 2500; p.data.color = (1.0, 0.7, 0.45); p.data.shadow_soft_size = 3
+        bpy.ops.object.light_add(type='AREA', location=(0, 10, 7)); f = bpy.context.object; f.data.energy = 2600; f.data.size = 14; f.data.color = (1.0, 0.78, 0.55)
+        f.rotation_euler = (math.radians(70), 0, math.radians(180))   # warm bounce from the room onto the faces
     else:
         bpy.ops.object.light_add(type='AREA', location=(0, -12, 9)); a = bpy.context.object; a.data.energy = 6500; a.data.size = 18; a.data.color = (0.62, 0.74, 1.0)
         a.rotation_euler = (math.radians(-90), 0, 0)

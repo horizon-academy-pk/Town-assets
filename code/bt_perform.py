@@ -466,9 +466,9 @@ def hand_prop(av, kind):
             if em: b.inputs['Emission Color'].default_value = col+(1,); b.inputs['Emission Strength'].default_value = em
             c.data.materials.append(m); c.parent = ob; return c
         if kind == 'phone':
-            box((0.42*k, 0.05*k, 0.8*k), (0, 0, 0), (0.05, 0.05, 0.06))
-            box((0.36*k, 0.01*k, 0.7*k), (0, -0.03*k, 0), (0.35, 0.6, 1.0), 4.0)
-            bpy.ops.object.light_add(type='POINT', location=(0, -0.6*k, 0.2*k)); L = bpy.context.object; L.data.energy = 18*k*k; L.data.color = (0.55, 0.75, 1.0); L.data.shadow_soft_size = 0.3; L.parent = ob; L['phonelight'] = 1
+            box((0.62*k, 0.05*k, 1.15*k), (0, 0, 0), (0.05, 0.05, 0.06))
+            box((0.54*k, 0.08*k, 1.02*k), (0, 0, 0), (0.35, 0.6, 1.0), 6.0)   # screen sticks out on both faces: glows whichever way the hand turns it
+            bpy.ops.object.light_add(type='POINT', location=(0, -0.6*k, 0.2*k)); L = bpy.context.object; L.data.energy = 40*k*k; L.data.color = (0.5, 0.72, 1.0); L.data.shadow_soft_size = 0.3; L.parent = ob; L['phonelight'] = 1
         else:
             for i, (col) in enumerate(((0.95, 0.95, 0.92), (0.95, 0.95, 0.92), (0.95, 0.2, 0.2), (0.95, 0.95, 0.92), (0.95, 0.2, 0.2))):
                 box((0.42*k, 0.01*k, 0.62*k), (0.09*k*(i-2), -0.012*k*i, 0.02*k*abs(i-2)), col, 0.15, math.radians(14*(i-2)))

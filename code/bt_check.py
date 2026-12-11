@@ -172,7 +172,7 @@ def check(js, durs, only=None):
             if max(hs) < 0.09: M('WARN', f'{nm}: tiny on screen ({max(hs)*50:.0f}% of frame height)')
         if A and not seen and not sh.get('insert'): M('WARN', 'nobody in frame (empty shot)')
         # Dec 10 (direct01 v2: the establishing shot was 60% empty floor): subjects must anchor the lower part of the frame
-        if lowfeet and not sh.get('insert') and not cam.get('back') and not sh.get('allowFloor'):
+        if lowfeet and not sh.get('insert') and not cam.get('back') and not sh.get('allowFloor') and not all(c.get('sit') for c in A):   # seated people: legs/table fill the bottom
             vals = sorted(lowfeet.values()); fy = vals[len(vals)//2]   # median over the shot
             empty = max(0.0, min(100.0, (fy+1)*50))
             if empty > 30:
@@ -238,7 +238,7 @@ def direction(js, durs, rep):
         seen_loc.add(loc); prev_loc = loc
         # shot size for the coverage rhythm (view ~ frame height at the subject, in units)
         view = d*24/max(cam.get('lens', 26), 10)
-        size = 'insert' if s.get('insert') else ('wide' if cam.get('preset') in ESTABLISH or view >= 13 else ('close' if view < 7.5 else 'med'))
+        size = 'insert' if s.get('insert') else cam['size'] if cam.get('size') in ('wide', 'med', 'close') else 'close' if cam.get('preset') in ('LOW_WIDE_CLOSE', 'ECU_REVEAL') else ('wide' if cam.get('preset') in ESTABLISH or view >= 13 else ('close' if view < 7.5 else 'med'))
         sizes.append(size)
         chars = [c for c in s.get('chars', [])]
         teams = {}
