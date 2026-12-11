@@ -1,0 +1,36 @@
+{
+ "items": [
+  [
+   "brown pigtails hair@41",
+   14533025449,
+   41,
+   "Brown Pigtails Hair"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 14533025449
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#E9BE98",
+   "torsoColor": "#F4C542",
+   "leftArmColor": "#E9BE98",
+   "rightArmColor": "#E9BE98",
+   "leftLegColor": "#3A4A7A",
+   "rightLegColor": "#3A4A7A"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
