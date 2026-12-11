@@ -195,7 +195,7 @@ def check(js, durs, only=None):
 
 # ---------------- direction checks (Dec 10 2026, Tunnel Nine review) ----------------
 # user: 'speed zyada, camera tez, andar jaate hain to kon gun chala raha hai pata nahi, humour feel nahi hua'
-ESTABLISH = ('SKY_DROP', 'TOWN_FLYOVER', 'DRONE_RISE', 'OVERWATCH_HIGH', 'TWO_SHOT_ORBIT', 'SQUAD_WALK_TOWARD', 'TOPDOWN_DESCEND', 'CREST_PEEK')
+ESTABLISH = ('WIDE_ROOM', 'WIDE_REVERSE', 'WIDE_GROUP_DOLLY', 'WIDE_LOW_HERO', 'SKY_DROP', 'TOWN_FLYOVER', 'DRONE_RISE', 'OVERWATCH_HIGH', 'TWO_SHOT_ORBIT', 'SQUAD_WALK_TOWARD', 'TOPDOWN_DESCEND', 'CREST_PEEK')
 COMEDY_SFX = ('record_scratch', 'boing', 'crickets', 'rimshot', 'slide_whistle', 'cartoon', 'gulp', 'squeak', 'honk', 'sad_trombone', 'pop')
 def _team(js, c):
     cn = c.get('cast', c.get('id', '')); spec = js.get('cast', {}).get(cn, {})
@@ -221,7 +221,7 @@ def direction(js, durs, rep):
     def M(i, lv, t):
         nonlocal nerr
         if i in R and (lv, t) not in R[i]: R[i].append((lv, t)); nerr += lv == 'ERROR'
-    sh = js['shots']; seen_loc = set(); prev_loc = None; side = {}; cent = {}; whips = []; tt = 0.0
+    sh = js['shots']; seen_loc = set(); prev_loc = None; side = {}; cent = {}; whips = []; tt = 0.0; sizes = []
     for i, s in enumerate(sh):
         D = durs[i] if i < len(durs) else 2.5; cam = s['cam']; t0 = tt; tt += D
         loc = (s.get('set', js.get('set')), bool(s.get('service')))
@@ -236,6 +236,10 @@ def direction(js, durs, rep):
                 or len({_team(js, c) for c in s.get('chars', [])}) >= 2 and d >= 12   # both sides in one frame = geography
             if not wide: M(i, 'ERROR', 'new place without an establishing WIDE shot first (lens <= 24, >= 14 units, both sides visible) - the viewer gets lost')
         seen_loc.add(loc); prev_loc = loc
+        # shot size for the coverage rhythm (view ~ frame height at the subject, in units)
+        view = d*24/max(cam.get('lens', 26), 10)
+        size = 'insert' if s.get('insert') else ('wide' if cam.get('preset') in ESTABLISH or view >= 13 else ('close' if view < 7.5 else 'med'))
+        sizes.append(size)
         chars = [c for c in s.get('chars', [])]
         teams = {}
         for c in chars: teams.setdefault(_team(js, c), []).append(c)
@@ -277,6 +281,19 @@ def direction(js, durs, rep):
             if not any(any(k in str(x) for k in COMEDY_SFX) for x in sx): M(i, 'WARN', 'no comedy sfx on the punchline/reaction (record_scratch, boing, crickets, rimshot...)')
     if js.get('kind') != 'dance' and not any(s.get('punch') for s in sh) and len(sh) > 20:
         M(len(sh)-1, 'WARN', 'no punchline marked ("punch": true on the joke shot) - comedy timing is not checked')
+    # coverage rhythm (Dec 11, user: 'camera zyada wide angles nahi dikhata, cinematic nahi lagta')
+    run = 0
+    for i, z in enumerate(sizes):
+        if z == 'wide': run = 0; continue
+        if z == 'insert': continue
+        run += 1
+        if run == 5: M(i, 'ERROR', '5 shots in a row without a WIDE: add WIDE_ROOM / WIDE_GROUP_DOLLY / WIDE_LOW_HERO so the viewer sees the whole place (max 4 close/medium in a row)')
+        elif run == 4: M(i, 'WARN', '4 close/medium shots in a row: the next one should be a wide')
+    nz = [z for z in sizes if z != 'insert']
+    if len(nz) >= 10:
+        sw = sum(z == 'wide' for z in nz)/len(nz); sc = sum(z == 'close' for z in nz)/len(nz)
+        if sw < 0.25: M(0, 'ERROR', f'only {sw*100:.0f}% wide shots (need 25-35%): cinematic = wides + close-ups, not only medium/close')
+        if sc < 0.2: M(0, 'WARN', f'only {sc*100:.0f}% close-ups: faces on the emotional beats need ECU / LOW_WIDE_CLOSE')
     for k, t in enumerate(whips):
         if sum(1 for u in whips if t <= u < t+12) > 1: M(0, 'WARN', f'{sum(1 for u in whips if t <= u < t+12)} whips within 12 s from {t:.0f}s: max 1 (fast moves kill clarity)'); break
     return nerr

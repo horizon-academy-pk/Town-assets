@@ -47,6 +47,12 @@ PRESETS = {
     'SQUAD_WALK_TOWARD': dict(p0=[0, -14, 3.5], p1=[0, -14, 3.5], l0=[0, 0, 3.2], l1=[0, 0, 3.2], lens=28, ease='linear', walk=True),
     'OVERWATCH_HIGH':  dict(p0=[3, -10, 14], p1=[1, -8, 12], l0=[0, 25, 2], l1=[0, 25, 2], lens=22),
     'CREST_PEEK':      dict(p0=[0, -2, 2.0], p1=[0, 1, 6.5], l0=[0, 4, 2], l1=[0, 30, 3], lens=22, ease='out'),
+    # wide coverage (Dec 11 reference study: 'rostory' dinner Short - wides every 3-4 shots + wide-lens close-ups)
+    'WIDE_ROOM':       dict(p0=[3.0, -19, 7.5], p1=[2.0, -16, 7.0], l0=[0, 0, 3.0], l1=[0, 0, 3.2], lens=18, ease='inout'),
+    'WIDE_REVERSE':    dict(p0=[-3.0, 19, 7.0], p1=[-2.0, 16, 6.6], l0=[0, 0, 3.0], l1=[0, 0, 3.2], lens=18, ease='inout'),
+    'WIDE_GROUP_DOLLY':dict(p0=[-7, -17, 4.5], p1=[7, -17, 4.5], l0=[-2, 0, 3.4], l1=[2, 0, 3.4], lens=20, ease='inout'),
+    'WIDE_LOW_HERO':   dict(p0=[2.5, -15, 1.2], p1=[1.5, -13, 1.6], l0=[0, 0, 4.0], l1=[0, 0, 4.2], lens=16, ease='out'),
+    'LOW_WIDE_CLOSE':  dict(p0=[1.2, -5.2, 3.0], p1=[0.6, -4.4, 3.3], l0=[0, 0, 4.4], l1=[0, 0, 4.5], lens=16, ease='out'),
 }
 # what each preset is for (shown by --list and used in the skill)
 USE = {
@@ -69,6 +75,11 @@ USE = {
     'SQUAD_WALK_TOWARD': 'army opener: squad walks toward -Y, camera leads (travel = distance)',
     'OVERWATCH_HIGH': 'high behind the enemy: shows the trap and the target in one frame',
     'CREST_PEEK': 'rise over a hill crest or wall (first frames are grass = a wipe in)',
+    'WIDE_ROOM': 'whole room / whole squad from a high corner, slow push: re-establish every 3-4 shots',
+    'WIDE_REVERSE': 'the same wide from the opposite side (stay on one side of the action line unless re-establishing)',
+    'WIDE_GROUP_DOLLY': 'slow sideways dolly past the whole group: everyone + the place in one frame',
+    'WIDE_LOW_HERO': 'very wide from near the ground: hero big, sky/ceiling and the place behind',
+    'LOW_WIDE_CLOSE': 'reference signature: 16 mm close-up from below, face big AND the room visible behind',
 }
 
 def _rot(v, deg):

@@ -61,3 +61,14 @@ tap_water | water tap running sink | 20 | 2
 water_pour | water pouring splash | 12 | 2
 water_splash | water splash | 4 | 3
 faucet_squeak | squeaky valve squeak | 3 | 2
+rain_window | rain on window glass | 20 | 2
+thunder | thunder rumble | 8 | 2
+dishes_clatter | dishes plates clatter kitchen | 6 | 2
+spoon_bowl | spoon bowl ceramic | 3 | 2
+chair_scrape | chair scrape floor | 3 | 2
+door_slam | door slam | 3 | 2
+kitchen_sizzle | frying pan sizzle | 10 | 2
+kid_laugh | child laughing | 4 | 2
+family_cheer | family cheering happy | 4 | 2
+fridge_hum | refrigerator hum | 10 | 1
+clock_tick | clock ticking | 8 | 1
