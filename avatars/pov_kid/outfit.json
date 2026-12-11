@@ -1,0 +1,54 @@
+{
+ "items": [
+  [
+   "blonde messy hair@41",
+   81790350634105,
+   41,
+   "Blonde Messy Hair"
+  ],
+  [
+   "white headphones@43|8",
+   126483849888055,
+   8,
+   "White Headphones"
+  ],
+  [
+   "denim jacket white hoodie@11",
+   12239728653,
+   11,
+   "Denim Jacket & White Hoodie"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 81790350634105
+   },
+   {
+    "id": 126483849888055
+   },
+   {
+    "id": 12239728653
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#F0D2B0",
+   "torsoColor": "#7FA6CF",
+   "leftArmColor": "#F0D2B0",
+   "rightArmColor": "#F0D2B0",
+   "leftLegColor": "#E8E6E2",
+   "rightLegColor": "#E8E6E2"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

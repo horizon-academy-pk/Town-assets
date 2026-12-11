@@ -1,0 +1,45 @@
+{
+ "items": [
+  [
+   "black messy hair@41",
+   139952763739095,
+   41,
+   "Black Messy Hair"
+  ],
+  [
+   "black suit tie@11",
+   15253652147,
+   11,
+   "Black suit tie"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 139952763739095
+   },
+   {
+    "id": 15253652147
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#EDC9A6",
+   "torsoColor": "#1E1E22",
+   "leftArmColor": "#EDC9A6",
+   "rightArmColor": "#EDC9A6",
+   "leftLegColor": "#1E1E22",
+   "rightLegColor": "#1E1E22"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

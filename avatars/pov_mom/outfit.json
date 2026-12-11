@@ -1,0 +1,36 @@
+{
+ "items": [
+  [
+   "blonde long hair@41",
+   10658273788,
+   41,
+   "Blonde Long Hair"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 10658273788
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#F0D2B0",
+   "torsoColor": "#F2C4CE",
+   "leftArmColor": "#F0D2B0",
+   "rightArmColor": "#F0D2B0",
+   "leftLegColor": "#A9C4E2",
+   "rightLegColor": "#A9C4E2"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
