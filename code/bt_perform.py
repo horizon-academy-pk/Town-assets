@@ -312,6 +312,10 @@ class Performer:
             arms = {k: v for k, v in rp.items() if k not in legs}
             cur = _add(cur, legs, 1.0, calm=1.0)
             if bars > 0: cur = _add(cur, arms, 1.0, calm=0.9*bars)
+        if self.e.get('sit'):   # Dec 11: seated on a sofa/chair (char key "sit": true or seat height; place with "z" so the hips rest on the seat)
+            sw = self.e.get('swing', 0.0); kick = math.sin(t*5.0+self.ph)*sw
+            legs = {'RUL': (86, 4, 0), 'LUL': (86, -4, 0), 'RLL': (-80-10*kick, 0, 0), 'LLL': (-80+10*kick, 0, 0)}
+            cur = _add(cur, legs, 1.0, calm=1.0)
         # additive life: breathing, weight shift beats, look-at, takes on face changes, talk bobs
         add = {'UT': (math.sin(t*2.3+self.ph)*1.2, 0, 0)}
         for tb, a, f, o in self.pl['beats']:
@@ -365,6 +369,8 @@ class Performer:
             else:
                 bs = self.held.get('bs') or tuple(self.held.scale); self.held['bs'] = bs
                 self.held.scale = bs if show else (0.001, 0.001, 0.001)
+                for c_ in self.held.children:   # phone glow off when the phone is put away
+                    if c_.type == 'LIGHT': c_['e0'] = c_.get('e0', c_.data.energy); c_.data.energy = c_['e0'] if show else 0.0
             if os.environ.get('BT_PROBE') and not self.held.get('_barrel'):
                 import bpy as _b; _b.context.view_layer.update(); print('PROBE', self.e.get('id'), round(t, 2), [round(v, 2) for v in self.held.matrix_world.translation])
             if self.held.get('flash'):
@@ -450,6 +456,25 @@ def hand_prop(av, kind):
         mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'RightHand'
         bpy.context.view_layer.update(); ob.matrix_world = mw
         ob['_basis'] = [v for row in ob.matrix_basis for v in row]   # the relaxed in-hand pose (restored when not aiming)
+        return ob
+    if kind in ('phone', 'cards'):   # Dec 11 (POV wifi01): glowing phone / a fan of playing cards in the right hand
+        k = av['J']['LowerTorso'].z/1.99; ob = bpy.data.objects.new(av['arm'].name+'_'+kind, None); bpy.context.scene.collection.objects.link(ob)
+        def box(sz, loc, col, em=0.0, rz=0.0):
+            bpy.ops.mesh.primitive_cube_add(size=1, location=loc); c = bpy.context.object; c.scale = sz; c.rotation_euler = (0, rz, 0)
+            m = bpy.data.materials.new(kind+'_m'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+            b.inputs['Base Color'].default_value = col+(1,); b.inputs['Roughness'].default_value = 0.35
+            if em: b.inputs['Emission Color'].default_value = col+(1,); b.inputs['Emission Strength'].default_value = em
+            c.data.materials.append(m); c.parent = ob; return c
+        if kind == 'phone':
+            box((0.42*k, 0.05*k, 0.8*k), (0, 0, 0), (0.05, 0.05, 0.06))
+            box((0.36*k, 0.01*k, 0.7*k), (0, -0.03*k, 0), (0.35, 0.6, 1.0), 4.0)
+            bpy.ops.object.light_add(type='POINT', location=(0, -0.6*k, 0.2*k)); L = bpy.context.object; L.data.energy = 18*k*k; L.data.color = (0.55, 0.75, 1.0); L.data.shadow_soft_size = 0.3; L.parent = ob; L['phonelight'] = 1
+        else:
+            for i, (col) in enumerate(((0.95, 0.95, 0.92), (0.95, 0.95, 0.92), (0.95, 0.2, 0.2), (0.95, 0.95, 0.92), (0.95, 0.2, 0.2))):
+                box((0.42*k, 0.01*k, 0.62*k), (0.09*k*(i-2), -0.012*k*i, 0.02*k*abs(i-2)), col, 0.15, math.radians(14*(i-2)))
+        h = av['J']['RightHand']; ob.location = Vector(h)+Vector((0, -0.42*k, -0.3*k)); ob.rotation_euler = (math.radians(-60), 0, 0); bpy.context.view_layer.update()
+        mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'RightHand'
+        bpy.context.view_layer.update(); ob.matrix_world = mw
         return ob
     if kind != 'letter': return None
     J = av['J']; h = J['RightHand']

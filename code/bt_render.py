@@ -376,6 +376,8 @@ def shot(idx):
             import bt_vfx; bt_vfx.frame(VFX, t)
         if SET == 'tiny_sink':
             import bt_tiny; bt_tiny.frame(t, actors)
+        if SET == 'pov_living' and not NOSET:
+            import bt_home; bt_home.frame(t, sh)
         for o, a0, a1, dd, t0 in MOVERS:   # cars ease out to a stop at 'to'
             k = max(0, min(1, (t-t0)/max(0.1, dd))); k = 1-(1-k)**2; o.location = a0.lerp(a1, k)
         for fx in (sh.get('fx', []) if extras else []):

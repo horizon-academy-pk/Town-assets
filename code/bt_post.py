@@ -215,7 +215,7 @@ def mix(D,T,DUR):
         for i in range(c['shot'],len(SH)):modes[i]=c['music']
     if S.get('musicFile'):
         mp=os.path.join(W,S['musicFile']);tw=f'{AUD}/_m.wav';run(['ffmpeg','-v','error','-y','-i',mp,'-ar',str(SR),'-ac','1',tw])
-        m,_=sf.read(tw);m=m/(np.max(np.abs(m))+1e-9);mus[:]=np.tile(m,int(N/len(m))+1)[:N]*0.8
+        m,_=sf.read(tw);m=m/(np.max(np.abs(m))+1e-9);m=m[int(S.get('musicStart',0)*SR):];mus[:]=np.tile(m,int(N/len(m))+1)[:N]*0.8
     else:
         i=0
         while i<len(SH):
@@ -259,7 +259,7 @@ def mix(D,T,DUR):
     e=lp(np.abs(vo),6);duck=1-0.5*np.clip(e/0.12,0,1)
     out=vo+mus*S.get('musicVol',0.32)*duck+sfx*S.get('sfxVol',0.32);out=out[:int(DUR*SR)]
     out=np.tanh(out*1.2);out=out/(np.max(np.abs(out))+1e-9)*0.84   # peak ~ -1.5 dB
-    f=np.ones(len(out));nf=int(0.4*SR);f[-nf:]=np.linspace(1,0,nf);out*=f
+    f=np.ones(len(out));nf=int(S.get('fadeOut',0.4)*SR);f[-nf:]=np.linspace(1,0,nf);out*=f
     sf.write(f'{W}/mix.wav',np.stack([out,out],1),SR)
 
 # ---------------- captions ----------------
@@ -272,6 +272,8 @@ def ass(D,T,DUR):
     'Style: B,Poppins,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H000020D0,-1,0,0,0,100,100,0,0,3,18,0,7,40,40,0,1',
     'Style: C,Poppins,118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,9,3,5,40,40,0,1',
     'Style: R,Poppins,92,&H00FFFFFF,&H00FFFFFF,&H00202020,&H8A000000,-1,0,0,0,100,100,0,0,1,2.5,4,5,40,40,0,1',
+    'Style: P,Poppins,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,5,2.5,5,40,40,0,1',
+    'Style: Q,Poppins,34,&H00E8E8E8,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,2,1,4,40,40,0,1',
     'Style: H,Poppins,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,0,8,40,40,60,1','','[Events]',
     'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
     cy=S.get('capY',1300);hc=S.get('hotColor','&H004A4AFF&');CLEAN=S.get('capStyle')=='clean'
@@ -296,6 +298,21 @@ def ass(D,T,DUR):
         if s.get('text'):L.append(f'Dialogue: 2,{ts(T[i]+0.1)},{ts(T[i+1]-0.05)},T,,0,0,0,,{{\\pos(540,330)\\c&H2A2AE8&\\fscx40\\fscy40\\t(0,180,\\fscx100\\fscy100)}}{s["text"]}')
         if s.get('badge'):L.append(f'Dialogue: 2,{ts(T[i]+0.4)},{ts(T[i+1])},B,,0,0,0,,{{\\pos(70,150)\\c&H3030FF&}}{s["badge"]}')
     if S.get('header'):L.append(f'Dialogue: 0,{ts(0)},{ts(DUR)},H,,0,0,0,,{S["header"]}')
+    pv=S.get('povText')   # Dec 11 POV Shorts: 2-line hook fixed on top the whole video; 'hot' words turn red at hotAt; 'pov' word yellow
+    if pv:
+        y=pv.get('y',330);hot=[w.lower() for w in pv.get('hot',[])];ha=pv.get('hotAt',DUR)
+        def fmt(on):
+            out=[]
+            for li in pv['lines']:
+                ws=[]
+                for w_ in li.split(' '):
+                    c='&H0AD6FF&' if w_.rstrip(':').upper()=='POV' else ('&H3A3AEE&' if on and w_.lower().strip(',.!?') in hot else '&HFFFFFF&')
+                    ws.append('{\\c'+c+'}'+w_)
+                out.append(' '.join(ws))
+            return '\\N'.join(out)
+        L.append(f'Dialogue: 1,{ts(0)},{ts(ha)},P,,0,0,0,,{{\\pos(540,{y})}}'+fmt(False))
+        L.append(f'Dialogue: 1,{ts(ha)},{ts(DUR)},P,,0,0,0,,{{\\pos(540,{y})}}'+fmt(True))
+        if pv.get('handle'):L.append(f'Dialogue: 1,{ts(0)},{ts(DUR)},Q,,0,0,0,,{{\\pos(80,{y-112})}}'+pv['handle'])
     open(f'{W}/cap.ass','w').write('\n'.join(L))
 GLOW='split[ga][gb];[gb]curves=all=0/0 0.72/0 1/1,gblur=sigma=16[gc];[ga][gc]blend=all_mode=screen:all_opacity=0.45'   # bloom on lamps, neon, muzzle flashes
 GRADE={'horror':'eq=saturation=0.74:contrast=1.15:gamma=1.03,colorbalance=bs=0.08:gs=0.03:rs=-0.05:rh=0.03,'+GLOW+',vignette=PI/4.6,noise=alls=4:allf=t',
@@ -311,6 +328,9 @@ GRADE={'horror':'eq=saturation=0.74:contrast=1.15:gamma=1.03,colorbalance=bs=0.0
        'army_golden':'eq=saturation=1.22:contrast=1.08:brightness=0.0:gamma=1.0,colorbalance=rs=-0.03:bs=0.05:rh=0.07:gh=0.03:bh=-0.04,'+GLOW.replace('0.45','0.28')+',vignette=PI/6.5',
        'tiny_day':'eq=saturation=1.2:contrast=1.06:brightness=0.02:gamma=1.03,colorbalance=rh=0.04:gh=0.015:bs=0.03,'+GLOW.replace('0.45','0.25')+',vignette=PI/6.5',
        'army_day':'eq=saturation=1.28:contrast=1.05:brightness=0.03:gamma=1.04,colorbalance=bs=0.04:rh=0.04:bh=-0.02,'+GLOW.replace('0.45','0.2')+',vignette=PI/7',
+       # Dec 11 POV Shorts: cold rainy blues -> warm golden flip (reference @rostoryofficial)
+       'pov_cold':'eq=saturation=0.82:contrast=1.06:brightness=0.01:gamma=1.06,colorbalance=bs=0.09:bm=0.05:rh=-0.03,'+GLOW.replace('0.45','0.3')+',vignette=PI/5.5',
+       'pov_warm':'eq=saturation=1.26:contrast=1.06:brightness=0.03:gamma=1.04,colorbalance=rs=0.02:rh=0.08:gh=0.04:bh=-0.05:bs=-0.02,'+GLOW.replace('0.45','0.38')+',vignette=PI/6.5',
        'army_blue':'eq=saturation=1.15:contrast=1.06:brightness=0.035:gamma=1.14,colorbalance=bs=0.07:rh=0.04,'+GLOW.replace('0.45','0.35')+',vignette=PI/6'}
 _PREP=[False]
 def _anchor(o,sh,t,D):
