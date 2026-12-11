@@ -372,7 +372,7 @@ def ghost_steps(p0, p1, step=1.6, name='gstep'):
 def back_prints(p0, p1, step=1.5, s=1.0):
     """Dec 11 (snow03 'The Second Snowman'): boot prints whose toes point to p1 (away from the base) but with a little
     pile of pushed snow BEHIND every heel = the walker came in backwards from p1 to p0"""
-    m = bpy.data.materials.get('bprint') or mat('bprint', '#4e5e7a', 0.9); sn = bpy.data.materials.get('snowball') or mat('snowball', '#e8eef5', 0.6)
+    m = bpy.data.materials.get('bprint') or mat('bprint', '#3a4250', 0.95); sn = bpy.data.materials.get('snowball') or mat('snowball', '#e8eef5', 0.6)
     a, b = Vector((*p0, 0)), Vector((*p1, 0)); d = b-a; n = int(d.length/step); dn = d.normalized(); side = Vector((-dn.y, dn.x, 0))
     ang = math.atan2(dn.y, dn.x)-math.pi/2
     for i in range(n):

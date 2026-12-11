@@ -18,7 +18,7 @@ BOOTS = [{"type": "boot", "x": SM2[0]-0.75, "y": SM2[1]-1.1, "rz": 0, "s": 0.75}
 TRAIL = {"type": "bprints", "p0": [6.4, -128.6], "p1": [9.6, -40], "step": 1.5}
 import math as _m
 _d = [TRAIL["p1"][0]-TRAIL["p0"][0], TRAIL["p1"][1]-TRAIL["p0"][1]]; _n = _m.hypot(*_d); _u = [_d[0]/_n, _d[1]/_n]
-PR6 = [TRAIL["p0"][0]+_u[0]*9+(-_u[1])*-0.42, TRAIL["p0"][1]+_u[1]*9+_u[0]*-0.42]   # 7th print (left foot), its heel pile is behind it
+PR6 = [TRAIL["p0"][0]+_u[0]*4.5+(-_u[1])*-0.42, TRAIL["p0"][1]+_u[1]*4.5+_u[0]*-0.42]   # 7th print (left foot), its heel pile is behind it
 DRESS = [{"type": "model", "path": "4k/models/sf/sandbag_wall_24mb_35f39f.glb", "x": -14.5, "y": -117, "rz": 0, "length": 12},
          {"type": "model", "path": "4k/models/sf/sandbag_wall_24mb_35f39f.glb", "x": 14.5, "y": -117, "rz": 0, "length": 12},
          {"type": "model", "path": "4k/models/sf/military_tent_d0d6d9.glb", "x": -27, "y": -138, "rz": 20, "height": 9},
@@ -175,7 +175,7 @@ S = [
       cam={"p0": [-16, -96, 6.5], "p1": [-15, -94.5, 6.0], "l0": [0, -84, 1.8], "l1": [0, -84, 1.8], "lens": 24, "dist": 1.0},
       chars=swimmers(face='cold', act=lambda i: [[0, 'shiver', 'cold', {'look': 'cam'}], [f'{30+i*5}%', 'keep', 'panic' if i % 2 else 'cold', {'look': 'cam'}]])),
  dict(line="Their rifles sank to the bottom.", **L, props=LAKE+[HOLE], pad=0.4, sfx=["water_splash:0.5@0.4", "cartoon_gulp@1.0"],
-      cam={"p0": [-9, -92, 2.4], "p1": [-8.6, -91.6, 2.4], "l0": [-3, -82, 3.4], "l1": [-3, -82, 3.4], "lens": 26, "dist": 1.0},
+      cam={"p0": [-9, -93, 3.0], "p1": [-8.6, -92.6, 3.0], "l0": [-3, -82, 2.6], "l1": [-3, -82, 2.6], "lens": 26, "dist": 1.0},
       chars=swimmers(face='gasp', propUntil=0.5, act=lambda i: [[0, 'armsup', 'gasp', {'look': [-4, -82, -3]}], ['w:bottom', 'keep', 'cry' if i % 2 else 'teary', {'look': [-4, -82, -3]}]])[:3]),
  dict(line="Cold today, huh?", voice='brooks', punch=True, **L, props=LAKE+[HOLE], sfx=["rimshot@1.1"],
       cam={"p0": [-14, -106, 4.8], "p1": [-14, -106.3, 4.8], "l0": [-7, -94, 3.6], "l1": [-7, -94, 3.6], "lens": 26, "dist": 1.0},
