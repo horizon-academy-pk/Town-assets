@@ -35,7 +35,7 @@ def dad_desk(face, act, **k):
 shots = [
  # =============== COLD: Leo wants his family, everyone wants a screen ===============
  dict(k=(0, 4), look=cold, allowFloor=True, noFix=True, sfx=['rain_window:0.6@0', 'thunder:0.45@0.3', 'footsteps_gravel:0.15@0.6'],   # 1 WIDE geography: dad desk / Mia sofa / mom kitchen / rain
-      cam=C((15, 21, 10.5), (13.5, 19, 10), (-3, -3, 3.4), (-3.5, -3, 3.4), 18, 'wide'),
+      cam=C((10.5, 20.5, 10.0), (9.0, 19.0, 9.6), (-7.0, -1.0, 3.4), (-7.5, -1.0, 3.4), 18, 'wide'),
       chars=[dad_desk('bored', [[0, 'type', 'bored'], [1.4, 'keep', 'sleepy']], look=[DAD[0], DAD[1]+2.4, 3.0]),
              P('mia', SOFA[0], SOFA[1], 'smug', [[0, 'selfie', 'smug'], [1.2, 'keep', 'giggle']], sit=True, z=0.3, prop='phone', propShow='always'),
              P('mom', MOM[0], MOM[1], 'happy', [[0, 'call', 'happy'], [1.3, 'keep', 'laugh']], prop='phone', propShow='always', look=[MOM[0]-3, MOM[1]+3, 4.4], bg=True),
@@ -91,7 +91,7 @@ shots = [
       chars=[P('leo', TB[0]-1.6, TB[1]-3.6, 'shy', [[0, 'present', 'shy', {'look': 'cam'}], [1.0, 'keep', 'happy', {'look': 'cam'}]], rz='cam'),
              dad_desk('confused', [[0.2, 'keep', 'confused', {'look': [TB[0]-1.6, TB[1]-3.6, 4.4]}], [0.9, 'keep', 'curious', {'look': [TB[0]-1.6, TB[1]-3.6, 4.4]}]], prop='phone', bg=True),
              P('mia', SOFA[0], SOFA[1], 'confused', [[0.3, 'keep', 'confused', {'look': [TB[0]-1.6, TB[1]-3.6, 4.4]}], [1.0, 'keep', 'curious', {'look': [TB[0]-1.6, TB[1]-3.6, 4.4]}]], sit=True, z=0.3, prop='phone', bg=True),
-             P('mom', MOM[0], MOM[1], 'confused', [[0.4, 'keep', 'confused', {'look': [TB[0]-1.6, TB[1]-3.6, 4.4]}], [1.1, 'keep', 'curious', {'look': [TB[0]-1.6, TB[1]-3.6, 4.4]}]], prop='phone')]),
+             P('mom', MOM[0], MOM[1], 'confused', [[0.4, 'keep', 'confused', {'look': [TB[0]-1.6, TB[1]-3.6, 4.4]}], [1.1, 'keep', 'curious', {'look': [TB[0]-1.6, TB[1]-3.6, 4.4]}]], prop='phone', bg=True)]),
  # =============== 'Dad found the cards' / 'Mom filled the cups' ===============
  dict(k=(32, 34), look=cold, routerOff=-1, sfx=['card_shuffle:0.5@0.4'],   # 15 dad picks up the cards, a slow grin
       cam=C((1.6, 12.6, 5.0), (1.2, 11.4, 4.8), (0.0, 4.0, 4.0), None, 28, 'med'),
