@@ -384,6 +384,70 @@
       {
         "k": "shield",
         "limit": 1
+      },
+      {
+        "k": "mug",
+        "limit": 2
+      },
+      {
+        "k": "cup",
+        "limit": 2
+      },
+      {
+        "k": "glass",
+        "limit": 2
+      },
+      {
+        "k": "jug",
+        "limit": 1
+      },
+      {
+        "k": "vase",
+        "limit": 2
+      },
+      {
+        "k": "plant",
+        "limit": 4
+      },
+      {
+        "k": "frame",
+        "limit": 2
+      },
+      {
+        "k": "book",
+        "limit": 2
+      },
+      {
+        "k": "clock",
+        "limit": 1
+      },
+      {
+        "k": "pillow",
+        "limit": 2
+      },
+      {
+        "k": "fruit",
+        "limit": 2
+      },
+      {
+        "k": "plate",
+        "limit": 2
+      },
+      {
+        "k": "kettle",
+        "limit": 1
+      },
+      {
+        "k": "rug",
+        "limit": 1
+      },
+      {
+        "k": "boot",
+        "limit": 2
+      },
+      {
+        "k": "shoe",
+        "limit": 2
       }
     ]
   },
@@ -738,6 +802,90 @@
       {
         "q": "backyard",
         "limit": 2
+      },
+      {
+        "q": "smartphone",
+        "limit": 3
+      },
+      {
+        "q": "laptop",
+        "limit": 3
+      },
+      {
+        "q": "wifi router",
+        "limit": 3
+      },
+      {
+        "q": "playing cards deck",
+        "limit": 3
+      },
+      {
+        "q": "juice pitcher",
+        "limit": 2
+      },
+      {
+        "q": "drinking glass juice",
+        "limit": 2
+      },
+      {
+        "q": "refrigerator",
+        "limit": 2
+      },
+      {
+        "q": "office desk chair",
+        "limit": 2
+      },
+      {
+        "q": "desk lamp",
+        "limit": 2
+      },
+      {
+        "q": "picture frame",
+        "limit": 2
+      },
+      {
+        "q": "child drawing paper",
+        "limit": 2
+      },
+      {
+        "q": "power plug cable",
+        "limit": 2
+      },
+      {
+        "q": "power strip",
+        "limit": 2
+      },
+      {
+        "q": "sneakers",
+        "limit": 3
+      },
+      {
+        "q": "military boots",
+        "limit": 3
+      },
+      {
+        "q": "kitchen cabinets counter",
+        "limit": 2
+      },
+      {
+        "q": "fruit bowl",
+        "limit": 1
+      },
+      {
+        "q": "potted plant indoor",
+        "limit": 2
+      },
+      {
+        "q": "wall clock",
+        "limit": 1
+      },
+      {
+        "q": "fridge magnets",
+        "limit": 1
+      },
+      {
+        "q": "cushion pillow",
+        "limit": 1
       }
     ],
     "uids": []
