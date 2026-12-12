@@ -1845,6 +1845,185 @@
     "collection: the_shed"
    ],
    "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kite_shield.png?width=256&height=256"
+  },
+  {
+   "id": "magnifying_glass_01",
+   "kw": "glass",
+   "file": "4k/models/ph/magnifying_glass_01/magnifying_glass_01.gltf",
+   "categories": [
+    "props",
+    "tools"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/magnifying_glass_01.png?width=256&height=256"
+  },
+  {
+   "id": "jug_01",
+   "kw": "jug",
+   "file": "4k/models/ph/jug_01/jug_01.gltf",
+   "categories": [
+    "props",
+    "decorative",
+    "dishes",
+    "containers"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/jug_01.png?width=256&height=256"
+  },
+  {
+   "id": "brass_vase_03",
+   "kw": "vase",
+   "file": "4k/models/ph/brass_vase_03/brass_vase_03.gltf",
+   "categories": [
+    "containers",
+    "props",
+    "decorative",
+    "vases"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/brass_vase_03.png?width=256&height=256"
+  },
+  {
+   "id": "antique_ceramic_vase_01",
+   "kw": "vase",
+   "file": "4k/models/ph/antique_ceramic_vase_01/antique_ceramic_vase_01.gltf",
+   "categories": [
+    "decorative",
+    "containers",
+    "vases"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/antique_ceramic_vase_01.png?width=256&height=256"
+  },
+  {
+   "id": "potted_plant_02",
+   "kw": "plant",
+   "file": "4k/models/ph/potted_plant_02/potted_plant_02.gltf",
+   "categories": [
+    "decorative",
+    "plants",
+    "potted plants",
+    "nature"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/potted_plant_02.png?width=256&height=256"
+  },
+  {
+   "id": "potted_plant_04",
+   "kw": "plant",
+   "file": "4k/models/ph/potted_plant_04/potted_plant_04.gltf",
+   "categories": [
+    "decorative",
+    "plants",
+    "potted plants",
+    "succulent",
+    "nature"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/potted_plant_04.png?width=256&height=256"
+  },
+  {
+   "id": "potted_plant_01",
+   "kw": "plant",
+   "file": "4k/models/ph/potted_plant_01/potted_plant_01.gltf",
+   "categories": [
+    "decorative",
+    "plants",
+    "potted plants",
+    "nature"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/potted_plant_01.png?width=256&height=256"
+  },
+  {
+   "id": "nettle_plant",
+   "kw": "plant",
+   "file": "4k/models/ph/nettle_plant/nettle_plant.gltf",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: the_shed"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/nettle_plant.png?width=256&height=256"
+  },
+  {
+   "id": "fancy_picture_frame_01",
+   "kw": "frame",
+   "file": "4k/models/ph/fancy_picture_frame_01/fancy_picture_frame_01.gltf",
+   "categories": [
+    "decorative",
+    "wall decoration"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/fancy_picture_frame_01.png?width=256&height=256"
+  },
+  {
+   "id": "steel_frame_shelves_01",
+   "kw": "frame",
+   "file": "4k/models/ph/steel_frame_shelves_01/steel_frame_shelves_01.gltf",
+   "categories": [
+    "furniture",
+    "shelves",
+    "industrial",
+    "collection: the_shed"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/steel_frame_shelves_01.png?width=256&height=256"
+  },
+  {
+   "id": "book_encyclopedia_set_01",
+   "kw": "book",
+   "file": "4k/models/ph/book_encyclopedia_set_01/book_encyclopedia_set_01.gltf",
+   "categories": [
+    "props",
+    "decorative",
+    "books"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/book_encyclopedia_set_01.png?width=256&height=256"
+  },
+  {
+   "id": "alarm_clock_01",
+   "kw": "clock",
+   "file": "4k/models/ph/alarm_clock_01/alarm_clock_01.gltf",
+   "categories": [
+    "props",
+    "decorative",
+    "rigged"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/alarm_clock_01.png?width=256&height=256"
+  },
+  {
+   "id": "throw_pillows_01",
+   "kw": "pillow",
+   "file": "4k/models/ph/throw_pillows_01/throw_pillows_01.gltf",
+   "categories": [
+    "decorative"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/throw_pillows_01.png?width=256&height=256"
+  },
+  {
+   "id": "carved_wooden_plate",
+   "kw": "plate",
+   "file": "4k/models/ph/carved_wooden_plate/carved_wooden_plate.gltf",
+   "categories": [
+    "props",
+    "decorative",
+    "dishes"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/carved_wooden_plate.png?width=256&height=256"
+  },
+  {
+   "id": "vintage_electric_kettle",
+   "kw": "kettle",
+   "file": "4k/models/ph/vintage_electric_kettle/vintage_electric_kettle.gltf",
+   "categories": [
+    "collection: project_lighthouse",
+    "decorative",
+    "appliances"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/vintage_electric_kettle.png?width=256&height=256"
+  },
+  {
+   "id": "rubber_boots",
+   "kw": "boot",
+   "file": "4k/models/ph/rubber_boots/rubber_boots.gltf",
+   "categories": [
+    "collection: project_lighthouse",
+    "props"
+   ],
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rubber_boots.png?width=256&height=256"
   }
  ],
  "sketchfab": [
@@ -3354,7 +3533,403 @@
    "author": "stealth86",
    "url": "https://sketchfab.com/3d-models/none-4b186052228d43d8b3fbb63213677de8",
    "thumb": "https://media.sketchfab.com/models/4b186052228d43d8b3fbb63213677de8/thumbnails/6a645569a35f4180a8effe0a9130d394/93194b42b908402c93c0678f4762127b.jpeg"
+  },
+  {
+   "uid": "e5a058d5210448e5b2640cdb3fbcb163",
+   "name": "Electrical Boxes",
+   "q": "smartphone",
+   "file": "4k/models/sf/electrical_boxes_e5a058.glb",
+   "faces": 2436,
+   "license": "CC Attribution",
+   "author": "Outlier Spa",
+   "url": "https://sketchfab.com/3d-models/none-e5a058d5210448e5b2640cdb3fbcb163",
+   "thumb": "https://media.sketchfab.com/models/e5a058d5210448e5b2640cdb3fbcb163/thumbnails/6f47daec046f44018e1ee62c66ae76bd/dd733140ef0b46e9b9b59b80ef68c324.jpeg"
+  },
+  {
+   "uid": "d363905ab6db442789acf06e031e2b21",
+   "name": "New York Hot Dog Cart",
+   "q": "smartphone",
+   "file": "4k/models/sf/new_york_hot_dog_cart_d36390.glb",
+   "faces": 6042,
+   "license": "CC Attribution",
+   "author": "Outlier Spa",
+   "url": "https://sketchfab.com/3d-models/none-d363905ab6db442789acf06e031e2b21",
+   "thumb": "https://media.sketchfab.com/models/d363905ab6db442789acf06e031e2b21/thumbnails/ae137faab42a4dc6a0b98c624abfd131/1a0c87321ddb411bb22cbfaf5a4742b2.jpeg"
+  },
+  {
+   "uid": "4328dea00e47497dbeac73c556121bc9",
+   "name": "Apple iPhone 13 Pro Max",
+   "q": "smartphone",
+   "file": "4k/models/sf/apple_iphone_13_pro_max_4328de.glb",
+   "faces": 28066,
+   "license": "CC Attribution",
+   "author": "DatSketch",
+   "url": "https://sketchfab.com/3d-models/none-4328dea00e47497dbeac73c556121bc9",
+   "thumb": "https://media.sketchfab.com/models/4328dea00e47497dbeac73c556121bc9/thumbnails/021d575f06ca4b94bfcf70566b76b91c/bf46d62fda8647398f04168cec539314.jpeg"
+  },
+  {
+   "uid": "d6521362b37b48e3a82bce4911409303",
+   "name": "Need some space?",
+   "q": "laptop",
+   "file": "4k/models/sf/need_some_space_d65213.glb",
+   "faces": 0,
+   "license": "CC Attribution",
+   "author": "Lo\u00efc Norgeot",
+   "url": "https://sketchfab.com/3d-models/none-d6521362b37b48e3a82bce4911409303",
+   "thumb": "https://media.sketchfab.com/models/d6521362b37b48e3a82bce4911409303/thumbnails/4110f13d231a43ec89f534fb84511487/0f3074148ad249bdadbdedf1c8a3fd66.jpeg"
+  },
+  {
+   "uid": "fddc4e68cc6c498b88b19af1a05bd420",
+   "name": "CyberPunk Laptop Concept Design",
+   "q": "laptop",
+   "file": "4k/models/sf/cyberpunk_laptop_concept_design_fddc4e.glb",
+   "faces": 27322,
+   "license": "CC Attribution",
+   "author": "Berk Gedik",
+   "url": "https://sketchfab.com/3d-models/none-fddc4e68cc6c498b88b19af1a05bd420",
+   "thumb": "https://media.sketchfab.com/models/fddc4e68cc6c498b88b19af1a05bd420/thumbnails/4dc7786f85054b568a372d2c4ecee0ca/425d654452764c08a6bb994c14736f21.jpeg"
+  },
+  {
+   "uid": "43f296dbc51b40e2b80cb90698c2837b",
+   "name": "Sci-fi Computer",
+   "q": "laptop",
+   "file": "4k/models/sf/sci_fi_computer_43f296.glb",
+   "faces": 10489,
+   "license": "CC Attribution",
+   "author": "Render Blue",
+   "url": "https://sketchfab.com/3d-models/none-43f296dbc51b40e2b80cb90698c2837b",
+   "thumb": "https://media.sketchfab.com/models/43f296dbc51b40e2b80cb90698c2837b/thumbnails/60a7260a97cf45239c747acce742a34c/a4ad9e338d874719b0b716a585291281.jpeg"
+  },
+  {
+   "uid": "ac86d8ae65a54f4aa99d7d624f71e5f4",
+   "name": "Router",
+   "q": "wifi router",
+   "file": "4k/models/sf/router_ac86d8.glb",
+   "faces": 2164,
+   "license": "CC Attribution",
+   "author": "Rasmus",
+   "url": "https://sketchfab.com/3d-models/none-ac86d8ae65a54f4aa99d7d624f71e5f4",
+   "thumb": "https://media.sketchfab.com/models/ac86d8ae65a54f4aa99d7d624f71e5f4/thumbnails/8dc9fd9009844d08a5aea4fa720ea560/1eec13f72ee044fba896ce1253f3ccd8.jpeg"
+  },
+  {
+   "uid": "3e2b5b7d362c4dd5bedae92de2fa548f",
+   "name": "Grandpa's Wifi Router (free game-ready asset)",
+   "q": "wifi router",
+   "file": "4k/models/sf/grandpa_s_wifi_router_free_game_ready_as_3e2b5b.glb",
+   "faces": 13448,
+   "license": "CC Attribution",
+   "author": "Dominik Bia\u0142y",
+   "url": "https://sketchfab.com/3d-models/none-3e2b5b7d362c4dd5bedae92de2fa548f",
+   "thumb": "https://media.sketchfab.com/models/3e2b5b7d362c4dd5bedae92de2fa548f/thumbnails/f79f14e763ee432fb9172073024eceee/d9c4e6df72ae48ce8f64e84d5ff28102.jpeg"
+  },
+  {
+   "uid": "fc90c018647c4fd1a3a9f62559bf67f0",
+   "name": "3D Router",
+   "q": "wifi router",
+   "file": "4k/models/sf/3d_router_fc90c0.glb",
+   "faces": 1447,
+   "license": "CC Attribution",
+   "author": "SanForge Studio",
+   "url": "https://sketchfab.com/3d-models/none-fc90c018647c4fd1a3a9f62559bf67f0",
+   "thumb": "https://media.sketchfab.com/models/fc90c018647c4fd1a3a9f62559bf67f0/thumbnails/ec7aab1979d240d8a29e64bef87e9964/3279dc7a41ac45b898ed8642c2f95cc4.jpeg"
+  },
+  {
+   "uid": "dc2e1196295e45649d4471791ed23f5b",
+   "name": "52-Card Deck",
+   "q": "playing cards deck",
+   "file": "4k/models/sf/52_card_deck_dc2e11.glb",
+   "faces": 3120,
+   "license": "CC Attribution",
+   "author": "Yanez Designs",
+   "url": "https://sketchfab.com/3d-models/none-dc2e1196295e45649d4471791ed23f5b",
+   "thumb": "https://media.sketchfab.com/models/dc2e1196295e45649d4471791ed23f5b/thumbnails/e0bdac38d9cf450aa4fdf78ff73a5dee/f8801c426a8e49eba69f6cccdc69a7f2.jpeg"
+  },
+  {
+   "uid": "76be59774ffe4576a36c1b6a5399b3fe",
+   "name": "Animated Playing Cards (Read Below)",
+   "q": "playing cards deck",
+   "file": "4k/models/sf/animated_playing_cards_read_below_76be59.glb",
+   "faces": 18926,
+   "license": "CC Attribution",
+   "author": "Tycho Magnetic Anomaly",
+   "url": "https://sketchfab.com/3d-models/none-76be59774ffe4576a36c1b6a5399b3fe",
+   "thumb": "https://media.sketchfab.com/models/76be59774ffe4576a36c1b6a5399b3fe/thumbnails/2ba115af50b94c63a78047b1a2450a7f/32903ccb89b649b0ac929ab8f2880f7f.jpeg"
+  },
+  {
+   "uid": "9660e0c0326b4f7386014e27717231ae",
+   "name": "Thrasher Playing Cards",
+   "q": "playing cards deck",
+   "file": "4k/models/sf/thrasher_playing_cards_9660e0.glb",
+   "faces": 12,
+   "license": "CC Attribution",
+   "author": "rentless",
+   "url": "https://sketchfab.com/3d-models/none-9660e0c0326b4f7386014e27717231ae",
+   "thumb": "https://media.sketchfab.com/models/9660e0c0326b4f7386014e27717231ae/thumbnails/d7ca66d4e9c5446b8c1c009135c2ca4f/97a0251a52764147ab11abc9ae143139.jpeg"
+  },
+  {
+   "uid": "cb2d4c730e924abe95bfc6a7d799cd5e",
+   "name": "Essential Kitchen Juicer 3D Creation",
+   "q": "juice pitcher",
+   "file": "4k/models/sf/essential_kitchen_juicer_3d_creation_cb2d4c.glb",
+   "faces": 46969,
+   "license": "CC Attribution",
+   "author": "Spartan Branding",
+   "url": "https://sketchfab.com/3d-models/none-cb2d4c730e924abe95bfc6a7d799cd5e",
+   "thumb": "https://media.sketchfab.com/models/cb2d4c730e924abe95bfc6a7d799cd5e/thumbnails/8643f4e9d9824de7a5c077f871ff5ea4/8f9193e9058849b79e93343c7a8d2f66.jpeg"
+  },
+  {
+   "uid": "b951b3777e454ea7b05797930bb1706c",
+   "name": "Orange Juice Jar",
+   "q": "drinking glass juice",
+   "file": "4k/models/sf/orange_juice_jar_b951b3.glb",
+   "faces": 12362,
+   "license": "CC Attribution",
+   "author": "ElOsitoAzul",
+   "url": "https://sketchfab.com/3d-models/none-b951b3777e454ea7b05797930bb1706c",
+   "thumb": "https://media.sketchfab.com/models/b951b3777e454ea7b05797930bb1706c/thumbnails/8cd2c978cbe0485fb31b08cf7bfc3b7e/1e364e5dbe3b4b6ca61e3177956b58a1.jpeg"
+  },
+  {
+   "uid": "0b01a398fe1649aaacd6ebdf85bf5d6c",
+   "name": "Kitchen Appliances",
+   "q": "refrigerator",
+   "file": "4k/models/sf/kitchen_appliances_0b01a3.glb",
+   "faces": 13407,
+   "license": "CC Attribution",
+   "author": "Nicolai Kilstrup",
+   "url": "https://sketchfab.com/3d-models/none-0b01a398fe1649aaacd6ebdf85bf5d6c",
+   "thumb": "https://media.sketchfab.com/models/0b01a398fe1649aaacd6ebdf85bf5d6c/thumbnails/6c4a36181364485c9fb0bded7c9aa1ab/62ae8f3ba3df4b538e6921a98ee821c8.jpeg"
+  },
+  {
+   "uid": "16c1a779bb0a4055a26367741d39e059",
+   "name": "Office - Assets",
+   "q": "office desk chair",
+   "file": "4k/models/sf/office_assets_16c1a7.glb",
+   "faces": 30368,
+   "license": "CC Attribution",
+   "author": "Evan Petrov",
+   "url": "https://sketchfab.com/3d-models/none-16c1a779bb0a4055a26367741d39e059",
+   "thumb": "https://media.sketchfab.com/models/16c1a779bb0a4055a26367741d39e059/thumbnails/614be3eb3c9f475b989f7f35a073fce2/34d20db3eda44fbca5e5af0297dac9e8.jpeg"
+  },
+  {
+   "uid": "dadca97505214b9481d35e22c48e18df",
+   "name": "90s Retro Office Pack",
+   "q": "office desk chair",
+   "file": "4k/models/sf/90s_retro_office_pack_dadca9.glb",
+   "faces": 44155,
+   "license": "CC Attribution",
+   "author": "MadeByYeshe",
+   "url": "https://sketchfab.com/3d-models/none-dadca97505214b9481d35e22c48e18df",
+   "thumb": "https://media.sketchfab.com/models/dadca97505214b9481d35e22c48e18df/thumbnails/5388c91ac84444c4b1ae86c0b2f572b4/db6c5aa16f8f445695da3d94194fd53d.jpeg"
+  },
+  {
+   "uid": "6ffb8a5f2da24be2942a95351abf2883",
+   "name": "Silent Hill 2 Baldwin Study Room Normal",
+   "q": "desk lamp",
+   "file": "4k/models/sf/silent_hill_2_baldwin_study_room_normal_6ffb8a.glb",
+   "faces": 33002,
+   "license": "CC Attribution",
+   "author": "Rehman_Is_Here",
+   "url": "https://sketchfab.com/3d-models/none-6ffb8a5f2da24be2942a95351abf2883",
+   "thumb": "https://media.sketchfab.com/models/6ffb8a5f2da24be2942a95351abf2883/thumbnails/b196cc4883c540a48b19981685922407/544cb7ea42b44c639145cc7228f28941.jpeg"
+  },
+  {
+   "uid": "b54984abe2394345a81621719bf8bf1a",
+   "name": "Fancy Picture Frame",
+   "q": "picture frame",
+   "file": "4k/models/sf/fancy_picture_frame_b54984.glb",
+   "faces": 1116,
+   "license": "CC Attribution",
+   "author": "Jamie McFarlane",
+   "url": "https://sketchfab.com/3d-models/none-b54984abe2394345a81621719bf8bf1a",
+   "thumb": "https://media.sketchfab.com/models/b54984abe2394345a81621719bf8bf1a/thumbnails/4c8b889627bf45d9b5c09368e5975161/73e42e691bbf423babee84548ae22e15.jpeg"
+  },
+  {
+   "uid": "2bc72a05095c485ab7bc09a6b7b78d93",
+   "name": "Paintings and Posters Collection - Game Ready",
+   "q": "picture frame",
+   "file": "4k/models/sf/paintings_and_posters_collection_game_re_2bc72a.glb",
+   "faces": 9334,
+   "license": "CC Attribution",
+   "author": "Melon Polygons",
+   "url": "https://sketchfab.com/3d-models/none-2bc72a05095c485ab7bc09a6b7b78d93",
+   "thumb": "https://media.sketchfab.com/models/2bc72a05095c485ab7bc09a6b7b78d93/thumbnails/1189eb36433b48f9877d4c8ee6deb9f7/8fc118549cfa405498a6309cf5e9e832.jpeg"
+  },
+  {
+   "uid": "cb1b27db90eb469eb845017bb300b5d3",
+   "name": "CC0 - Pencil",
+   "q": "child drawing paper",
+   "file": "4k/models/sf/cc0_pencil_cb1b27.glb",
+   "faces": 124,
+   "license": "CC Attribution",
+   "author": "plaggy",
+   "url": "https://sketchfab.com/3d-models/none-cb1b27db90eb469eb845017bb300b5d3",
+   "thumb": "https://media.sketchfab.com/models/cb1b27db90eb469eb845017bb300b5d3/thumbnails/75a28d5a6318470d8f694e19b975a50e/721a7d1408ba493080d46c0128d391e1.jpeg"
+  },
+  {
+   "uid": "29493fd9120f41cc85231c22d6ce56c3",
+   "name": "The Paper House",
+   "q": "child drawing paper",
+   "file": "4k/models/sf/the_paper_house_29493f.glb",
+   "faces": 3873,
+   "license": "CC Attribution",
+   "author": "angieb1970",
+   "url": "https://sketchfab.com/3d-models/none-29493fd9120f41cc85231c22d6ce56c3",
+   "thumb": "https://media.sketchfab.com/models/29493fd9120f41cc85231c22d6ce56c3/thumbnails/93f3fd45567c4d3ca574c784507855a4/81a20d3f3f75412cb8aeaf4be6f6bdb8.jpeg"
+  },
+  {
+   "uid": "cfd6dcb544fa4401b3dac20061d7fefb",
+   "name": "Nintendo Entertainment System - 85' Scene",
+   "q": "power plug cable",
+   "file": "4k/models/sf/nintendo_entertainment_system_85_scene_cfd6dc.glb",
+   "faces": 68024,
+   "license": "CC Attribution",
+   "author": "Miguel Ad\u00e3o",
+   "url": "https://sketchfab.com/3d-models/none-cfd6dcb544fa4401b3dac20061d7fefb",
+   "thumb": "https://media.sketchfab.com/models/cfd6dcb544fa4401b3dac20061d7fefb/thumbnails/bb570e63f89e41c0b3f00b11145af435/04e1419f1e7f4ab4b16192c0c97f0ec9.jpeg"
+  },
+  {
+   "uid": "2180b1f7b55b433285cbe08181a9e88a",
+   "name": "Power strip extension lead",
+   "q": "power plug cable",
+   "file": "4k/models/sf/power_strip_extension_lead_2180b1.glb",
+   "faces": 5660,
+   "license": "CC Attribution",
+   "author": "Sousinho",
+   "url": "https://sketchfab.com/3d-models/none-2180b1f7b55b433285cbe08181a9e88a",
+   "thumb": "https://media.sketchfab.com/models/2180b1f7b55b433285cbe08181a9e88a/thumbnails/28f2605002fd4305aa9a2dc40b29987b/4c4ad678c0724e43ba1a9134afa9c27b.jpeg"
+  },
+  {
+   "uid": "69b6c77ec76b4ce7a4a79067b3f0e316",
+   "name": "Power Plug /-Outlet /-Adapter | Connector Strip",
+   "q": "power strip",
+   "file": "4k/models/sf/power_plug_outlet_adapter_connector_stri_69b6c7.glb",
+   "faces": 16972,
+   "license": "CC Attribution",
+   "author": "BlackCube",
+   "url": "https://sketchfab.com/3d-models/none-69b6c77ec76b4ce7a4a79067b3f0e316",
+   "thumb": "https://media.sketchfab.com/models/69b6c77ec76b4ce7a4a79067b3f0e316/thumbnails/19ad7c1edced4fac9e35241543f8c74a/50f5b6463d0349f8bb9ecd4f8a0ad7fc.jpeg"
+  },
+  {
+   "uid": "689c29ec3a8a4f44b32f616bcb97cfaa",
+   "name": "sneakers",
+   "q": "sneakers",
+   "file": "4k/models/sf/sneakers_689c29.glb",
+   "faces": 4172,
+   "license": "CC Attribution",
+   "author": "abazibiz",
+   "url": "https://sketchfab.com/3d-models/none-689c29ec3a8a4f44b32f616bcb97cfaa",
+   "thumb": "https://media.sketchfab.com/models/689c29ec3a8a4f44b32f616bcb97cfaa/thumbnails/ff440451820e4686b1b82219df2f5a11/27ae9aaf23c0428b8e84dffc8dbcc625.jpeg"
+  },
+  {
+   "uid": "e6c51d2e77d945d1a0efbca530fb4b5b",
+   "name": "Brown Sneakers",
+   "q": "sneakers",
+   "file": "4k/models/sf/brown_sneakers_e6c51d.glb",
+   "faces": 9042,
+   "license": "CC Attribution",
+   "author": "yanix",
+   "url": "https://sketchfab.com/3d-models/none-e6c51d2e77d945d1a0efbca530fb4b5b",
+   "thumb": "https://media.sketchfab.com/models/e6c51d2e77d945d1a0efbca530fb4b5b/thumbnails/6b22df3c7ee64fb898027cf77bb9302c/17edfe60dd9147b0b3168290c91ac346.jpeg"
+  },
+  {
+   "uid": "05e79a2dffbc4356bba7e0751fada08f",
+   "name": "New Balance 997",
+   "q": "sneakers",
+   "file": "4k/models/sf/new_balance_997_05e79a.glb",
+   "faces": 54927,
+   "license": "CC Attribution",
+   "author": "Isaiah",
+   "url": "https://sketchfab.com/3d-models/none-05e79a2dffbc4356bba7e0751fada08f",
+   "thumb": "https://media.sketchfab.com/models/05e79a2dffbc4356bba7e0751fada08f/thumbnails/66f160246d6e47b397c67ccd33e959d7/bf2b8224c5f1471f9185f33d7e27a574.jpeg"
+  },
+  {
+   "uid": "7103a15d0c0141d6b3372e781e2f4e92",
+   "name": "Military_Character_Kit_Textured (CC0)",
+   "q": "military boots",
+   "file": "4k/models/sf/military_character_kit_textured_cc0_7103a1.glb",
+   "faces": 270118,
+   "license": "CC Attribution",
+   "author": "britdawgmasterfunk",
+   "url": "https://sketchfab.com/3d-models/none-7103a15d0c0141d6b3372e781e2f4e92",
+   "thumb": "https://media.sketchfab.com/models/7103a15d0c0141d6b3372e781e2f4e92/thumbnails/6b97eb03c70c41bfa0a05c583051c520/b38279a201e348e097e7d68925baeb37.jpeg"
+  },
+  {
+   "uid": "1b4df6f81f5d48bc81df0560734292d3",
+   "name": "Low Poly Kitchen Assets - The Sims 4 Style",
+   "q": "kitchen cabinets counter",
+   "file": "4k/models/sf/low_poly_kitchen_assets_the_sims_4_style_1b4df6.glb",
+   "faces": 10883,
+   "license": "CC Attribution",
+   "author": "Alex",
+   "url": "https://sketchfab.com/3d-models/none-1b4df6f81f5d48bc81df0560734292d3",
+   "thumb": "https://media.sketchfab.com/models/1b4df6f81f5d48bc81df0560734292d3/thumbnails/f0bcc6219da74527987525eefce9caf2/3d60d69db55d4256a3d1b26a9d66046c.jpeg"
+  },
+  {
+   "uid": "e783d6d64f8c453ab534bdde715b210d",
+   "name": "Small Kitchen with Oven",
+   "q": "kitchen cabinets counter",
+   "file": "4k/models/sf/small_kitchen_with_oven_e783d6.glb",
+   "faces": 20924,
+   "license": "CC Attribution",
+   "author": "AleixoAlonso",
+   "url": "https://sketchfab.com/3d-models/none-e783d6d64f8c453ab534bdde715b210d",
+   "thumb": "https://media.sketchfab.com/models/e783d6d64f8c453ab534bdde715b210d/thumbnails/23321245af7f4b8eb3ed39f2f2fb0661/dc29cd6b0be14fcfbaa613ad59290c94.jpeg"
+  },
+  {
+   "uid": "822fa185ff9d492ca5999dd4df18e0d0",
+   "name": "Game Ready Food Asset Pack",
+   "q": "fruit bowl",
+   "file": "4k/models/sf/game_ready_food_asset_pack_822fa1.glb",
+   "faces": 21774,
+   "license": "CC Attribution",
+   "author": "Meerschaum Digital",
+   "url": "https://sketchfab.com/3d-models/none-822fa185ff9d492ca5999dd4df18e0d0",
+   "thumb": "https://media.sketchfab.com/models/822fa185ff9d492ca5999dd4df18e0d0/thumbnails/c96b104e194f43068bfb2a13262178f1/9310912d8b414d23be87f5df2ce1a761.jpeg"
+  },
+  {
+   "uid": "e9832f38484f4f85b3f9081b51fa3799",
+   "name": "[FREE] Pothos Potted Plant - Money Plant",
+   "q": "potted plant indoor",
+   "file": "4k/models/sf/free_pothos_potted_plant_money_plant_e9832f.glb",
+   "faces": 15744,
+   "license": "CC Attribution",
+   "author": "AllQuad",
+   "url": "https://sketchfab.com/3d-models/none-e9832f38484f4f85b3f9081b51fa3799",
+   "thumb": "https://media.sketchfab.com/models/e9832f38484f4f85b3f9081b51fa3799/thumbnails/c4d73d40e4fa45689ee04a5dea3ebe48/9af787b38c894c9789b3988ba44526d9.jpeg"
+  },
+  {
+   "uid": "8e920e8b129842718099a3f772cec024",
+   "name": "Old wall clock",
+   "q": "wall clock",
+   "file": "4k/models/sf/old_wall_clock_8e920e.glb",
+   "faces": 1538,
+   "license": "CC Attribution",
+   "author": "AndreiVNK",
+   "url": "https://sketchfab.com/3d-models/none-8e920e8b129842718099a3f772cec024",
+   "thumb": "https://media.sketchfab.com/models/8e920e8b129842718099a3f772cec024/thumbnails/6381ca68db83427e96aaaf1911c1ffa0/a951365474544b5b8ca81edd1ec557f8.jpeg"
+  },
+  {
+   "uid": "ed54fd30ed8c4ebeaa5ef1a6a1b34366",
+   "name": "Old Fridge",
+   "q": "fridge magnets",
+   "file": "4k/models/sf/old_fridge_ed54fd.glb",
+   "faces": 2024,
+   "license": "CC Attribution",
+   "author": "raspberry_jm",
+   "url": "https://sketchfab.com/3d-models/none-ed54fd30ed8c4ebeaa5ef1a6a1b34366",
+   "thumb": "https://media.sketchfab.com/models/ed54fd30ed8c4ebeaa5ef1a6a1b34366/thumbnails/4b8d0a89546a4c21b535c79195eb6188/30bb1c567a0a4188875a03df728d2b08.jpeg"
+  },
+  {
+   "uid": "a54b2ac109d146fb80cfc37c9da26cfb",
+   "name": "Luxurious royal sofa with pillows, two seats.",
+   "q": "cushion pillow",
+   "file": "4k/models/sf/luxurious_royal_sofa_with_pillows_two_se_a54b2a.glb",
+   "faces": 39988,
+   "license": "CC Attribution",
+   "author": "klava88",
+   "url": "https://sketchfab.com/3d-models/none-a54b2ac109d146fb80cfc37c9da26cfb",
+   "thumb": "https://media.sketchfab.com/models/a54b2ac109d146fb80cfc37c9da26cfb/thumbnails/e0831b1713c3441f9864fb486d24d5ca/962907960e714678bf4b60f6de78beb0.jpeg"
   }
  ],
- "built": "2026-12-11 15:26 UTC"
+ "built": "2026-12-12 06:06 UTC"
 }
