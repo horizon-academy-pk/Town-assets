@@ -149,7 +149,7 @@ def draw(expr='neutral', blink=0.0, gaze=(0, 0), mouth=None, style=None, skin='#
     # ---- eyes
     for sx in (-1, 1):
         cx = U(0.5)+sx*sep
-        if eyes == 'wink' and sx == 1:    # Dec 12: wink (screen-right eye closed in a happy arc, the other eye open)
+        if eyes == 'wink' and sx == -1:   # Dec 12: wink (screen-left eye closed in a happy arc, the other eye open)
             d.arc([cx-erx, ey-ery*0.55, cx+erx, ey+ery*0.95], 200, 340, fill=INK, width=int(lw*1.8)); continue
         if eyes in ('happy',):            # closed happy arcs ^ ^
             d.arc([cx-erx, ey-ery*0.55, cx+erx, ey+ery*0.95], 200, 340, fill=INK, width=int(lw*1.6)); continue

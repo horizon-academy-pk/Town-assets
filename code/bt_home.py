@@ -81,15 +81,16 @@ def pov_living(look='pov_cold', opts=None):
     lights(look)
     if warm: dust()
 
-def router(loc, face=1):
+def router(loc, face=1, model=False):
     """WiFi router: white box, two antennas, 3 LEDs (green -> red at STATE['routerRed']; off from STATE['routerOff'])"""
     wh = mat('pov_router', '#eeeeea', 0.4)
-    o = _cube((1.6, 1.0, 0.32), (loc[0], loc[1], loc[2]+0.16), wh); o['world'] = 1
-    for dx in (-0.6, 0.6):
-        o = _cube((0.09, 0.09, 1.2), (loc[0]+dx, loc[1]-0.35, loc[2]+0.9), wh); o['world'] = 1
+    if not model:
+        o = _cube((1.6, 1.0, 0.32), (loc[0], loc[1], loc[2]+0.16), wh); o['world'] = 1
+        for dx in (-0.6, 0.6):
+            o = _cube((0.09, 0.09, 1.2), (loc[0]+dx, loc[1]-0.35, loc[2]+0.9), wh); o['world'] = 1
     leds = []
     for k in range(3):
-        m = _emit(f'pov_led{k}', '#2aff5a', 6.0); bpy.ops.mesh.primitive_uv_sphere_add(radius=0.055, location=(loc[0]-0.4+k*0.4, loc[1]+0.52*face, loc[2]+0.18))
+        m = _emit(f'pov_led{k}', '#2aff5a', 6.0); bpy.ops.mesh.primitive_uv_sphere_add(radius=0.055, location=(loc[0]-0.4+k*0.4, loc[1]+(0.62 if model else 0.52)*face, loc[2]+(0.14 if model else 0.18)))
         bpy.context.object.data.materials.append(m); leds.append(m)
     STATE['leds'] = leds
 
@@ -170,6 +171,15 @@ def _m(path, loc, rz, h=None, l=None, name='p'):
         if o: PROPS[name] = o; return o
     return None
 
+def _mn(path, loc, rz, size, name='p'):
+    """place a downloaded model stretched to an exact size (sx, sy, sz units, before rz): Roblox proportions (short legs, low tables)"""
+    o = W.place(path if path.startswith('/') else f'{W.AS}/{path}', loc, rz, height=1.0, name=name, snow=False)
+    if not o: return None
+    col = o.instance_collection; sz = [max(1e-6, a-b) for a, b in zip(col['hi'], col['lo'])]
+    o.scale = tuple(t/v for t, v in zip(size, sz)); PROPS[name] = o; return o
+
+PH = '4k/models/ph'
+
 def pov_home(look='pov_cold', opts=None):
     opts = opts or {}; warm = look == 'pov_warm'; STATE.clear(); STATE['look'] = look; PROPS.clear()
     wall = W.pbr('pov_wall', 'painted_plaster_wall', 0.12, '#e8c9a0' if warm else '#9aa6b6')
@@ -190,13 +200,14 @@ def pov_home(look='pov_cold', opts=None):
     try: gm.surface_render_method = 'BLENDED'
     except Exception: pass
     g.data.materials.append(gm); g['world'] = 1
+    if opts.get('noGlass'): g.hide_render = True
     cur = mat('pov_curtain', '#f0c27a' if warm else '#7a8aa6', 0.9)
     for x in (-11.2, 11.2):
         for k in range(5):
             o = _cube((0.7, 0.5, 13.5), (x+(k-2)*0.62, -9.4+0.18*(k % 2), 7.6), cur); o['world'] = 1
     if warm: _sky('#5aa8ff', '#ffb85a', 1.5)
     else: _sky('#7d8a9c', '#aab4c0', 1.1)
-    for k, (x, y) in enumerate(((-30, -34), (-12, -40), (8, -36), (26, -42), (40, -33))):
+    for k, (x, y) in enumerate(((-32, -40), (-12, -48), (14, -46), (30, -44), (44, -38))):
         W.place(f'{W.AS}/glb/lite/pine_sapling_medium.glb', (x, y, -2), k*50, height=26+k*3, name=f'tree{k}', snow=False)
     W.plane((200, 60), (0, -40, -2.5), mat('pov_lawn', '#5f9a3a' if warm else '#4a6a48', 0.9), 'lawn')
     if not warm: rain()
@@ -207,10 +218,15 @@ def pov_home(look='pov_cold', opts=None):
     rug = mat('pov_rug', '#d0604a' if warm else '#6a5a7a', 0.95); o = _cube((14, 8, 0.1), (-1, -1.5, 0.05), rug); o['world'] = 1
     for sz, loc in (((3, 3, 2.6), (-9.6, -7.0, 1.3)),):
         o = _cube(sz, loc, wood); o['world'] = 1
-    router(HOME['router'], face=1)
+    rt = _m(f'{SF}/router_ac86d8.glb', (HOME['router'][0], HOME['router'][1], 2.62), 180, l=2.0, name='router_m')
+    router(HOME['router'], face=1, model=bool(rt))
     cable(pulled=opts.get('cablePulled', False), held=opts.get('cableHeld'))
     _m('4k/models/ph/Television_01', (0, 23.8, 3.2), 180, h=5, name='tv')
-    _m([f'{SF}/potted_plant_indoor_1.glb', f'{SF}/potted_plant_indoor_0.glb', '4k/models/ph/potted_plant_01'], (-12.6, -8.0, 0), 0, h=6.5, name='plant1')
+    _m(f'{SF}/monstera_deliciosa_potted_mid_century_pl_1ab9bf.glb', (-13.2, -8.0, 0), 20, h=7.0, name='plant1')
+    _m(f'{SF}/free_pothos_potted_plant_money_plant_e9832f.glb', (21.5, 21.0, 0), 0, h=4.5, name='plant2')
+    _m(f'{PH}/potted_plant_02', (-22.5, 21.5, 0), 0, h=6.0, name='plant3')
+    for x, rz in ((-5.2, 15), (3.2, -10)):
+        _m(f'{PH}/throw_pillows_01', (x, -6.9, 2.2), 180+rz, l=2.6, name=f'pillow{x}')
     _m('4k/models/ph/wooden_bookshelf_worn', (-24.2, 12, 0), -90, h=13, name='books')
     # kitchen corner
     o = _cube((12, 2.8, 3.1), (17, -8.4, 1.55), white); o['world'] = 1
@@ -219,42 +235,42 @@ def pov_home(look='pov_cold', opts=None):
         o = _cube((2.7, 0.08, 2.4), (x, -6.98, 1.55), mat('pov_cab', '#e8e2d6', 0.4)); o['world'] = 1
     for x in (12.5, 15.5, 18.5, 21.5):
         o = _cube((2.7, 1.6, 3.0), (x, -9.2, 10.5), mat('pov_cab2', '#5f9c8c' if warm else '#55707a', 0.45)); o['world'] = 1
-    _m([f'{SF}/refrigerator_0.glb', f'{SF}/refrigerator_1.glb'], (HOME['fridge'][0], HOME['fridge'][1], 0), -90, h=10.5, name='fridge')
+    _mn(f'{SF}/old_fridge_6b2862.glb', (HOME['fridge'][0], HOME['fridge'][1], 0), -90, (4.6, 4.4, 10.5), name='fridge')
+    _m(f'{PH}/vintage_electric_kettle', (17.5, -8.4, 3.32), 160, h=1.4, name='kettle')
     if 'fridge' not in PROPS:
         o = _cube((3.4, 3.4, 10.5), (HOME['fridge'][0], HOME['fridge'][1], 5.25), mat('pov_fridge', '#dfe3e6', 0.25)); o['world'] = 1
-    picture('pov_drawing_fridge', opts.get('drawingImg'), (HOME['fridge'][0]-1.76, HOME['fridge'][1], 6.8), 2.2, 1.65, -90, show=opts.get('drawingOnFridge', False))
+    picture('pov_drawing_fridge', opts.get('drawingImg'), (HOME['fridge'][0]-2.25, HOME['fridge'][1], 6.4), 2.2, 1.65, -90, show=opts.get('drawingOnFridge', False))
     _m([f'{SF}/fruit_bowl_0.glb'], (14, -8.3, 3.32), 0, h=0.9, name='fruit')
     # dad's desk corner
-    o = _cube((7, 3.2, 0.3), (HOME['desk'][0], HOME['desk'][1], 2.6), wood); o['world'] = 1
-    for dx in (-3.2, 3.2):
-        o = _cube((0.3, 3.0, 2.5), (HOME['desk'][0]+dx, HOME['desk'][1], 1.25), wood); o['world'] = 1
-    _m([f'{SF}/office_desk_chair_0.glb', f'{SF}/office_desk_chair_1.glb'], (HOME['dad'][0], HOME['dad'][1]-0.6, 0), 0, h=5.2, name='dchair')
-    _m([f'{SF}/desk_lamp_0.glb', f'{SF}/desk_lamp_1.glb'], (HOME['desk'][0]-2.6, HOME['desk'][1]+0.4, 2.75), 30, h=2.6, name='dlamp')
-    if not opts.get('laptopHeld'):
-        _m([f'{SF}/laptop_0.glb', f'{SF}/laptop_1.glb', f'{SF}/laptop_2.glb'], (HOME['desk'][0], HOME['desk'][1]+0.1, 2.75), 180, l=2.4, name='laptop')
+    if not _mn(f'{PH}/metal_office_desk', (HOME['desk'][0], HOME['desk'][1], 0), 0, (7.0, 3.2, 2.75), name='desk'):
+        o = _cube((7, 3.2, 0.3), (HOME['desk'][0], HOME['desk'][1], 2.6), wood); o['world'] = 1
+    _mn(f'{PH}/modern_arm_chair_01', (HOME['dad'][0], HOME['dad'][1]-0.5, 0), 180, (3.2, 3.6, 4.0), name='dchair')
+    _m(f'{PH}/desk_lamp_arm_01', (HOME['desk'][0]-2.7, HOME['desk'][1]+0.6, 2.75), 200, h=2.8, name='dlamp')
+    laptop((HOME['desk'][0]+0.3, HOME['desk'][1]+0.2, 2.76), opts.get('laptopImg'))
     # dining table + chairs
     tx, ty = HOME['table']
-    o = _cube((8.5, 5.5, 0.35), (tx, ty, 2.6), wood); o['world'] = 1
-    for dx, dy in ((-3.8, -2.3), (3.8, -2.3), (-3.8, 2.3), (3.8, 2.3)):
-        o = _cube((0.35, 0.35, 2.45), (tx+dx, ty+dy, 1.22), wood); o['world'] = 1
+    if not _mn(f'{PH}/wooden_table_02', (tx, ty, 0), 0, (8.5, 5.5, 2.75), name='dtable'):
+        o = _cube((8.5, 5.5, 0.35), (tx, ty, 2.6), wood); o['world'] = 1
     for (cx, cy, rz) in ((tx, ty-3.0, 0), (tx, ty+3.0, 180), (tx-4.6, ty, -90), (tx+4.6, ty, 90)):
-        chair((cx, cy), rz, wood)
+        if not _mn(f'{PH}/GreenChair_01', (cx, cy, 0), rz+180, (2.5, 2.5, 4.6), name=f'chair{rz}'): chair((cx, cy), rz, wood)
     table_items(opts)
     # walls: family photo, clock, frames
-    picture('pov_photo', None, (-24.6, 2, 9), 3.4, 2.6, 90, col='#c89060')
-    _m([f'{SF}/wall_clock_0.glb'], (-6, -9.9, 14.2), 0, h=1.6, name='clock')
+    _m(f'{PH}/fancy_picture_frame_01', (-24.5, 3, 7.8), -90, l=4.4, name='frame1')
+    _m(f'{PH}/fancy_picture_frame_01', (24.5, 6, 8.2), 90, l=3.6, name='frame2')
+    _m(f'{SF}/old_wall_clock_8e920e.glb', (-14.0, -9.8, 9.0), 0, h=3.4, name='clock')
     for pr in opts.get('props', []):   # shot props this set draws itself
         if pr.get('type') == 'picture':
             picture('pic', pr['img'], (pr['x'], pr['y'], pr['z']), pr.get('w', 2), pr.get('h', 1.5), pr.get('rz', 0))
         if pr.get('type') == 'phone':   # a phone in close-up with real screen content (img)
             k = 1.15; ob = bpy.data.objects.new('phone_ins', None); bpy.context.scene.collection.objects.link(ob)
-            ph = _m([f'{SF}/smartphone_0.glb', f'{SF}/smartphone_1.glb', f'{SF}/smartphone_2.glb'], (0, 0, 0), 0, h=None, name='phone_m')
-            body = _cube((0.62*k, 0.07*k, 1.15*k), (0, 0, 0), mat('pov_phone', '#15151a', 0.3)); body.parent = ob
-            bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -0.04*k, 0)); sc = bpy.context.object; sc.scale = (0.56*k, 1.07*k, 1); sc.rotation_euler = (math.radians(90), 0, 0)
+            ph = _m(f'{SF}/apple_iphone_13_pro_max_4328de.glb', (0, 0, -0.6*k), 180, h=1.2*k, name='phone_m')   # real iPhone, screen toward -Y
+            if ph: ph.parent = ob
+            else:
+                body = _cube((0.62*k, 0.07*k, 1.15*k), (0, 0, 0), mat('pov_phone', '#15151a', 0.3)); body.parent = ob
+            bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -0.045*k, 0)); sc = bpy.context.object; sc.scale = (0.54*k, 1.1*k, 1); sc.rotation_euler = (math.radians(90), 0, 0)
             m = bpy.data.materials.new('pov_screen'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; t = nt.nodes.new('ShaderNodeTexImage')
             t.image = bpy.data.images.load(pr['img'], check_existing=True); nt.links.new(t.outputs[0], b.inputs['Base Color']); nt.links.new(t.outputs[0], b.inputs['Emission Color'])
             b.inputs['Emission Strength'].default_value = 1.4; sc.data.materials.append(m); sc.parent = ob
-            if ph: ph.parent = ob; ph.hide_render = True   # (downloaded phone kept for hand props; the insert needs an exact screen)
             ob.location = (pr['x'], pr['y'], pr['z']); ob.rotation_euler = (math.radians(-pr.get('tilt', 50)), 0, math.radians(pr.get('rz', 0)))
     lights_home(look)
     if warm: dust()
@@ -284,7 +300,7 @@ def table_items(opts):
     """cards deck / dealt cards / glasses / jug on the dining table, per shot keys"""
     tx, ty = HOME['table']; z = 2.78
     if opts.get('deck'):
-        _m([f'{SF}/playing_cards_deck_0.glb', f'{SF}/playing_cards_deck_1.glb', f'{SF}/playing_cards_deck_2.glb'], (tx+0.6, ty-1.2, z), 20, l=0.9, name='deck')
+        _m(f'{SF}/52_card_deck_dc2e11.glb', (tx+0.6, ty-1.2, z), 200, h=1.0, name='deck')
         if 'deck' not in PROPS:
             o = _cube((0.62, 0.9, 0.3), (tx+0.6, ty-1.2, z+0.15), mat('pov_deck', '#c03030', 0.4)); o['world'] = 1
     if opts.get('dealt'):
@@ -293,12 +309,12 @@ def table_items(opts):
             o = _cube((0.62, 0.9, 0.03), (tx+dx, ty+dy, z+0.02*k), wh if k % 2 else red); o.rotation_euler = (0, 0, math.radians(r)); o['world'] = 1
     if opts.get('glasses'):
         for k, (dx, dy) in enumerate(((-2.6, -1.9), (2.6, -1.9), (-2.6, 1.9), (2.6, 1.9))):
-            g = _m([f'{SF}/drinking_glass_juice_0.glb', f'{SF}/drinking_glass_juice_1.glb'], (tx+dx, ty+dy, z), 0, h=0.85, name=f'glass{k}')
+            g = _m(f'{SF}/orange_juice_jar_b951b3.glb', (tx+dx, ty+dy, z), 30*k, h=1.05, name=f'glass{k}')
             if not g:
                 bpy.ops.mesh.primitive_cylinder_add(radius=0.28, depth=0.8, location=(tx+dx, ty+dy, z+0.4)); g = bpy.context.object
                 g.data.materials.append(mat('pov_juice', '#ffa030', 0.2)); g['world'] = 1
     if opts.get('jug'):
-        _m([f'{SF}/juice_pitcher_0.glb', f'{SF}/juice_pitcher_1.glb'], (tx-1.2, ty+0.6, z), 0, h=1.6, name='jug')
+        _m(f'{PH}/jug_01', (tx-1.2, ty+0.6, z), 0, h=1.4, name='jug')
 
 def cable(pulled=False, held=None):
     """router -> wall socket power cable behind the sofa; pulled = plug lying on the floor behind the sofa"""
@@ -331,3 +347,17 @@ def lights_home(look):
         bpy.ops.object.light_add(type='POINT', location=(HOME['desk'][0]-2.6, HOME['desk'][1]+0.6, 4.6)); p = bpy.context.object; p.data.energy = 300; p.data.color = (1.0, 0.8, 0.55)
     for o in bpy.context.scene.objects:
         if o.type == 'LIGHT': o['world'] = 1
+
+
+def laptop(loc, img=None):
+    """laptop on the desk, screen toward the sitter (-Y side); coded (no good CC model in the pack yet: queue 'macbook laptop')"""
+    al = mat('pov_alu', '#b8bcc2', 0.3)
+    b = _cube((1.8, 1.2, 0.08), (loc[0], loc[1]-0.1, loc[2]+0.04), al); b['world'] = 1
+    l = _cube((1.8, 0.06, 1.15), (loc[0], loc[1]+0.52, loc[2]+0.62), al); l.rotation_euler = (math.radians(-12), 0, 0); l['world'] = 1
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(loc[0], loc[1]+0.48, loc[2]+0.63)); sc = bpy.context.object; sc.scale = (1.65, 1.0, 1)
+    sc.rotation_euler = (math.radians(90-12), 0, 0); m = bpy.data.materials.new('pov_lapscreen'); m.use_nodes = True; bb = m.node_tree.nodes['Principled BSDF']
+    if img:
+        t = m.node_tree.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(img, check_existing=True); m.node_tree.links.new(t.outputs[0], bb.inputs['Base Color']); m.node_tree.links.new(t.outputs[0], bb.inputs['Emission Color'])
+    else:
+        bb.inputs['Base Color'].default_value = (0.4, 0.62, 1.0, 1); bb.inputs['Emission Color'].default_value = (0.4, 0.62, 1.0, 1)
+    bb.inputs['Emission Strength'].default_value = 2.0; sc.data.materials.append(m); sc['world'] = 1

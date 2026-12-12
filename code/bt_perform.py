@@ -496,7 +496,7 @@ def hand_prop(av, kind, e=None):
         import bt_home
         k = av['J']['LowerTorso'].z/1.99; ob = bpy.data.objects.new(av['arm'].name+'_'+kind, None); bpy.context.scene.collection.objects.link(ob)
         if kind == 'jug':
-            m = bt_home._m([f'{bt_home.SF}/juice_pitcher_0.glb', f'{bt_home.SF}/juice_pitcher_1.glb'], (0, 0, 0), 0, h=1.5*k, name=av['arm'].name+'_jugm')
+            m = bt_home._m(f'{bt_home.PH}/jug_01', (0, 0, 0), 90, h=1.1*k, name=av['arm'].name+'_jugm')
             if not m:
                 bpy.ops.mesh.primitive_cylinder_add(radius=0.42*k, depth=1.4*k, location=(0, 0, 0.7*k)); m = bpy.context.object
                 mt = bpy.data.materials.new('jug'); mt.use_nodes = True; mt.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (1.0, 0.55, 0.15, 1); m.data.materials.append(mt)
@@ -521,8 +521,11 @@ def hand_prop(av, kind, e=None):
             if em: b.inputs['Emission Color'].default_value = col+(1,); b.inputs['Emission Strength'].default_value = em
             c.data.materials.append(m); c.parent = ob; return c
         if kind == 'phone':
-            box((0.62*k, 0.05*k, 1.15*k), (0, 0, 0), (0.05, 0.05, 0.06))
-            sc = box((0.54*k, 0.08*k, 1.02*k), (0, 0, 0), (0.35, 0.6, 1.0), 6.0)   # screen sticks out on both faces: glows whichever way the hand turns it
+            import bt_home   # Dec 12: real iPhone model (user: 'phone download karo'), screen side toward the holder
+            ip = bt_home._m(f'{bt_home.SF}/apple_iphone_13_pro_max_4328de.glb', (0, 0, -0.6*k), 180, h=1.2*k, name=av['arm'].name+'_iphone')   # screen toward the lens side (story: we read the screen)
+            if ip: ip.parent = ob
+            else: box((0.62*k, 0.05*k, 1.15*k), (0, 0, 0), (0.05, 0.05, 0.06))
+            sc = box((0.54*k, 0.01*k, 1.1*k), (0, -0.045*k, 0), (0.35, 0.6, 1.0), 6.0) if ip else box((0.54*k, 0.08*k, 1.02*k), (0, 0, 0), (0.35, 0.6, 1.0), 6.0)   # screen faces the holder
             img = e.get('screen') if isinstance(e, dict) else None
             if img:   # Dec 12: real screen content ('No Internet', chat) on the glowing screen
                 mt = sc.data.materials[0]; nt = mt.node_tree; t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(img, check_existing=True)
