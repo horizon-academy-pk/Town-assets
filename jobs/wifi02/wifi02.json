@@ -194,7 +194,7 @@
    "props": [
     {
      "type": "picture",
-     "img": "/home/claude/town-assets/jobs/wifi02/img/drawing.png",
+     "img": "img/drawing.png",
      "x": -17.6,
      "y": 1.9,
      "z": 4.1,
@@ -702,7 +702,7 @@
    "props": [
     {
      "type": "phone",
-     "img": "/home/claude/town-assets/jobs/wifi02/img/chat.png",
+     "img": "img/chat.png",
      "x": 6.3,
      "y": -7.3,
      "z": 3.9,
@@ -1084,7 +1084,7 @@
      ],
      "prop": "phone",
      "propShow": "always",
-     "screen": "/home/claude/town-assets/jobs/wifi02/img/nointernet.png",
+     "screen": "img/nointernet.png",
      "look": [
       -18.5,
       -1.6,
@@ -1152,7 +1152,7 @@
      "z": 1.9,
      "prop": "phone",
      "propShow": "always",
-     "screen": "/home/claude/town-assets/jobs/wifi02/img/nointernet.png",
+     "screen": "img/nointernet.png",
      "look": [
       -1.0,
       -4.4,
@@ -1230,7 +1230,7 @@
      ],
      "prop": "phone",
      "propShow": "always",
-     "screen": "/home/claude/town-assets/jobs/wifi02/img/nointernet.png"
+     "screen": "img/nointernet.png"
     }
    ],
    "props": [],
@@ -2122,7 +2122,7 @@
    "routerOff": -1,
    "insert": true,
    "drawingOnFridge": true,
-   "drawingImg": "/home/claude/town-assets/jobs/wifi02/img/drawing.png",
+   "drawingImg": "img/drawing.png",
    "cam": {
     "p0": [
      15.0,

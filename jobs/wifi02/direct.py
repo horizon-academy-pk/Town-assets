@@ -8,7 +8,7 @@
 # Song: no_signal_today.mp3 (Flow Music). 103.4 bpm, beat k = 0.215 + 0.5803 k; drop k 24 = 14.14 s; lyric lines every 8 beats after the drop.
 import json, os
 B = lambda k: 0.215 + 0.5803*k
-D = os.path.dirname(os.path.abspath(__file__)); IMG = D+'/img'
+D = os.path.dirname(os.path.abspath(__file__)); IMG = 'img'   # relative to the job folder (bt_home.rel)
 CAST = {
     'leo': {'avatar': 'pov_kid', 'facekit': {'iris': '#3a7ad0', 'freckles': True}},
     'dad': {'avatar': 'pov_dad', 'facekit': {'iris': '#5a3a20', 'brow': '#1a1410'}},

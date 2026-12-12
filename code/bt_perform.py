@@ -528,7 +528,7 @@ def hand_prop(av, kind, e=None):
             sc = box((0.54*k, 0.01*k, 1.1*k), (0, -0.045*k, 0), (0.35, 0.6, 1.0), 6.0) if ip else box((0.54*k, 0.08*k, 1.02*k), (0, 0, 0), (0.35, 0.6, 1.0), 6.0)   # screen faces the holder
             img = e.get('screen') if isinstance(e, dict) else None
             if img:   # Dec 12: real screen content ('No Internet', chat) on the glowing screen
-                mt = sc.data.materials[0]; nt = mt.node_tree; t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(img, check_existing=True)
+                mt = sc.data.materials[0]; nt = mt.node_tree; t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(bt_home.rel(img), check_existing=True)
                 b = nt.nodes['Principled BSDF']; nt.links.new(t.outputs[0], b.inputs['Base Color']); nt.links.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.6
             bpy.ops.object.light_add(type='POINT', location=(0, -0.6*k, 0.2*k)); L = bpy.context.object; L.data.energy = 40*k*k; L.data.color = (0.5, 0.72, 1.0); L.data.shadow_soft_size = 0.3; L.parent = ob; L['phonelight'] = 1
         else:

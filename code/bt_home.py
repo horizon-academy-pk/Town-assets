@@ -11,6 +11,14 @@ import bt_world as W
 from bt_lib import mat, hexc, _cube
 
 SEAT = 2.0; SIT_Z = 0.3
+
+def rel(p):
+    """image paths in a story are relative to the story json's folder (jobs/<slug>/img/...), so they work on Modal too"""
+    import os, sys
+    if not p or os.path.isabs(p): return p
+    js = next((a for a in sys.argv if a.endswith('.json')), None)
+    return os.path.join(os.path.dirname(os.path.abspath(js)) if js else os.getcwd(), p)
+
 STATE = {}
 
 def _emit(name, col, e):
@@ -269,7 +277,7 @@ def pov_home(look='pov_cold', opts=None):
                 body = _cube((0.62*k, 0.07*k, 1.15*k), (0, 0, 0), mat('pov_phone', '#15151a', 0.3)); body.parent = ob
             bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -0.045*k, 0)); sc = bpy.context.object; sc.scale = (0.54*k, 1.1*k, 1); sc.rotation_euler = (math.radians(90), 0, 0)
             m = bpy.data.materials.new('pov_screen'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; t = nt.nodes.new('ShaderNodeTexImage')
-            t.image = bpy.data.images.load(pr['img'], check_existing=True); nt.links.new(t.outputs[0], b.inputs['Base Color']); nt.links.new(t.outputs[0], b.inputs['Emission Color'])
+            t.image = bpy.data.images.load(rel(pr['img']), check_existing=True); nt.links.new(t.outputs[0], b.inputs['Base Color']); nt.links.new(t.outputs[0], b.inputs['Emission Color'])
             b.inputs['Emission Strength'].default_value = 1.4; sc.data.materials.append(m); sc.parent = ob
             ob.location = (pr['x'], pr['y'], pr['z']); ob.rotation_euler = (math.radians(-pr.get('tilt', 50)), 0, math.radians(pr.get('rz', 0)))
     lights_home(look)
@@ -290,7 +298,7 @@ def picture(name, img, loc, w, h, rz, col='#ffffff', show=True):
     o.rotation_euler = (math.radians(90), 0, math.radians(rz)); m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Roughness'].default_value = 0.8
     if img:
-        t = m.node_tree.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(img, check_existing=True); m.node_tree.links.new(t.outputs[0], b.inputs['Base Color'])
+        t = m.node_tree.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(rel(img), check_existing=True); m.node_tree.links.new(t.outputs[0], b.inputs['Base Color'])
     else: b.inputs['Base Color'].default_value = (*hexc(col), 1)
     o.data.materials.append(m); o['world'] = 1
     if not show: o.hide_render = True; o.hide_viewport = True
@@ -357,7 +365,7 @@ def laptop(loc, img=None):
     bpy.ops.mesh.primitive_plane_add(size=1, location=(loc[0], loc[1]+0.48, loc[2]+0.63)); sc = bpy.context.object; sc.scale = (1.65, 1.0, 1)
     sc.rotation_euler = (math.radians(90-12), 0, 0); m = bpy.data.materials.new('pov_lapscreen'); m.use_nodes = True; bb = m.node_tree.nodes['Principled BSDF']
     if img:
-        t = m.node_tree.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(img, check_existing=True); m.node_tree.links.new(t.outputs[0], bb.inputs['Base Color']); m.node_tree.links.new(t.outputs[0], bb.inputs['Emission Color'])
+        t = m.node_tree.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(rel(img), check_existing=True); m.node_tree.links.new(t.outputs[0], bb.inputs['Base Color']); m.node_tree.links.new(t.outputs[0], bb.inputs['Emission Color'])
     else:
         bb.inputs['Base Color'].default_value = (0.4, 0.62, 1.0, 1); bb.inputs['Emission Color'].default_value = (0.4, 0.62, 1.0, 1)
     bb.inputs['Emission Strength'].default_value = 2.0; sc.data.materials.append(m); sc['world'] = 1
