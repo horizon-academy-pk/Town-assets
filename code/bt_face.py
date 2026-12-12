@@ -62,6 +62,7 @@ EXPR = {
     'troll':     ('squint', 'skeptic', 'troll', ()),        # reference (Dec 10): huge toothy meme grin for the creepy/funny reveal
     'stare':     ('pin', 'neutral', 'flat', ()),            # blank wide stare, tiny pupils (unsettling)
     'cringe':    ('squint', 'worried', 'teeth', ('sweat',)),
+    'wink':      ('wink', 'skeptic', 'smirk', ('blush',)),   # Dec 12: complicit wink to the camera
 }
 OPEN_FOR = {   # mouth shapes used while talking (lip flap), by the expression's closed mouth
     'smile': ('smallopen', 'open'), 'bigsmile': ('open', 'laugh'), 'laugh': ('open', 'laugh'), 'grin': ('open', 'laugh'),
@@ -148,6 +149,8 @@ def draw(expr='neutral', blink=0.0, gaze=(0, 0), mouth=None, style=None, skin='#
     # ---- eyes
     for sx in (-1, 1):
         cx = U(0.5)+sx*sep
+        if eyes == 'wink' and sx == 1:    # Dec 12: wink (screen-right eye closed in a happy arc, the other eye open)
+            d.arc([cx-erx, ey-ery*0.55, cx+erx, ey+ery*0.95], 200, 340, fill=INK, width=int(lw*1.8)); continue
         if eyes in ('happy',):            # closed happy arcs ^ ^
             d.arc([cx-erx, ey-ery*0.55, cx+erx, ey+ery*0.95], 200, 340, fill=INK, width=int(lw*1.6)); continue
         if eyes == 'sadclosed':           # squeezed shut, tears

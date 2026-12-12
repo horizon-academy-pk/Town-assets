@@ -174,6 +174,41 @@ def g_ready(t, a, c):   # low ready: rifle across the body, muzzle down-forward 
 def g_fire(t, a, c):   # aim + recoil kicks (~9 shots/s); pair with fx muzzle + gunshot sfx
     d = g_aim(t, a, c); k = max(0.0, math.sin(t*2*math.pi*9))**6*4
     d['RUA'] = (d['RUA'][0]+k, d['RUA'][1], 0); d['LUA'] = (d['LUA'][0]+k, d['LUA'][1], 0); d['UT'] = (-k*0.6, d['UT'][1], 0); return d
+# ---- Dec 12 (POV v2 'No Signal Today'): everyday family gestures
+def g_call(t, a, c):     # phone at the right ear, a small nod while listening/talking
+    e = _env(t, 0.22); n = math.sin(t*2.2)*3
+    return {'RUA': (30*e, 62*e, 24*e), 'RLA': (142*e, 0, 0), 'Head': (n*e, 0, 10*e), 'UT': (0, 0, 3*e)}
+def g_selfie(t, a, c):   # right arm up in front holding the phone, head tilted, little pose bobs
+    e = _env(t, 0.22); b = math.sin(t*3.0)*4
+    return {'RUA': (112*e, -18*e, 22*e), 'RLA': (14*e, 0, 0), 'Head': ((6+b)*e, 0, 12*e), 'UT': (0, 0, 4*e), 'LUA': (0, 0, -8*e)}
+def g_type(t, a, c):     # both hands forward on a keyboard, fingers tapping
+    e = _env(t, 0.25); j = math.sin(t*26)*3; j2 = math.cos(t*23)*3
+    d = {'RUA': ((46+j)*e, 10*e, 0), 'LUA': ((46+j2)*e, -10*e, 0)}; both(d, 'RLA', 52*e, 0, 0); d['Head'] = (-6*e, 0, 0); return d
+def g_shakeit(t, a, c):  # holds a device in both hands and shakes it (no signal!)
+    e = _env(t, 0.15); j = math.sin(t*28)*9*e
+    d = {'RUA': ((58+j)*e, 18*e, 0), 'LUA': ((58+j)*e, -18*e, 0)}; both(d, 'RLA', 48*e, 0, 0); d['Head'] = (-4*e, j*0.4, 0); d['UT'] = (j*0.3, 0, 0); return d
+def g_phoneup(t, a, c):  # phone held up high hunting for signal, stretching on the toes
+    e = _env(t, 0.25); w = math.sin(t*2.6)*10
+    return {'RUA': (165*e, 0, (10+w)*e), 'RLA': (6*e, 0, 0), 'Head': (22*e, w*0.6*e, 0), 'UT': (8*e, 0, 0), 'root': (0, 0.25*e, 0)}
+def g_pour(t, a, c):     # pours from a jug: arm forward, wrist tips over time
+    e = _env(t, 0.3); tip = min(1, max(0, (t-0.3)/0.6))
+    return {'RUA': (62*e, 6*e, (8+18*tip)*e), 'RLA': (36*e, 0, 0), 'LUA': (44*e, -10*e, 0), 'LLA': (60*e, 0, 0), 'UT': (-8*e, 0, 0), 'Head': (-10*e, 0, 0)}
+def g_pull(t, a, c):     # crouched reach then a sharp yank back (pulling a plug)
+    r = _env(t, 0.2); y = 1/(1+math.exp(-(t-0.45)*22))
+    return {'RUA': ((70-55*y)*r, 6*r, 0), 'RLA': ((14+50*y)*r, 0, 0), 'UT': ((-18+22*y)*r, 0, 0), 'Head': (-8*r+10*y*r, 0, 0),
+            'RUL': (24*r, 0, 0), 'LUL': (24*r, 0, 0), 'RLL': (-40*r, 0, 0), 'LLL': (-40*r, 0, 0), 'root': (0, -0.3*r, -0.15*y*r)}
+def g_shove(t, a, c):    # left arm pushes sideways (out of the selfie)
+    e = _env(t, 0.12); p = min(1, t/0.25)
+    return {'LUA': (40*e, 0, (20+60*p)*e), 'LLA': (10*e, 0, 0), 'UT': (0, -10*p*e, 0), 'Head': (0, -6*e, 0)}
+def g_later(t, a, c):    # 'later' hand raised palm out without looking, other hand still typing
+    e = _env(t, 0.18); j = math.sin(t*24)*3
+    return {'LUA': (70*e, -10*e, 30*e), 'LLA': (95*e, 0, 0), 'RUA': ((46+j)*e, 10*e, 0), 'RLA': (52*e, 0, 0), 'Head': (-6*e, 0, 0)}
+def g_deal(t, a, c):     # deals cards with flicks of the right hand
+    e = _env(t, 0.22); f = max(0, math.sin(t*9))**3
+    return {'RUA': (52*e, (-8-24*f)*e, 0), 'RLA': (40*e, 0, 0), 'LUA': (46*e, 14*e, 0), 'LLA': (66*e, 0, 0), 'Head': (-12*e, 0, 0)}
+def g_kick(t, a, c):     # sly little kick forward (pushing a cable under the sofa)
+    k = math.sin(min(1, t/0.5)*math.pi)
+    return {'RUL': (38*k, 0, 0), 'RLL': (-10*k, 0, 0), 'UT': (-4*k, 0, 0), 'LUA': (0, 0, -10*k)}
 G = {k[2:]: v for k, v in globals().items() if k.startswith('g_')}
 
 def stress_peaks(env, talk):
@@ -253,7 +288,7 @@ class Performer:
         self.idle = bt_avatar.emote(e.get('idleAnim', 'toy_idle'))   # neutral stance; life comes from the additive layer
         self.walk = {}; self.amt = e.get('amt', 1.0)
         self.look = Vector((0, 0, 0)); self.fc = ch.get('face')
-        self.held = hand_prop(self.av, e.get('prop')) if e.get('prop') else None
+        self.held = hand_prop(self.av, e.get('prop'), e) if e.get('prop') else None
         self.peaks = stress_peaks(env, self.pl['talk'])
     def _base(self, st, t):
         if st['pose'] in ('walk', 'run', 'holdwalk', 'zwalk'):
@@ -351,7 +386,7 @@ class Performer:
             ang = -86*k; arm.rotation_euler = (math.radians(ang), 0, arm.rotation_euler.z)
             arm.location = (arm.location.x, arm.location.y, 0.5*self.av['J']['LowerTorso'].z/1.99*min(1.0, k))
         if self.held:   # letter in the hand only while reading / holding / posting it
-            a = beats[i][1]; show = a in ('read', 'hold', 'post', 'reach', 'present', 'hug') and not (a == 'post' and tl > 0.62)
+            a = beats[i][1]; show = a in ('read', 'hold', 'post', 'reach', 'present', 'hug', 'call', 'selfie', 'shakeit', 'phoneup', 'pour', 'deal', 'type') and not (a == 'post' and tl > 0.62)
             if self.e.get('propShow') == 'always': show = True
             if t < self.e.get('propAt', -1): show = False
             if t >= self.e.get('propUntil', 1e9): show = False
@@ -418,7 +453,7 @@ class Performer:
         yaw = math.degrees(math.atan2(-r.x, -r.z)); pitch = math.degrees(math.atan2(r.y, math.hypot(r.x, r.z)))
         return yaw, pitch                  # behind = +-180; head/torso clamp it, point() turns it into an over-the-shoulder point
 
-def hand_prop(av, kind):
+def hand_prop(av, kind, e=None):
     """a letter held in the right hand (bone-parented; shown/hidden per beat)"""
     import bpy
     if kind == 'teddy':   # cycle01: teddy bear in the right hand
@@ -457,6 +492,26 @@ def hand_prop(av, kind):
         bpy.context.view_layer.update(); ob.matrix_world = mw
         ob['_basis'] = [v for row in ob.matrix_basis for v in row]   # the relaxed in-hand pose (restored when not aiming)
         return ob
+    if kind in ('jug', 'plug'):   # Dec 12: juice jug (downloaded model when the pack has it) / a pulled power plug with a cable tail
+        import bt_home
+        k = av['J']['LowerTorso'].z/1.99; ob = bpy.data.objects.new(av['arm'].name+'_'+kind, None); bpy.context.scene.collection.objects.link(ob)
+        if kind == 'jug':
+            m = bt_home._m([f'{bt_home.SF}/juice_pitcher_0.glb', f'{bt_home.SF}/juice_pitcher_1.glb'], (0, 0, 0), 0, h=1.5*k, name=av['arm'].name+'_jugm')
+            if not m:
+                bpy.ops.mesh.primitive_cylinder_add(radius=0.42*k, depth=1.4*k, location=(0, 0, 0.7*k)); m = bpy.context.object
+                mt = bpy.data.materials.new('jug'); mt.use_nodes = True; mt.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (1.0, 0.55, 0.15, 1); m.data.materials.append(mt)
+            m.parent = ob; m.location = (0, 0, -0.75*k)
+        else:
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0)); pl = bpy.context.object; pl.scale = (0.32*k, 0.22*k, 0.45*k)
+            mt = bpy.data.materials.new('plug'); mt.use_nodes = True; mt.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.92, 0.92, 0.9, 1); pl.data.materials.append(mt); pl.parent = ob
+            for dx in (-0.08, 0.08):
+                bpy.ops.mesh.primitive_cube_add(size=1, location=(dx*k, 0, 0.3*k)); pin = bpy.context.object; pin.scale = (0.03*k, 0.06*k, 0.18*k); pin.parent = ob
+            bpy.ops.mesh.primitive_cylinder_add(radius=0.06*k, depth=1.6*k, location=(0, 0, -1.0*k)); cb = bpy.context.object
+            mb = bpy.data.materials.new('cab'); mb.use_nodes = True; mb.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.05, 0.05, 0.06, 1); cb.data.materials.append(mb); cb.parent = ob
+        h = av['J']['RightHand']; ob.location = Vector(h)+Vector((0, -0.3*k, -0.15*k)); bpy.context.view_layer.update()
+        mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'RightHand'
+        bpy.context.view_layer.update(); ob.matrix_world = mw
+        return ob
     if kind in ('phone', 'cards'):   # Dec 11 (POV wifi01): glowing phone / a fan of playing cards in the right hand
         k = av['J']['LowerTorso'].z/1.99; ob = bpy.data.objects.new(av['arm'].name+'_'+kind, None); bpy.context.scene.collection.objects.link(ob)
         def box(sz, loc, col, em=0.0, rz=0.0):
@@ -467,7 +522,11 @@ def hand_prop(av, kind):
             c.data.materials.append(m); c.parent = ob; return c
         if kind == 'phone':
             box((0.62*k, 0.05*k, 1.15*k), (0, 0, 0), (0.05, 0.05, 0.06))
-            box((0.54*k, 0.08*k, 1.02*k), (0, 0, 0), (0.35, 0.6, 1.0), 6.0)   # screen sticks out on both faces: glows whichever way the hand turns it
+            sc = box((0.54*k, 0.08*k, 1.02*k), (0, 0, 0), (0.35, 0.6, 1.0), 6.0)   # screen sticks out on both faces: glows whichever way the hand turns it
+            img = e.get('screen') if isinstance(e, dict) else None
+            if img:   # Dec 12: real screen content ('No Internet', chat) on the glowing screen
+                mt = sc.data.materials[0]; nt = mt.node_tree; t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(img, check_existing=True)
+                b = nt.nodes['Principled BSDF']; nt.links.new(t.outputs[0], b.inputs['Base Color']); nt.links.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.6
             bpy.ops.object.light_add(type='POINT', location=(0, -0.6*k, 0.2*k)); L = bpy.context.object; L.data.energy = 40*k*k; L.data.color = (0.5, 0.72, 1.0); L.data.shadow_soft_size = 0.3; L.parent = ob; L['phonelight'] = 1
         else:
             for i, (col) in enumerate(((0.95, 0.95, 0.92), (0.95, 0.95, 0.92), (0.95, 0.2, 0.2), (0.95, 0.95, 0.92), (0.95, 0.2, 0.2))):

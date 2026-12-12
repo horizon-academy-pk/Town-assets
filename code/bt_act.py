@@ -25,6 +25,10 @@ ACTIONS = {   # action -> (kind, default face, one-shot length s or None = holds
     'read': ('g', None, None), 'tiphat': ('g', 'happy', 1.1), 'float': ('g', None, None), 'scratch': ('g', 'confused', None),
     'peek': ('g', 'curious', None), 'proud': ('g', 'proud', None), 'cry': ('g', 'cry', None), 'hush': ('g', 'sneaky', None),
     'dance': ('emote', 'excited', None), 'emote': ('emote', None, None),
+    # Dec 12 family gestures (POV v2)
+    'call': ('g', None, None), 'selfie': ('g', 'smug', None), 'type': ('g', 'bored', None), 'shakeit': ('g', 'panic', None),
+    'phoneup': ('g', 'panic', None), 'pour': ('g', 'happy', None), 'pull': ('g', 'sneaky', None), 'shove': ('g', 'grumpy', 0.7),
+    'later': ('g', 'bored', None), 'deal': ('g', 'happy', None), 'kick': ('g', 'smug', 0.6),
 }
 OLD_POSE = {   # story pose names (old jsons) -> action
     'idle': 'idle', 'stand': 'idle', 'cheer': 'cheer', 'laugh': 'laugh', 'sad': 'slump', 'scared': 'tremble', 'freeze': 'flinch',

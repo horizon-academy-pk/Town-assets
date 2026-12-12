@@ -4,7 +4,7 @@ import bpy, math, os, random, json
 from mathutils import Vector
 from bt_lib import AS, mat, hexc, _cube, _cyl
 M = 3.4   # units per metre
-WORLDS = ('pov_living', 'elm_street', 'frozen_lake', 'max_room', 'toon_street', 'rail_station', 'rail_tunnel', 'tiny_sink')
+WORLDS = ('pov_home', 'pov_living', 'elm_street', 'frozen_lake', 'max_room', 'toon_street', 'rail_station', 'rail_tunnel', 'tiny_sink')
 SF = f'{AS}/4k/models/sf'; PH = f'{AS}/4k/models/ph'; TX = f'{AS}/4k/tex'
 _CACHE = {}
 
@@ -291,6 +291,8 @@ def winter_lights(look):
 
 def build(name, look='winter_night', opts=None):
     _CACHE.clear()   # setup() opened a new .blend: old materials/collections are gone
+    if name == 'pov_home':   # POV v2 open-plan home (bt_home, Dec 12 2026)
+        import bt_home; bt_home.pov_home(look, opts); return
     if name == 'pov_living':   # In This Town POV Shorts (bt_home, Dec 11 2026)
         import bt_home; bt_home.pov_living(look, opts); return
     if name == 'toon_street':
