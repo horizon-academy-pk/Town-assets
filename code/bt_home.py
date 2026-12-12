@@ -190,7 +190,7 @@ PH = '4k/models/ph'
 
 def pov_home(look='pov_cold', opts=None):
     opts = opts or {}; warm = look == 'pov_warm'; STATE.clear(); STATE['look'] = look; PROPS.clear()
-    wall = W.pbr('pov_wall', 'painted_plaster_wall', 0.12, '#e8c9a0' if warm else '#9aa6b6')
+    wall = W.pbr('pov_wall', 'painted_plaster_wall', 0.12, '#e8c9a0' if warm else '#b4bfcc')
     accent = W.pbr('pov_wall2', 'painted_plaster_wall', 0.12, '#5f9c8c' if warm else '#56707c')
     floor = W.pbr('pov_floor', 'wood_floor', 0.08)
     W.plane((52, 36), (0, 7, 0), floor, 'floor')
@@ -348,10 +348,10 @@ def lights_home(look):
             f.rotation_euler = (math.radians(60), 0, math.radians(180))
         bpy.ops.object.light_add(type='POINT', location=(0, 7, 12)); p = bpy.context.object; p.data.energy = 1800; p.data.color = (1.0, 0.75, 0.5); p.data.shadow_soft_size = 2
     else:
-        bpy.ops.object.light_add(type='AREA', location=(0, -12, 9)); a = bpy.context.object; a.data.energy = 6500; a.data.size = 18; a.data.color = (0.62, 0.74, 1.0)
+        bpy.ops.object.light_add(type='AREA', location=(0, -12, 9)); a = bpy.context.object; a.data.energy = 11000; a.data.size = 18; a.data.color = (0.66, 0.77, 1.0)
         a.rotation_euler = (math.radians(-90), 0, 0)
-        for x, y in ((-14, 8), (14, 8)):
-            bpy.ops.object.light_add(type='POINT', location=(x, y, 14)); p = bpy.context.object; p.data.energy = 1500; p.data.color = (0.72, 0.8, 1.0); p.data.shadow_soft_size = 6
+        for x, y in ((-14, 8), (14, 8), (0, 16)):   # brighter grey daylight bounce (user: bright, not gloomy; first GPU stills mean 0.16)
+            bpy.ops.object.light_add(type='POINT', location=(x, y, 14)); p = bpy.context.object; p.data.energy = 3200; p.data.color = (0.78, 0.84, 1.0); p.data.shadow_soft_size = 6
         bpy.ops.object.light_add(type='POINT', location=(HOME['desk'][0]-2.6, HOME['desk'][1]+0.6, 4.6)); p = bpy.context.object; p.data.energy = 300; p.data.color = (1.0, 0.8, 0.55)
     for o in bpy.context.scene.objects:
         if o.type == 'LIGHT': o['world'] = 1
