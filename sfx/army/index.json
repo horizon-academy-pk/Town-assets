@@ -758,5 +758,77 @@
   "url": "https://commons.wikimedia.org/wiki/File:Alarm_clock_ticking.ogg",
   "dur": 8.0,
   "query": "clock ticking"
+ },
+ "fanfare_1": {
+  "title": "File:The Star-Spangled Banner - U.S. Army Herald Trumpets.ogg",
+  "license": "Public domain",
+  "artist": "Composition: John Stafford Smith\nPerformance: U.S. Army Herald Trumpets",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Star-Spangled_Banner_-_U.S._Army_Herald_Trumpets.ogg",
+  "dur": 8.0,
+  "query": "fanfare trumpet"
+ },
+ "fanfare_2": {
+  "title": "File:Longing and Concern (ISRC USUAN1100511).mp3",
+  "license": "CC BY 3.0",
+  "artist": "Kevin MacLeod",
+  "url": "https://commons.wikimedia.org/wiki/File:Longing_and_Concern_(ISRC_USUAN1100511).mp3",
+  "dur": 8.0,
+  "query": "fanfare trumpet"
+ },
+ "rimshot_2": {
+  "title": "File:Kevin MacLeod assorted rimshots - Bdum-bheh.wav",
+  "license": "CC BY 3.0",
+  "artist": "Kevin MacLeod",
+  "url": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_assorted_rimshots_-_Bdum-bheh.wav",
+  "dur": 3.0,
+  "query": "rimshot drum"
+ },
+ "pigeon_coo_1": {
+  "title": "File:Dove cooing.ogg",
+  "license": "Public domain",
+  "artist": "mary905",
+  "url": "https://commons.wikimedia.org/wiki/File:Dove_cooing.ogg",
+  "dur": 4.9,
+  "query": "pigeon cooing"
+ },
+ "pigeon_coo_2": {
+  "title": "File:Sunday in the city street noise2.ogg",
+  "license": "Public domain",
+  "artist": "cori",
+  "url": "https://commons.wikimedia.org/wiki/File:Sunday_in_the_city_street_noise2.ogg",
+  "dur": 5.0,
+  "query": "pigeon cooing"
+ },
+ "spoon_bowl_1": {
+  "title": "File:Mixing spices.ogg",
+  "license": "Public domain",
+  "artist": "hugh",
+  "url": "https://commons.wikimedia.org/wiki/File:Mixing_spices.ogg",
+  "dur": 3.0,
+  "query": "spoon bowl ceramic"
+ },
+ "keyboard_typing_1": {
+  "title": "File:Typing on Keychron V1 Ultra (Red Linear Switch).wav",
+  "license": "CC BY 4.0",
+  "artist": "C40115",
+  "url": "https://commons.wikimedia.org/wiki/File:Typing_on_Keychron_V1_Ultra_(Red_Linear_Switch).wav",
+  "dur": 4.0,
+  "query": "keyboard typing"
+ },
+ "keyboard_typing_2": {
+  "title": "File:Keyboard noise.ogg",
+  "license": "Public domain",
+  "artist": "No machine-readable author provided. Yuyudevil assumed (based on copyright claims).",
+  "url": "https://commons.wikimedia.org/wiki/File:Keyboard_noise.ogg",
+  "dur": 4.0,
+  "query": "keyboard typing"
+ },
+ "phone_buzz_1": {
+  "title": "File:BigSoundBank 1035",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1035.html",
+  "dur": 3.0,
+  "query": "phone vibrate"
  }
 }
