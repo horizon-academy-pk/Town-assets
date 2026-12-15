@@ -22,7 +22,7 @@ cp -r $T/kenney/suburban/{Textures,*.glb} public/pov/kenney/
 Chrome: `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --gl=angle --timeout=240000`.
 
 ## Pieces (src/)
-- `BallGuy.tsx` — the character. White ball head (r 0.19) + drawn face decal (canvas texture on a front sphere patch): eyes `sad | open | wide | cry | hype`, mouth `sing | o | grin` with an open amount 0–1 (6 cached levels). Orange hard hat (dome + brim + ridge). Black stick body (MeshBasic so sticks stay pure black). Arms = 2-bone IK (`ik()`, `handOf()`) to hand targets; fists. Props: hips, neck, headRot [nod, yaw, tilt], handL/handR.
+- `BallGuy.tsx` — the character. White ball head (r 0.19) + drawn cartoon face decal: eyes `sad | open | wide | cry | hype | laugh | scream | happy`, mouth `sing | o | grin | laugh | scream | wail | smile` with open 0–1 (8 cached levels; laugh/scream/wail open HUGE like a cartoon), `blush`. RUBBER-HOSE body: spine, arms, legs are smooth bezier tubes (`Hose`) — never visible elbow/knee joints. Stretchy IK (`ik()`, up to 1.3x reach) with elbow pole hints `poleL/poleR` (out-and-up while dancing). Head `squash` (+ squash on hits, − stretch on screams/loud notes), `hatOff`/`hatTilt` (hat pops off on a scream, lags behind dance hits). Orange hard hat. Sticks are MeshBasic pure black.
 - `Car.tsx` — cartoon convertible (extruded side profiles, rounded seats, dash, steering wheel, wheels that spin, lights). Driver at x +0.42, faces +z. `DASH_PHONE`, `WHEEL_C` exported.
 - `Phone.tsx` — phone prop with a readable lock screen (day, big time, one notification card). Use scale 1.5.
 - `glb.tsx` — downloaded models: `usePreload(urls)` OUTSIDE the canvas (Remotion's ThreeCanvas only redraws on frame change, so models that load late never show), then `<Glb url p r s>`; materials turned into toon.
@@ -37,7 +37,16 @@ Chrome: `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chro
 5. Mix: song + real SFX from `sfx/army/` (phone_buzz_1 at the buzz, whoosh_2 on a throw, cartoon_thunk_g1 trimmed 0.7 s on landing, jeep_engine_1 low at the drive-off), loudnorm -14 LUFS.
 6. Deliver MP4 + thumbnail prompt + description with tags.
 
+## Acting bar (user feedback, Dec 15 2026)
+- Limbs bend smoothly (rubber hose), no joints showing. Smooth eased moves everywhere.
+- Many expressions, pushed far: laughing = giant open D-mouth with teeth and tongue, ^ ^ eyes, tears of joy, blush; scream = huge eyes, tiny pupils, tall mouth, hat pops; cry = waterfall tears + wailing mouth.
+- Dance = WILD, a vibe: seat bounce on every beat, head-bang, side sway, raise-the-roof → windmill arm + punches at the lens → both arms waving overhead; car bounces, lowrider hop (nose up around the rear axle `PIV`), camera punch-in + shake + roll on every hit (`kick`). Dance gets 3 shots.
+- SFX on every comic beat: boing on the hat pop, boings on the car hops.
+
 ## Gotchas found (Dec 15 2026)
+- No windshield or side mirrors on the convertible: posts and mirrors block the face in side/low shots.
+- The dash phone sits RIGHT of the wheel (x 0.72) so the right hand never crosses the wheel.
+- The shock reaction starts on the cut after the phone-screen shot, never inside it.
 - Camera vs. head: over-the-shoulder cameras sit at x ≈ +1.0, behind and above, with the phone held at x 0.5 low (chest-face height) and the phone turned halfway between the head and the camera; otherwise the hat blocks the screen.
 - A windshield top bar crosses the face in front shots: no top bar, no glass.
 - Two boxes with a shared top face give jagged black stair artifacts in the ink pass: never stack coplanar boxes.
@@ -45,4 +54,4 @@ Chrome: `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chro
 - Bright yellow clips to cream under the key light: use deeper base colors (hat #d88a00).
 
 ## Done
-- "Hyping myself to go to work" car test (12 s, Dec 15 2026).
+- "Hyping myself to go to work" car test v1 (12 s) and v2 (hose limbs, big expressions, wild dance) (Dec 15 2026).

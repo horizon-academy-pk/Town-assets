@@ -1,182 +1,273 @@
-// "Ball guy": the POV-meme stick figure in 3D. White ball head with a drawn face (canvas decal), yellow hard hat,
-// black stick body, arms solved with 2-bone IK to hand targets, fists. Everything is a pure function of its props.
+// "Ball guy": the POV-meme stick figure in 3D. White ball head with a drawn cartoon face (canvas decal), orange hard
+// hat, black RUBBER-HOSE body: spine, arms and legs are smooth bezier tubes (no visible joints), arms solved with a
+// stretchy 2-bone IK. Head squash & stretch, hat lag/pop. Everything is a pure function of its props.
 import React from "react";
 import * as THREE from "three";
-import { boxG, canvasTex, cylG, M, sphG, torG } from "../inkbeat/core/kit";
+import { canvasTex, cylG, M, sphG, torG } from "../inkbeat/core/kit";
 import type { V3 } from "../inkbeat/types";
 
-export type Eyes = "sad" | "open" | "wide" | "cry" | "hype";
-export type MouthShape = "sing" | "o" | "grin";
+export type Eyes = "sad" | "open" | "wide" | "cry" | "hype" | "laugh" | "scream" | "happy";
+export type MouthShape = "sing" | "o" | "grin" | "laugh" | "scream" | "wail" | "smile";
 
 const V = (a: V3) => new THREE.Vector3(...a);
-const UP = new THREE.Vector3(0, 1, 0);
-const STICK = "#17151a";
-const HEAD_R = 0.19;
+const STICK = "#141218";
+export const HEAD_R = 0.19;
+const LIMB_R = 0.021;
 
 // ------------------------------------------------------------------ face texture
-const drawFace = (g: CanvasRenderingContext2D, eyes: Eyes, shape: MouthShape, lvl: number) => {
+const INK = "#141216";
+const MOUTH_IN = "#4a0e1a";
+const TONGUE = "#ff5a78";
+
+const drawFace = (g: CanvasRenderingContext2D, eyes: Eyes, shape: MouthShape, lvl: number, blush: boolean) => {
   g.clearRect(0, 0, 512, 512);
   g.lineCap = "round";
   g.lineJoin = "round";
-  g.strokeStyle = "#141216";
-  g.fillStyle = "#141216";
-  const ey = 238;
+  g.strokeStyle = INK;
+  g.fillStyle = INK;
+  const open = lvl / 7;
+  const ey = 232;
+  if (blush) {
+    for (const s of [-1, 1]) {
+      const gr = g.createRadialGradient(256 + s * 118, 318, 4, 256 + s * 118, 318, 46);
+      gr.addColorStop(0, "rgba(255,90,120,0.75)");
+      gr.addColorStop(1, "rgba(255,90,120,0)");
+      g.fillStyle = gr;
+      g.beginPath();
+      g.ellipse(256 + s * 118, 318, 52, 34, 0, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.fillStyle = INK;
+  }
   for (const s of [-1, 1]) {
     const ex = 256 + s * 66;
-    g.lineWidth = 9;
-    // brows
+    // ---- brows
+    g.lineWidth = 10;
     g.beginPath();
     if (eyes === "hype") {
-      g.moveTo(ex - s * 34, ey - 62);
-      g.lineTo(ex + s * 30, ey - 44);
-    } else if (eyes === "wide") {
-      g.arc(ex, ey - 28, 40, Math.PI * 1.15, Math.PI * 1.85);
+      g.moveTo(ex - s * 34, ey - 70);
+      g.lineTo(ex + s * 30, ey - 48);
+    } else if (eyes === "wide" || eyes === "scream") {
+      g.arc(ex, ey - 46, 38, Math.PI * 1.2, Math.PI * 1.8);
+    } else if (eyes === "laugh" || eyes === "happy") {
+      g.arc(ex, ey - 40, 34, Math.PI * 1.15, Math.PI * 1.85);
     } else {
-      // worried: inner end up
-      g.moveTo(ex - s * 36, ey - 72);
-      g.quadraticCurveTo(ex, ey - 58, ex + s * 34, ey - 44);
+      g.moveTo(ex - s * 36, ey - 74);
+      g.quadraticCurveTo(ex, ey - 60, ex + s * 34, ey - 44);
     }
     g.stroke();
-    // eyes
-    if (eyes === "open") {
+    // ---- eyes
+    if (eyes === "open" || eyes === "happy") {
+      const h = eyes === "happy" ? 30 : 26;
       g.beginPath();
-      g.ellipse(ex, ey, 17, 25, 0, 0, Math.PI * 2);
+      g.ellipse(ex, ey, 18, h, 0, 0, Math.PI * 2);
       g.fill();
       g.fillStyle = "#ffffff";
       g.beginPath();
-      g.arc(ex + 6, ey - 9, 6, 0, Math.PI * 2);
+      g.arc(ex + 6, ey - 10, 7, 0, Math.PI * 2);
       g.fill();
-      g.fillStyle = "#141216";
-    } else if (eyes === "wide") {
+      g.beginPath();
+      g.arc(ex - 6, ey + 10, 3.5, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = INK;
+    } else if (eyes === "wide" || eyes === "scream") {
+      const r = eyes === "scream" ? 44 : 36;
       g.fillStyle = "#ffffff";
       g.lineWidth = 7;
       g.beginPath();
-      g.arc(ex, ey, 34, 0, Math.PI * 2);
+      g.arc(ex, ey - 4, r, 0, Math.PI * 2);
       g.fill();
       g.stroke();
-      g.fillStyle = "#141216";
+      g.fillStyle = INK;
       g.beginPath();
-      g.arc(ex, ey + 2, 9, 0, Math.PI * 2);
+      g.arc(ex, ey - 2, eyes === "scream" ? 6 : 9, 0, Math.PI * 2);
       g.fill();
     } else if (eyes === "hype") {
-      g.lineWidth = 10;
+      g.lineWidth = 11;
       g.beginPath();
-      g.moveTo(ex - 26, ey - 14);
-      g.lineTo(ex + 0, ey + 2);
-      g.lineTo(ex - 26 * -1, ey - 14);
+      g.moveTo(ex - 26, ey - 16);
+      g.lineTo(ex, ey + 2);
+      g.lineTo(ex + 26, ey - 16);
       g.stroke();
-    } else {
-      // sad / cry: heavy closed lids that droop to the outside, small lash line under
-      g.lineWidth = 10;
+    } else if (eyes === "laugh") {
+      // squeezed ^ ^ arcs + tears of joy
+      g.lineWidth = 12;
       g.beginPath();
-      g.moveTo(ex - 30, ey - 4 + s * 4);
-      g.quadraticCurveTo(ex, ey + 16, ex + 30, ey - 4 - s * 4);
+      g.arc(ex, ey + 14, 28, Math.PI * 1.1, Math.PI * 1.9);
+      g.stroke();
+      g.fillStyle = "rgba(90,180,255,0.95)";
+      g.beginPath();
+      g.ellipse(ex + s * 38, ey + 14, 9, 14, s * 0.4, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = INK;
+    } else {
+      // sad / cry: heavy droopy closed lids
+      g.lineWidth = 11;
+      g.beginPath();
+      g.moveTo(ex - 30, ey - 4 + s * 5);
+      g.quadraticCurveTo(ex, ey + 18, ex + 30, ey - 4 - s * 5);
       g.stroke();
       g.lineWidth = 6;
       g.beginPath();
-      g.moveTo(ex - 22, ey + 16);
-      g.quadraticCurveTo(ex, ey + 24, ex + 22, ey + 16);
+      g.moveTo(ex - 22, ey + 18);
+      g.quadraticCurveTo(ex, ey + 26, ex + 22, ey + 18);
       g.stroke();
       if (eyes === "cry") {
-        g.fillStyle = "rgba(90,170,255,0.92)";
+        // two waterfalls
+        g.fillStyle = "rgba(80,170,255,0.95)";
         g.beginPath();
-        g.moveTo(ex - 14, ey + 18);
-        g.lineTo(ex + 14, ey + 18);
-        g.lineTo(ex + 18, 470);
-        g.lineTo(ex - 18, 470);
-        g.closePath();
+        g.moveTo(ex - 16, ey + 20);
+        g.lineTo(ex + 16, ey + 20);
+        g.bezierCurveTo(ex + 20, 360, ex + 30, 430, ex + 26, 512);
+        g.lineTo(ex - 26, 512);
+        g.bezierCurveTo(ex - 30, 430, ex - 20, 360, ex - 16, ey + 20);
         g.fill();
-        g.fillStyle = "#141216";
+        g.fillStyle = "rgba(255,255,255,0.7)";
+        g.fillRect(ex - 4, ey + 40, 5, 160);
+        g.fillStyle = INK;
       }
     }
   }
-  // mouth
-  const my = 350;
-  const open = lvl / 5;
+  // ---- mouth
+  const my = 330;
   g.lineWidth = 8;
-  if (shape === "o") {
-    const r = 18 + 22 * open;
-    g.fillStyle = "#3a0c14";
+  const fillOpen = (path: () => void, tongueY: number, tongueW: number, teeth: number) => {
+    g.fillStyle = MOUTH_IN;
     g.beginPath();
-    g.ellipse(256, my, r * 0.8, r, 0, 0, Math.PI * 2);
-    g.fill();
-    g.stroke();
-  } else if (shape === "grin") {
-    const h = 26 + 46 * open;
-    g.fillStyle = "#3a0c14";
-    g.beginPath();
-    g.moveTo(196, my - 16);
-    g.quadraticCurveTo(256, my - 6, 316, my - 16);
-    g.quadraticCurveTo(300, my + h, 256, my + h);
-    g.quadraticCurveTo(212, my + h, 196, my - 16);
+    path();
     g.fill();
     g.save();
     g.clip();
-    g.fillStyle = "#ffffff";
-    g.fillRect(190, my - 30, 140, 24);
-    g.fillStyle = "#e0566a";
+    if (teeth > 0) {
+      g.fillStyle = "#ffffff";
+      g.fillRect(150, my - 40, 212, teeth + 40);
+    }
+    g.fillStyle = TONGUE;
     g.beginPath();
-    g.ellipse(256, my + h, 34, 20, 0, 0, Math.PI * 2);
+    g.ellipse(256, tongueY, tongueW, tongueW * 0.6, 0, 0, Math.PI * 2);
     g.fill();
     g.restore();
+    g.beginPath();
+    path();
+    g.stroke();
+  };
+  if (shape === "o") {
+    const r = 18 + 30 * open;
+    fillOpen(() => g.ellipse(256, my + 10, r * 0.78, r, 0, 0, Math.PI * 2), my + 10 + r * 0.7, r * 0.55, 0);
+  } else if (shape === "scream") {
+    const h = 60 + 90 * open;
+    fillOpen(() => g.ellipse(256, my + h * 0.45, 44 + 14 * open, h * 0.6, 0, 0, Math.PI * 2), my + h * 0.85, 34, 0);
+  } else if (shape === "laugh" || shape === "grin") {
+    // big cartoon D-mouth: flat-ish top lip with teeth, deep round bottom with tongue
+    const big = shape === "laugh" ? 1 : 0.7;
+    const w = (78 + 22 * open) * big;
+    const h = (40 + 110 * open) * big;
+    fillOpen(
+      () => {
+        g.moveTo(256 - w, my - 18);
+        g.quadraticCurveTo(256, my - 4, 256 + w, my - 18);
+        g.bezierCurveTo(256 + w * 0.95, my + h * 0.9, 256 + w * 0.35, my + h, 256, my + h);
+        g.bezierCurveTo(256 - w * 0.35, my + h, 256 - w * 0.95, my + h * 0.9, 256 - w, my - 18);
+      },
+      my + h * 0.92,
+      w * 0.52,
+      14,
+    );
+  } else if (shape === "wail") {
+    // crying "WAAAH": big downturned open mouth
+    const w = 60 + 16 * open;
+    const h = 50 + 80 * open;
+    fillOpen(
+      () => {
+        g.moveTo(256 - w, my + 30);
+        g.quadraticCurveTo(256, my - 36, 256 + w, my + 30);
+        g.bezierCurveTo(256 + w * 0.8, my + h, 256 - w * 0.8, my + h, 256 - w, my + 30);
+      },
+      my + h * 0.8,
+      w * 0.45,
+      0,
+    );
+  } else if (shape === "smile") {
+    g.lineWidth = 10;
+    g.beginPath();
+    g.arc(256, my - 30, 60, Math.PI * 0.2, Math.PI * 0.8);
     g.stroke();
   } else {
-    // sad singing: a downturned mouth that opens with the song
-    const w = 30 + 12 * open;
-    const h = 6 + 52 * open;
-    g.fillStyle = "#3a0c14";
-    g.beginPath();
-    g.moveTo(256 - w, my + 10);
-    g.quadraticCurveTo(256, my - 14 - h * 0.15, 256 + w, my + 10);
-    g.quadraticCurveTo(256 + w * 0.7, my + 10 + h, 256, my + 10 + h);
-    g.quadraticCurveTo(256 - w * 0.7, my + 10 + h, 256 - w, my + 10);
-    g.fill();
-    if (open > 0.3) {
-      g.save();
-      g.clip();
-      g.fillStyle = "#e0566a";
-      g.beginPath();
-      g.ellipse(256, my + 10 + h, w * 0.7, h * 0.4, 0, 0, Math.PI * 2);
-      g.fill();
-      g.restore();
-    }
-    g.stroke();
+    // sad singing: a downturned mouth that opens with the song (bigger range)
+    const w = 32 + 22 * open;
+    const h = 6 + 90 * open;
+    fillOpen(
+      () => {
+        g.moveTo(256 - w, my + 14);
+        g.quadraticCurveTo(256, my - 14 - h * 0.12, 256 + w, my + 14);
+        g.bezierCurveTo(256 + w * 0.85, my + 14 + h, 256 - w * 0.85, my + 14 + h, 256 - w, my + 14);
+      },
+      my + 14 + h * 0.85,
+      w * 0.55,
+      0,
+    );
   }
 };
 
 const faceMats = new Map<string, THREE.MeshBasicMaterial>();
-const faceMat = (eyes: Eyes, shape: MouthShape, m: number) => {
-  const lvl = Math.max(0, Math.min(5, Math.round(m * 5)));
-  const key = `${eyes}|${shape}|${lvl}`;
+const faceMat = (eyes: Eyes, shape: MouthShape, m: number, blush: boolean) => {
+  const lvl = Math.max(0, Math.min(7, Math.round(m * 7)));
+  const key = `${eyes}|${shape}|${lvl}|${blush ? 1 : 0}`;
   let mat = faceMats.get(key);
   if (!mat) {
-    const tex = canvasTex(`face|${key}`, 512, 512, (g) => drawFace(g, eyes, shape, lvl));
+    const tex = canvasTex(`face2|${key}`, 512, 512, (g) => drawFace(g, eyes, shape, lvl, blush));
     mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
     faceMats.set(key, mat);
   }
   return mat;
 };
-const FACE_GEO = new THREE.SphereGeometry(HEAD_R * 1.004, 40, 30, Math.PI / 2 - 0.95, 1.9, 0.55, 1.95);
-const DOME_GEO = new THREE.SphereGeometry(HEAD_R * 1.07, 32, 14, 0, Math.PI * 2, 0, Math.PI / 2);
+const FACE_GEO = new THREE.SphereGeometry(HEAD_R * 1.004, 48, 36, Math.PI / 2 - 0.95, 1.9, 0.55, 2.0);
+const DOME_GEO = new THREE.SphereGeometry(HEAD_R * 1.07, 36, 16, 0, Math.PI * 2, 0, Math.PI / 2);
 
-// ------------------------------------------------------------------ sticks and IK
-const Stick: React.FC<{ a: THREE.Vector3; b: THREE.Vector3; r?: number }> = ({ a, b, r = 0.02 }) => {
-  const d = b.clone().sub(a);
-  const len = Math.max(0.001, d.length());
-  const q = new THREE.Quaternion().setFromUnitVectors(UP, d.clone().normalize());
-  const mid = a.clone().add(b).multiplyScalar(0.5);
-  return <mesh geometry={cylG(r, r, len, 10)} material={stickMat()} position={mid} quaternion={q} castShadow />;
+// ------------------------------------------------------------------ rubber-hose tubes
+const hoseCache = new Map<string, THREE.TubeGeometry>();
+const q3 = (v: THREE.Vector3) => `${v.x.toFixed(3)},${v.y.toFixed(3)},${v.z.toFixed(3)}`;
+const hoseGeo = (a: THREE.Vector3, c: THREE.Vector3, b: THREE.Vector3, r: number) => {
+  const key = `${q3(a)}|${q3(c)}|${q3(b)}|${r}`;
+  let g = hoseCache.get(key);
+  if (!g) {
+    if (hoseCache.size > 600) {
+      hoseCache.forEach((x) => x.dispose());
+      hoseCache.clear();
+    }
+    g = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, c, b), 28, r, 12, false);
+    hoseCache.set(key, g);
+  }
+  return g;
 };
 let _sm: THREE.Material | null = null;
 const stickMat = () => (_sm ??= new THREE.MeshBasicMaterial({ color: STICK }));
+/** a smooth bent limb from a through (≈) mid to b, with round caps */
+const Hose: React.FC<{ a: THREE.Vector3; mid: THREE.Vector3; b: THREE.Vector3; r?: number }> = ({ a, mid, b, r = LIMB_R }) => {
+  // control point so the quadratic curve passes through `mid` at its middle
+  const c = mid.clone().multiplyScalar(2).sub(a.clone().add(b).multiplyScalar(0.5));
+  return (
+    <>
+      <mesh geometry={hoseGeo(a, c, b, r)} material={stickMat()} castShadow />
+      <mesh geometry={sphG(r, 12)} material={stickMat()} position={a} />
+      <mesh geometry={sphG(r, 12)} material={stickMat()} position={b} />
+    </>
+  );
+};
 
-/** 2-bone IK: shoulder s, target t, bone lengths a,b, pole hint p (world direction the elbow bends toward) */
+/** stretchy 2-bone IK: shoulder s, target t, bones a,b, pole = direction the elbow bends toward.
+ *  Past full reach the limb stretches (cartoon) up to 1.3x. */
 export const ik = (s: THREE.Vector3, t: THREE.Vector3, a: number, b: number, pole: THREE.Vector3) => {
   const d = t.clone().sub(s);
   const dir = d.clone().normalize();
-  const L = Math.min(d.length(), a + b - 1e-3);
-  const x = (a * a - b * b + L * L) / (2 * L);
-  const h = Math.sqrt(Math.max(0, a * a - x * x));
+  const reach = a + b;
+  const L = Math.min(d.length(), reach * 1.3);
+  const k = L > reach * 0.999 ? L / (reach * 0.999) : 1;
+  const A = a * k;
+  const B = b * k;
+  const Lc = Math.min(L, (A + B) * 0.999);
+  const x = (A * A - B * B + Lc * Lc) / (2 * Lc);
+  const h = Math.sqrt(Math.max(0, A * A - x * x));
   const p = pole.clone().sub(dir.clone().multiplyScalar(pole.dot(dir))).normalize();
   const elbow = s.clone().add(dir.clone().multiplyScalar(x)).add(p.multiplyScalar(h));
   const hand = s.clone().add(dir.clone().multiplyScalar(L));
@@ -190,70 +281,74 @@ export type GuyProps = {
   headRot?: V3;
   handL: V3;
   handR: V3;
+  /** elbow bend hints (world directions); default out, down and back */
+  poleL?: V3;
+  poleR?: V3;
   eyes: Eyes;
   mouth: MouthShape;
   open: number;
-  /** knees forward direction length */
-  seated?: boolean;
-  /** called with the solved right hand (world in the parent frame) so props can follow */
+  blush?: boolean;
+  /** head squash (+) / stretch (-) */
+  squash?: number;
+  /** hat offset relative to the head (lag / pop): [x, y, z] and extra tilt */
+  hatOff?: V3;
+  hatTilt?: number;
   children?: React.ReactNode;
 };
 
 export const ARM = 0.27;
-
+const shoulder = (p: GuyProps, side: "L" | "R") => V(p.neck).add(new THREE.Vector3(side === "R" ? 0.1 : -0.1, -0.06, 0));
 export const handOf = (p: GuyProps, side: "L" | "R") => {
-  const n = V(p.neck);
-  const s = n.clone().add(new THREE.Vector3(side === "R" ? 0.11 : -0.11, -0.05, 0));
-  const pole = new THREE.Vector3(side === "R" ? 1 : -1, -0.6, -0.4);
-  return ik(s, V(side === "R" ? p.handR : p.handL), ARM, ARM, pole);
+  const pole = p[side === "R" ? "poleR" : "poleL"] ?? [side === "R" ? 1 : -1, -0.6, -0.4];
+  return ik(shoulder(p, side), V(side === "R" ? p.handR : p.handL), ARM, ARM, V(pole));
 };
 
 export const BallGuy: React.FC<GuyProps> = (p) => {
   const hip = V(p.hip);
   const neck = V(p.neck);
   const up = neck.clone().sub(hip).normalize();
-  const headC = neck.clone().add(up.clone().multiplyScalar(HEAD_R * 0.92));
+  const headC = neck.clone().add(up.clone().multiplyScalar(HEAD_R * 0.9));
   const r = p.headRot ?? [0, 0, 0];
+  const sq = p.squash ?? 0;
+  // spine bends with the lean: the middle sits a little behind the straight line
+  const spineMid = hip.clone().add(neck).multiplyScalar(0.5).add(new THREE.Vector3(0, 0, -0.03));
   const arms = (["L", "R"] as const).map((side) => {
-    const sh = neck.clone().add(new THREE.Vector3(side === "R" ? 0.11 : -0.11, -0.05, 0));
+    const sh = shoulder(p, side);
     const { elbow, hand } = handOf(p, side);
     return { side, sh, elbow, hand };
   });
   const legs = [-1, 1].map((s) => {
     const h = hip.clone().add(new THREE.Vector3(s * 0.07, 0, 0));
-    const knee = h.clone().add(new THREE.Vector3(s * 0.03, 0.05, 0.4));
-    const foot = knee.clone().add(new THREE.Vector3(0, -0.42, 0.08));
+    const foot = h.clone().add(new THREE.Vector3(s * 0.05, -0.38, 0.5));
+    const knee = h.clone().add(new THREE.Vector3(s * 0.04, 0.06, 0.38));
     return { h, knee, foot };
   });
+  const hatOff = p.hatOff ?? [0, 0, 0];
   return (
     <group>
-      {/* body: one stick from hip to neck, shoulders bar */}
-      <Stick a={hip} b={neck} r={0.024} />
-      <Stick a={arms[0].sh} b={arms[1].sh} r={0.02} />
+      <Hose a={hip} mid={spineMid} b={neck} r={0.025} />
       {arms.map((a) => (
         <group key={a.side}>
-          <Stick a={a.sh} b={a.elbow} />
-          <Stick a={a.elbow} b={a.hand} />
-          <mesh geometry={sphG(0.02, 10)} material={stickMat()} position={a.elbow} />
-          {/* fist */}
-          <mesh geometry={sphG(0.036, 14)} material={stickMat()} position={a.hand} scale={[1, 0.9, 1.1]} castShadow />
+          <Hose a={neck.clone().add(new THREE.Vector3(0, -0.06, 0))} mid={a.sh.clone().add(new THREE.Vector3(0, 0.01, 0)).lerp(neck, 0.35)} b={a.sh} />
+          <Hose a={a.sh} mid={a.elbow} b={a.hand} />
+          <mesh geometry={sphG(0.038, 16)} material={stickMat()} position={a.hand} scale={[1, 0.92, 1.1]} castShadow />
         </group>
       ))}
       {legs.map((l, i) => (
         <group key={i}>
-          <Stick a={l.h} b={l.knee} />
-          <Stick a={l.knee} b={l.foot} />
-          <mesh geometry={boxG(0.07, 0.04, 0.14)} material={stickMat()} position={l.foot.clone().add(new THREE.Vector3(0, 0, 0.04))} />
+          <Hose a={l.h} mid={l.knee} b={l.foot} />
+          <mesh geometry={sphG(0.045, 14)} material={stickMat()} position={l.foot} scale={[0.8, 0.55, 1.5]} />
         </group>
       ))}
-      {/* head */}
+      {/* head (squash & stretch around its bottom) */}
       <group position={headC} rotation={[r[0], r[1], r[2]]}>
-        <M g={sphG(HEAD_R, 40)} c="#f3f0ea" />
-        <mesh geometry={FACE_GEO} material={faceMat(p.eyes, p.mouth, p.open)} renderOrder={2} />
-        {/* hard hat: dome, brim, ridge */}
-        <group position={[0, HEAD_R * 0.32, -0.012]} rotation={[-0.12, 0, 0.05]}>
+        <group scale={[1 + sq * 0.6, 1 - sq, 1 + sq * 0.6]}>
+          <M g={sphG(HEAD_R, 48)} c="#f4f1ea" />
+          <mesh geometry={FACE_GEO} material={faceMat(p.eyes, p.mouth, p.open, !!p.blush)} renderOrder={2} />
+        </group>
+        <group position={[hatOff[0], HEAD_R * 0.32 * (1 - sq) + hatOff[1], -0.012 + hatOff[2]]} rotation={[-0.12, 0, 0.05 + (p.hatTilt ?? 0)]}>
           <M g={DOME_GEO} c="#d88a00" s={[1, 0.82, 1]} />
-          <M g={cylG(HEAD_R * 1.13, HEAD_R * 1.16, 0.014, 32)} c="#c87800" p={[0, 0.004, 0.02]} />
+          <M g={cylG(HEAD_R * 1.13, HEAD_R * 1.16, 0.014, 36)} c="#c87800" p={[0, 0.004, 0.02]} />
           <M g={torG(HEAD_R * 1.05, 0.013, Math.PI)} c="#b86c00" r={[0, Math.PI / 2, 0]} s={[1, 0.82, 1]} />
         </group>
       </group>

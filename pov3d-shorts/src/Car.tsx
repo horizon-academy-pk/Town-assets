@@ -20,7 +20,7 @@ export const BODY = "#1a32c8";
 export const SEAT = "#e0146a";
 export const WHEEL_C: [number, number, number] = [0.42, 1.05, 0.36];
 export const WHEEL_R = 0.17;
-export const DASH_PHONE: [number, number, number] = [0.1, 1.018, 0.56];
+export const DASH_PHONE: [number, number, number] = [0.72, 1.018, 0.56];
 
 const extrude = (pts: [number, number][], depth: number, bevel = 0.05) => {
   const s = new THREE.Shape();
@@ -146,17 +146,6 @@ export const Car: React.FC<{ spin?: number; bounce?: number }> = ({ spin = 0, bo
         ))}
         <M g={rb(1.5, 0.16, 0.5, 0.06)} c={SEAT} tex="fabric" p={[0, 0.72, -1.15]} />
         <M g={rb(1.5, 0.5, 0.15, 0.06)} c="#c8106a" tex="fabric" p={[0, 0.98, -1.45]} r={[-0.12, 0, 0]} />
-        {/* windshield: frame + faint glass */}
-        {[-1, 1].map((s) => (
-          <M key={s} g={cylG(0.025, 0.025, 0.44, 10)} c="#15151c" p={[s * 0.8, 1.17, 0.62]} r={[-0.5, 0, s * 0.04]} />
-        ))}
-        {/* mirrors */}
-        {[-1, 1].map((s) => (
-          <group key={s} position={[s * 0.98, 1.02, 0.62]}>
-            <M g={boxG(0.16, 0.1, 0.06)} c={BODY} />
-            <M g={boxG(0.13, 0.075, 0.01)} c="#c8d8e8" p={[0, 0, -0.032]} />
-          </group>
-        ))}
         {/* front: lights, grille, plate, bumper */}
         {[-1, 1].map((s) => (
           <group key={s}>

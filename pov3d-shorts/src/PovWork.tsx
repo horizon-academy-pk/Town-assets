@@ -1,6 +1,7 @@
-// POV 3D test: "Pov: me hyping myself to go to work everyday". Ball guy in his car, lip-syncing the song.
+// POV 3D: "Pov: me hyping myself to go to work everyday". Ball guy in his car, lip-syncing the song.
 // Shots (cut on song beats): wide -> face CU -> phone buzzes on the dash, he grabs it -> over-the-shoulder phone
-// screen -> shock CU, throws the phone to the back seat -> low hype shot (fist pumps) -> high wide, car rolls off.
+// screen -> scream CU (hat pops), throws the phone to the back seat, wails -> WILD DANCE: low hype shot (raise the roof),
+// laughing face CU (head-bang, windmill arm), high wide with the car hopping like a lowrider and rolling off.
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import * as THREE from "three";
@@ -21,21 +22,23 @@ export const POV_FPS = 30;
 export const POV_FRAMES = Math.floor(SONG.dur * POV_FPS);
 const MOUTH = SONG.mouth as number[];
 
-const CUTS = [0, 1.97, 3.13, 4.77, 6.9, 8.53, 10.17, 99];
+const CUTS = [0, 1.97, 3.13, 4.77, 6.9, 8.53, 9.47, 10.63, 99];
 const T = {
   buzz: 3.2,
-  reach: 3.75,
-  grab: 4.25,
-  view: 4.72,
-  shock: 6.15,
-  windup: 7.5,
+  reach: 3.55,
+  grab: 4.1,
+  view: 4.6,
+  shock: 6.9,
+  windup: 7.55,
   release: 7.85,
   land: 8.3,
   hype: 8.53,
-  slump: 10.3,
-  lift: 10.95,
-  roll: 11.1,
+  d2: 9.47,
+  d3: 10.63,
+  roll: 11.25,
 };
+/** dance beat period (s): the song's pulse after the drop */
+const P = 0.47;
 
 const cl = (x: number) => Math.min(1, Math.max(0, x));
 const sm = (a: number, b: number, t: number) => {
@@ -45,6 +48,8 @@ const sm = (a: number, b: number, t: number) => {
 const mix = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const pulse = (t: number, beats: number[], w = 0.28) => beats.reduce((m, b) => Math.max(m, t >= b ? Math.exp(-(t - b) / w) : 0), 0);
+/** a window that fades in over `e` at a and out over `e` at b */
+const win = (a: number, b: number, t: number, e = 0.12) => sm(a - e, a + e * 0.5, t) * (1 - sm(b - e, b + e * 0.5, t));
 
 // bright, saturated cartoon look: black stays black (no lift), less ambient, punchy saturation
 const POP = mk({
@@ -91,12 +96,21 @@ const Suburb: React.FC = () => (
 );
 
 // ------------------------------------------------------------------ the act
-type Act = GuyProps & { phone: { p: V3; q: THREE.Quaternion; lit: number } | null; carZ: number; spin: number; bounce: number };
+type Act = GuyProps & {
+  phone: { p: V3; q: THREE.Quaternion; lit: number } | null;
+  carZ: number;
+  spin: number;
+  bounce: number;
+  hop: number;
+  sway: number;
+  beat: number;
+};
 
 const HIP: V3 = [0.42, 0.8, -0.13];
 const NECK: V3 = [0.42, 1.18, -0.07];
 const WHL: V3 = [WHEEL_C[0] - 0.15, WHEEL_C[1] + 0.03, WHEEL_C[2] - 0.02];
 const WHR: V3 = [WHEEL_C[0] + 0.15, WHEEL_C[1] + 0.03, WHEEL_C[2] - 0.02];
+const PHONE_HOLD: V3 = [0.5, 1.2, 0.3];
 
 const act = (t: number): Act => {
   const fi = Math.min(MOUTH.length - 1, Math.max(0, Math.round(t * POV_FPS)));
@@ -104,83 +118,122 @@ const act = (t: number): Act => {
   const beat = pulse(t, SONG.beats);
   const sway = Math.sin(t * 2.6);
 
-  // --- body lean (reach for the phone, slump on the wheel)
-  const reach = sm(T.reach - 0.15, T.grab, t) * (1 - sm(T.grab, T.view, t));
-  const slump = sm(T.slump, T.slump + 0.3, t) * (1 - sm(T.lift, T.lift + 0.35, t));
-  const hype = sm(T.hype - 0.08, T.hype + 0.12, t) * (1 - sm(T.slump - 0.15, T.slump, t));
-  let neck = add(NECK, [0.02 * sway, -0.01 * beat, 0]);
-  neck = mix(neck, [0.3, 1.1, 0.16], reach);
-  neck = mix(neck, [0.42, 1.1, 0.2], slump);
-  neck = add(neck, [0, 0.04 * hype * beat, 0]);
-  const hip = HIP;
+  // dance clock: ph in beats since the drop; impact (down) on every beat
+  const dance = sm(T.hype - 0.06, T.hype + 0.1, t);
+  const ph = Math.max(0, (t - T.hype) / P);
+  const bounceU = 1 - Math.abs(Math.cos(Math.PI * ph)); // 0 on the beat (down), 1 between (up)
+  const impact = Math.exp(-((ph % 1) * P) / 0.09) * dance; // sharp hit on each beat
+  const d1 = win(T.hype, T.d2, t, 0.1);
+  const d2 = win(T.d2, T.d3, t, 0.1);
+  const d3 = sm(T.d3 - 0.1, T.d3 + 0.05, t);
 
-  // --- hands: on the wheel, dramatic lifts, the phone, the throw, the hype pumps
+  // --- body: reach lean, dance bounce in the seat, side sway
+  const reach = sm(T.reach - 0.1, T.grab, t) * (1 - sm(T.grab, T.view, t));
+  const scream = win(T.shock, T.windup, t, 0.06);
+  let hip: V3 = add(HIP, [0, 0.09 * bounceU * dance, 0]);
+  let neck: V3 = add(NECK, [0.02 * sway * (1 - dance), -0.012 * beat * (1 - dance), 0]);
+  neck = mix(neck, [0.52, 1.12, 0.12], reach);
+  neck = add(neck, [0, 0.03 * scream, -0.03 * scream]);
+  const swayD = Math.sin(Math.PI * ph) * dance; // left-right every 2 beats
+  neck = add(neck, [0.1 * swayD, 0.09 * bounceU * dance + 0.03 * bounceU * dance, 0.04 * Math.cos(2 * Math.PI * ph) * dance]);
+  hip = add(hip, [0.03 * swayD, 0, 0]);
+
+  // --- hands
   let hL: V3 = WHL;
   let hR: V3 = WHR;
+  // singing: big dramatic lifts like the reference (one fist to the sky, then the other)
   const liftR = sm(0.85, 1.15, t) * (1 - sm(1.75, 2.05, t));
   const liftL = sm(2.2, 2.45, t) * (1 - sm(2.85, 3.1, t));
-  hR = mix(hR, [0.7, 1.5, 0.12], liftR);
-  hL = mix(hL, [0.12, 1.48, 0.14], liftL);
-  // grab: reach to the dash phone, bring it in front of the face
+  hR = mix(hR, [0.74, 1.6, 0.16], liftR);
+  hL = mix(hL, [0.08, 1.58, 0.16], liftL);
+  hR = add(hR, [0, 0.04 * Math.sin(t * 9) * liftR, 0]);
+  hL = add(hL, [0, 0.04 * Math.sin(t * 9) * liftL, 0]);
+  // grab the buzzing phone (dash, right of the wheel) and bring it up
   const toPhone = sm(T.reach, T.grab, t);
   const toFace = sm(T.grab + 0.05, T.view, t);
-  const phoneHold: V3 = [0.5, 1.2, 0.3];
-  hR = mix(hR, add(DASH_PHONE, [0, 0.03, -0.02]), toPhone);
-  hR = mix(hR, phoneHold, toFace);
-  // shock: the phone drops to the chest so the face reads, the hand shakes; then wind up and throw
-  hR = mix(hR, [0.56, 1.06, 0.32], sm(T.shock - 0.05, T.shock + 0.15, t));
-  const shake = sm(T.shock, T.shock + 0.1, t) * (1 - sm(T.windup - 0.1, T.windup, t));
-  hR = add(hR, [0.01 * Math.sin(t * 40) * shake, 0.008 * Math.sin(t * 33) * shake, 0]);
-  const wind = sm(T.windup, T.release - 0.08, t);
-  const fling = sm(T.release - 0.08, T.release + 0.12, t);
-  hR = mix(hR, [0.66, 1.45, -0.18], wind * (1 - fling));
-  hR = mix(hR, [0.62, 1.3, 0.36], fling * (1 - sm(T.land, T.hype, t)));
-  hR = mix(hR, WHR, sm(T.land, T.hype - 0.05, t));
-  // hands to face while crying (8.0 - 8.5)
-  const sob = sm(T.release + 0.1, T.land, t) * (1 - sm(T.hype - 0.12, T.hype, t));
-  hL = mix(hL, [0.3, 1.32, 0.16], sob);
-  // hype: alternating fist pumps on the beats
-  const pumpA = 0.5 + 0.5 * Math.sin((t - T.hype) * Math.PI * 2 * 1.6);
-  const upL: V3 = [0.12, 1.4 + 0.24 * pumpA, 0.1];
-  const upR: V3 = [0.74, 1.4 + 0.24 * (1 - pumpA), 0.1];
-  hL = mix(hL, upL, hype);
-  hR = mix(hR, upR, hype);
-  // slump: forearms on the wheel
-  hL = mix(hL, [0.26, 1.12, 0.34], slump);
-  hR = mix(hR, [0.58, 1.12, 0.34], slump);
+  hR = mix(hR, add(DASH_PHONE, [0, 0.035, -0.03]), toPhone);
+  hR = mix(hR, PHONE_HOLD, toFace);
+  // scream: phone hand drops to the chest and shakes, other hand slaps the cheek
+  const drop = sm(T.shock - 0.02, T.shock + 0.12, t);
+  hR = mix(hR, [0.6, 1.08, 0.3], drop);
+  hR = add(hR, [0.012 * Math.sin(t * 47) * scream, 0.01 * Math.sin(t * 39) * scream, 0]);
+  hL = mix(hL, [0.22, 1.3, 0.1], scream);
+  // wind up over the shoulder and throw to the back seat
+  const wind = sm(T.windup, T.release - 0.06, t);
+  const fling = sm(T.release - 0.06, T.release + 0.12, t);
+  hR = mix(hR, [0.68, 1.52, -0.2], wind * (1 - fling));
+  hR = mix(hR, [0.62, 1.3, 0.38], fling * (1 - sm(T.land, T.hype, t)));
+  hR = mix(hR, WHR, sm(T.land, T.hype - 0.05, t) * (1 - dance));
+  // wail: both hands to the eyes
+  const sob = win(T.release + 0.12, T.hype, t, 0.08);
+  hL = mix(hL, [0.3, 1.36, 0.14], sob);
+  hR = mix(hR, [0.54, 1.36, 0.14], sob * 0.85);
+  // DANCE 1: raise the roof (both palms push up on every beat)
+  const roofY = 1.5 + 0.2 * bounceU;
+  hL = mix(hL, [0.18 - 0.04 * swayD, roofY + 0.06, 0.08], d1);
+  hR = mix(hR, [0.66 - 0.04 * swayD, roofY + 0.06, 0.08], d1);
+  // DANCE 2: windmill right arm, left fist punches toward the lens on the beat
+  const wa = (Math.PI * 2 * (t - T.d2)) / (2 * P);
+  const wm: V3 = [0.82 + 0.24 * Math.cos(wa), 1.52 + 0.24 * Math.sin(wa), 0.02];
+  const punch = 1 - Math.abs(Math.cos(Math.PI * ph));
+  hR = mix(hR, wm, d2);
+  hL = mix(hL, [0.12, 1.22 + 0.05 * punch, 0.18 + 0.2 * punch], d2);
+  // DANCE 3: both arms waving overhead side to side
+  const wave = Math.sin((Math.PI * (t - T.d3)) / P);
+  hL = mix(hL, [0.12 + 0.2 * wave, 1.66, 0.04], d3);
+  hR = mix(hR, [0.72 + 0.2 * wave, 1.66, 0.04], d3);
+  // elbows: out and down normally, up-and-out while dancing (rubber-hose arcs)
+  const poleR: V3 = mix([1, -0.6, -0.4], [1, 0.25, 0.1], dance);
+  const poleL: V3 = mix([-1, -0.6, -0.4], [-1, 0.25, 0.1], dance);
 
   // --- head
   const look = sm(T.buzz + 0.1, T.buzz + 0.35, t) * (1 - sm(T.view - 0.2, T.view, t));
-  const read = sm(T.view - 0.2, T.view, t) * (1 - sm(T.windup, T.windup + 0.1, t));
-  const nod = 0.06 * beat + 0.05 * sway + 0.32 * look + 0.18 * read + 0.55 * slump - 0.25 * hype * beat - 0.15 * sob;
-  const yaw = -0.55 * look - 0.06 * read + 0.4 * sm(T.windup, T.release, t) * (1 - sm(T.release, T.land, t));
-  const tilt = 0.14 * Math.sin(t * 2.1) * (1 - hype) + 0.18 * hype * Math.sin(t * 9.0) - 0.2 * sob;
+  const read = sm(T.view - 0.2, T.view, t) * (1 - sm(T.shock - 0.05, T.shock, t));
+  const bang = Math.cos(2 * Math.PI * ph) * dance; // head-bang, down on the beat
+  const nod =
+    (0.08 * beat + 0.07 * sway) * (1 - dance) + 0.3 * look + 0.2 * read - 0.12 * scream + 0.2 * sob +
+    (0.26 * bang - 0.08) * dance * (1 - d3 * 0.4);
+  const yaw = 0.45 * look - 0.06 * read + 0.45 * sm(T.windup, T.release, t) * (1 - sm(T.release, T.land, t)) + 0.35 * Math.sin(Math.PI * ph * 0.5) * d2;
+  const tilt = 0.16 * Math.sin(t * 2.1) * (1 - dance) + 0.22 * swayD - 0.25 * sob + 0.08 * Math.sin(t * 31) * scream;
+  // squash on impacts and the scream stretch
+  const squash = 0.1 * impact - 0.16 * scream * Math.exp(-(t - T.shock) / 0.35) - 0.07 * song * (1 - dance) * (1 - scream);
+  // hat: pops off the head on the scream, lags behind every dance hit
+  const pop = t >= T.shock ? Math.max(0, Math.sin(Math.PI * cl((t - T.shock) / 0.42))) : 0;
+  const hatLag = Math.max(0, Math.sin(Math.PI * 2 * ph - 0.9)) * dance;
+  const hatOff: V3 = [0, 0.2 * pop + 0.035 * hatLag, 0];
+  const hatTilt = 0.35 * pop * Math.sin(t * 20) + 0.12 * swayD;
 
   // --- face
   let eyes: Eyes = "sad";
   let shape: MouthShape = "sing";
-  let open = song;
+  let open = Math.min(1, song * 1.15);
+  let blush = false;
   if (t >= T.buzz + 0.1 && t < T.shock) {
     eyes = "open";
-    open = song * 0.35;
-  }
-  if (t >= T.shock && t < T.windup + 0.2) {
-    eyes = "wide";
     shape = "o";
-    open = 0.4 + 0.6 * song;
+    open = 0.15 + song * 0.3;
   }
-  if (t >= T.windup + 0.2 && t < T.hype) {
-    eyes = "cry";
-    open = Math.max(0.5, song);
+  if (t >= T.shock && t < T.windup) {
+    eyes = "scream";
+    shape = "scream";
+    open = 0.55 + 0.45 * song;
   }
-  if (t >= T.hype && t < T.slump) {
+  if (t >= T.windup && t < T.release + 0.12) {
     eyes = "hype";
     shape = "grin";
-    open = 0.3 + 0.7 * song;
+    open = 0.2;
   }
-  if (t >= T.slump) {
+  if (t >= T.release + 0.12 && t < T.hype) {
     eyes = "cry";
-    open = song;
+    shape = "wail";
+    open = 0.5 + 0.5 * song;
+  }
+  if (t >= T.hype) {
+    const alt = Math.floor(ph / 2) % 2 === 0;
+    eyes = d2 > 0.5 ? "laugh" : alt ? "hype" : "laugh";
+    shape = "laugh";
+    open = Math.min(1, 0.45 + 0.4 * song + 0.25 * bounceU);
+    blush = true;
   }
 
   // --- phone: dash (buzzing) -> hand -> flies to the back seat
@@ -188,48 +241,57 @@ const act = (t: number): Act => {
   let phone: Act["phone"] = null;
   const buzzing = t >= T.buzz && t < T.grab ? 1 : 0;
   const lit = t >= T.buzz ? 1 : 0.15;
+  const gp = { hip, neck, handL: hL, handR: hR, poleR, poleL, eyes, mouth: shape, open } as GuyProps;
   if (t < T.grab) {
     const j = buzzing * Math.sin(t * 90) * 0.004;
-    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0.3 + buzzing * Math.sin(t * 70) * 0.05));
+    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, -0.3 + buzzing * Math.sin(t * 70) * 0.05));
     phone = { p: add(DASH_PHONE, [j, 0, 0]), q, lit };
   } else if (t < T.release) {
-    const gp = { hip, neck, handL: hL, handR: hR, eyes, mouth: shape, open } as GuyProps;
     const hand = handOf(gp, "R").hand;
-    const p: V3 = [hand.x - 0.0, hand.y + 0.075, hand.z + 0.01];
+    const p: V3 = [hand.x, hand.y + 0.075, hand.z + 0.01];
     const o = new THREE.Object3D();
     o.position.set(...p);
-    const flat = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0.3));
+    const flat = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, -0.3));
     const ots = mix(head, [0.95, 1.62, -0.45], 0.5);
     o.lookAt(ots[0], ots[1], ots[2]);
     const q = flat.clone().slerp(o.quaternion, sm(T.grab, T.view - 0.1, t));
     phone = { p, q, lit };
   } else {
     const u = cl((t - T.release) / (T.land - T.release));
-    const a: V3 = [0.62, 1.5, 0.3];
+    const a: V3 = [0.66, 1.56, -0.1];
     const b: V3 = [-0.25, 0.82, -1.18];
-    const p: V3 = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + 0.9 * Math.sin(Math.PI * u) * (u < 1 ? 1 : 0), a[2] + (b[2] - a[2]) * u];
+    const p: V3 = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + 0.7 * Math.sin(Math.PI * u) * (u < 1 ? 1 : 0), a[2] + (b[2] - a[2]) * u];
     const spin = Math.min(u, 1) * 9;
     const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(spin, spin * 0.6, 0));
     if (u >= 1) q.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0.8));
     phone = { p, q, lit: u >= 1 ? 0.15 : 1 };
   }
 
-  // --- car rolls off at the end; idle bounce with the beat
-  const roll = sm(T.roll, T.roll + 0.9, t) * (t - T.roll) * 1.2;
-  const carZ = Math.max(0, roll);
+  // --- car: idle bounce, dance bounce, lowrider hops in the last shot, then it rolls off
+  const roll = Math.max(0, sm(T.roll, T.roll + 0.8, t) * (t - T.roll) * 1.5);
+  const hopU = d3 * Math.max(0, Math.sin(Math.PI * ((t - T.d3) / P))) ** 2;
   return {
     hip,
     neck,
     headRot: [nod, yaw, tilt],
     handL: hL,
     handR: hR,
+    poleL,
+    poleR,
     eyes,
     mouth: shape,
     open,
+    blush,
+    squash,
+    hatOff,
+    hatTilt,
     phone,
-    carZ,
-    spin: carZ / 0.36,
-    bounce: 0.012 * beat + 0.006 * Math.sin(t * 5.2),
+    carZ: roll,
+    spin: roll / 0.36,
+    bounce: (0.012 * beat + 0.006 * Math.sin(t * 5.2)) * (1 - dance) + 0.035 * bounceU * dance * (1 - d3),
+    hop: 0.16 * hopU,
+    sway: 0.035 * swayD,
+    beat: impact,
   };
 };
 
@@ -239,22 +301,23 @@ const HEAD: V3 = [0.42, 1.36, -0.05];
 const SHOTS: Shot[] = [
   { a: { pos: [0.75, 1.58, 4.0], look: [0.32, 1.12, 0], fov: 38 }, b: { pos: [0.7, 1.55, 3.4], look: [0.34, 1.15, 0], fov: 38 } },
   { a: { pos: [0.6, 1.45, 1.3], look: HEAD, fov: 36 }, b: { pos: [0.58, 1.43, 1.12], look: HEAD, fov: 36 } },
-  { a: { pos: [-0.95, 1.6, 1.35], look: [0.25, 1.14, 0.3], fov: 48 }, b: { pos: [-0.85, 1.55, 1.2], look: [0.28, 1.14, 0.28], fov: 46 } },
+  { a: { pos: [1.55, 1.55, 1.45], look: [0.6, 1.13, 0.32], fov: 46 }, b: { pos: [1.4, 1.5, 1.3], look: [0.6, 1.15, 0.3], fov: 44 } },
   { a: { pos: [1.1, 1.64, -0.44], look: [0.52, 1.27, 0.3], fov: 34 }, b: { pos: [0.98, 1.6, -0.38], look: [0.5, 1.27, 0.3], fov: 32 } },
-  { a: { pos: [0.15, 1.42, 1.45], look: [0.45, 1.3, -0.05], fov: 48 }, b: { pos: [0.2, 1.4, 1.3], look: [0.43, 1.32, -0.1], fov: 50 } },
-  { a: { pos: [1.15, 1.22, 2.6], look: [0.4, 1.42, 0.0], fov: 46 }, b: { pos: [1.05, 1.2, 2.25], look: [0.4, 1.44, 0.0], fov: 46 } },
-  { a: { pos: [1.4, 3.2, 5.6], look: [0.2, 1.0, 0.3], fov: 42 }, b: { pos: [1.8, 3.6, 7.0], look: [0.2, 0.9, 1.0], fov: 42 }, follow: true },
+  { a: { pos: [0.3, 1.42, 1.55], look: [0.42, 1.34, -0.05], fov: 46 }, b: { pos: [0.32, 1.4, 1.38], look: [0.42, 1.34, -0.05], fov: 46 } },
+  { a: { pos: [1.15, 1.22, 2.6], look: [0.4, 1.46, 0.0], fov: 48 }, b: { pos: [1.05, 1.2, 2.3], look: [0.4, 1.48, 0.0], fov: 48 } },
+  { a: { pos: [0.3, 1.3, 1.6], look: [0.46, 1.44, -0.05], fov: 54 }, b: { pos: [0.36, 1.29, 1.4], look: [0.46, 1.44, -0.05], fov: 54 } },
+  { a: { pos: [1.4, 3.0, 5.4], look: [0.2, 1.1, 0.3], fov: 42 }, b: { pos: [1.8, 3.5, 7.0], look: [0.2, 0.95, 1.2], fov: 42 }, follow: true },
 ];
-const camAt = (t: number, carZ: number): Cam => {
+const camAt = (t: number, carZ: number, kick: number): Cam => {
   let i = 0;
   while (t >= CUTS[i + 1]) i++;
   const s = SHOTS[Math.min(i, SHOTS.length - 1)];
   const u = sm(CUTS[i], Math.min(CUTS[i + 1], 12.2), t);
   const c: Cam = { pos: mix(s.a.pos, s.b.pos, u), look: mix(s.a.look, s.b.look, u), fov: s.a.fov + (s.b.fov - s.a.fov) * u };
-  // a little handheld breathing
-  const hh: V3 = [0.012 * Math.sin(t * 1.7 + i), 0.01 * Math.sin(t * 2.3 + 2 * i), 0];
+  // handheld breathing + a punch-in and a shake on every dance hit
+  const hh: V3 = [0.012 * Math.sin(t * 1.7 + i) + 0.02 * kick * Math.sin(t * 61), 0.01 * Math.sin(t * 2.3 + 2 * i) + 0.016 * kick * Math.sin(t * 53), 0];
   const z = s.follow ? carZ * 0.5 : carZ;
-  return { pos: add(add(c.pos, hh), [0, 0, z]), look: add(c.look, [0, 0, carZ]), fov: c.fov };
+  return { pos: add(add(c.pos, hh), [0, 0, z]), look: add(c.look, [0, 0, carZ]), fov: c.fov - 4 * kick, roll: 2.5 * kick * Math.sin(t * 7) };
 };
 
 // ------------------------------------------------------------------ caption (like the reference: white box, black bold)
@@ -267,6 +330,9 @@ const Caption: React.FC = () => (
   </div>
 );
 
+// rear-axle pivot for the lowrider hop (nose goes up)
+const PIV: V3 = [0, 0.36, -1.35];
+
 export const PovWork: React.FC = () => {
   const fonts = useFonts();
   const models = usePreload(MODELS);
@@ -275,22 +341,26 @@ export const PovWork: React.FC = () => {
   if (!ready) return <AbsoluteFill style={{ background: "#7ab8f0" }} />;
   const t = f / POV_FPS;
   const a = act(t);
-  const cam = camAt(t, a.carZ);
+  const cam = camAt(t, a.carZ, a.beat);
   const focusW: V3 = t >= CUTS[3] && t < CUTS[4] ? [0.5, 1.27, 0.3 + a.carZ] : [HEAD[0], HEAD[1], HEAD[2] + a.carZ];
-  const wide = t < CUTS[1] || t >= CUTS[6];
+  const wide = t < CUTS[1] || t >= CUTS[7];
   return (
     <AbsoluteFill style={{ background: "#7ab8f0" }}>
       <View mood={POP} cam={cam} t={t} focus={focusW} blur={wide ? 0.6 : 1.6}>
         <Suburb />
         <group position={[0, 0, a.carZ]}>
-          <Car spin={a.spin} bounce={a.bounce} />
-          <group position={[0, a.bounce, 0]}>
-            <BallGuy {...a} />
-          {a.phone ? (
-            <group position={a.phone.p} quaternion={a.phone.q}>
-              <PhoneProp s={{ time: "7:00", day: "Monday", from: "BOSS", msg: "Where are you??\nMeeting NOW 😡", lit: a.phone.lit }} scale={1.5} />
+          <group position={PIV} rotation={[-a.hop, 0, a.sway]}>
+            <group position={[-PIV[0], -PIV[1], -PIV[2]]}>
+              <Car spin={a.spin} bounce={a.bounce} />
+              <group position={[0, a.bounce, 0]}>
+                <BallGuy {...a} />
+                {a.phone ? (
+                  <group position={a.phone.p} quaternion={a.phone.q}>
+                    <PhoneProp s={{ time: "7:00", day: "Monday", from: "BOSS", msg: "Where are you??\nMeeting NOW 😡", lit: a.phone.lit }} scale={1.5} />
+                  </group>
+                ) : null}
+              </group>
             </group>
-          ) : null}
           </group>
         </group>
       </View>
