@@ -1,0 +1,122 @@
+[
+  [
+    "bakery",
+    "cop",
+    "The town's giant donut is missing!",
+    "shock",
+    "stern",
+    "wide"
+  ],
+  [
+    "bakery",
+    "vil",
+    "Wasn't me. My hands are on airplane mode.",
+    "smug",
+    "sus",
+    "vil"
+  ],
+  [
+    "bakery",
+    "cop",
+    "Then why are you covered in sprinkles?",
+    "panic",
+    "raise",
+    "cop"
+  ],
+  [
+    "bakery",
+    "vil",
+    "Fashion. Limited edition.",
+    "smirk",
+    "deadpan",
+    "vil"
+  ],
+  [
+    "street",
+    "cop",
+    "Come on. Follow those crumbs.",
+    "sus",
+    "stern",
+    "track"
+  ],
+  [
+    "street",
+    "vil",
+    "Those are my emotional support crumbs!",
+    "panic",
+    "deadpan",
+    "track"
+  ],
+  [
+    "park",
+    "cop",
+    "A witness saw it heading downtown.",
+    "sus",
+    "stern",
+    "wide"
+  ],
+  [
+    "park",
+    "vil",
+    "Even donuts get vacations?",
+    "shock",
+    "deadpan",
+    "vil"
+  ],
+  [
+    "cafe",
+    "cop",
+    "One donut. Delivered to the police station.",
+    "sus",
+    "raise",
+    "wide"
+  ],
+  [
+    "cafe",
+    "vil",
+    "Impossible! I ordered one SMALL donut.",
+    "panic",
+    "sus",
+    "vil"
+  ],
+  [
+    "cafe",
+    "cop",
+    "Your order says extra, extra large.",
+    "shock",
+    "deadpan",
+    "cop"
+  ],
+  [
+    "station",
+    "vil",
+    "Maybe the website had a tiny typo?",
+    "smug",
+    "sus",
+    "wide"
+  ],
+  [
+    "station",
+    "cop",
+    "The printer has your receipt.",
+    "panic",
+    "stern",
+    "evidence"
+  ],
+  [
+    "station",
+    "vil",
+    "Wait. You're SITTING on the evidence!",
+    "shock",
+    "raise",
+    "reveal"
+  ],
+  [
+    "station",
+    "cop",
+    "Best chair ever. You're still paying.",
+    "glitch",
+    "smirk",
+    "reveal"
+  ]
+]
