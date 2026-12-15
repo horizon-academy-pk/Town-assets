@@ -1,0 +1,76 @@
+name: PC Heads City - Modal
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Preview checks six stills; final renders full video
+        type: choice
+        options: [preview, final]
+        default: preview
+      voices:
+        description: Original ElevenLabs voices or temporary synthetic test voices
+        type: choice
+        options: [original, preview]
+        default: original
+      gpu:
+        description: CPU uses software WebGL; GPU tries Vulkan then software
+        type: choice
+        options: [CPU, L4, L40S]
+        default: CPU
+permissions:
+  contents: read
+concurrency:
+  group: pcheads-city-modal
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Stage existing PC Heads and city assets
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pc-city/city" "$RUNNER_TEMP/pc-city/audio"
+          cp jobs/pcheads_city01/* "$RUNNER_TEMP/pc-city/"
+          cp pcheads-shorts/code/p3d_fridge_raid/{cast3d.js,server.js} "$RUNNER_TEMP/pc-city/"
+          cp -r pcheads-shorts/audio/{music,sfx} "$RUNNER_TEMP/pc-city/audio/"
+          cp -r kenney/{commercial,suburban} "$RUNNER_TEMP/pc-city/city/"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng
+          python -m pip install modal==1.7.0 numpy
+      - name: Prepare voice and timeline
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          VOICE_MODE: ${{ inputs.voices }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          cd "$RUNNER_TEMP/pc-city"
+          if [[ "$MODE" == preview ]]; then
+            python -c 'import json,pathlib; p=pathlib.Path("."); rows=json.loads((p/"beats.json").read_text()); (p/"timeline.json").write_text(json.dumps([dict(zip(("loc","who","line","vex","cex","cam"),r),duration=3,amp=[0]*120) for r in rows]))'
+          else
+            python voice.py
+          fi
+      - name: Render on Modal
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          TOWN_GPU: ${{ inputs.gpu }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          test -n "$MODAL_TOKEN_ID" && test -n "$MODAL_TOKEN_SECRET" || { echo 'Missing Modal credentials'; exit 1; }
+          cd "$RUNNER_TEMP/pc-city"
+          if [[ "$MODE" == preview ]]; then modal run modal_render.py --preview; else modal run modal_render.py; fi
+      - name: Upload final video or preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PC-Heads-City-${{ inputs.mode }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pc-city/output/PC_Heads_Missing_Donut.mp4
+            ${{ runner.temp }}/pc-city/output/preview_*.jpg
+          if-no-files-found: ignore
+          retention-days: 7
