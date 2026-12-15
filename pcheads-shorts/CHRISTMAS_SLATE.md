@@ -27,7 +27,7 @@ Set: code/xmas.html (police room + tree, lights, wreath, stockings, presents, sn
 17. [ ] Eating all the roast potatoes before dinner
 18. [ ] Mistletoe: villain hangs it above the printer
 19. [ ] Christmas cracker joke so bad the cop glitches
-20. [ ] Ate the gingerbread house ("it was a RENOVATION")
+20. [x] DONE Dec 15, code/p3d_ginger (FULL 3D kitchen): 'DROP. THE. ROOF.' -> 'I RENOVATED it! It's OPEN-PLAN!' -> 'Santa needs a... SKYLIGHT!' -> icing = 'SNOW, winter THEME' -> 'VIRUS ate it from the INSIDE' (scan: Gingerbread found 1, LOCATION STOMACH) -> 'still chewing' / 'that's the ANTIVIRUS' -> gingerbread man points -> AGH -> 'who ate the BACK wall?!' -> 2 MINUTES EARLIER cop bites it -> '...It's open-plan.' -> WHO'S WORSE? TEAM ROOF or TEAM WALL?, 36 s
 21. [ ] Snowball fight cheating (snowball with a USB stick inside)
 22. [ ] Waking everyone at 5 AM on Christmas morning (alarm + update)
 23. [ ] Built a snowman that looks like the cop

@@ -1,0 +1,6 @@
+# Gingerbread House (Dec 15 2026, 36.3 s, full 3D, ElevenLabs Golubhai villain + Adam cop)
+'When Someone Eats the Gingerbread House'. Bright Christmas kitchen (code walls/tiles/window + Quaternius Kitchen_Cabinet1/Sink/Oven/2Drawers/Fridge, Stool, Door_1, Shelf_Small1, Light_Ceiling2), code-built island, gingerbread house (gable walls via ExtrudeGeometry, bitten back wall = scalloped shape, roof panels with icing canvas texture, chimney, gumdrops, mini open-plan interior), bitten roof slab prop, gingerbread-man witness that turns and points.
+Running gag: icing + gumdrop on the villain's screen (icing() overlay drawn after drawFace via st.screen). Screen gags: RENOVATION blueprint 100%, WINTER THEME INSTALLED (snow), VIRUS SCAN 'Gingerbread found: 1 / LOCATION: STOMACH', ALIBI.EXE CRASHED.
+Two-shots in 9:16: characters only ~1.1 m apart and camera ~2.3 m back at fov 60 (narrow horizontal FOV!). Never put a camera where a character stands (check anchors when moving them).
+Setup: mkdir ~/p3d_ginger; copy this folder; ln -s ~/pcheads_ep/node_modules node_modules; ln -s ~/pcheads_assets/qm qm; mkdir el vo; cp ../../audio/voice/p3d_ginger/*.wav el/
+Run: python3 lines.py; cat head.js body.js > scene.html; node server.js & ; SCENE=scene.html node render.js all fr 0 544 / 544 1088 (2 jobs); python3 post.py
