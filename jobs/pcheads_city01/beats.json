@@ -2,7 +2,7 @@
   [
     "bakery",
     "cop",
-    "The town's giant donut is missing!",
+    "Someone stole the city's giant donut!",
     "shock",
     "stern",
     "wide"
@@ -10,7 +10,7 @@
   [
     "bakery",
     "vil",
-    "Wasn't me. My hands are on airplane mode.",
+    "Finally! A crime I DIDN'T commit.",
     "smug",
     "sus",
     "vil"
@@ -18,105 +18,105 @@
   [
     "bakery",
     "cop",
-    "Then why are you covered in sprinkles?",
-    "panic",
-    "raise",
-    "cop"
-  ],
-  [
-    "bakery",
-    "vil",
-    "Fashion. Limited edition.",
+    "You're my assistant. No touching the evidence.",
     "smirk",
+    "stern",
+    "cop"
+  ],
+  [
+    "bakery",
+    "vil",
+    "Even if the evidence is delicious?",
+    "love",
     "deadpan",
     "vil"
   ],
   [
     "street",
-    "cop",
-    "Come on. Follow those crumbs.",
-    "sus",
-    "stern",
-    "track"
-  ],
-  [
-    "street",
     "vil",
-    "Those are my emotional support crumbs!",
-    "panic",
-    "deadpan",
-    "track"
-  ],
-  [
-    "park",
-    "cop",
-    "A witness saw it heading downtown.",
-    "sus",
-    "stern",
-    "wide"
-  ],
-  [
-    "park",
-    "vil",
-    "Even donuts get vacations?",
+    "Look! Pink frosting on that delivery cart!",
     "shock",
-    "deadpan",
-    "vil"
-  ],
-  [
-    "cafe",
-    "cop",
-    "One donut. Delivered to the police station.",
-    "sus",
     "raise",
+    "track"
+  ],
+  [
+    "street",
+    "cop",
+    "Good catch. You actually found something.",
+    "smug",
+    "smirk",
+    "track"
+  ],
+  [
+    "park",
+    "vil",
+    "The trail stops here. Wait! Look up!",
+    "shock",
+    "sus",
     "wide"
   ],
   [
-    "cafe",
-    "vil",
-    "Impossible! I ordered one SMALL donut.",
-    "panic",
-    "sus",
-    "vil"
-  ],
-  [
-    "cafe",
+    "park",
     "cop",
-    "Your order says extra, extra large.",
-    "shock",
+    "A giant pink balloon? That's not our donut.",
+    "sus",
     "deadpan",
     "cop"
   ],
   [
-    "station",
+    "cafe",
     "vil",
-    "Maybe the website had a tiny typo?",
+    "The cafe receipt says: giant FLOATING donut.",
     "smug",
-    "sus",
-    "wide"
-  ],
-  [
-    "station",
-    "cop",
-    "The printer has your receipt.",
-    "panic",
-    "stern",
+    "raise",
     "evidence"
   ],
   [
-    "station",
-    "vil",
-    "Wait. You're SITTING on the evidence!",
+    "cafe",
+    "cop",
+    "So it was a parade balloon all along?",
+    "sus",
     "shock",
+    "cop"
+  ],
+  [
+    "cafe",
+    "vil",
+    "Exactly! And the wind sent it downtown.",
+    "smug",
     "raise",
-    "reveal"
+    "vil"
   ],
   [
     "station",
     "cop",
-    "Best chair ever. You're still paying.",
-    "glitch",
-    "smirk",
+    "There it is! On our police station sign!",
+    "shock",
+    "shock",
     "reveal"
+  ],
+  [
+    "station",
+    "vil",
+    "Case closed! Detective Villain has done it again!",
+    "smug",
+    "smirk",
+    "wide"
+  ],
+  [
+    "station",
+    "cop",
+    "Your reward: one REAL donut.",
+    "love",
+    "smirk",
+    "cop"
+  ],
+  [
+    "station",
+    "vil",
+    "ONE? My detective fee is a dozen!",
+    "panic",
+    "deadpan",
+    "vil"
   ]
 ]
