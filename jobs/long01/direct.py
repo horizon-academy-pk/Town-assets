@@ -53,7 +53,7 @@ CAST = {
     'dad': {'avatar': 'pov_dad'}, 'rose': {'avatar': 'rose'}, 'hen': {'avatar': 'henry'},
 }
 for _f in ('tw1', 'tw2', 'mx', 'ly', 'gm', 'pol', 'dn', 'sis', 'dad', 'rose', 'hen'): CAST['c_'+_f] = dict(CAST[_f], facekit=False)
-VOICE = {'narrator': None, 'leo': 1.5, 'sam': 4.0, 'jake': 3.0, 'mia': 2.0, 'coach': 0.5, 'mom': 0.8, 'grandpa': -1.0, 'blake': 3.0}
+VOICE = {'narrator': None, 'leo': 1.5, 'sam': 1.5, 'jake': 1.2, 'mia': 0.0, 'coach': None, 'mom': None, 'grandpa': None, 'blake': 1.2}   # ElevenLabs (Dec 16): young adult voices lifted a little to sound like kids
 
 # ---------------- helpers ----------------
 def C(p0, p1, l0, l1=None, lens=24, size='med', **k):
@@ -188,9 +188,9 @@ S(L('coach', "Relay team! Jake, you're captain. Pick your three."),   # 4 lands 
   C((40, -20, 14), (5.5, -41.0, 6.0), (4, -52, 3.5), (12.0, -53.0, 4.0), 20, 'wide', chain=True, ease='out', noPace=True), **PR)
 S(L(N, 'Jake picked fast. Ash. Then Mia.'),   # 5 Ash and Mia walk out of the line to Jake (camera slides with them)
   line_kids(skip=('ash', 'mia')) + [P('ash', LINE['ash'], 'proud', [[0, 'keep', 'proud'], [0.9, 'fistpump', 'proud']], to=PICK['ash'], via=[[3.5, -49.0]], toDur=1.3, toAt=0.4, poseEnd='idle'),
-                                   P('mia', LINE['mia'], 'happy', [[0, 'keep', 'happy'], [1.5, 'wave', 'joy']], to=PICK['mia'], via=[[3.5, -52.2], [8.0, -63.5]], toDur=1.3, toAt=1.2, poseEnd='idle'),
+                                   P('mia', LINE['mia'], 'happy', [[0, 'keep', 'happy'], [1.5, 'wave', 'joy']], to=PICK['mia'], via=[[3.5, -52.2], [6.0, -65.0]], toDur=1.3, toAt=1.2, poseEnd='idle'),
                                    JAKE_C('smug', [[0, 'point', 'smug', {'look': [0, -49, 4.4]}], [1.0, 'point', 'smug', {'look': [0, -52, 4.4]}]], bg=False), COACH_C('happy', [[0, 'keep', 'happy']], bg=True)],
-  C((30, -40, 9.5), (30, -64, 9.0), (4, -50, 3.4), (7, -58, 3.4), 20, 'wide', ease='inout'), **PR, sfx=['footsteps_gravel:0.3@0.4', 'footsteps_gravel:0.3@1.2'])
+  C((35, -42, 9.5), (35, -64, 9.0), (4, -50, 3.4), (7, -58, 3.4), 20, 'wide', ease='inout'), **PR, sfx=['footsteps_gravel:0.3@0.4', 'footsteps_gravel:0.3@1.2'])
 S(L(N, 'Then there was one spot left. And one kid.'),   # 6 the slow reveal: the line is empty except Leo (others went to their teams)
   [P('leo', LINE['leo'], 'nervous', [[0, 'keep', 'nervous', {'look': [12, -55, 4.6]}], [1.2, 'keep', 'sad', {'look': [12, -55, 4.6]}]], rz=EAST),
    P('ash', PICK['ash'], 'smug', [[0, 'cross', 'smug']], bg=True), P('mia', PICK['mia'], 'happy', [[0, 'keep', 'happy']], bg=True), JAKE_C('smug', [[0, 'cross', 'smug']]),
@@ -225,7 +225,7 @@ EL = dict(set='elm_street', look='pov_dawn', hdr='kloppenheim_06_puresky', summe
 VJ = 6.5   # Leo's jog (units/s)
 def leo_jog(y0, dur, face='determined', act=None, x=1.5, **kw):
     return P('leo', (x, y0), face, act or [[0, 'keep', face]], to=[x, y0-VJ*dur], toDur=dur, ease='linear', pose='run', **kw)
-def sam_bike(y0, dur, face='excited', act=None, x=-2.5, **kw):
+def sam_bike(y0, dur, face='excited', act=None, x=-1.4, **kw):
     return P('sam', (x, y0), face, act or [[0, 'keep', face]], to=[x, y0-VJ*dur], toDur=dur, ease='linear', ride='#2e86de', **kw)
 S(L(N, 'Day one. Six in the morning.'),   # 13 sunrise: from the sky down the street to the two kids (chapter card)
   [leo_jog(40, DN(13, 4.0)), sam_bike(40, DN(13, 4.0))],
@@ -241,7 +241,7 @@ S(L(N, 'Sam had a bike, a whistle, and zero plan.'),   # 15 side track: Sam ride
   C((13, y15-5, 3.6), (13, y15-VJ*d15-5, 3.6), (0, y15-1.5, 3.6), (0, y15-VJ*d15-1.5, 3.6), 24, 'med', ease='linear', noPace=True), **EL, sfx=['bike_bell:0.3@0.5'])
 y16 = y15-VJ*d15
 S(L('sam', "Faster! Faster! Leo, that's slower!"),   # 16 PUNCH: Leo actually slows down (deadpan), Sam overtakes him
-  [P('leo', (1.5, y16), 'tired', [[0, 'keep', 'tired'], [0.9, 'keep', 'deadpan', {'look': 'cam'}]], to=[1.5, y16-5.5], toDur=1.6, pose='walk', ease='out'),
+  [P('leo', (1.5, y16), 'tired', [[0, 'keep', 'tired'], [0.9, 'keep', 'deadpan', {'look': 'cam'}]], to=[1.5, y16-5.5], toDur=1.6, pose='walk', ease='out', _fit=True),
    sam_bike(y16+2, 1.6, 'angry', [[0, 'point', 'angry', {'look': [1.5, y16-3, 4.4]}], [0.8, 'shake', 'furious', {'look': [1.5, y16-4, 4.4]}]], x=-2.2, talk=True)],
   C((2.8, y16-14, 4.2), (2.8, y16-17, 4.2), (2.8, y16, 4.0), (2.8, y16-4, 4.0), 22, 'med', still=False, ease='linear', noPace=True), **EL, punch=True, sfx=['slide_whistle:0.35@0.9'])
 y17 = y16-5.5
@@ -269,7 +269,7 @@ S(L('sam', 'That is not even a real obstacle!'),   # 19c PUNCH: Sam on the bike,
    P('leo', (1.5, 22.0), 'dizzy', [[0, 'fall', 'dizzy'], [1.2, 'keep', 'deadpan', {'look': 'cam'}]], poseEnd='fall')],
   {'preset': 'LOW_WIDE_CLOSE', 'at': [3.0, 23.0, 0], 'yaw': -150}, **dict(EL, bins=[]), punch=True, sfx=['crickets:0.3@1.4'])
 # Day four: Leo's front yard (house right side y -10, fence x 24, porch rocker (31.5,-4)); mom in the yard with a giant banner
-YARD = dict(EL, look='pov_dawn', bins=[], banners=[[19.0, -14.0, 6.6, 17.0, 6.4, 90, IMG+'/banner_big.png']])
+YARD = dict(EL, look='pov_dawn', bins=[], banners=[[19.0, -14.0, 6.6, 17.0, 6.4, -90, IMG+'/banner_big.png']])
 S(L(N, 'Day four. Leo was still slow. But now he had fans.'),   # 20 wide street: Leo jogs past his house, mom waits at the gate
   [P('leo', (2.0, 6), 'tired', [[0, 'keep', 'tired']], to=[2.0, -8], toDur=2.6, pose='run', ease='linear'),
    P('mom', (17.0, -10.0), 'excited', [[0, 'wave', 'excited', {'look': [2, -2, 4.4]}]], rz=[0, -6]),
@@ -361,7 +361,7 @@ S(L(N, "For the first time, Jake didn't laugh."),   # 38 Jake stops, watches Leo
   [P('jake', LP(A, 494.0+10.5*0.75-3.0), 'surprised', [[0, 'keep', 'surprised', {'look': [L0[0]+40, L0[1], 4.4]}], [1.0, 'keep', 'thinking', {'look': [L0[0]+50, L0[1], 4.4]}]], rz=[L0[0]+40, L0[1]-3])],
   {'preset': 'PUSH_ZOOM', 'at': 'jake', 'yaw': -70}, **PG2)
 S(L(N, "What's harder? Being fast, or being trusted? Tell me below."),   # 39 mid-video question over a golden wide, Leo far away running
-  [RUN('leo', A, 540, 580, 3.2, 'happy', prop='baton', propShow='always', bg=True), P('jake', L0, 'thinking', [[0, 'keep', 'thinking']], bg=True)],
+  [RUN('leo', A, 536, 572, 3.2, 'happy', prop='baton', propShow='always', bg=True, poseEnd='idle'), P('jake', L0, 'thinking', [[0, 'keep', 'thinking']], bg=True)],
   C((-30, -10, 22), (0, -6, 26), (20, -55, 2), (34, -55, 2), 20, 'far', ease='inout'), allowFloor=True, **PG2,
   overlays=[{'type': 'title', 'text': 'FAST or TRUSTED?|comment below', 't': 0.3, 'dur': 3.0, 'y': 0.2, 'size': 96}])
 
@@ -398,17 +398,17 @@ def teamB(faces=None, acts=None, bg=()):
     return [P(i, xy, (faces or {}).get(i, 'smug'), (acts or {}).get(i, [[0, 'cross', (faces or {}).get(i, 'smug'), {'look': [xy[0], -58.5, 4.6]}]]), rz=[xy[0]-1, -70], look=[xy[0], -58.5, 4.6], bg=i in bg) for i, xy in TB.items()]
 S(L(N, 'And there they were. Class Seven B. Undefeated for three years.'),   # 43 7B walks in, slow, in red, camera leads them (low)
   [P(i, (xy[0]-26, -47.5+(k % 2)*0.6), 'smug', [[0, 'keep', 'smug'], [1.4+0.2*k, 'cross' if k % 2 else 'keep', 'smug']], to=[xy[0]-6, -47.5], toDur=3.0, pose='walk', ease='out', _fit=True) for k, (i, xy) in enumerate(TB.items())],
-  C((2, -40.0, 1.6), (12, -40.0, 2.2), (-8, -47, 4.4), (8, -47, 4.4), 18, 'wide', ease='linear', noPace=True), **TALK, sfx=['footsteps_concrete:0.3@0', 'heartbeat:0.3@0.4'], tags=True,
+  C((-2, -30.0, 2.6), (10, -30.0, 2.8), (-10, -47, 4.0), (6, -47, 4.0), 22, 'wide', ease='linear', noPace=True), **TALK, sfx=['footsteps_concrete:0.3@0', 'heartbeat:0.3@0.4'], tags=True,
   chars_tag={'blake': {'name': 'Blake', 'role': 'Captain 7B'}})
 S(L('blake', "Nice team. Who's the last guy, your mascot?"),   # 44 Blake points at Leo (OTS of Leo)
   teamB(acts={'blake': [[0, 'keep', 'smug', {'look': H(TA['jake'], 4.6)}], [0.9, 'point', 'troll', {'look': H(TA['leo'], 4.2)}]], 'rd': [[0.8, 'laugh', 'laugh']]}, bg=('rc', 'rb')) + teamA(bg=('mia', 'ash', 'jake')),
-  C((10.6, -62.5, 5.2), (11.0, -61.6, 5.1), (14.0, -46.5, 4.3), None, 24, 'med'), **TALK, sfx=['kid_laugh:0.2@1.2'])
+  C((8.0, -67.0, 5.8), (8.6, -66.0, 5.7), (14.0, -46.5, 4.3), None, 24, 'med'), **TALK, sfx=['kid_laugh:0.2@1.2'])
 S(L('jake', "He's our anchor."),   # 45 the twist: Jake steps in front of Leo (low, hero)
   teamA(faces={'jake': 'determined', 'leo': 'surprised'}, acts={'jake': [[0, 'keep', 'determined', {'look': H(TB['blake'], 4.6)}], [0.3, 'point', 'determined', {'look': H(TA['leo'], 4.2)}]], 'leo': [[0, 'keep', 'surprised', {'look': H(TA['jake'], 4.4)}]]}, bg=('mia', 'ash')),
   {'preset': 'LOW_WIDE_CLOSE', 'at': 'jake', 'yaw': 200}, **TALK, sfx=['record_scratch:0.25@0'])
 S(L('leo', 'Me? Anchor runs last. Everyone will see if I lose.'),   # 46 Leo panics (close)
   [P('leo', TA['leo'], 'panic', [[0, 'keep', 'shocked', {'look': H(TA['jake'])}], [1.0, 'handshead', 'panic', {'look': H(TA['jake'])}]], rz=[14, -50], look=H(TA['jake']))],
-  {'preset': 'MEDIUM_PUSH', 'at': 'leo', 'yaw': 200}, **TALK)
+  {'preset': 'MEDIUM_PUSH', 'at': 'leo', 'yaw': 200, 'scale': 0.75}, **TALK)
 S(L('jake', "You never drop it. That's why."),   # 47 Jake hands Leo the baton
   [P('jake', TA['jake'], 'proud', [[0, 'present', 'proud', {'look': H(TA['leo'])}], [1.0, 'nod', 'proud', {'look': H(TA['leo'])}]], rz=[10, -55], prop='baton', propUntil=0.9),
    P('leo', TA['leo'], 'surprised', [[0, 'reach', 'surprised', {'look': H(TA['jake'])}], [1.0, 'keep', 'determined', {'look': H(TA['jake'])}]], rz=[18, -55], prop='baton', propAt=0.9)],
@@ -426,7 +426,7 @@ S(L(N, ''),   # 49 WHISTLE: they explode off the line (crane up to the aerial)
   sfx=['whistle_blow:0.8@0', 'crowd_cheer:0.6@0.15', 'running_steps:0.4@0.1'])
 S(L(N, 'Seven B flew ahead. Of course they did.'),   # 50 aerial over the east curve: 7B pulls away (high, both lanes readable)
   [RUN('ash', A, 30, 30+11.5*3.0, 3.0, 'determined', prop='baton', propShow='always'), RUN('rb', B, 38, 38+13.6*3.0, 3.0, 'smug', prop='baton', propShow='always')],
-  C((60, -110, 55), (120, -60, 50), (68, -30, 0), (100, 10, 0), 22, 'far', ease='linear', noPace=True), **TALK)
+  C((70, -95, 34), (125, -45, 30), (72, -30, 2), (98, 8, 2), 24, 'far', ease='linear', noPace=True), **TALK)
 E1 = LP(A, 196.0)
 HO51, T51 = HANDOFF('ash', 'mia', A, 196.0, 2.4, t_r=0.5, d=0.7)
 S(L(N, 'Ash to Mia. Clean.'),   # 51 exchange 1 (east end of the back straight), side view from the infield
@@ -443,17 +443,17 @@ S(L(N, 'And their baton hit the track.'),   # 53 slow-mo insert: the baton bounc
 E3 = LP(A, 494.0)
 S(L(N, 'Mia to Jake. Seven B was still ahead. But closer.'),   # 54 west curve: Jake (lane 4) chases 7B's runner (lane 3), wide from the infield
   [RUN('jake', A, 380, 380+12.8*3.0, 3.0, 'determined', prop='baton', propShow='always'), RUN('rd', B, sB(388), sB(388)+12.0*3.0, 3.0, 'worried', prop='baton', propShow='always')],
-  C((-132, -6, 8), (-133, -24, 6), (-104, 14, 3), (-108, -14, 3), 22, 'wide', ease='linear', noPace=True), allowFloor=True, **TALK, sfx=['running_steps:0.4@0', 'crowd_cheer:0.4@0'])
+  C((-132, 4, 8), (-128, -40, 6), (-104, 18, 3), (-96, -40, 3), 22, 'wide', ease='linear', noPace=True), allowFloor=True, **TALK, sfx=['running_steps:0.4@0', 'crowd_cheer:0.4@0'])
 S(L(N, 'Leo stood in the zone. The whole school was screaming.'),   # 54b Leo waits in the exchange zone, looking forward, crowd a blur behind
   [P('leo', E3, 'nervous', [[0, 'keep', 'nervous', {'look': [E3[0]+30, E3[1], 4.4]}], [1.6, 'keep', 'determined', {'look': [E3[0]+30, E3[1], 4.4]}]], rz=[E3[0]+30, E3[1]-4]),
    P('blake', LP(B, sB(494)), 'smug', [[0, 'keep', 'smug', {'look': H(E3)}]], rz=[E3[0]+30, E3[1]+4], bg=True)],
   {'preset': 'PUSH_ZOOM', 'at': 'leo', 'yaw': -60}, **TALK, sfx=['crowd_stadium:0.6@0', 'heartbeat:0.4@0.8'])
 S(L('jake', 'Leo! Open your hand!'),   # 55 Jake close, running, shouting (track side)
   [RUN('jake', A, 466, 466+12.8*1.6, 1.6, 'determined', prop='baton', propShow='always', act=[[0, 'keep', 'determined'], [0.2, 'keep', 'excited']], talk=True)],
-  TRK(A, 466, 12.8, 1.6, side=-6.0, h=4.2, ahead=4, lens=26, size='close'), **TALK)
+  TRK(A, 466, 12.8, 1.6, side=-9.5, h=4.2, ahead=4, lens=22, size='close'), **TALK)
 HO56, T56 = HANDOFF('jake', 'leo', A, 494.0, 3.4, t_r=1.0, d=0.85, vr=9.5)
 S(L(N, "Leo didn't look back. He trusted the hand behind him."),   # 56 THE handoff: Leo looks forward, hand open behind, Jake slaps the baton in (slow-mo, low)
-  HO56, C((E3[0]-4, E3[1]-8, 2.2), (E3[0]+8, E3[1]-7.5, 2.4), (E3[0]-3, E3[1], 3.4), (E3[0]+7, E3[1], 3.4), 24, 'close', ease='linear', noPace=True), **TALK, slow=0.5,
+  HO56, C((E3[0]-4, E3[1]-8, 2.2), (E3[0]+20, E3[1]-8.5, 2.6), (E3[0]-3, E3[1], 3.4), (E3[0]+30, E3[1], 3.4), 24, 'close', ease='linear', noPace=True), **TALK, slow=0.5,
   sfx=['heartbeat:0.5@0', f'slow_mo_whoosh:0.4@{T56:.2f}'])
 s57 = 494.0+9.5*(3.4-1.0)
 S(L(N, 'And Leo ran.'),   # 57 wide-to-close: Leo bursts down the home straight
@@ -462,7 +462,7 @@ S(L(N, 'And Leo ran.'),   # 57 wide-to-close: Leo bursts down the home straight
 s58 = s57+12.6*1.8
 S(L(N, 'The slowest kid in school was in front.'),   # 58 from the stands: Leo nearest, Blake behind on the inside
   [RUN('leo', A, s58, s58+12.6*2.4, 2.4, 'determined', prop='baton', propShow='always'), RUN('blake', B, sB(s58)-4, sB(s58)-4+13.4*2.4, 2.4, 'angry', prop='baton', propShow='always')] + crowd(-50, -30, (0,), SKIP, n=5),
-  TRK(A, s58, 12.6, 2.4, side=-20.0, h=7.5, ahead=8, lens=22, size='wide'), **TALK, sfx=['crowd_cheer:0.6@0'])
+  TRK(A, s58, 12.6, 2.4, side=-20.0, h=9.0, ahead=8, lens=22, size='wide', lead=-14), allowFloor=True, **TALK, sfx=['crowd_cheer:0.6@0'])
 S(L(N, 'His legs were burning.'),   # 58b low tracking shot on the legs/feet (Leo's lane), the lane lines flying past
   [RUN('leo', A, s58+12.6*2.4, s58+12.6*4.4, 2.0, 'tired', prop='baton', propShow='always', act=[[0, 'keep', 'tired'], [1.0, 'keep', 'determined']])],
   TRK(A, s58+12.6*2.4, 12.6, 2.0, side=-4.5, h=1.2, ahead=2, lens=20, size='close'), **TALK, sfx=['breathing_heavy:0.6@0', 'running_steps:0.6@0'])
@@ -570,7 +570,7 @@ for i, s in enumerate(shots):
         if s.get('chapter'): s['pad'] = max(s['pad'], 1.8)
         if s.get('punch'): s['pad'] = 0.6
 story = {'title': 'The Slowest Kid', 'slug': 'long01', 'aspect': '16:9', 'fps': 24, 'size': [450, 800], 'samples': 3, 'gpuSamples': 16,
-         'capStyle': 'ref', 'capY': 900, 'voiceFx': 'natural', 'tempo': 1.02, 'pitch': 4.5, 'pad': 0.22, 'rim': True, 'lufs': -14,
+         'capStyle': 'ref', 'capY': 900, 'voiceFx': 'natural', 'tempo': 1.0, 'pitch': 0, 'pad': 0.22, 'rim': True, 'lufs': -14,
          'musicVol': 0.22, 'sfxVol': 0.5, 'cast': CAST, 'shots': shots, 'music': 'none'}
 MF = {'race': 'file:jobs/long01/music/glory_run.mp3', 'school': 'file:jobs/long01/music/cartoon_capers.mp3', 'funny': 'file:jobs/long01/music/cartoon_capers.mp3',
       'warm': 'file:jobs/long01/music/first_steps.mp3', 'tense': 'file:jobs/long01/music/cartoon_capers.mp3', 'win': 'file:jobs/long01/music/glory_run.mp3', 'none': 'none'}
