@@ -157,12 +157,9 @@ def grandstand(opts):
         for x in range(-108, 109, 36):   # stairs aisles
             for i in range(n):
                 y = GS['y1']-d*(i+0.5); z = hz*(i+1); o = _cube((2.4, d, 0.05), (x, y, z+0.03), mat('gs_aisle', '#a8a39a', 0.8)); o['world'] = 1
-        # roof canopy on posts
-        roof = mat('gs_roof', '#f0eee8', 0.5)
-        for x in range(-104, 105, 26): o = _cube((0.8, 0.8, 30), (x, GS['y0']+1, 15), mat('gs_post', '#5a5f68', 0.4)); o['world'] = 1
-        o = _cube((GS['x1']-GS['x0']+8, 22, 0.8), (0, GS['y0']+10, 30.4), roof); o['world'] = 1
-        o = _cube((GS['x1']-GS['x0']+8, 0.6, 4), (0, GS['y0']+21, 28.6), mat('gs_fascia', '#1f5fc8', 0.5)); o['world'] = 1
-        _paint_text('GO 7A!' if opts.get('sportsday') else 'MAPLE WOOD SCHOOL', (0, GS['y0']+21.35, 28.6), 2.6, 0, mat('gs_txt', '#ffffff', 0.4)).rotation_euler = (math.radians(90), 0, math.radians(180))
+        # back wall of the stand with the school name (open-air stand: no roof, so aerial shots see the crowd)
+        o = _cube((GS['x1']-GS['x0'], 1.0, 6.0), (0, GS['y0']-0.5, GS['z1']+3.0), mat('gs_back', '#1f5fc8', 0.5)); o['world'] = 1
+        tt = _paint_text('MAPLE WOOD SCHOOL', (0, GS['y0']+0.05, GS['z1']+3.0), 3.4, 0, mat('gs_txt', '#ffffff', 0.4)); tt.rotation_euler = (math.radians(90), 0, 0)
     # front rail + low wall with advertising boards
     rail = mat('gs_rail', '#d0d4da', 0.3)
     o = _cube((GS['x1']-GS['x0'], 0.6, 3.0), (0, -72.5, 1.5), mat('gs_wall', '#1f5fc8', 0.5)); o['world'] = 1
@@ -344,16 +341,19 @@ def world_props(sh):
     if mb:
         x, y, z, rz, opened = mb[0], mb[1], mb[2], mb[3], (mb[4] if len(mb) > 4 else 0)
         root = bpy.data.objects.new('mbox', None); bpy.context.scene.collection.objects.link(root); root.location = (x, y, z); root.rotation_euler = (0, 0, math.radians(rz))
-        m = _place([_find('wooden box'), _find('jewelry box'), _find('box')], (0, 0, 0), 0, size=(1.9, 1.3, 0.8), name='mbox_m')
+        m = _place([_find('wooden jewelry box'), _find('jewelry box')], (0, 0, 0), 0, size=(1.4, 0.95, 0.6), name='mbox_m')
+        if mb[2] > 1.0:   # a little side table under the box
+            tb = _place([f'{PH}/wooden_table_02'], (x, y, 0), rz, size=(4.6, 3.0, mb[2]), name='mbox_table')
+            if not tb: o = _cube((4.6, 3.0, 0.25), (x, y, mb[2]-0.12), wood); o['world'] = 1
         wood = _m2('mbox_wood', '#7a4a2a', 0.55); vel = _m2('mbox_velvet', '#7a1424', 0.9)
         if m: m.parent = root
         else:
-            o = _cube((1.9, 1.3, 0.7), (0, 0, 0.35), wood); o.parent = root
-            o = _cube((1.7, 1.1, 0.05), (0, 0, 0.68), vel); o.parent = root
-        lid = _cube((1.95, 1.35, 0.14), (0, 0.65, 0.07), wood)
-        piv = bpy.data.objects.new('mbox_lid', None); bpy.context.scene.collection.objects.link(piv); piv.parent = root; piv.location = (0, 0.65, 0.72)
-        lid.parent = piv; lid.location = (0, -0.65, 0.07)
-        md = medal_obj(1.0, 'mbox_medal'); md.parent = root; md.location = (0, 0, 0.95); md.rotation_euler = (math.radians(-70), 0, 0)
+            o = _cube((1.4, 0.95, 0.5), (0, 0, 0.25), wood); o.parent = root
+            o = _cube((1.25, 0.8, 0.05), (0, 0, 0.49), vel); o.parent = root
+        lid = _cube((1.44, 0.99, 0.12), (0, 0.475, 0.06), wood)
+        piv = bpy.data.objects.new('mbox_lid', None); bpy.context.scene.collection.objects.link(piv); piv.parent = root; piv.location = (0, 0.475, 0.52)
+        lid.parent = piv; lid.location = (0, -0.475, 0.06)
+        md = medal_obj(0.8, 'mbox_medal'); md.parent = root; md.location = (0, 0, 0.62); md.rotation_euler = (math.radians(-80), 0, 0)
         STATE['lid'] = (piv, opened)
 
 def frame(t, sh):
