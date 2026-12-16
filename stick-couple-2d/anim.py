@@ -116,9 +116,9 @@ def bg_surface(key):
 
 # ------------------------------------------------------------------ layout (tuned to the background images)
 L = {
-    "S1": {"her": (430, 905), "him": (650, 895), "s": 1.32},
-    "S2": {"her": (520, 760), "s": 1.5},
-    "S3": {"head": (330, 1180)},
+    "S1": {"her": (420, 950), "him": (640, 942), "s": 1.32},
+    "S2": {"her": (540, 800), "s": 1.5},
+    "S3": {"head": (640, 1170)},
 }
 
 
@@ -153,11 +153,11 @@ def draw_s1(g, t, lt):
     a = L["S1"]
     s = a["s"]
     zoom = 1.0 + 0.05 * sm(0, 13.5, t)
-    cam(g, zoom, W / 2, 1000)
+    cam(g, zoom, W / 2, 960 + 40 * (zoom - 1) / 0.05)
     g.set_source_surface(bg_surface("bg1"), 0, 0)
     g.paint()
     oh, oe = mouth_open(t, "him"), mouth_open(t, "her")
-    sit = {"kl": (-80, 262), "kr": (80, 262), "fl": (-62, 440), "fr": (62, 440)}
+    sit = {"kl": (-82, 250), "kr": (82, 250), "fl": (-66, 362), "fr": (66, 362)}
     # her: hands together on her lap/chest, shy, looking at him sometimes
     talkH = gate(t, HER)
     lookH = (0.6, 0.15) if (talkH or (int(t * 0.7) % 2)) else (0.1, 0.35)
@@ -234,19 +234,18 @@ def draw_s3(g, t, lt):
     hx, hy = L["S3"]["head"]
     breath = 4 * math.sin(lt * 3.2)
     # arm out
-    limb(g, [(hx + 260, hy + 70), (hx + 330, hy - 10 + breath), (hx + 360, hy - 110 + breath)], 9)
-    ellipse(g, hx + 360, hy - 112 + breath, 12, 12)
+    limb(g, [(hx - 190, hy + 95), (hx - 240, hy + 10 + breath), (hx - 215, hy - 90 + breath)], 9)
+    ellipse(g, hx - 215, hy - 92 + breath, 12, 12)
     g.set_source_rgb(*INK)
     g.fill()
-    blanket(g, hx + 430, hy + 120 + breath, 640, 300)
-    head(g, hx, hy, 120, eyes="sleep", brows="happy", mth="smile", cap=True, tilt=-0.55)
+    head(g, hx, hy, 120, eyes="sleep", brows="happy", mth="smile", cap=True, tilt=0.75)
     # zzz
     g.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     for k in range(3):
         u = (lt * 0.9 + k / 3) % 1
         g.set_font_size(40 + 20 * k)
         g.set_source_rgba(0.1, 0.1, 0.1, 1 - u)
-        g.move_to(hx + 100 + 40 * k + 30 * u, hy - 170 - 60 * k - 80 * u)
+        g.move_to(hx + 60 + 40 * k + 30 * u, hy - 190 - 60 * k - 80 * u)
         g.show_text("z")
     label_top(g, "AFTER MARRIAGE")
 
