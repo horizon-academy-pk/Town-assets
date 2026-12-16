@@ -1,0 +1,45 @@
+{
+ "items": [
+  [
+   "white hair@41",
+   133330835147352,
+   41,
+   "White Hair"
+  ],
+  [
+   "grey flat cap@8",
+   17223346523,
+   8,
+   "Grey Flat Cap"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 133330835147352
+   },
+   {
+    "id": 17223346523
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#E2B796",
+   "torsoColor": "#7A5A3A",
+   "leftArmColor": "#E2B796",
+   "rightArmColor": "#E2B796",
+   "leftLegColor": "#4A4A50",
+   "rightLegColor": "#4A4A50"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
