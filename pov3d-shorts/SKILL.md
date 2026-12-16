@@ -22,10 +22,11 @@ cp -r $T/kenney/suburban/{Textures,*.glb} public/pov/kenney/
 Chrome: `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --gl=angle --timeout=240000`.
 
 ## Pieces (src/)
-- `BallGuy.tsx` — the character. White ball head (r 0.19) + drawn cartoon face decal: eyes `sad | open | wide | cry | hype | laugh | scream | happy`, mouth `sing | o | grin | laugh | scream | wail | smile` with open 0–1 (8 cached levels; laugh/scream/wail open HUGE like a cartoon), `blush`. RUBBER-HOSE body: spine, arms, legs are smooth bezier tubes (`Hose`) — never visible elbow/knee joints. Stretchy IK (`ik()`, up to 1.3x reach) with elbow pole hints `poleL/poleR` (out-and-up while dancing). Head `squash` (+ squash on hits, − stretch on screams/loud notes), `hatOff`/`hatTilt` (hat pops off on a scream, lags behind dance hits). Orange hard hat. Sticks are MeshBasic pure black.
+- `BallGuy.tsx` — the character. `feet: [V3,V3]` = STANDING legs (IK knees, forward bend; omit = seated). `hat: "cap"` + `hatColor` = backwards cap with big headphones (2nd character), default orange hard hat. Eyes also `angry` (open eyes, brows down inward — use for yelling, not `hype` which reads sleepy/closed). White ball head (r 0.19) + drawn cartoon face decal: eyes `sad | open | wide | cry | hype | laugh | scream | happy`, mouth `sing | o | grin | laugh | scream | wail | smile` with open 0–1 (8 cached levels; laugh/scream/wail open HUGE like a cartoon), `blush`. RUBBER-HOSE body: spine, arms, legs are smooth bezier tubes (`Hose`) — never visible elbow/knee joints. Stretchy IK (`ik()`, up to 1.3x reach) with elbow pole hints `poleL/poleR` (out-and-up while dancing). Head `squash` (+ squash on hits, − stretch on screams/loud notes), `hatOff`/`hatTilt` (hat pops off on a scream, lags behind dance hits). Orange hard hat. Sticks are MeshBasic pure black.
 - `Car.tsx` — cartoon convertible (extruded side profiles, rounded seats, dash, steering wheel, wheels that spin, lights). Driver at x +0.42, faces +z. `DASH_PHONE`, `WHEEL_C` exported.
-- `Phone.tsx` — phone prop with a readable lock screen (day, big time, one notification card). Use scale 1.5.
+- `Phone.tsx` — phone prop, scale 1.5. `mode`: `lock` (day, time, notification), `rec` (Voice Memo, big red REC, running timer `sec`, waveform, file name), `beat` (AMAPIANO beat app: LOG DRUM + voice track, big play button, `play` 0/1 = PRESS PLAY / PLAYING...).
 - `glb.tsx` — downloaded models: `usePreload(urls)` OUTSIDE the canvas (Remotion's ThreeCanvas only redraws on frame change, so models that load late never show), then `<Glb url p r s>`; materials turned into toon.
+- `PovAmapiano.tsx` — episode 2 (street, TWO standing characters, planter, party speaker, OTS phone screens). Use it as the template for any standing / two-character POV: `GuyR` wraps a guy in its own position + rotY group, `toW()` maps character-local to world for cameras.
 - `PovWork.tsx` — the episode: custom `POP` mood (no black lift, saturation 1.38 — the default "day" mood washed everything pastel), Kenney suburb set (scale 6.5), `act(t)` = all acting as pure functions of t, `SHOTS` + `CUTS` (hard cuts on song beats, slow push + handheld breathing inside each shot), `Caption` (white rounded box, Poppins 800, emoji line under it).
 - `tools/song_curve.py song.wav src/pov/song.json` — per-frame mouth curve from the vocal band + bass-onset beats. Cut on the printed beats.
 
@@ -53,5 +54,13 @@ Chrome: `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chro
 - A side mirror right in the lens line looks like a blue cube on the face: check every low angle.
 - Bright yellow clips to cream under the key light: use deeper base colors (hat #d88a00).
 
+## Gotchas found (Dec 16 2026, amapiano episode)
+- Stills: `remotion still ... --scale=0.3` per frame ~20 s; full render here ~10 min per 60 frames (two standing guys), so a 20 s Short = ~1h40 in the background: start it as early as possible.
+- OTS over a seated/crouched guy: the headphone cups/head block the screen unless the camera sits well to the SIDE of the head (local [0.7, 1.3, -0.2]) and the phone is held out to the right (local x 0.22). Offset the phone ~0.13 above the hand, or the hand ball covers the bottom of the screen (play button!).
+- Keep the important screen text below the caption box (top ~300–560 px): aim the camera a bit higher than the phone.
+- Vertical 9:16: two people 2 m apart need ~6 m camera distance from the front; for closer two-shots go diagonal so they line up in depth.
+- Song shorter than asked: extend by concatenating whole bars cut on detected beats (e.g. song[0:beat_k] + song[beat_i: beat_i+n·P]), fade the last 0.6 s.
+
 ## Done
 - "Hyping myself to go to work" car test v1 (12 s) and v2 (hose limbs, big expressions, wild dance) (Dec 15 2026).
+- "How dialogues are made in amapiano" (20 s, Dec 16 2026): bro yelling on the phone, producer (cap + headphones) records him behind a bush (REC screen), puts it on an AMAPIANO beat, presses play on a party speaker -> bro hears his own voice, hat pops, resists, then both dance (bounce, vosho squat, arms up, synced wave) -> crane-out. SFX: keypad beep on REC, pop on the play tap, boing on the hat pop, whistle-fall on the vosho, crowd cheer at the end.

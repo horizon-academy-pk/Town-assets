@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { canvasTex, cylG, M, sphG, torG } from "../inkbeat/core/kit";
 import type { V3 } from "../inkbeat/types";
 
-export type Eyes = "sad" | "open" | "wide" | "cry" | "hype" | "laugh" | "scream" | "happy";
+export type Eyes = "sad" | "open" | "wide" | "cry" | "hype" | "laugh" | "scream" | "happy" | "angry";
 export type MouthShape = "sing" | "o" | "grin" | "laugh" | "scream" | "wail" | "smile";
 
 const V = (a: V3) => new THREE.Vector3(...a);
@@ -44,7 +44,11 @@ const drawFace = (g: CanvasRenderingContext2D, eyes: Eyes, shape: MouthShape, lv
     // ---- brows
     g.lineWidth = 10;
     g.beginPath();
-    if (eyes === "hype") {
+    if (eyes === "angry") {
+      g.lineWidth = 14;
+      g.moveTo(ex - s * 38, ey - 40);
+      g.lineTo(ex + s * 34, ey - 76);
+    } else if (eyes === "hype") {
       g.moveTo(ex - s * 34, ey - 70);
       g.lineTo(ex + s * 30, ey - 48);
     } else if (eyes === "wide" || eyes === "scream") {
@@ -57,7 +61,7 @@ const drawFace = (g: CanvasRenderingContext2D, eyes: Eyes, shape: MouthShape, lv
     }
     g.stroke();
     // ---- eyes
-    if (eyes === "open" || eyes === "happy") {
+    if (eyes === "open" || eyes === "happy" || eyes === "angry") {
       const h = eyes === "happy" ? 30 : 26;
       g.beginPath();
       g.ellipse(ex, ey, 18, h, 0, 0, Math.PI * 2);
@@ -293,6 +297,11 @@ export type GuyProps = {
   /** hat offset relative to the head (lag / pop): [x, y, z] and extra tilt */
   hatOff?: V3;
   hatTilt?: number;
+  /** standing: world feet positions (legs solved with IK, knees bend forward). Omit = seated legs */
+  feet?: [V3, V3];
+  /** headwear: orange hard hat (default) or a backwards cap + big headphones */
+  hat?: "hard" | "cap";
+  hatColor?: string;
   children?: React.ReactNode;
 };
 
@@ -317,8 +326,14 @@ export const BallGuy: React.FC<GuyProps> = (p) => {
     const { elbow, hand } = handOf(p, side);
     return { side, sh, elbow, hand };
   });
-  const legs = [-1, 1].map((s) => {
+  const legs = [-1, 1].map((s, i) => {
     const h = hip.clone().add(new THREE.Vector3(s * 0.07, 0, 0));
+    if (p.feet) {
+      const foot = V(p.feet[i]);
+      const { elbow: knee } = ik(h, foot, 0.41, 0.41, new THREE.Vector3(s * 0.15, 0, 1));
+      // hose mid-point: push the knee a bit further so the bend reads as a smooth rubber arc
+      return { h, knee: knee.clone().add(new THREE.Vector3(0, 0, 0.02)), foot: foot.clone().add(new THREE.Vector3(0, 0.0, 0.03)) };
+    }
     const foot = h.clone().add(new THREE.Vector3(s * 0.05, -0.38, 0.5));
     const knee = h.clone().add(new THREE.Vector3(s * 0.04, 0.06, 0.38));
     return { h, knee, foot };
@@ -346,11 +361,26 @@ export const BallGuy: React.FC<GuyProps> = (p) => {
           <M g={sphG(HEAD_R, 48)} c="#f4f1ea" />
           <mesh geometry={FACE_GEO} material={faceMat(p.eyes, p.mouth, p.open, !!p.blush)} renderOrder={2} />
         </group>
-        <group position={[hatOff[0], HEAD_R * 0.32 * (1 - sq) + hatOff[1], -0.012 + hatOff[2]]} rotation={[-0.12, 0, 0.05 + (p.hatTilt ?? 0)]}>
-          <M g={DOME_GEO} c="#d88a00" s={[1, 0.82, 1]} />
-          <M g={cylG(HEAD_R * 1.13, HEAD_R * 1.16, 0.014, 36)} c="#c87800" p={[0, 0.004, 0.02]} />
-          <M g={torG(HEAD_R * 1.05, 0.013, Math.PI)} c="#b86c00" r={[0, Math.PI / 2, 0]} s={[1, 0.82, 1]} />
-        </group>
+        {p.hat === "cap" ? (
+          <group position={[hatOff[0], HEAD_R * 0.3 + hatOff[1], hatOff[2]]} rotation={[-0.18, Math.PI, (p.hatTilt ?? 0)]}>
+            <M g={DOME_GEO} c={p.hatColor ?? "#7a2cff"} s={[1.0, 0.7, 1.0]} />
+            <M g={cylG(HEAD_R * 0.62, HEAD_R * 0.62, 0.016, 28)} c={p.hatColor ?? "#7a2cff"} p={[0, 0.0, HEAD_R * 0.78]} s={[1, 1, 1.25]} />
+            {/* headphones: band over the top + two big cups */}
+            <M g={torG(HEAD_R * 1.08, 0.022, Math.PI)} c="#1c1c24" r={[0, 0, 0]} p={[0, -HEAD_R * 0.3, 0.02]} />
+            {[-1, 1].map((k) => (
+              <group key={k} position={[k * HEAD_R * 1.04, -HEAD_R * 0.32, 0.02]} rotation={[0, 0, Math.PI / 2]}>
+                <M g={cylG(0.085, 0.085, 0.07, 28)} c="#ff2e4d" />
+                <M g={cylG(0.06, 0.06, 0.076, 24)} c="#1c1c24" />
+              </group>
+            ))}
+          </group>
+        ) : (
+          <group position={[hatOff[0], HEAD_R * 0.32 * (1 - sq) + hatOff[1], -0.012 + hatOff[2]]} rotation={[-0.12, 0, 0.05 + (p.hatTilt ?? 0)]}>
+            <M g={DOME_GEO} c={p.hatColor ?? "#d88a00"} s={[1, 0.82, 1]} />
+            <M g={cylG(HEAD_R * 1.13, HEAD_R * 1.16, 0.014, 36)} c="#c87800" p={[0, 0.004, 0.02]} />
+            <M g={torG(HEAD_R * 1.05, 0.013, Math.PI)} c="#b86c00" r={[0, Math.PI / 2, 0]} s={[1, 0.82, 1]} />
+          </group>
+        )}
       </group>
       {p.children}
     </group>
