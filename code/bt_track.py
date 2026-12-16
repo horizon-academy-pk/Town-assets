@@ -235,6 +235,7 @@ def sportsday(opts):
     bunting((-150, -70, 14), (150, -70, 14), 90, 4.5)
     # flag poles with team flags behind the back straight
     for i, x in enumerate(range(-130, 131, 26)):
+        if abs(x-BOARD[0]) < 16: continue   # keep the scoreboard clear
         if not _place([_find('flag pole'), _find('flagpole')], (x, 76, 0), 0, h=26, name=f'fp{i}'):
             o = _cube((0.35, 0.35, 26), (x, 76, 13), mat('pole', '#d8dce2', 0.3)); o['world'] = 1
             o = _cube((5.5, 0.08, 3.4), (x+2.9, 76, 23.8), mat(f'flag{i % 6}', cols[i % 6], 0.7)); o['world'] = 1

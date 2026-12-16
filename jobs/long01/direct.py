@@ -476,8 +476,8 @@ S(L('sam', 'Run, Leo, run!'),   # 60 Sam in the stands, both fists up
   fam_stand('worried', 'worried', 'furious', act_s=[[0, 'cheer', 'furious', {'look': [20, -55, 3.5]}]], vex=False, banner=False),
   C((SAM[0]+4, -62, 4.6), (SAM[0]+1, -62.5, 4.8), (SAM[0]-2, R0Y-2, 6.4), None, 18, 'wide'), **TALK, sfx=['crowd_cheer:0.5@0'])
 S(L('grandpa', "Don't look back. Don't look back."),   # 61 Grandpa clutches the medal, whispering
-  [P('grandpa', GPA, 'nervous', [[0, 'hold', 'nervous', {'look': [20, -55, 3.5]}], [1.0, 'keep', 'worried', {'look': [24, -55, 3.5]}]], z=R0Z, prop='medal', propShow='always', look=[20, -55, 3.5], rz=[GPA[0], -40])],
-  {'preset': 'ECU_REVEAL', 'at': [GPA[0], GPA[1], R0Z], 'yaw': 180}, **TALK, sfx=['heartbeat:0.6@0'])
+  [P('grandpa', GPA, 'nervous', [[0, 'hold', 'nervous', {'look': 'cam'}], [1.0, 'keep', 'worried', {'look': [24, -55, 6.0]}]], z=R0Z, prop='medal', propShow='always', rz='cam')],
+  C((GPA[0]+1.8, R0Y+6.8, R0Z+4.6), (GPA[0]+1.2, R0Y+6.0, R0Z+4.6), (GPA[0], R0Y, R0Z+4.6), None, 32, 'close', fstop=2.8, still=True), **TALK, sfx=['heartbeat:0.6@0'])
 FX_ = FIN
 S(L(N, 'Ten meters. Five.'),   # 62 head-on from beyond the finish: both runners coming straight at us
   [RUN('leo', A, SA-18, SA-4, 1.4, 'determined', prop='baton', propShow='always'), RUN('blake', B, SB-17, SB-3, 1.4, 'furious', prop='baton', propShow='always')],
@@ -511,12 +511,12 @@ S(L(N, 'In the stands, Grandpa held up a medal from nineteen seventy one.'),   #
   {'preset': 'LOW_POWER_ORBIT', 'at': [GPA[0], GPA[1], R0Z], 'yaw': 180}, **TALK, sfx=['fanfare:0.3@0.8'])
 S(L('mom', "That's my son! That's my son!"),   # 70 mom waves the banner (the strangers behind her duck)
   fam_stand('joy', 'proud', 'joy', [[0, 'cheer', 'joy'], [0.8, 'jump', 'excited']], vex=True) + crowd(-26, -8, (1, 2), SKIP, act='cower', face='surprised', n=6),
-  {'preset': 'WIDE_TO_CLOSE', 'at': [MOM[0], MOM[1], R0Z], 'yaw': 180}, **TALK, sfx=['crowd_cheer:0.5@0', 'kid_laugh:0.2@0.8'])
+  C((MOM[0]+8, -50, 9), (MOM[0]+2.5, R0Y+8.5, R0Z+4.4), (MOM[0], R0Y, R0Z+3.5), (MOM[0], R0Y, R0Z+4.6), 22, 'wide', lens1=30), **TALK, sfx=['crowd_cheer:0.5@0', 'kid_laugh:0.2@0.8'])
 BK = (FIN_A[0]+4.0, FIN_A[1]+7.0)
 S(L('blake', 'Hey. Nice hands, anchor.'),   # 70b Blake walks up and offers his hand (callback to 'mascot')
   [P('blake', (BK[0]+6, BK[1]+2), 'calm', [[0, 'keep', 'calm', {'look': H(FIN_A)}], [1.0, 'present', 'happy', {'look': H(FIN_A)}]], to=list(BK), toDur=1.0, pose='walk', poseEnd='idle', talk=True),
    P('leo', FIN_A, 'surprised', [[0, 'keep', 'surprised', {'look': H(BK)}]], rz=[BK[0], BK[1]], prop='baton', propShow='always')],
-  {'preset': 'TWO_SHOT_ORBIT', 'at': [FIN_A[0]+2, FIN_A[1]+3.5, 0], 'yaw': 130}, **TALK)
+  C((71.0, -57.0, 4.8), (70.0, -57.6, 4.8), (62.0, -51.2, 4.2), None, 24, 'med'), **TALK)
 S(L('leo', 'Thanks. Nice running, captain.'),   # 70c they shake hands, Leo smiles (first proud smile of the film)
   [P('leo', FIN_A, 'proud', [[0, 'reach', 'shy', {'look': H(BK)}], [1.0, 'keep', 'proud', {'look': H(BK)}]], rz=[BK[0], BK[1]], prop='baton', propShow='always'),
    P('blake', BK, 'happy', [[0, 'reach', 'happy', {'look': H(FIN_A)}], [1.0, 'nod', 'happy', {'look': H(FIN_A)}]], rz=[FIN_A[0], FIN_A[1]])],
