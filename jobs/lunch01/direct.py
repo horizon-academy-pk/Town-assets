@@ -144,7 +144,7 @@ shots = [
  dict(k=(47, 51), look=warm, noFix=True, allowFloor=True, trays=[TR(LEO_NEW), TR(NEAR(T1, 4.2), True), TR(FAR(T4, 0), col='#b07ae0')]+TR_BG[:2],
       sfx=['footsteps_concrete:0.3@0', 'crowd_cheer:0.12@1.2'],   # 21 END: from behind the new girl's table - Sam walks to her with his tray, Leo winks in the back
       cam=C((11.2, -10.3, 5.6), (11.0, -10.0, 5.5), [-1.0, -3.5, 4.2], [3.0, -5.0, 4.3], 22, 'wide'),
-      chars=[P('sam', [-7.0, -3.9], 'happy', [[0, 'hold', 'happy']], to=[6.6, -5.0], via=[[-4.0, -4.3], [1.0, -4.6]], toDur=2.2, prop='tray', propShow='always'),
+      chars=[P('sam', [-4.4, -4.4], 'happy', [[0, 'hold', 'happy']], to=[6.6, -5.0], via=[[1.0, -4.7]], toDur=2.0, prop='tray', propShow='always'),
              S('zoe', FAR(T4, 0), 'sad', [[0, 'keep', 'sad', {'look': [9.0, -8.6, 2.9]}], [1.6, 'keep', 'surprised', {'look': [6.6, -5.0, 4.6]}]], bg=True),
              S('leo', LEO_NEW, 'proud', [[0, 'keep', 'proud', {'look': [0, -4.6, 4.6]}], [1.4, 'keep', 'wink', {'look': 'cam'}]]),
              S('mia', NEAR(T1, 4.2), 'happy', [[0, 'keep', 'happy', {'look': [0, -4.6, 4.6]}]], near=True, bg=True)] + BGK()[:2]),
