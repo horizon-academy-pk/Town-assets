@@ -7457,13 +7457,30 @@
     }
    ],
    "cam": {
-    "preset": "WIDE_ROOM",
-    "at": [
-     -1,
-     -4.4,
-     0
+    "p0": [
+     8.5,
+     9.5,
+     7.5
     ],
-    "yaw": 180
+    "p1": [
+     7.5,
+     8.6,
+     7.0
+    ],
+    "l0": [
+     -1.0,
+     -4.4,
+     3.0
+    ],
+    "l1": [
+     -1.0,
+     -4.4,
+     3.0
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
    },
    "set": "pov_home",
    "look": "pov_warm",
@@ -7536,9 +7553,30 @@
     }
    ],
    "cam": {
-    "preset": "MEDIUM_PUSH",
-    "at": "leo",
-    "yaw": 200
+    "p0": [
+     5.2,
+     2.4,
+     4.8
+    ],
+    "p1": [
+     4.8,
+     1.9,
+     4.8
+    ],
+    "l0": [
+     1.6,
+     -4.4,
+     4.3
+    ],
+    "l1": [
+     1.6,
+     -4.4,
+     4.3
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
    },
    "set": "pov_home",
    "look": "pov_warm",
@@ -7617,9 +7655,30 @@
     }
    ],
    "cam": {
-    "preset": "ARC_MEDIUM",
-    "at": "grandpa",
-    "yaw": 160
+    "p0": [
+     -0.2,
+     2.0,
+     4.8
+    ],
+    "p1": [
+     -0.8,
+     1.6,
+     4.8
+    ],
+    "l0": [
+     -3.6,
+     -4.4,
+     4.3
+    ],
+    "l1": [
+     -3.6,
+     -4.4,
+     4.3
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
    },
    "set": "pov_home",
    "look": "pov_warm",
@@ -7787,13 +7846,30 @@
     }
    ],
    "cam": {
-    "preset": "TWO_SHOT_ORBIT",
-    "at": [
+    "p0": [
+     -1.6,
+     2.4,
+     5.2
+    ],
+    "p1": [
+     -0.6,
+     2.1,
+     5.2
+    ],
+    "l0": [
      -1.0,
      -4.4,
-     0
+     4.3
     ],
-    "yaw": 180
+    "l1": [
+     -1.0,
+     -4.4,
+     4.3
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
    },
    "set": "pov_home",
    "look": "pov_warm",
@@ -7885,13 +7961,30 @@
     }
    ],
    "cam": {
-    "preset": "WIDE_GROUP_DOLLY",
-    "at": [
-     -1.0,
-     -4.4,
-     0
+    "p0": [
+     -5.0,
+     2.6,
+     5.6
     ],
-    "yaw": 180
+    "p1": [
+     3.0,
+     2.6,
+     5.6
+    ],
+    "l0": [
+     -2.0,
+     -4.4,
+     4.2
+    ],
+    "l1": [
+     0.0,
+     -4.4,
+     4.2
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
    },
    "set": "pov_home",
    "look": "pov_warm",
@@ -7902,7 +7995,7 @@
     0,
     true
    ],
-   "pad": 0.65
+   "pad": 1.15
   },
   {
    "line": "Every other team dropped the baton. We never did.",
@@ -8221,9 +8314,31 @@
     }
    ],
    "cam": {
-    "preset": "PUSH_ZOOM",
-    "at": "leo",
-    "yaw": 180
+    "p0": [
+     6.5,
+     4.0,
+     4.6
+    ],
+    "p1": [
+     5.8,
+     3.4,
+     4.6
+    ],
+    "l0": [
+     -1.0,
+     0.0,
+     4.0
+    ],
+    "l1": [
+     -1.0,
+     0.2,
+     4.2
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout",
+    "lens1": 34
    },
    "set": "pov_home",
    "look": "pov_warm",
@@ -8324,21 +8439,37 @@
     }
    ],
    "cam": {
-    "preset": "AERIAL_ORBIT",
-    "at": [
+    "p0": [
+     5.5,
+     3.5,
+     6.5
+    ],
+    "p1": [
+     -6.5,
+     3.0,
+     6.5
+    ],
+    "l0": [
      -1.0,
      -1.2,
-     0
+     3.2
     ],
-    "scale": 0.42,
-    "yaw": 180
+    "l1": [
+     -1.0,
+     -1.2,
+     3.2
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
    },
    "set": "pov_home",
    "look": "pov_warm",
    "sfx": [
     "clock_tick:0.2@0"
    ],
-   "pad": 1.6
+   "pad": 1.15
   },
   {
    "line": "Day nine. The last practice.",
@@ -9017,9 +9148,31 @@
     }
    ],
    "cam": {
-    "preset": "PUSH_ZOOM",
-    "at": "jake",
-    "yaw": -70
+    "p0": [
+     -38.0,
+     -58.5,
+     4.4
+    ],
+    "p1": [
+     -40.0,
+     -57.8,
+     4.4
+    ],
+    "l0": [
+     -52.0,
+     -54.7,
+     4.3
+    ],
+    "l1": [
+     -52.0,
+     -54.7,
+     4.3
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout",
+    "lens1": 34
    },
    "set": "school_track",
    "look": "pov_warm",

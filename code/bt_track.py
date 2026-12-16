@@ -159,7 +159,7 @@ def grandstand(opts):
                 y = GS['y1']-d*(i+0.5); z = hz*(i+1); o = _cube((2.4, d, 0.05), (x, y, z+0.03), mat('gs_aisle', '#a8a39a', 0.8)); o['world'] = 1
         # back wall of the stand with the school name (open-air stand: no roof, so aerial shots see the crowd)
         o = _cube((GS['x1']-GS['x0'], 1.0, 6.0), (0, GS['y0']-0.5, GS['z1']+3.0), mat('gs_back', '#1f5fc8', 0.5)); o['world'] = 1
-        tt = _paint_text('MAPLE WOOD SCHOOL', (0, GS['y0']+0.05, GS['z1']+3.0), 3.4, 0, mat('gs_txt', '#ffffff', 0.4)); tt.rotation_euler = (math.radians(90), 0, 0)
+        tt = _paint_text('MAPLE WOOD SCHOOL', (0, GS['y0']+0.05, GS['z1']+3.0), 3.4, 0, mat('gs_txt', '#ffffff', 0.4)); tt.rotation_euler = (math.radians(90), 0, math.radians(180))   # faces the track (+Y)
     # front rail + low wall with advertising boards
     rail = mat('gs_rail', '#d0d4da', 0.3)
     o = _cube((GS['x1']-GS['x0'], 0.6, 3.0), (0, -72.5, 1.5), mat('gs_wall', '#1f5fc8', 0.5)); o['world'] = 1
@@ -168,7 +168,7 @@ def grandstand(opts):
     signs = [('GO MAPLE WOOD!', '#f2c23a'), ('SPORTS DAY', '#e8483a'), ('RUN FOR IT', '#2ea86a'), ('BE BRAVE', '#f2c23a'), ('7A  7B  7C  7D', '#ffffff')]
     for i, (t, c) in enumerate(signs):
         x = -88+i*44; o = _cube((36, 0.1, 2.4), (x, -72.2, 1.5), mat(f'ad{i}', '#163f8c' if i % 2 else '#0f2f6a', 0.5)); o['world'] = 1
-        tt = _paint_text(t, (x, -72.1, 1.5), 1.5, 0, mat(f'adt{i}', c, 0.4)); tt.rotation_euler = (math.radians(90), 0, 0)
+        tt = _paint_text(t, (x, -72.1, 1.5), 1.5, 0, mat(f'adt{i}', c, 0.4)); tt.rotation_euler = (math.radians(90), 0, math.radians(180))   # faces the track (+Y)
 
 def school():
     sc = _place([f'{SF}/school_building_d34ac0.glb', _find('school building')], (SCHOOL[0], SCHOOL[1], 0), 180, l=150, name='school')
@@ -257,7 +257,6 @@ def practice_props(opts):
     """training props on a normal school day: cones, hurdles stacked, a bag of batons, the coach's bench"""
     for k in range(5): _place([f'{SF}/traffic_cones_e03b1d.glb'], (-50+k*8, -32, 0), 0, h=2.2, name=f'pc{k}')
     for k in range(3): _place([_find('hurdle')], (70+k*4, -30, 0), 90, l=4.5, name=f'hd{k}')
-    _place([f'{PH}/painted_wooden_bench'], (10, -30, 0), 180, l=10, name='cbench')
     _place([_find('sports bag'), _find('duffel'), _find('backpack')], (13, -30.5, 2.1), 20, l=2.4, name='bag')
 
 def lights(look):

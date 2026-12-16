@@ -294,20 +294,20 @@ def sofa(face_g, act_g, face_l, act_l, **k):
     return [P('grandpa', SO_G, face_g, act_g, sit=True, z=0.3, rz=[SO_G[0]+2.5, SO_G[1]+6], look=[SO_L[0], SO_L[1]+6, 4.3]),
             P('leo', SO_L, face_l, act_l, sit=True, z=0.3, rz=[SO_L[0]-2.5, SO_L[1]+6], look=[SO_G[0], SO_G[1]+6, 4.3])]
 S(L('grandpa', 'You run just like I used to.'),   # 24 WIDE room, golden sun behind them
-  sofa('happy', [[0, 'talk', 'happy']], 'tired', [[0, 'keep', 'tired'], [1.0, 'keep', 'curious']]), {'preset': 'WIDE_ROOM', 'at': [-1, -4.4, 0], 'yaw': 180}, **HO, chapter="Grandpa's Secret", music='warm')
+  sofa('happy', [[0, 'talk', 'happy']], 'tired', [[0, 'keep', 'tired'], [1.0, 'keep', 'curious']]), C((8.5, 9.5, 7.5), (7.5, 8.6, 7.0), (-1.0, -4.4, 3.0), None, 20, 'wide'), **HO, chapter="Grandpa's Secret", music='warm')
 S(L('leo', 'Slow?'),   # 25 Leo close: shrug
-  sofa('happy', [[0, 'keep', 'happy']], 'grumpy', [[0, 'shrug', 'grumpy']], ), {'preset': 'MEDIUM_PUSH', 'at': 'leo', 'yaw': 200}, **HO, dur=1.4)
+  sofa('happy', [[0, 'keep', 'happy']], 'grumpy', [[0, 'shrug', 'grumpy']], ), C((5.2, 2.4, 4.8), (4.8, 1.9, 4.8), (1.6, -4.4, 4.3), None, 22, 'med'), **HO, dur=1.4)
 S(L('grandpa', 'The slowest on my whole team.'),   # 26 grandpa laughs at himself
-  sofa('laugh', [[0, 'laugh', 'laugh']], 'surprised', [[0.3, 'keep', 'surprised']]), {'preset': 'ARC_MEDIUM', 'at': 'grandpa', 'yaw': 160}, **HO, sfx=['kid_laugh:0.1@0.2'])
+  sofa('laugh', [[0, 'laugh', 'laugh']], 'surprised', [[0.3, 'keep', 'surprised']]), C((-0.2, 2.0, 4.8), (-0.8, 1.6, 4.8), (-3.6, -4.4, 4.3), None, 22, 'med'), **HO, sfx=['kid_laugh:0.1@0.2'])
 S(L(N, 'Grandpa opened an old box. Inside was a gold medal.'),   # 27 insert top-down: the lid opens, the medal shines
   [P('grandpa', SO_G, 'proud', [[0, 'reach', 'proud', {'look': [-1, -1.6, 2.2]}]], sit=True, z=0.3, bg=True)],
   C((-1.2, -2.6, 9.0), (-1.05, -2.0, 5.4), (-1.0, -1.5, 2.0), (-1.0, -1.45, 2.1), 26, 'insert', roll=[0, 18]), medalBox=[-1.0, -1.6, 2.0, 0, 0.9], **HO, insert=True, sfx=['box_open:0.5@0.9', 'fanfare:0.2@1.5'])
 S(L('leo', 'You won? But you were the slowest!'),   # 28 Leo gasps, grandpa holds up the medal
-  sofa('proud', [[0, 'present', 'proud']], 'gasp', [[0, 'keep', 'gasp'], [0.9, 'point', 'starstruck', {'look': [SO_G[0], SO_G[1]-1, 3.8]}]]) , {'preset': 'TWO_SHOT_ORBIT', 'at': [-1.0, -4.4, 0], 'yaw': 180}, **HO,
+  sofa('proud', [[0, 'present', 'proud']], 'gasp', [[0, 'keep', 'gasp'], [0.9, 'point', 'starstruck', {'look': [SO_G[0], SO_G[1]-1, 3.8]}]]) , C((-1.6, 2.4, 5.2), (-0.6, 2.1, 5.2), (-1.0, -4.4, 4.3), None, 20, 'med'), **HO,
   medalBox=[-1.0, -1.6, 2.0, 0, True])
 shots[-1]['chars'][0].update(prop='medal', propShow='always')
 S(L('grandpa', 'My team had three fast kids. And me.'),   # 28b grandpa counts on his fingers, smiling
-  sofa('happy', [[0, 'talk', 'happy'], [1.2, 'laugh', 'laugh']], 'curious', [[0, 'keep', 'curious'], [1.3, 'laugh', 'giggle']]), {'preset': 'WIDE_GROUP_DOLLY', 'at': [-1.0, -4.4, 0], 'yaw': 180}, **HO,
+  sofa('happy', [[0, 'talk', 'happy'], [1.2, 'laugh', 'laugh']], 'curious', [[0, 'keep', 'curious'], [1.3, 'laugh', 'giggle']]), C((-5.0, 2.6, 5.6), (3.0, 2.6, 5.6), (-2.0, -4.4, 4.2), (0.0, -4.4, 4.2), 20, 'wide'), **HO,
   medalBox=[-1.0, -1.6, 2.0, 0, True])
 shots[-1]['chars'][0].update(prop='medal', propShow='always')
 S(L('grandpa', 'Every other team dropped the baton. We never did.'),   # 28c the medal close, catching the golden light
@@ -325,11 +325,11 @@ S(L(N, 'Fast kids lose relays all the time. They drop the baton.'),   # 30 grand
 S(L('grandpa', 'Never look back. Open your hand. Trust the one behind you.'),   # 31 Leo's hand opens behind him, grandpa places the baton
   [P('leo', PL, 'determined', [[0, 'keep', 'nervous', {'look': 'cam'}], [0.3*3.4, 'reach', 'determined', {'look': 'cam'}], [0.8*3.4, 'keep', 'proud', {'look': 'cam'}]], rz='cam', prop='baton', propAt=0.75*3.4),
    P('grandpa', PG, 'proud', [[0, 'talk', 'proud', {'look': [-1, 1.2, 3.2]}], [0.7*3.4, 'reach', 'proud', {'look': [-1, 1.2, 3.0]}]], prop='baton', propUntil=0.78*3.4, rz='cam')],
-  {'preset': 'PUSH_ZOOM', 'at': 'leo', 'yaw': 180}, **HO)
+  C((6.5, 4.0, 4.6), (5.8, 3.4, 4.6), (-1.0, 0.0, 4.0), (-1.0, 0.2, 4.2), 26, 'med', lens1=34), **HO)
 S(L(N, 'So they practised the handoff. Again. And again. With their eyes closed.'),   # 32 slow orbit around the two: handoff after handoff, Leo's eyes closed
   [P('leo', PL, 'sleepy', [[0, 'reach', 'sleepy'], [1.0, 'keep', 'sleepy'], [1.4, 'reach', 'sleepy'], [2.4, 'reach', 'happy']], rz='cam', prop='baton', propAt=1.0),
    P('grandpa', PG, 'happy', [[0, 'reach', 'happy', {'look': [-1, 1.2, 3]}], [1.2, 'reach', 'happy', {'look': [-1, 1.2, 3]}], [2.3, 'nod', 'proud', {'look': [-1, 1.2, 3]}]], rz='cam', prop='baton', propUntil=1.0)],
-  {'preset': 'AERIAL_ORBIT', 'at': [-1.0, -1.2, 0], 'scale': 0.42, 'yaw': 180}, **HO, sfx=['clock_tick:0.2@0'])
+  C((5.5, 3.5, 6.5), (-6.5, 3.0, 6.5), (-1.0, -1.2, 3.2), None, 20, 'wide'), **HO, sfx=['clock_tick:0.2@0'])
 
 # ======================= CH 3b: THE LAST PRACTICE (school_track, golden afternoon) =======================
 PG2 = dict(set='school_track', look='pov_warm', hdr='kloppenheim_06_puresky')
@@ -359,7 +359,7 @@ S(L(N, 'Then the baton reached Leo. Clean. Perfect. Gone.'),   # 37 Jake -> Leo 
   sfx=['running_steps:0.4@0', f'whoosh:0.35@{T37:.2f}'])
 S(L(N, "For the first time, Jake didn't laugh."),   # 38 Jake stops, watches Leo go: surprised -> respect
   [P('jake', LP(A, 494.0+10.5*0.75-3.0), 'surprised', [[0, 'keep', 'surprised', {'look': [L0[0]+40, L0[1], 4.4]}], [1.0, 'keep', 'thinking', {'look': [L0[0]+50, L0[1], 4.4]}]], rz=[L0[0]+40, L0[1]-3])],
-  {'preset': 'PUSH_ZOOM', 'at': 'jake', 'yaw': -70}, **PG2)
+  C((-38.0, -58.5, 4.4), (-40.0, -57.8, 4.4), (-52.0, -54.7, 4.3), None, 26, 'med', lens1=34), **PG2)
 S(L(N, "What's harder? Being fast, or being trusted? Tell me below."),   # 39 mid-video question over a golden wide, Leo far away running
   [RUN('leo', A, 536, 572, 3.2, 'happy', prop='baton', propShow='always', bg=True, poseEnd='idle'), P('jake', L0, 'thinking', [[0, 'keep', 'thinking']], bg=True)],
   C((-30, -10, 22), (0, -6, 26), (20, -55, 2), (34, -55, 2), 20, 'far', ease='inout'), allowFloor=True, **PG2,
