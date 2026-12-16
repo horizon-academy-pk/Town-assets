@@ -3018,6 +3018,17 @@
    "thumb": "https://media.sketchfab.com/models/08eb64a5f54a4f8c9d2eb2f313c3b651/thumbnails/154193377b284e3c8be0419bf70be6f7/510d28404a914545b8d244898ce10220.jpeg"
   },
   {
+   "uid": "bdc6e3eb37c8461ebd12e03073def63b",
+   "name": "Desert Outpost: Phaeton",
+   "q": "desert outpost",
+   "file": "4k/models/sf/desert_outpost_phaeton_bdc6e3.glb",
+   "faces": 130230,
+   "license": "CC Attribution",
+   "author": "Kommander Karl",
+   "url": "https://sketchfab.com/3d-models/none-bdc6e3eb37c8461ebd12e03073def63b",
+   "thumb": "https://media.sketchfab.com/models/bdc6e3eb37c8461ebd12e03073def63b/thumbnails/19f516803c3a4a64b290aeaba94aa483/3534920368ec4063b7c1efb0da84a941.jpeg"
+  },
+  {
    "uid": "4b263701219446f1ab13b37a5b98bac5",
    "name": "SCI FI HANGAR",
    "q": "hangar",
@@ -3181,6 +3192,17 @@
    "author": "SpatialNeglect",
    "url": "https://sketchfab.com/3d-models/none-7d9b2922dd0941dab820c4763078c789",
    "thumb": "https://media.sketchfab.com/models/7d9b2922dd0941dab820c4763078c789/thumbnails/e929052aa1b4489b8bb9f2dce040b7b4/afbe4a3fda0f4c059f077dc249e514be.jpeg"
+  },
+  {
+   "uid": "430b9e5354484860b8b41505e9b63298",
+   "name": "Fountain with three putts, Brno Lu\u017e\u00e1nky",
+   "q": "medieval fountain",
+   "file": "4k/models/sf/fountain_with_three_putts_brno_lu_nky_430b9e.glb",
+   "faces": 89129,
+   "license": "CC Attribution",
+   "author": "3dhdscan",
+   "url": "https://sketchfab.com/3d-models/none-430b9e5354484860b8b41505e9b63298",
+   "thumb": "https://media.sketchfab.com/models/430b9e5354484860b8b41505e9b63298/thumbnails/173938c3431f468aa6c9384988dca652/256x144.jpeg"
   },
   {
    "uid": "fb33049c7eb948a8ba5ce7a33603b902",
@@ -3348,6 +3370,17 @@
    "thumb": "https://media.sketchfab.com/models/c1516dc3d0ea420b9246334a94e5681e/thumbnails/e4ba69ea62e44eb8abee84a6eda923eb/200x200.jpeg"
   },
   {
+   "uid": "db92168ca39541939d0110e64a37f92e",
+   "name": "Headphones Free Model by Oscar Creative",
+   "q": "headphones",
+   "file": "4k/models/sf/headphones_free_model_by_oscar_creative_db9216.glb",
+   "faces": 58208,
+   "license": "CC Attribution",
+   "author": "OSCAR CREATIVO",
+   "url": "https://sketchfab.com/3d-models/none-db92168ca39541939d0110e64a37f92e",
+   "thumb": "https://media.sketchfab.com/models/db92168ca39541939d0110e64a37f92e/thumbnails/93542fdc89f04b6aafd368b8881a99d6/4678069b69ad43eba42232fabc95fbb4.jpeg"
+  },
+  {
    "uid": "4f3db3cb57bd4bce886f7b9a13273a2f",
    "name": "Minimalistic Modern Bedroom",
    "q": "bedroom interior",
@@ -3480,17 +3513,6 @@
    "thumb": "https://media.sketchfab.com/models/87a7f07bf1414543a073060388294f59/thumbnails/9e708e4b7d914d20b9d813c32601be0e/3ad224ebb4494f308b673a531bcf01bf.jpeg"
   },
   {
-   "uid": "ad5f82c434314dcab20d1b99f60fcf7a",
-   "name": "Rack",
-   "q": "supermarket interior",
-   "file": "4k/models/sf/rack_ad5f82.glb",
-   "faces": 170,
-   "license": "CC Attribution",
-   "author": "PropShop\u2122",
-   "url": "https://sketchfab.com/3d-models/none-ad5f82c434314dcab20d1b99f60fcf7a",
-   "thumb": "https://media.sketchfab.com/models/ad5f82c434314dcab20d1b99f60fcf7a/thumbnails/56e891b648994fa08a3afd6bf8784ce4/794f52bcb788485996c2e2f9f4703c0d.jpeg"
-  },
-  {
    "uid": "170683a4e5c54b0e9e202064fb53f52a",
    "name": "Candy-covered cake draft",
    "q": "birthday cake",
@@ -3511,6 +3533,17 @@
    "author": "Vlad",
    "url": "https://sketchfab.com/3d-models/none-e192841259554d1cabb08c7a8180be9f",
    "thumb": "https://media.sketchfab.com/models/e192841259554d1cabb08c7a8180be9f/thumbnails/ac7d304e4f4148cbb9f02058b665f531/dedcea21f598402aadc010d24c2e9a05.jpeg"
+  },
+  {
+   "uid": "39d5f1555a26402ab1a54ffbaa8afec1",
+   "name": "Hospital Room",
+   "q": "hospital room",
+   "file": "4k/models/sf/hospital_room_39d5f1.glb",
+   "faces": 25105,
+   "license": "CC Attribution",
+   "author": "U\u011fur Yak\u0131\u015f\u0131k",
+   "url": "https://sketchfab.com/3d-models/none-39d5f1555a26402ab1a54ffbaa8afec1",
+   "thumb": "https://media.sketchfab.com/models/39d5f1555a26402ab1a54ffbaa8afec1/thumbnails/341a38610b504b2ba0f02ee3ac45ffed/63aedde930ed437bb850af22a6e36551.jpeg"
   },
   {
    "uid": "68089dce5fa1461981d690f1cfd657fa",
@@ -3645,17 +3678,6 @@
    "thumb": "https://media.sketchfab.com/models/dc2e1196295e45649d4471791ed23f5b/thumbnails/e0bdac38d9cf450aa4fdf78ff73a5dee/f8801c426a8e49eba69f6cccdc69a7f2.jpeg"
   },
   {
-   "uid": "76be59774ffe4576a36c1b6a5399b3fe",
-   "name": "Animated Playing Cards (Read Below)",
-   "q": "playing cards deck",
-   "file": "4k/models/sf/animated_playing_cards_read_below_76be59.glb",
-   "faces": 18926,
-   "license": "CC Attribution",
-   "author": "Tycho Magnetic Anomaly",
-   "url": "https://sketchfab.com/3d-models/none-76be59774ffe4576a36c1b6a5399b3fe",
-   "thumb": "https://media.sketchfab.com/models/76be59774ffe4576a36c1b6a5399b3fe/thumbnails/2ba115af50b94c63a78047b1a2450a7f/32903ccb89b649b0ac929ab8f2880f7f.jpeg"
-  },
-  {
    "uid": "9660e0c0326b4f7386014e27717231ae",
    "name": "Thrasher Playing Cards",
    "q": "playing cards deck",
@@ -3676,6 +3698,17 @@
    "author": "Spartan Branding",
    "url": "https://sketchfab.com/3d-models/none-cb2d4c730e924abe95bfc6a7d799cd5e",
    "thumb": "https://media.sketchfab.com/models/cb2d4c730e924abe95bfc6a7d799cd5e/thumbnails/8643f4e9d9824de7a5c077f871ff5ea4/8f9193e9058849b79e93343c7a8d2f66.jpeg"
+  },
+  {
+   "uid": "7669b27d4e634e7b9cd114d50c33af97",
+   "name": "Glass of Tea",
+   "q": "drinking glass juice",
+   "file": "4k/models/sf/glass_of_tea_7669b2.glb",
+   "faces": 3673,
+   "license": "CC Attribution",
+   "author": "Tiago Lopes",
+   "url": "https://sketchfab.com/3d-models/none-7669b27d4e634e7b9cd114d50c33af97",
+   "thumb": "https://media.sketchfab.com/models/7669b27d4e634e7b9cd114d50c33af97/thumbnails/469fa102ed174e09a6a01cc1e788cc8a/592d16ecae7a472596cb1092f5215f64.jpeg"
   },
   {
    "uid": "b951b3777e454ea7b05797930bb1706c",
@@ -3720,17 +3753,6 @@
    "author": "MadeByYeshe",
    "url": "https://sketchfab.com/3d-models/none-dadca97505214b9481d35e22c48e18df",
    "thumb": "https://media.sketchfab.com/models/dadca97505214b9481d35e22c48e18df/thumbnails/5388c91ac84444c4b1ae86c0b2f572b4/db6c5aa16f8f445695da3d94194fd53d.jpeg"
-  },
-  {
-   "uid": "6ffb8a5f2da24be2942a95351abf2883",
-   "name": "Silent Hill 2 Baldwin Study Room Normal",
-   "q": "desk lamp",
-   "file": "4k/models/sf/silent_hill_2_baldwin_study_room_normal_6ffb8a.glb",
-   "faces": 33002,
-   "license": "CC Attribution",
-   "author": "Rehman_Is_Here",
-   "url": "https://sketchfab.com/3d-models/none-6ffb8a5f2da24be2942a95351abf2883",
-   "thumb": "https://media.sketchfab.com/models/6ffb8a5f2da24be2942a95351abf2883/thumbnails/b196cc4883c540a48b19981685922407/544cb7ea42b44c639145cc7228f28941.jpeg"
   },
   {
    "uid": "b54984abe2394345a81621719bf8bf1a",
@@ -3821,17 +3843,6 @@
    "thumb": "https://media.sketchfab.com/models/689c29ec3a8a4f44b32f616bcb97cfaa/thumbnails/ff440451820e4686b1b82219df2f5a11/27ae9aaf23c0428b8e84dffc8dbcc625.jpeg"
   },
   {
-   "uid": "e6c51d2e77d945d1a0efbca530fb4b5b",
-   "name": "Brown Sneakers",
-   "q": "sneakers",
-   "file": "4k/models/sf/brown_sneakers_e6c51d.glb",
-   "faces": 9042,
-   "license": "CC Attribution",
-   "author": "yanix",
-   "url": "https://sketchfab.com/3d-models/none-e6c51d2e77d945d1a0efbca530fb4b5b",
-   "thumb": "https://media.sketchfab.com/models/e6c51d2e77d945d1a0efbca530fb4b5b/thumbnails/6b22df3c7ee64fb898027cf77bb9302c/17edfe60dd9147b0b3168290c91ac346.jpeg"
-  },
-  {
    "uid": "05e79a2dffbc4356bba7e0751fada08f",
    "name": "New Balance 997",
    "q": "sneakers",
@@ -3841,6 +3852,17 @@
    "author": "Isaiah",
    "url": "https://sketchfab.com/3d-models/none-05e79a2dffbc4356bba7e0751fada08f",
    "thumb": "https://media.sketchfab.com/models/05e79a2dffbc4356bba7e0751fada08f/thumbnails/66f160246d6e47b397c67ccd33e959d7/bf2b8224c5f1471f9185f33d7e27a574.jpeg"
+  },
+  {
+   "uid": "ecc16e103e79448faf9730f172a1d7e8",
+   "name": "AJF-12 \"Dvergr\"",
+   "q": "military boots",
+   "file": "4k/models/sf/ajf_12_dvergr_ecc16e.glb",
+   "faces": 10550,
+   "license": "CC Attribution",
+   "author": "Star Conflict",
+   "url": "https://sketchfab.com/3d-models/none-ecc16e103e79448faf9730f172a1d7e8",
+   "thumb": "https://media.sketchfab.com/models/ecc16e103e79448faf9730f172a1d7e8/thumbnails/7498ffc2114c4e56a0becd66df5b6805/200x200.jpeg"
   },
   {
    "uid": "7103a15d0c0141d6b3372e781e2f4e92",
@@ -3929,7 +3951,128 @@
    "author": "klava88",
    "url": "https://sketchfab.com/3d-models/none-a54b2ac109d146fb80cfc37c9da26cfb",
    "thumb": "https://media.sketchfab.com/models/a54b2ac109d146fb80cfc37c9da26cfb/thumbnails/e0831b1713c3441f9864fb486d24d5ca/962907960e714678bf4b60f6de78beb0.jpeg"
+  },
+  {
+   "uid": "519e3aeef157483bb9c4cc1652d6b70d",
+   "name": "FREE Japanese Bento Box \u2013  3D Food Model",
+   "q": "lunch tray",
+   "file": "4k/models/sf/free_japanese_bento_box_3d_food_model_519e3a.glb",
+   "faces": 47588,
+   "license": "CC Attribution",
+   "author": "Halabalo067",
+   "url": "https://sketchfab.com/3d-models/none-519e3aeef157483bb9c4cc1652d6b70d",
+   "thumb": "https://media.sketchfab.com/models/519e3aeef157483bb9c4cc1652d6b70d/thumbnails/b9bb2edaba91419bbbddbb224c0f8515/ceb902d369f0413c836915bb3490b549.jpeg"
+  },
+  {
+   "uid": "2810e700775e4d01bc14b4a207c4b391",
+   "name": "Food tray",
+   "q": "lunch tray",
+   "file": "4k/models/sf/food_tray_2810e7.glb",
+   "faces": 38226,
+   "license": "CC Attribution",
+   "author": "PurplePerson_",
+   "url": "https://sketchfab.com/3d-models/none-2810e700775e4d01bc14b4a207c4b391",
+   "thumb": "https://media.sketchfab.com/models/2810e700775e4d01bc14b4a207c4b391/thumbnails/79981bf7da4d4b32bf89ef1ad8cf75c1/9ad9c918bef244aeafa0e3f0b193d2d6.jpeg"
+  },
+  {
+   "uid": "a8779199f9254d4aa337a5201e229aed",
+   "name": "3D Tray Model",
+   "q": "lunch tray",
+   "file": "4k/models/sf/3d_tray_model_a87791.glb",
+   "faces": 733,
+   "license": "CC Attribution",
+   "author": "Justin Evans",
+   "url": "https://sketchfab.com/3d-models/none-a8779199f9254d4aa337a5201e229aed",
+   "thumb": "https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/200x200.jpg"
+  },
+  {
+   "uid": "fe9234b2763a4db79320f25cbce9f5a5",
+   "name": "Little Package Box Juice",
+   "q": "juice box",
+   "file": "4k/models/sf/little_package_box_juice_fe9234.glb",
+   "faces": 220800,
+   "license": "CC Attribution",
+   "author": "Pedro Fran\u00e7a",
+   "url": "https://sketchfab.com/3d-models/none-fe9234b2763a4db79320f25cbce9f5a5",
+   "thumb": "https://media.sketchfab.com/models/fe9234b2763a4db79320f25cbce9f5a5/thumbnails/bf1ae1b296d046a3a5aa83c70203412e/d45894a29bae46b88f526e0970770330.jpeg"
+  },
+  {
+   "uid": "4e73b67a61a54abcb917592aa3e76ea0",
+   "name": "Box Of Bottles",
+   "q": "juice box",
+   "file": "4k/models/sf/box_of_bottles_4e73b6.glb",
+   "faces": 5436,
+   "license": "CC Attribution",
+   "author": "Blender3D",
+   "url": "https://sketchfab.com/3d-models/none-4e73b67a61a54abcb917592aa3e76ea0",
+   "thumb": "https://media.sketchfab.com/models/4e73b67a61a54abcb917592aa3e76ea0/thumbnails/b4c178eba9684805acdcb98facfb3c32/141c2d98fb3e43c4bc5a3cd373b5c544.jpeg"
+  },
+  {
+   "uid": "5b1e483e1f9d4d3d98bda551b7caef76",
+   "name": "Drinking Milk",
+   "q": "milk carton",
+   "file": "4k/models/sf/drinking_milk_5b1e48.glb",
+   "faces": 22344,
+   "license": "CC Attribution",
+   "author": "Mike",
+   "url": "https://sketchfab.com/3d-models/none-5b1e483e1f9d4d3d98bda551b7caef76",
+   "thumb": "https://media.sketchfab.com/models/5b1e483e1f9d4d3d98bda551b7caef76/thumbnails/1ebb263ab10c4df18ce4e08192137dcb/065b4f2d5c3c40ddb9256daf1834749f.jpeg"
+  },
+  {
+   "uid": "9bbcdc63cb7c44d6bb4236e33f324c21",
+   "name": "SUPER AWESOME MILK CARTON",
+   "q": "milk carton",
+   "file": "4k/models/sf/super_awesome_milk_carton_9bbcdc.glb",
+   "faces": 42,
+   "license": "CC Attribution",
+   "author": "vabart",
+   "url": "https://sketchfab.com/3d-models/none-9bbcdc63cb7c44d6bb4236e33f324c21",
+   "thumb": "https://media.sketchfab.com/models/9bbcdc63cb7c44d6bb4236e33f324c21/thumbnails/00f24f41d20347139dc767c4b16fd558/256x144.jpeg"
+  },
+  {
+   "uid": "372cc5bca9e54c579d8399a18e686b24",
+   "name": "Cookies in the jar",
+   "q": "chocolate chip cookie",
+   "file": "4k/models/sf/cookies_in_the_jar_372cc5.glb",
+   "faces": 46984,
+   "license": "CC Attribution",
+   "author": "sheana",
+   "url": "https://sketchfab.com/3d-models/none-372cc5bca9e54c579d8399a18e686b24",
+   "thumb": "https://media.sketchfab.com/models/372cc5bca9e54c579d8399a18e686b24/thumbnails/fa94e0b530a0423cb69619a62216c347/97c0b42e15034e31948633c4498b28cf.jpeg"
+  },
+  {
+   "uid": "41b0f596a17d48829223b2aed8d00831",
+   "name": "Valerie Harmon School Girl Character",
+   "q": "school backpack",
+   "file": "4k/models/sf/valerie_harmon_school_girl_character_41b0f5.glb",
+   "faces": 190944,
+   "license": "CC Attribution",
+   "author": "bluoppVR",
+   "url": "https://sketchfab.com/3d-models/none-41b0f596a17d48829223b2aed8d00831",
+   "thumb": "https://media.sketchfab.com/models/41b0f596a17d48829223b2aed8d00831/thumbnails/697c09912d2c43c294112c7f88748b9c/0105b1679c754e30bd5db5ab3136683c.jpeg"
+  },
+  {
+   "uid": "e00d974c4e994e76a8f69e7e3fdf0a30",
+   "name": "Grey backpack",
+   "q": "school backpack",
+   "file": "4k/models/sf/grey_backpack_e00d97.glb",
+   "faces": 1398,
+   "license": "CC Attribution",
+   "author": "kj3987",
+   "url": "https://sketchfab.com/3d-models/none-e00d974c4e994e76a8f69e7e3fdf0a30",
+   "thumb": "https://media.sketchfab.com/models/e00d974c4e994e76a8f69e7e3fdf0a30/thumbnails/2f754be1d4094308b988d8cf9d6589cd/5d25dd596c1241d0887385450cb72c2d.jpeg"
+  },
+  {
+   "uid": "1a9c52d0f1694d3aa05047b7c89d4ae3",
+   "name": "Worn squere Table - Wood Top & Steel Frame",
+   "q": "school cafeteria interior",
+   "file": "4k/models/sf/worn_squere_table_wood_top_steel_frame_1a9c52.glb",
+   "faces": 948,
+   "license": "CC Attribution",
+   "author": "Nikoleta.Zhecheva",
+   "url": "https://sketchfab.com/3d-models/none-1a9c52d0f1694d3aa05047b7c89d4ae3",
+   "thumb": "https://media.sketchfab.com/models/1a9c52d0f1694d3aa05047b7c89d4ae3/thumbnails/d7f060ad2f444b2d9ddc5d0ea9d3ff80/c0c1486d1f2145e8b9c2394d4e6ed071.jpeg"
   }
  ],
- "built": "2026-12-12 06:06 UTC"
+ "built": "2026-12-16 11:34 UTC"
 }
