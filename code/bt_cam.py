@@ -303,7 +303,7 @@ def auto_cams(js):
         elif i == n-1 and n > 3: name = 'PULL_BACK_REVEAL' if not inside else 'WIDE_ROOM'
         elif sh.get('punch'): name = 'PUSH_ZOOM'
         elif sh.get('insert'): name = 'PROP_INSERT'
-        elif since_wide >= 2: name = 'WIDE_ROOM' if inside else ('EXTREME_WIDE' if k % 2 else 'WIDE_GROUP_DOLLY')
+        elif since_wide >= 2: name = ('WIDE_LOW_HERO' if len(sh.get('chars', [])) <= 1 else 'WIDE_ROOM') if inside else ('EXTREME_WIDE' if k % 2 else 'WIDE_GROUP_DOLLY')
         else:
             name = cyc[k % len(cyc)]; k += 1
             if name == prev: name = cyc[k % len(cyc)]; k += 1
@@ -312,8 +312,11 @@ def auto_cams(js):
         if SIZE.get(name) in ('far', 'wide') and len(sh.get('chars', [])) > 1 and 'at' not in keep:   # wides frame the whole group
             cs = sh['chars']; c['at'] = [round(sum(x.get('x', 0) for x in cs)/len(cs), 2), round(sum(x.get('y', 0) for x in cs)/len(cs), 2)]
         sub = next((x for x in sh.get('chars', []) if isinstance(c.get('at'), str) and x.get('id') == c['at']), None)
+        if sub is not None and sub.get('to') and SIZE.get(name) in ('close', 'med'): c['preset'] = name = 'LOW_TRACK_SIDE' if name != prev else 'ARC_MEDIUM'
         if sub is not None and sub.get('sit') and name in ('LOW_WIDE_CLOSE', 'WIDE_LOW_HERO', 'LOW_TRACK_SIDE'): c['preset'] = name = 'INTRO_PUSH'   # low angles see only arms + table
-        if 'yaw' not in keep: c = _place(c, sh); name = c['preset']
+        shoots = sub is not None and any(len(b) > 1 and b[1] in ('aim', 'fire') for b in sub.get('act', []))
+        if shoots: c['yaw'] = 'auto'   # army: shooter shots keep the 55 deg shooter->target camera (shooter_yaw, 180 rule)
+        elif 'yaw' not in keep: c = _place(c, sh); name = c['preset']
         sh['cam'] = c; since_wide = 0 if SIZE.get(name) in ('far', 'wide') else since_wide+1; last_set = st; prev = name
 
 def _seg_d(a, b, q):
@@ -330,6 +333,7 @@ def _bad(cam, sh):
         else: P = tuple(tmp['p0'][i]+(tmp['p1'][i]-tmp['p0'][i])*u for i in range(2))
         for c in sh.get('chars', []):
             q = (c.get('x', 0), c.get('y', 0))
+            if c.get('to'): q = (q[0]+(c['to'][0]-q[0])*u, q[1]+(c['to'][1]-q[1])*u)   # walkers: where they are at that moment
             if math.hypot(P[0]-q[0], P[1]-q[1]) < 3.2: bad += 3
             elif math.hypot(q[0]-S[0], q[1]-S[1]) > 1.0 and _seg_d(P, S[:2], q) < 1.3 and math.hypot(P[0]-q[0], P[1]-q[1]) < math.hypot(P[0]-S[0], P[1]-S[1]): bad += 1
     if SIZE.get(tmp.get('preset')) in ('wide', 'med', 'close') and sh.get('chars') and not all(x.get('sit') for x in sh['chars']):   # same 'empty floor' rule as bt_check
