@@ -35,7 +35,7 @@ const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const win = (a: number, b: number, t: number, e = 0.12) => sm(a - e, a + e * 0.5, t) * (1 - sm(b - e, b + e * 0.5, t));
 const pulse = (t: number, beats: number[], w = 0.28) => beats.reduce((m, b) => Math.max(m, t >= b ? Math.exp(-(t - b) / w) : 0), 0);
 
-const POP = mk({
+export const POP = mk({
   note: "pov pop", hemi: ["#d8e8ff", "#6a5a8a", 0.62], key: ["#fff4e0", 3.6, [0.5, 0.7, 0.55]], rim: ["#fff4dc", 1.4, [-0.6, 0.45, -0.7]],
   fill: ["#b8c8ff", 0.35, [-0.7, 0.3, 0.5]], prac: ["#ffd8a0", 3, "#fff0d0"], fog: ["#cfe2ff", 0.003],
   sky: { ...MOODS.day.sky, top: "#2f74f0", mid: "#78b4ff", bottom: "#d8ecff" },

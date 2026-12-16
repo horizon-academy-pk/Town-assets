@@ -3,7 +3,8 @@
 // stretchy 2-bone IK. Head squash & stretch, hat lag/pop. Everything is a pure function of its props.
 import React from "react";
 import * as THREE from "three";
-import { canvasTex, cylG, M, sphG, torG } from "../inkbeat/core/kit";
+import { canvasTex, cylG, M, mat, sphG, torG } from "../inkbeat/core/kit";
+const toonMat = (c: string) => mat({ c });
 import type { V3 } from "../inkbeat/types";
 
 export type Eyes = "sad" | "open" | "wide" | "cry" | "hype" | "laugh" | "scream" | "happy" | "angry";
@@ -13,6 +14,13 @@ const V = (a: V3) => new THREE.Vector3(...a);
 const STICK = "#141218";
 export const HEAD_R = 0.19;
 const LIMB_R = 0.021;
+// t-shirt body (lathe: wider at the chest, slightly narrower at the waist) and shorts
+const SHIRT_GEO = new THREE.LatheGeometry(
+  [[0.0, -0.17], [0.1, -0.17], [0.098, -0.1], [0.104, 0.04], [0.112, 0.13], [0.095, 0.19], [0.045, 0.22], [0.0, 0.22]].map(([x, y]) => new THREE.Vector2(x, y)),
+  28,
+);
+const SLEEVE_GEO = new THREE.CylinderGeometry(0.042, 0.05, 0.13, 18);
+const SHORTS_GEO = new THREE.CylinderGeometry(0.1, 0.12, 0.13, 24);
 
 // ------------------------------------------------------------------ face texture
 const INK = "#141216";
@@ -302,6 +310,10 @@ export type GuyProps = {
   /** headwear: orange hard hat (default) or a backwards cap + big headphones */
   hat?: "hard" | "cap";
   hatColor?: string;
+  /** look: classic stick (default) | gloves (white cartoon gloves + sneakers) | outfit (gloves + sneakers + t-shirt & shorts) */
+  look?: "classic" | "gloves" | "outfit";
+  shirt?: string;
+  shoe?: string;
   children?: React.ReactNode;
 };
 
@@ -327,7 +339,7 @@ export const BallGuy: React.FC<GuyProps> = (p) => {
     return { side, sh, elbow, hand };
   });
   const legs = [-1, 1].map((s, i) => {
-    const h = hip.clone().add(new THREE.Vector3(s * 0.07, 0, 0));
+    const h = hip.clone().add(new THREE.Vector3(s * ((p.look ?? "classic") === "classic" ? 0.07 : 0.035), 0, 0));
     if (p.feet) {
       const foot = V(p.feet[i]);
       const { elbow: knee } = ik(h, foot, 0.41, 0.41, new THREE.Vector3(s * 0.15, 0, 1));
@@ -339,20 +351,64 @@ export const BallGuy: React.FC<GuyProps> = (p) => {
     return { h, knee, foot };
   });
   const hatOff = p.hatOff ?? [0, 0, 0];
+  const look = p.look ?? "classic";
+  const limb = look === "classic" ? LIMB_R : 0.026;
   return (
     <group>
       <Hose a={hip} mid={spineMid} b={neck} r={0.025} />
+      {(p.look ?? "classic") !== "classic" ? <mesh geometry={sphG(0.03, 14)} material={stickMat()} position={hip} /> : null}
+      {look !== "classic" ? (
+        <>
+          {/* t-shirt: tapered body around the spine + short sleeves on the shoulders */}
+          {look === "outfit" ? (
+            <group>
+              <mesh geometry={SHIRT_GEO} material={toonMat(p.shirt ?? "#19b8a6")} position={hip.clone().add(neck).multiplyScalar(0.5).add(new THREE.Vector3(0, -0.01, -0.005))} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), up)} castShadow />
+              {arms.map((a) => (
+                <mesh key={a.side} geometry={SLEEVE_GEO} material={toonMat(p.shirt ?? "#19b8a6")} position={a.sh.clone().lerp(a.elbow, 0.3)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), a.elbow.clone().sub(a.sh).normalize())} castShadow />
+              ))}
+              {/* shorts */}
+              <mesh geometry={SHORTS_GEO} material={toonMat("#2f3d8f")} position={hip.clone().add(new THREE.Vector3(0, -0.03, 0))} castShadow />
+            </group>
+          ) : null}
+        </>
+      ) : null}
       {arms.map((a) => (
         <group key={a.side}>
-          <Hose a={neck.clone().add(new THREE.Vector3(0, -0.06, 0))} mid={a.sh.clone().add(new THREE.Vector3(0, 0.01, 0)).lerp(neck, 0.35)} b={a.sh} />
-          <Hose a={a.sh} mid={a.elbow} b={a.hand} />
-          <mesh geometry={sphG(0.038, 16)} material={stickMat()} position={a.hand} scale={[1, 0.92, 1.1]} castShadow />
+          {look === "classic" ? (
+            <Hose a={neck.clone().add(new THREE.Vector3(0, -0.06, 0))} mid={a.sh.clone().add(new THREE.Vector3(0, 0.01, 0)).lerp(neck, 0.35)} b={a.sh} r={limb} />
+          ) : (
+            // straight, level shoulder line (no hunched arc); round joint so the arm leaves it smoothly
+            <>
+            <mesh geometry={sphG(limb * 1.05, 14)} material={stickMat()} position={a.sh} />
+            <Hose a={neck.clone().add(new THREE.Vector3(0, -0.06, 0))} mid={neck.clone().add(new THREE.Vector3(0, -0.06, 0)).lerp(a.sh, 0.5)} b={a.sh} r={limb} />
+            </>
+          )}
+          <Hose a={a.sh} mid={a.elbow} b={a.hand} r={limb} />
+          {look === "classic" ? (
+            <mesh geometry={sphG(0.038, 16)} material={stickMat()} position={a.hand} scale={[1, 0.92, 1.1]} castShadow />
+          ) : (
+            <group position={a.hand}>
+              {/* white cartoon glove: puffy palm, cuff ring and a thumb */}
+              <mesh geometry={sphG(0.05, 20)} material={toonMat("#ffffff")} scale={[1, 1.05, 0.85]} castShadow />
+              <mesh geometry={sphG(0.022, 12)} material={toonMat("#ffffff")} position={[a.side === "R" ? -0.035 : 0.035, 0.022, 0.02]} castShadow />
+              <mesh geometry={cylG(0.03, 0.034, 0.03, 16)} material={toonMat("#ffffff")} position={a.sh.clone().sub(a.hand).normalize().multiplyScalar(0.05)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), a.sh.clone().sub(a.hand).normalize())} />
+            </group>
+          )}
         </group>
       ))}
       {legs.map((l, i) => (
         <group key={i}>
-          <Hose a={l.h} mid={l.knee} b={l.foot} />
-          <mesh geometry={sphG(0.045, 14)} material={stickMat()} position={l.foot} scale={[0.8, 0.55, 1.5]} />
+          <Hose a={l.h} mid={l.knee} b={l.foot} r={limb} />
+          {look === "classic" ? (
+            <mesh geometry={sphG(0.045, 14)} material={stickMat()} position={l.foot} scale={[0.8, 0.55, 1.5]} />
+          ) : (
+            <group position={l.foot}>
+              {/* chunky sneaker: coloured upper + white sole */}
+              <mesh geometry={sphG(0.075, 22)} material={toonMat(p.shoe ?? "#e8182f")} position={[0, 0.03, 0.045]} scale={[0.9, 0.7, 1.55]} castShadow />
+              <mesh geometry={sphG(0.075, 22)} material={toonMat("#f4f4f4")} position={[0, 0.0, 0.05]} scale={[0.98, 0.32, 1.66]} castShadow />
+              <mesh geometry={sphG(0.02, 10)} material={toonMat("#ffffff")} position={[0, 0.07, 0.07]} scale={[1.6, 0.5, 1]} />
+            </group>
+          )}
         </group>
       ))}
       {/* head (squash & stretch around its bottom) */}
