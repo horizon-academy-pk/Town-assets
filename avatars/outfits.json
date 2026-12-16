@@ -849,5 +849,121 @@
    "proportion": 0,
    "bodyType": 0
   }
+ },
+ "coach": {
+  "body": "",
+  "colors": {
+   "head": "#B98A66",
+   "leftArm": "#B98A66",
+   "rightArm": "#B98A66",
+   "torso": "#1F4FA0",
+   "leftLeg": "#1A2030",
+   "rightLeg": "#1A2030"
+  },
+  "items": [
+   "short black hair@41",
+   "blue baseball cap@8",
+   "whistle@43"
+  ],
+  "scales": {
+   "height": 1.05,
+   "width": 1.05,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "rival_cap": {
+  "body": "",
+  "colors": {
+   "head": "#F0D2B0",
+   "leftArm": "#F0D2B0",
+   "rightArm": "#F0D2B0",
+   "torso": "#C8202A",
+   "leftLeg": "#1C1C22",
+   "rightLeg": "#1C1C22"
+  },
+  "items": [
+   "blonde spiky hair@41",
+   "red headband@8",
+   "silver chain@43"
+  ],
+  "scales": {
+   "height": 1.08,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "rival_b": {
+  "body": "",
+  "colors": {
+   "head": "#8A5A3A",
+   "leftArm": "#8A5A3A",
+   "rightArm": "#8A5A3A",
+   "torso": "#C8202A",
+   "leftLeg": "#1C1C22",
+   "rightLeg": "#1C1C22"
+  },
+  "items": [
+   "black dreadlocks@41",
+   "black sweatband@8|47"
+  ],
+  "scales": {
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "rival_c": {
+  "body": "",
+  "colors": {
+   "head": "#F2C9A8",
+   "leftArm": "#F2C9A8",
+   "rightArm": "#F2C9A8",
+   "torso": "#C8202A",
+   "leftLeg": "#1C1C22",
+   "rightLeg": "#1C1C22"
+  },
+  "items": [
+   "red ponytail hair@41"
+  ],
+  "scales": {
+   "height": 1.04,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "rival_d": {
+  "body": "",
+  "colors": {
+   "head": "#D6A27A",
+   "leftArm": "#D6A27A",
+   "rightArm": "#D6A27A",
+   "torso": "#C8202A",
+   "leftLeg": "#1C1C22",
+   "rightLeg": "#1C1C22"
+  },
+  "items": [
+   "brown fade hair@41",
+   "black backwards cap@8"
+  ],
+  "scales": {
+   "height": 1.06,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
  }
 }
