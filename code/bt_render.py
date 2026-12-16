@@ -378,6 +378,10 @@ def shot(idx):
             import bt_tiny; bt_tiny.frame(t, actors)
         if SET in ('pov_living', 'pov_home') and not NOSET:
             import bt_home; bt_home.frame(t, sh)
+        if SET == 'pov_lunch':   # rain/dust + the juice squirt (the squirt also shows in NOSET previews)
+            import bt_school
+            if NOSET: bt_school.frame_fx(t, sh)
+            else: bt_school.frame(t, sh)
         for o, a0, a1, dd, t0 in MOVERS:   # cars ease out to a stop at 'to'
             k = max(0, min(1, (t-t0)/max(0.1, dd))); k = 1-(1-k)**2; o.location = a0.lerp(a1, k)
         for fx in (sh.get('fx', []) if extras else []):

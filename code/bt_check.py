@@ -36,6 +36,9 @@ def obstacles(set_name):
             ob.append(('snow mound', math.cos(a)*r, math.sin(a)*r, rad*1.5, rad*0.45-1))
         ob += [('lamp', 14, -134, 0.9, 16), ('lamp', -18, -134, 0.9, 16), ('bench', 22, -132, 3.5, 3)]
         for k in range(-2, 3): ob.append(('fallen log', 44+math.cos(math.radians(110))*k*8, -138+math.sin(math.radians(110))*k*8, 3.2, 4))
+    elif set_name == 'pov_lunch':   # cafeteria tables (bt_school.TABLES): 9 x 7 incl. benches, cameras must not sit in them
+        for (cx, cy) in ((-7, 0), (7, 0), (-9, -8.6), (9, -8.6)):
+            for dx in (-3.3, 0, 3.3): ob.append(('table', cx+dx, cy, 1.45, 3.0))
     elif set_name == 'max_room':
         ob.append(('bed', -14, -2, 6.5, 4.5))
     elif set_name == 'rail_station':   # Dec 10: direct01 stood Hawk inside a lamp post at (9,60)
@@ -59,6 +62,7 @@ def cam_forbidden(set_name, p):
     if set_name == 'max_room' and not (-21.5 < x < 21.5 and -25.5 < y < 13.8 and z < 25.5) and not (y > 14.5): return 'outside the room walls'
     if set_name == 'tiny_sink' and z < 31 and not (abs(x) < 35 and abs(y) < 29): return 'inside the counter / basin wall'
     if set_name == 'tiny_sink' and (abs(x) > 140 or y > 58 or y < -300 or z > 320): return 'outside the kitchen'
+    if set_name == 'pov_lunch' and not (abs(x) < 24.5 and -10.5 < y < 28.5 and z < 16): return 'outside the cafeteria walls'
     if set_name == 'hollowmere' and abs(x) > 9: return 'inside a facade (|x| > 9)'
     if set_name in ('office', 'bar', 'warehouse') and not (abs(x) < 14 and y > -24 and z < 13): return 'outside the interior'
     return None
@@ -161,7 +165,8 @@ def check(js, durs, only=None):
             if e.get('to') and e['kind'] != 'crowd':
                 for o2 in A:
                     if o2 is e or o2.get('to') or o2['kind'] == 'crowd': continue
-                    if seg_dist((e.get('x', 0), e.get('y', 0)), tuple(e['to'][:2]), (o2.get('x', 0), o2.get('y', 0))) < 2.6:
+                    pts = [(e.get('x', 0), e.get('y', 0))] + [tuple(v[:2]) for v in e.get('via', [])] + [tuple(e['to'][:2])]   # Dec 16: curved walks
+                    if min(seg_dist(pts[j], pts[j+1], (o2.get('x', 0), o2.get('y', 0))) for j in range(len(pts)-1)) < 2.6:
                         M('ERROR', f"{e.get('id')} walks through {o2.get('id')}")
                 if e.get('toAt', 0)+e.get('toDur', 2.0) > D*sh.get('slow', 1.0)*1.25: M('WARN', f"{e.get('id')}: toDur longer than the shot ({D:.1f}s) - it never arrives")
         for nm, fl in back_all.items():

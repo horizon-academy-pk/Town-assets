@@ -473,6 +473,20 @@ def hand_prop(av, kind, e=None):
         mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'UpperTorso'
         bpy.context.view_layer.update(); ob.matrix_world = mw
         return ob
+    if kind == 'tray':   # Dec 16 (Change of Seat): lunch tray carried in front of the chest with both hands (bone UpperTorso)
+        import bt_school
+        k = av['J']['LowerTorso'].z/1.99; ob = bt_school.tray(0, -1.25*k, 0, name=av['arm'].name+'_tray', z=2.55*k)
+        ob.scale = (0.7*k, 0.7*k, 0.7*k); bpy.context.view_layer.update()
+        mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'UpperTorso'
+        bpy.context.view_layer.update(); ob.matrix_world = mw
+        return ob
+    if kind == 'juice':   # juice box in the right hand
+        import bt_school
+        k = av['J']['LowerTorso'].z/1.99; h = av['J']['RightHand']
+        ob = bt_school.juicebox(h[0], h[1]-0.35*k, h[2]-0.35*k, name=av['arm'].name+'_juice'); ob.scale = (0.9*k,)*3; bpy.context.view_layer.update()
+        mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'RightHand'
+        bpy.context.view_layer.update(); ob.matrix_world = mw
+        return ob
     if kind == 'detonator':   # Dec 10 (ep2): yellow hand detonator, red LED, held up in the right hand
         import bt_rail
         k = av['J']['LowerTorso'].z/1.99; d = bt_rail.detonator({'s': 0.9*k}); ob = d['root']
