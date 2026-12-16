@@ -562,6 +562,22 @@ def hand_prop(av, kind, e=None):
         mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'RightHand'
         bpy.context.view_layer.update(); ob.matrix_world = mw
         return ob
+    if kind in ('baton', 'medal', 'clipboard', 'banner'):   # Dec 16 (Long #1 'The Slowest Kid'): sports props (bt_track)
+        import bt_track
+        k = av['J']['LowerTorso'].z/1.99
+        if kind == 'banner':   # big 'GO LEO!!' banner held up over the head with both hands (bone UpperTorso)
+            ob = bt_track.banner_obj(e.get('bannerImg', 'img/banner.png') if isinstance(e, dict) else 'img/banner.png', 7.0*k, 2.6*k, av['arm'].name+'_banner')
+            ob.location = (0, -0.9*k, 6.6*k); bpy.context.view_layer.update()
+            mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'UpperTorso'
+            bpy.context.view_layer.update(); ob.matrix_world = mw
+            return ob
+        ob = {'baton': bt_track.baton_obj, 'medal': bt_track.medal_obj, 'clipboard': bt_track.clipboard_obj}[kind](k, av['arm'].name+'_'+kind)
+        h = av['J']['RightHand']
+        off = {'baton': (0, -0.25*k, -0.35*k), 'medal': (0, -0.45*k, -0.2*k), 'clipboard': (0.1*k, -0.45*k, -0.1*k)}[kind]
+        ob.location = Vector(h)+Vector(off); bpy.context.view_layer.update()
+        mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'RightHand'
+        bpy.context.view_layer.update(); ob.matrix_world = mw
+        return ob
     if kind != 'letter': return None
     J = av['J']; h = J['RightHand']
     me = bpy.data.meshes.new('heldletter'); w, t, ht = 0.95, 0.04, 0.62

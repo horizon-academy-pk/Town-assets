@@ -334,6 +334,9 @@ GRADE={'horror':'eq=saturation=0.74:contrast=1.15:gamma=1.03,colorbalance=bs=0.0
        # Dec 11 POV Shorts: cold rainy blues -> warm golden flip (reference @rostoryofficial)
        'pov_cold':'eq=saturation=0.82:contrast=1.06:brightness=0.01:gamma=1.06,colorbalance=bs=0.09:bm=0.05:rh=-0.03,'+GLOW.replace('0.45','0.3')+',vignette=PI/5.5',
        'pov_warm':'eq=saturation=1.26:contrast=1.06:brightness=0.03:gamma=1.04,colorbalance=rs=0.02:rh=0.08:gh=0.04:bh=-0.05:bs=-0.02,'+GLOW.replace('0.45','0.38')+',vignette=PI/6.5',
+       # Dec 16 long videos: the POV warm scheme outdoors (bright sun / golden dawn)
+       'pov_sun':'eq=saturation=1.24:contrast=1.06:brightness=0.03:gamma=1.04,colorbalance=rs=0.015:rh=0.06:gh=0.03:bh=-0.04:bs=0.02,'+GLOW.replace('0.45','0.3')+',vignette=PI/6.5',
+       'pov_dawn':'eq=saturation=1.26:contrast=1.06:brightness=0.03:gamma=1.05,colorbalance=rs=0.03:rh=0.09:gh=0.04:bh=-0.06:bs=0.03,'+GLOW.replace('0.45','0.38')+',vignette=PI/6.5',
        'army_blue':'eq=saturation=1.15:contrast=1.06:brightness=0.035:gamma=1.14,colorbalance=bs=0.07:rh=0.04,'+GLOW.replace('0.45','0.35')+',vignette=PI/6'}
 _PREP=[False]
 def _anchor(o,sh,t,D):

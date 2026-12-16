@@ -4,7 +4,7 @@ import bpy, math, os, random, json
 from mathutils import Vector
 from bt_lib import AS, mat, hexc, _cube, _cyl
 M = 3.4   # units per metre
-WORLDS = ('pov_lunch', 'pov_home', 'pov_living', 'elm_street', 'frozen_lake', 'max_room', 'toon_street', 'rail_station', 'rail_tunnel', 'tiny_sink')
+WORLDS = ('school_track', 'pov_lunch', 'pov_home', 'pov_living', 'elm_street', 'frozen_lake', 'max_room', 'toon_street', 'rail_station', 'rail_tunnel', 'tiny_sink')
 SF = f'{AS}/4k/models/sf'; PH = f'{AS}/4k/models/ph'; TX = f'{AS}/4k/tex'
 _CACHE = {}
 
@@ -194,6 +194,7 @@ HOUSES = ['american_house_798ffa.glb', 'suburban_house_efcc22.glb', 'suburban_sh
 def elm_street(look='winter_night', opts=None):
     """Elm Street: snowy road along +Y, houses both sides behind picket fences, pines, lamps, parked classic cars.
     Road x -9..9, sidewalks/yards to |x| 26, house fronts at |x| ~30. Max's house = first house on the right (x +32, y 10)."""
+    if look.startswith('pov') or (opts or {}).get('summer'): return elm_summer(look, opts)
     snow = pbr('snow_ground', 'snow_02', 0.06); road = pbr('road_snow', 'asphalt_02', 0.08, '#c2c8d2')   # packed snow over asphalt, not a black strip
     plane((900, 900), (0, 0, 0), snow, 'snowfield')
     r = plane((18, 700), (0, 60, 0.02), road, 'road')
@@ -223,6 +224,49 @@ def elm_street(look='winter_night', opts=None):
     footprints((12, -14), (17, -4)); footprints((2, -40), (12, -14), seed=3)
     sled((20, -14), 60)
     snow_cover()
+
+def elm_summer(look='pov_dawn', opts=None):
+    """Elm Street in summer (Dec 16 2026, Long #1): same geography as the winter version (road x -9..9 along +Y, fences |x| 24,
+    houses |x| 44, lamps x +-11.5 at y -85/-35/15/65/115, cars at (-6.5,-30) (6.5,55) (-6.5,100), hydrant (11,28)), but green lawns,
+    clean asphalt, leafy trees, flower beds, mailboxes, trash bins at the curb. Leo's house = right side y -10 (porch ~ (30,-10)).
+    opts: 'bins' list of [x,y,fallT] for trash bins (fallT = time the bin tips over, null = stands)."""
+    opts = opts or {}
+    lawn = pbr('lawn', 'leafy_grass', 0.05, '#6aaa44', 0.92); road = pbr('road', 'asphalt_02', 0.08, '#8a8c92')
+    side = pbr('sidewalk', 'concrete_floor_02', 0.08, '#d8d4cc', 0.8)
+    plane((900, 900), (0, 0, 0), lawn, 'lawn'); plane((18, 700), (0, 60, 0.02), road, 'road')
+    for sx in (-1, 1): plane((4.0, 700), (sx*11.0, 60, 0.05), side, 'sidewalk')
+    yel = mat('roadline', '#f2c23a', 0.6)
+    for y in range(-280, 400, 14): o = _cube((0.35, 7, 0.02), (0, y, 0.04), yel); o['world'] = 1
+    rnd = random.Random(11); i = 0
+    trees = [f'{PH}/tree_small_02', f'{PH}/island_tree_01', f'{PH}/jacaranda_tree', f'{PH}/island_tree_02']
+    for sx in (-1, 1):
+        for y in (-110, -60, -10, 40, 90, 140):
+            h = HOUSES[(i := i+1) % len(HOUSES)]
+            place(f'{SF}/{h}', (sx*44, y+rnd.uniform(-4, 4), 0), 90 if sx < 0 else -90, height=rnd.uniform(26, 32), name=f'house{i}', snow=False)
+            place(f'{SF}/fence_pack_low_poly_game_ready_f2ed9f.glb', (sx*24, y, 0), 90, length=34, name=f'fence{i}', snow=False)
+            tp = trees[i % len(trees)]
+            if not place(tp if tp.startswith('/') else f'{AS}/{tp}', (sx*rnd.uniform(18, 22), y+22+rnd.uniform(-3, 3), 0), rnd.uniform(0, 360), height=rnd.uniform(18, 26), name=f'tree{i}', snow=False):
+                place(f'{AS}/glb/lite/pine_sapling_medium.glb', (sx*rnd.uniform(18, 22), y+22, 0), 0, height=20, name=f'tree{i}', snow=False)
+            place(f'{AS}/glb/lite/pine_sapling_medium.glb', (sx*rnd.uniform(52, 70), y+rnd.uniform(-20, 20), 0), rnd.uniform(0, 360), height=rnd.uniform(38, 55), name=f'pine{i}', snow=False)
+            fl = mat(f'flower{i}', ['#e8483a', '#f2c23a', '#f06aa8', '#ffffff'][i % 4], 0.7)
+            for k in range(10):   # flower bed along the fence
+                bpy.ops.mesh.primitive_ico_sphere_add(radius=0.55, subdivisions=1, location=(sx*23.0, y-8+k*1.6, 0.5)); o = bpy.context.object; o.data.materials.append(fl); o['world'] = 1
+            mailbox((sx*13.6, y-6, 0), 90 if sx < 0 else -90, 0.9, name=f'mbox{i}')
+        for y in (-85, -35, 15, 65, 115):
+            place(f'{SF}/victorian_street_lamp_b7cebc.glb', (sx*11.5, y, 0), 0, height=16, name='lamp', snow=False)
+    for (x, y, rz, car) in ((-6.5, -30, 0, 'low_poly_car_chrysler_saratoga_1960_3fa89e.glb'), (6.5, 55, 180, 'low_poly_car_chevrolet_c10_pickup_1963_679354.glb'), (-6.5, 100, 0, 'low_poly_car_chrysler_saratoga_1960_3fa89e.glb')):
+        place(f'{SF}/{car}', (x, y, 0), rz, length=17, name='car', snow=False)
+    place(f'{PH}/fire_hydrant', (11, 28, 0), 0, height=2.8, name='hydrant', snow=False)
+    import bt_track as T
+    for k, b in enumerate(opts.get('bins', [])):   # curb trash bins (real model when the pack has one)
+        o = T._place([T._find('trash can'), T._find('trash bin'), T._find('garbage')], (b[0], b[1], 0), b[3] if len(b) > 3 else 0, h=4.2, name=f'bin{k}')
+        if not o:
+            o = _cube((2.6, 2.6, 4.0), (b[0], b[1], 2.0), mat('bin', '#2e6a3a', 0.5)); o['world'] = 1
+        o['fallT'] = b[2] if len(b) > 2 and b[2] is not None else -1; o['bin'] = 1
+    porch = opts.get('porch')   # Leo's porch: rocking chair + grandpa spot
+    if porch: place(f'{PH}/Rockingchair_01', (porch[0], porch[1], 0), porch[2] if len(porch) > 2 else -90, height=5.2, name='rocker', snow=False)
+    bpy.ops.object.light_add(type='SUN', rotation=(math.radians(90-(14 if look == 'pov_dawn' else 40)), 0, math.radians(70 if look == 'pov_dawn' else -35)))
+    s = bpy.context.object; s.data.energy = 3.6 if look == 'pov_dawn' else 4.4; s.data.color = (1.0, 0.76, 0.5) if look == 'pov_dawn' else (1.0, 0.94, 0.85); s.data.angle = math.radians(1.2)
 
 def frozen_lake(look='winter_night', opts=None):
     """frozen lake: ice disc r 120 at the origin, open snowy shore r 120-150 (keep cameras inside r 148), pine forest r 152-230."""
@@ -291,6 +335,8 @@ def winter_lights(look):
 
 def build(name, look='winter_night', opts=None):
     _CACHE.clear()   # setup() opened a new .blend: old materials/collections are gone
+    if name == 'school_track':   # Long #1 'The Slowest Kid': running track / Sports Day stadium (bt_track, Dec 16 2026)
+        import bt_track; bt_track.school_track(look, opts); return
     if name == 'pov_lunch':   # POV 'Change of Seat' school cafeteria (bt_school, Dec 16 2026)
         import bt_school; bt_school.pov_lunch(look, opts); return
     if name == 'pov_home':   # POV v2 open-plan home (bt_home, Dec 12 2026)

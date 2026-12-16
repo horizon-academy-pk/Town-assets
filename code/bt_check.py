@@ -41,6 +41,12 @@ def obstacles(set_name):
             for dx in (-3.3, 0, 3.3): ob.append(('table', cx+dx, cy, 1.45, 3.0))
     elif set_name == 'max_room':
         ob.append(('bed', -14, -2, 6.5, 4.5))
+    elif set_name == 'school_track':   # Dec 16 Long #1 (bt_track): finish posts, goals, scoreboard legs, light towers, school, tents
+        ob += [('finish post', 30, -39.4, 0.8, 14), ('finish post', 30, -65.8, 0.8, 14), ('scoreboard', -24, 96, 10, 30)]
+        for sx in (-1, 1): ob.append(('goal', sx*50, 0, 3, 8))
+        for (x, y) in ((-150, -110), (150, -110), (-150, 120), (150, 120)): ob.append(('light tower', x, y, 2, 70))
+        for x in (96, 118, 140): ob.append(('tent', x, -86, 9, 13))
+        for x in range(-130, 131, 26): ob.append(('flag pole', x, 76, 0.6, 26))
     elif set_name == 'rail_station':   # Dec 10: direct01 stood Hawk inside a lamp post at (9,60)
         for y in range(-90, 120, 30): ob.append(('lamp post', 9, y, 0.9, 16)); ob.append(('lamp post', -24, y, 0.9, 16))
         try:   # army set dressing (bt_rail.DRESS): sandbags, crates, barrels, tents, tower
@@ -63,6 +69,9 @@ def cam_forbidden(set_name, p):
     if set_name == 'tiny_sink' and z < 31 and not (abs(x) < 35 and abs(y) < 29): return 'inside the counter / basin wall'
     if set_name == 'tiny_sink' and (abs(x) > 140 or y > 58 or y < -300 or z > 320): return 'outside the kitchen'
     if set_name == 'pov_lunch' and not (abs(x) < 24.5 and -10.5 < y < 28.5 and z < 16): return 'outside the cafeteria walls'
+    if set_name == 'school_track':
+        if -110 < x < 110 and -104 < y < -72.5 and z < 1.9+11.1*max(0, -74-y)/30+1.2: return 'inside the grandstand steps (front wall y -72.5)'
+        if z < 42 and not (abs(x) < 168 and -122 < y < 132): return 'outside the school ground (trees/fence/school)'
     if set_name == 'hollowmere' and abs(x) > 9: return 'inside a facade (|x| > 9)'
     if set_name in ('office', 'bar', 'warehouse') and not (abs(x) < 14 and y > -24 and z < 13): return 'outside the interior'
     return None
