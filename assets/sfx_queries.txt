@@ -100,3 +100,11 @@ mus_warm2 | Kevin MacLeod Touching Moments | 240 | 1
 mus_epic | Kevin MacLeod Rocket | 240 | 1
 mus_epic2 | Kevin MacLeod Movement Proposition | 240 | 1
 mus_win | Kevin MacLeod Inspired | 240 | 1
+mus_epic3 | Kevin MacLeod Volatile Reaction | 240 | 1
+mus_epic4 | Kevin MacLeod Heroic Age | 240 | 1
+mus_epic5 | Kevin MacLeod Undaunted | 240 | 1
+mus_epic6 | Kevin MacLeod Crusade | 240 | 1
+mus_epic7 | Kevin MacLeod Take a Chance | 240 | 1
+mus_win2 | Kevin MacLeod Winner Winner | 240 | 1
+mus_win3 | Kevin MacLeod Brightly Fancy | 240 | 1
+mus_win4 | Kevin MacLeod Happy Alley | 240 | 1
