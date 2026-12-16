@@ -1,1 +1,1 @@
-{"slug": "long01", "story": "long01.json", "mode": "stills", "size": "720x1280", "fps": 24, "gpu": "L40S", "extra": ["anims", "avatars", "rigs", "faces", "sets", "bk", "sfx", "music", "glb"]}
+{"slug": "long01", "story": "long01.json", "mode": "final", "size": "720x1280", "fps": 24, "gpu": "L40S", "extra": ["anims", "avatars", "rigs", "faces", "sets", "bk", "sfx", "music", "glb"], "shots": "3,4,5,6,7,8,9,10,17,18,19,46,47,48,49,50,51,52,53,54,55,56,64,70,74,75,79,80", "account": "1", "budget_h": 11.0}
