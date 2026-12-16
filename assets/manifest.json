@@ -886,6 +886,34 @@
       {
         "q": "cushion pillow",
         "limit": 1
+      },
+      {
+        "q": "lunch tray",
+        "limit": 3
+      },
+      {
+        "q": "cafeteria tray food",
+        "limit": 2
+      },
+      {
+        "q": "juice box",
+        "limit": 3
+      },
+      {
+        "q": "milk carton",
+        "limit": 2
+      },
+      {
+        "q": "chocolate chip cookie",
+        "limit": 1
+      },
+      {
+        "q": "school backpack",
+        "limit": 2
+      },
+      {
+        "q": "school cafeteria interior",
+        "limit": 2
       }
     ],
     "uids": []

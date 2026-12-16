@@ -90,3 +90,8 @@
 4k/models/ph/modern_ceiling_lamp_01
 4k/models/ph/rubber_boots
 4k/models/ph/alarm_clock_01
+4k/models/sf/cafetery_f019c9.glb
+4k/models/sf/school_cafeteria_table_e0a0be.glb
+4k/models/sf/worn_school_lockers_977c17.glb
+4k/models/sf/school_hall_3a4dc0.glb
+4k/models/sf/monobloc_plastic_garden_chair_68089d.glb
