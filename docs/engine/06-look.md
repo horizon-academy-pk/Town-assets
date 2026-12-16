@@ -1,0 +1,6 @@
+## 6. Look, light, grade
+- Story `look`: `mafia` (night set + warm noir grade: default for mafia episodes) | `horror` | `night` | `day` | `sunset`. Grades (bt_post GRADE) all include bloom glow except day; horror/night gamma ~1.02-1.03.
+- **Brightness rule (user: too dark):** faces and the street always readable. `dark` fx for 1-2 short beats only. Night lamps 1400, camera fill spot (narrow cone, no ground blob), rim light on the group. If chk.jpg shows several mostly-black tiles, brighten and re-post.
+- Signature in every episode: Rule Board + bell sting in the first 3 s (same angle), the Watcher hidden once, freeze-frame callout at the twist (`freeze` {t,dur,label,cx,cy,r}), low heroic camera for Max, loop ending on the opening frame, DOF f/5.6 in sets (`cam.fstop`).
+- FX: `sparks` `impact` (glass:true) `muzzle` {times} `flash` `lightsout` {t,dur} `lightson` `flicker` {t0,t1} `dark` `dust`:true; shot `slow` = slow-mo; `shake` [t].
+- Music: `music` horror|beat|epic|musicbox|none, `musicChanges` [{shot, music}] incl. `"file:music/cartoon_chase_trap.mp3"` / `neon_heist_groove.mp3`. SFX names: groan boom whoosh steps thud clang scratch rumble wind sparks pop heartbeat riser bell laugh zlaugh buzz powerdown phonedie sob hum + real files in sfx/ (gunshot gunshot2 machinegun glass engine).

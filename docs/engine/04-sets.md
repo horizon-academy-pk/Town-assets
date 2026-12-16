@@ -1,0 +1,19 @@
+## 4. Sets
+**Photoreal sets (bt_world.py, default for the new theme)** - `"set"`: `elm_street` | `frozen_lake` | `max_room`.
+- Built from 4K-pack models via collection instances (`place(path, loc, rz, height=units)`, 1 m ~ 3.4 units).
+- `snow_cover()` puts snow on every upward face.
+- Story keys: `"look":"winter_night"|"winter_day"`, `"hdr"` (night: satara_night 0.35; day: kloppenheim_02 0.8), `"snow":true` (snowfall particles, `snowN`).
+- Props: `snowman` {scarf, goggles, hat, s, appear:[t,dur], turn:[t,deg], to/toDur/hop, sink:[t,dur], wobble}, `hole` {x,y,r}, `scarf` {x,y,z,rz,s}, `model` {path, height|length, rz}.
+- **elm_street**: road x -9..9 along +Y, yards to |x| 24 (picket fences), houses at |x| 44, Victorian lamps x +-11.5 at y -85/-35/15/65/115, classic cars (-6.5,-30) (6.5,55) (-6.5,100), hydrant (11,28), porch bulbs. Max's yard (16,-6). Keep cameras 3+ units from cars and lamps.
+- **frozen_lake**: ice r 120 at the origin, open snowy shore r 120-150 (bench (22,-132), lamp (14,-134)), pine forest r 152-230. Cameras must stay inside r 148, otherwise they sit in the trees. Thin-ice spot (0,-60).
+- **max_room**: bed (-14,-2), shelf, TV. The window opening is in the back wall (y 14, x -6..6, z 7-17) and shows the snowy yard (snowman spot (0,40)). `"curtains":"closed"` gives glowing curtains with a snowman silhouette.
+- Heavy Poly Haven trees (pine_tree_01 937 MB, fir_tree_01) kill the 7 GB workspace. Use the decimated `glb/lite/` versions (lite.py approach: Decimate 0.05-0.15 + 1k textures).
+- Local preview: `BT_GPU=1 BT_SIZE=216x384` with gpuSamples 10, ~20 s per still (Cycles CPU). Dev assets: release `dev-assets` (Actions assets-dev, list in assets/dev_subset.txt; parts <2 GB, resume downloads with `curl -C -`).
+
+**Old coded sets (mafia era):**
+`"set"` per story or shot: `hollowmere` (default street) | `office` | `bar` | `warehouse`; `"set":null` = HDRI world + ground plane (desert, roof, forest stories).
+- **Hollowmere (v3):** Main Street along +Y, road x -7..7, sidewalks to x 10.5, facades at |x| 10.5. Collins General Store x +10.5 y -2..14, cross street y 44-58 (traffic lights at (-8,42.5) and (8,59.5)), Old Garage left y 58-80, clock tower y 150. New detail: neon blade signs (LUCKY'S, BAR, HOTEL, PAWN, JAZZ, CLUB 7, DINER, POOL), fire escapes on 3+ floor brick buildings, sagging cables + string bulbs (y -12 and 76), posters (WANTED, MISSING, VOTE MAYOR GRAVES, NO TALKING AFTER 9...), trash bags + crates, newspaper boxes, phone booth (-9.4,36), parking meters at the curb (x +-7.6), planters, A-frame signs, manholes, cracks, window blinds, AC units, 28 lamps (LAMP_E 1400 at night). Parked cars at (-5.2,-40),(5.2,-20),(-5.2,24),(5.2,32),(-5.2,80),(5.2,96),(-5.2,120): keep cameras 2+ units away. Never put cameras at |x| > 9 (inside facades = beige frames) or inside trees (green frames).
+- **office** (the Don's office): room x -16..16, y -26..16, h 15. Desk at y 8 (Don behind it at y 10.6, rz 0), leather chair, bookshelves on the back wall, "THE FAMILY" portrait, banker lamp, whisky, rug, moonlit window with blinds on the left wall (striped light), door + globe on the right. Visitors stand near the origin facing the desk (rz 180) or three-quarter.
+- **bar** (Lucky's): counter y 9.5 (bartender at y 12.6), stools y 6.2, back bar with lit bottles and pink LUCKY'S neon, pool table with hanging lamp at (-9,-8), red booths with candles on the right (x 11-15), jukebox left.
+- **warehouse** (DOCK 7): x -22..22, y -30..24, h 22. Interrogation chair at (0,4) under the main hanging lamp, crate stacks, barrels, roller door with DOCK 7 sign at the back.
+Interior cameras: stay inside (|x| < 14, y > -24, z < 13), lens 22-28, `dist` 1.0 with explicit p0/p1. Rebuild sets after editing the builders: `python3 -I bt_city.py`, `python3 -I bt_rooms.py [office bar warehouse]`, then commit the .blend files (not *.blend1, not __pycache__).
