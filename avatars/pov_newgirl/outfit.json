@@ -1,0 +1,45 @@
+{
+ "items": [
+  [
+   "black braids hair@41",
+   118732496213079,
+   41,
+   "Black Long Braids Hair"
+  ],
+  [
+   "purple backpack@46",
+   16247468757,
+   46,
+   "Dark Purple Backpack"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 118732496213079
+   },
+   {
+    "id": 16247468757
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#8A5A3C",
+   "torsoColor": "#7A4FC2",
+   "leftArmColor": "#8A5A3C",
+   "rightArmColor": "#8A5A3C",
+   "leftLegColor": "#2E2E3A",
+   "rightLegColor": "#2E2E3A"
+  },
+  "scales": {
+   "height": 0.97,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

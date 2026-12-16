@@ -1,0 +1,45 @@
+{
+ "items": [
+  [
+   "black curly hair@41",
+   120109488286438,
+   41,
+   "Black Curly Hair"
+  ],
+  [
+   "black backpack@46",
+   71933546021443,
+   46,
+   "Black Backpack"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 120109488286438
+   },
+   {
+    "id": 71933546021443
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#C08A62",
+   "torsoColor": "#8C929C",
+   "leftArmColor": "#C08A62",
+   "rightArmColor": "#C08A62",
+   "leftLegColor": "#3C4250",
+   "rightLegColor": "#3C4250"
+  },
+  "scales": {
+   "height": 0.97,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
