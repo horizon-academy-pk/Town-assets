@@ -52,6 +52,7 @@ CAST = {
     'gm': {'avatar': 'grandma'}, 'pol': {'avatar': 'police'}, 'dn': {'avatar': 'danny'}, 'sis': {'avatar': 'pov_sister'},
     'dad': {'avatar': 'pov_dad'}, 'rose': {'avatar': 'rose'}, 'hen': {'avatar': 'henry'},
 }
+for _f in ('tw1', 'tw2', 'mx', 'ly', 'gm', 'pol', 'dn', 'sis', 'dad', 'rose', 'hen'): CAST['c_'+_f] = dict(CAST[_f], facekit=False)
 VOICE = {'narrator': None, 'leo': 1.5, 'sam': 4.0, 'jake': 3.0, 'mia': 2.0, 'coach': 0.5, 'mom': 0.8, 'grandpa': -1.0, 'blake': 3.0}
 
 # ---------------- helpers ----------------
@@ -96,15 +97,15 @@ def TRK(k, s0, v, dur, side=-9.0, h=3.0, ahead=6.0, lens=24, lead=0.0, size='med
 # grandstand rows (bt_track.GS: 7 rows y -74..-104, step i top z = 1.857*(i+1), row centre y = -74-4.286*(i+0.5))
 def ROW(i): return -74-4.286*(i+0.5), 1.857*(i+1)
 FANS = ['tw1', 'tw2', 'mx', 'ly', 'gm', 'pol', 'dn', 'sis', 'dad', 'rose', 'hen']
-def crowd(x0, x1, rows=(0, 1, 2), skip=(), act='cheer', face='excited', seed=0, n=None, pre='f'):
+def crowd(x0, x1, rows=(0, 1, 2), skip=(), act='cheer', face='excited', seed=0, n=None, pre='f', step=5.0):
     """fans standing on the grandstand steps (bg, cheering on different beats); real avatars, different per seat"""
-    out = []; k = seed; xs = [x0+i*4.2 for i in range(int((x1-x0)/4.2)+1)]
+    out = []; k = seed; xs = [x0+i*step for i in range(int((x1-x0)/step)+1)]
     for r in rows:
         y, z = ROW(r)
         for j, x in enumerate(xs):
-            xx = x+(2.1 if r % 2 else 0)
+            xx = x+(step/2 if r % 2 else 0)
             if any(abs(xx-a) < 3.4 and r == b for (a, b) in skip): continue
-            cid = FANS[k % len(FANS)]; k += 1
+            cid = 'c_'+FANS[k % len(FANS)]; k += 1   # crowd copies keep the avatar's own face (cheap: no per-frame face drawing)
             tt = 0.15*((j*7+r*3) % 5); pool = [act, 'clap' if (j+r) % 2 else 'fistpump', 'cheer' if act != 'cheer' else 'armsup', act]
             fpool = [face, 'joy', 'excited' if face != 'excited' else 'happy', face]
             out.append({'id': f'{pre}{r}_{j}', 'cast': cid, 'x': round(xx, 2), 'y': round(y, 2), 'z': round(z, 2), 'face': face,
@@ -521,7 +522,7 @@ TEAM_END = [P('leo', (18.0, -58.0), 'joy', [[0, 'cheer', 'joy']], rz='cam', prop
             P('mia', (21.4, -58.0), 'joy', [[0.2, 'cheer', 'joy']], rz='cam'), P('ash', (24.8, -58.0), 'laugh', [[0.1, 'fistpump', 'laugh']], rz='cam'),
             P('coach', (11.0, -60.5), 'proud', [[0, 'clap', 'proud']], rz='cam', bg=True)]
 S(L(N, 'Leo was still the slowest kid on the team.'),   # 71 the team around Leo (wide, low, the stands cheering behind)
-  TEAM_END + crowd(0, 50, (0, 1), SKIP, n=10), {'preset': 'WIDE_LOW_HERO', 'at': [19, -58, 0], 'yaw': 180}, **TALK, sfx=['crowd_cheer:0.4@0'])
+  TEAM_END + crowd(-4, 22, (0, 1), SKIP, n=10), {'preset': 'WIDE_LOW_HERO', 'at': [19, -58, 0], 'yaw': 180}, **TALK, sfx=['crowd_cheer:0.4@0'])
 S(L(N, 'He was just the one everybody trusted.'),   # 72 ending: pull back and up off Leo's face to the whole stadium
   TEAM_END + crowd(-60, 18, (0, 1, 2, 3), SKIP) + fam_stand('joy', 'proud', 'joy', banner=True, medal=True),
   {'preset': 'PULL_BACK_REVEAL', 'at': 'leo', 'yaw': 180, 'scale': 1.6}, **TALK, sfx=['crowd_cheer:0.4@0'])

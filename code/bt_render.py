@@ -109,10 +109,10 @@ def shot(idx):
         bpy.ops.mesh.primitive_plane_add(size=600, location=(0, 0, 0)); bpy.context.object.data.materials.append(mat('pvg', '#d8dce6', 0.9))
         bpy.ops.object.light_add(type='SUN'); bpy.context.object.data.energy = 3.0; bpy.context.object.rotation_euler = (0.9, 0.15, 0.6)
     elif WSET: bt_world.build(SET, look, sh); bt_world.winter_lights(look)
-    if SET in ('school_track', 'elm_street', 'pov_home', 'pov_living') and (sh.get('banners') or sh.get('batons') or sh.get('medalBox')):
-        import bt_track; bt_track.world_props(sh)   # Dec 16 Long #1 props (also in NOSET acting previews)
     elif SET: city(look, SET, sh.get('fog'))
     else: ground(sh.get('ground', 'asphalt' if look in ('horror', 'night') else 'sand'))
+    if SET in ('school_track', 'elm_street', 'pov_home', 'pov_living') and (sh.get('banners') or sh.get('batons') or sh.get('medalBox')):
+        import bt_track; bt_track.world_props(sh)   # Dec 16 Long #1 props (also in NOSET acting previews)
     if not WSET and not NOSET: lights(look)
     MOVERS = []   # props that drive: (obj, start, end, dur, t0)
     MAILBOXES = []; GSTEPS = []; PORCH = []; BALLS = []; MONSTERS = []; TEDDIES = []; RAIL = []; VFX = []
