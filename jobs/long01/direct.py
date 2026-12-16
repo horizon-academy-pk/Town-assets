@@ -220,7 +220,7 @@ S(L(N, 'Sports Day was in ten days.'),   # 12 insert: the poster on the fence, p
   banners=[[-20.0, -72.4, 6.2, 9.0, 4.6, 180, IMG+'/poster_sportsday.png']], **PR, sfx=['clock_tick:0.35@0'])
 
 # ======================= CH 2: TRAINING (elm_street summer, sunrise) (ONER C) =======================
-EL = dict(set='elm_street', look='pov_dawn', hdr='kloppenheim_06_puresky', summer=True, bins=[[9.4, -26.0, None]], porch=[31.5, -4.0, -90])
+EL = dict(set='elm_street', look='pov_dawn', hdr='kloppenheim_06_puresky', summer=True, bins=[], porch=[31.5, -4.0, -90])
 # Leo jogs on the road toward the camera (-Y), Sam rides next to him (x +3), the camera leads them
 VJ = 6.5   # Leo's jog (units/s)
 def leo_jog(y0, dur, face='determined', act=None, x=1.5, **kw):
@@ -245,11 +245,12 @@ S(L('sam', "Faster! Faster! Leo, that's slower!"),   # 16 PUNCH: Leo actually sl
    sam_bike(y16+2, 1.6, 'angry', [[0, 'point', 'angry', {'look': [1.5, y16-3, 4.4]}], [0.8, 'shake', 'furious', {'look': [1.5, y16-4, 4.4]}]], x=-2.2, talk=True)],
   C((2.8, y16-14, 4.2), (2.8, y16-17, 4.2), (2.8, y16, 4.0), (2.8, y16-4, 4.0), 22, 'med', still=False, ease='linear', noPace=True), **EL, punch=True, sfx=['slide_whistle:0.35@0.9'])
 y17 = y16-5.5
-BIN = (9.4, -26.0)
+BIN = (9.4, round(y17-14.0, 1))   # the bin waits 14 units ahead of where Leo is at shot 17 (voice lengths move the street)
+for _sh in shots[-4:]: _sh['bins'] = [[BIN[0], BIN[1], None]]   # same bin, same place, in the earlier street shots
 S(L(N, 'Leo looked back at Sam, and forgot to look forward.'),   # 17 Leo runs toward the camera on the sidewalk side, head turned back to Sam; the bin waits in the foreground
   [P('leo', (6.8, y17+2), 'laugh', [[0, 'keep', 'happy', {'look': [5, y17+12, 4.4]}], [0.5, 'laugh', 'laugh', {'look': [5, y17+12, 4.4]}]], to=[8.6, BIN[1]+3.2], toDur=2.6, ease='linear', pose='run', _fit=True),
    sam_bike(y17+7, 2.6, 'laugh', [[0, 'laugh', 'laugh', {'look': [7.5, y17, 4.4]}]], x=4.0, bg=True)],
-  C((5.6, BIN[1]-9.0, 2.4), (5.9, BIN[1]-7.5, 2.6), (9.0, y17-6, 3.8), (9.8, BIN[1]+3, 3.6), 22, 'med', ease='linear', noPace=True), **EL, sfx=['running_steps:0.3@0'])
+  C((5.6, BIN[1]-9.0, 2.4), (5.9, BIN[1]-7.5, 2.6), (9.0, y17-6, 3.8), (9.8, BIN[1]+3, 3.6), 22, 'med', ease='linear', noPace=True), **dict(EL, bins=[[BIN[0], BIN[1], None]]), sfx=['running_steps:0.3@0'])
 S(L(N, ''),   # 18 CRASH: Leo hits the bin, the bin tips, Leo falls flat (Roblox oof), wide so we see the whole gag
   [P('leo', (9.7, BIN[1]+3.2), 'surprised', [[0, 'keep', 'shocked', {'look': 'cam'}], [0.25, 'fall', 'dizzy']], to=[10.0, BIN[1]+1.4], toDur=0.3, pose='run', poseEnd='idle'),
    P('sam', (4.0, BIN[1]+12), 'shocked', [[0, 'keep', 'shocked', {'look': [10, BIN[1], 3]}], [0.6, 'handshead', 'gasp', {'look': [10, BIN[1], 3]}]], to=[4.5, BIN[1]+5.0], toDur=0.9, ride='#2e86de', ease='out')],
