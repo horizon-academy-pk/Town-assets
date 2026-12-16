@@ -1,0 +1,36 @@
+{
+ "items": [
+  [
+   "red ponytail hair@41",
+   16549655899,
+   41,
+   "Short Red Ponytail Hair"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 16549655899
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#F2C9A8",
+   "torsoColor": "#C8202A",
+   "leftArmColor": "#F2C9A8",
+   "rightArmColor": "#F2C9A8",
+   "leftLegColor": "#1C1C22",
+   "rightLegColor": "#1C1C22"
+  },
+  "scales": {
+   "height": 1.04,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

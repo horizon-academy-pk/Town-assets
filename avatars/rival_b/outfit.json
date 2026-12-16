@@ -1,0 +1,45 @@
+{
+ "items": [
+  [
+   "black dreadlocks@41",
+   8863068753,
+   41,
+   "Long Black Dreadlocks"
+  ],
+  [
+   "black sweatband@8|47",
+   14218130140,
+   8,
+   "Black Headband"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 8863068753
+   },
+   {
+    "id": 14218130140
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#8A5A3A",
+   "torsoColor": "#C8202A",
+   "leftArmColor": "#8A5A3A",
+   "rightArmColor": "#8A5A3A",
+   "leftLegColor": "#1C1C22",
+   "rightLegColor": "#1C1C22"
+  },
+  "scales": {
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
