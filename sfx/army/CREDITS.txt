@@ -3,6 +3,10 @@ alarm_beep_1: "Unlocking a car.ogg" by hc - Public domain - https://commons.wiki
 alarm_beep_2: "BigSoundBank 1298" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1298.html
 alarm_siren_1: "Civil defense siren and missile explosions sounds.ogg" by יורם שורק - CC BY 4.0 - https://commons.wikimedia.org/wiki/File:Civil_defense_siren_and_missile_explosions_sounds.ogg
 alarm_siren_2: "Motorsirene - Feuerwehralarm.ogg" by Nallchen - Public domain - https://commons.wikimedia.org/wiki/File:Motorsirene_-_Feuerwehralarm.ogg
+applause_1: "BigSoundBank 2363" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-2363.html
+applause_2: "BigSoundBank 2479" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-2479.html
+bike_bell_1: "Bicycle-bell-3.wav" by Soundscape_Leuphana - CC0 - https://commons.wikimedia.org/wiki/File:Bicycle-bell-3.wav
+bike_bell_2: "Bicycle-bell-1.wav" by Soundscape_Leuphana - CC0 - https://commons.wikimedia.org/wiki/File:Bicycle-bell-1.wav
 binocular_zoom_1: "BigSoundBank 0688" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0688.html
 birds_forest_1: "BigSoundBank 0136" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0136.html
 birds_forest_2: "BigSoundBank 0136" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0136.html
@@ -31,6 +35,8 @@ footsteps_concrete_2: "BigSoundBank 0611" by Joseph Sardin (bigsoundbank.com) - 
 footsteps_gravel_1: "Footstep on Gravel (Gravity Sound).mp3" by Gravity Sound - CC BY 4.0 - https://commons.wikimedia.org/wiki/File:Footstep_on_Gravel_(Gravity_Sound).mp3
 footsteps_gravel_2: "BigSoundBank 3216" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-3216.html
 footsteps_gravel_3: "BigSoundBank 0510" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0510.html
+heartbeat_1: "BigSoundBank 0218" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0218.html
+heartbeat_2: "BigSoundBank 1929" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1929.html
 helicopter_1: "Helicopter flying overhead.wav" by Doggo19292 - Attribution - https://commons.wikimedia.org/wiki/File:Helicopter_flying_overhead.wav
 helicopter_2: "Chinook helicopter flying over Greenwich in London.ogg" by JoBrodie - CC0 - https://commons.wikimedia.org/wiki/File:Chinook_helicopter_flying_over_Greenwich_in_London.ogg
 helicopter_3: "Helicopter over a lake.ogg" by ezwa - Public domain - https://commons.wikimedia.org/wiki/File:Helicopter_over_a_lake.ogg
@@ -58,6 +64,8 @@ phone_buzz_1: "BigSoundBank 1035" by Joseph Sardin (bigsoundbank.com) - BigSound
 pigeon_coo_1: "Dove cooing.ogg" by mary905 - Public domain - https://commons.wikimedia.org/wiki/File:Dove_cooing.ogg
 pigeon_coo_2: "Sunday in the city street noise2.ogg" by cori - Public domain - https://commons.wikimedia.org/wiki/File:Sunday_in_the_city_street_noise2.ogg
 plane_flyby_1: "428086 inspectorj airplane-boeing-flyby-right-to-left-a.wav" by InspectorJ - CC BY 4.0 - https://commons.wikimedia.org/wiki/File:428086_inspectorj_airplane-boeing-flyby-right-to-left-a.wav
+pour_1: "Drinking a glass of wat.ogg" by ezwa - Public domain - https://commons.wikimedia.org/wiki/File:Drinking_a_glass_of_wat.ogg
+pour_2: "WWS Coffeemaker.ogg" by Work With Sounds / Torsten Nilsson - CC BY 4.0 - https://commons.wikimedia.org/wiki/File:WWS_Coffeemaker.ogg
 radio_beep_1: "BigSoundBank 0589" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0589.html
 radio_beep_2: "BigSoundBank 0591" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0591.html
 radio_beep_3: "BigSoundBank 0590" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0590.html
@@ -73,12 +81,16 @@ radio_static_3: "BigSoundBank 0313" by Joseph Sardin (bigsoundbank.com) - BigSou
 rain_window_1: "BigSoundBank 1295" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1295.html
 rain_window_2: "BigSoundBank 1296" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1296.html
 record_scratch_1: "Pencil scratchings.ogg" by gypsygirl - Public domain - https://commons.wikimedia.org/wiki/File:Pencil_scratchings.ogg
+record_scratch_2: "Scratching ones head.ogg" by ezwa - Public domain - https://commons.wikimedia.org/wiki/File:Scratching_ones_head.ogg
 reload_1: "BigSoundBank 1987" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1987.html
 reload_2: "BigSoundBank 1988" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1988.html
 rimshot_1: "Kevin MacLeod assorted rimshots - Bah-dum.wav" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_assorted_rimshots_-_Bah-dum.wav
 rimshot_2: "Kevin MacLeod assorted rimshots - Bdum-bheh.wav" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_assorted_rimshots_-_Bdum-bheh.wav
 river_1: "Shallow small river with stony riverbed.ogg" by stephan - Public domain - https://commons.wikimedia.org/wiki/File:Shallow_small_river_with_stony_riverbed.ogg
 river_2: "Brook sound.ogg" by TwoWings - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Brook_sound.ogg
+running_steps_1: "BigSoundBank 1318" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1318.html
+running_steps_2: "BigSoundBank 0514" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0514.html
+slide_whistle_1: "Jazz Flute Cm7.ogg" by Serolillo - CC BY 2.5 - https://commons.wikimedia.org/wiki/File:Jazz_Flute_Cm7.ogg
 spoon_bowl_1: "Mixing spices.ogg" by hugh - Public domain - https://commons.wikimedia.org/wiki/File:Mixing_spices.ogg
 steam_train_1: "Parovoz sound.ogg" by Alex Alex Lep - Public domain - https://commons.wikimedia.org/wiki/File:Parovoz_sound.ogg
 steam_train_2: "WWS SteamWhistle.ogg" by Work With Sounds / Konrad Gutkowski - CC BY 4.0 - https://commons.wikimedia.org/wiki/File:WWS_SteamWhistle.ogg
@@ -102,6 +114,7 @@ train_pass_3: "BigSoundBank 3341" by Joseph Sardin (bigsoundbank.com) - BigSound
 water_splash_1: "Bathtub water splashes.ogg" by gradha - Public domain - https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg
 water_splash_2: "Emptying syringe in water slow.ogg" by ezwa - Public domain - https://commons.wikimedia.org/wiki/File:Emptying_syringe_in_water_slow.ogg
 water_splash_3: "Pouring water in mug in sink.ogg" by earthcalling - Public domain - https://commons.wikimedia.org/wiki/File:Pouring_water_in_mug_in_sink.ogg
+whistle_blow_1: "218318 splicesound referee-whistle-blow-gymnasium.wav" by SpliceSound - CC0 - https://commons.wikimedia.org/wiki/File:218318_splicesound_referee-whistle-blow-gymnasium.wav
 whoosh_1: "LL-Q1860 (eng)-Arlo Barnes-whoosh.wav" by Speaker: Arlo Barnes
 Recorder: Arlo Barnes - CC0 - https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-whoosh.wav
 whoosh_2: "Alien technology scanning device.ogg" by stephan - Public domain - https://commons.wikimedia.org/wiki/File:Alien_technology_scanning_device.ogg

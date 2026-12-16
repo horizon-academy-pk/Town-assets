@@ -830,5 +830,109 @@
   "url": "https://bigsoundbank.com/sound-1035.html",
   "dur": 3.0,
   "query": "phone vibrate"
+ },
+ "record_scratch_2": {
+  "title": "File:Scratching ones head.ogg",
+  "license": "Public domain",
+  "artist": "ezwa",
+  "url": "https://commons.wikimedia.org/wiki/File:Scratching_ones_head.ogg",
+  "dur": 2.92,
+  "query": "record scratch"
+ },
+ "slide_whistle_1": {
+  "title": "File:Jazz Flute Cm7.ogg",
+  "license": "CC BY 2.5",
+  "artist": "Serolillo",
+  "url": "https://commons.wikimedia.org/wiki/File:Jazz_Flute_Cm7.ogg",
+  "dur": 3.0,
+  "query": "slide whistle"
+ },
+ "pour_1": {
+  "title": "File:Drinking a glass of wat.ogg",
+  "license": "Public domain",
+  "artist": "ezwa",
+  "url": "https://commons.wikimedia.org/wiki/File:Drinking_a_glass_of_wat.ogg",
+  "dur": 4.0,
+  "query": "pouring water glass"
+ },
+ "pour_2": {
+  "title": "File:WWS Coffeemaker.ogg",
+  "license": "CC BY 4.0",
+  "artist": "Work With Sounds / Torsten Nilsson",
+  "url": "https://commons.wikimedia.org/wiki/File:WWS_Coffeemaker.ogg",
+  "dur": 4.0,
+  "query": "pouring water glass"
+ },
+ "whistle_blow_1": {
+  "title": "File:218318 splicesound referee-whistle-blow-gymnasium.wav",
+  "license": "CC0",
+  "artist": "SpliceSound",
+  "url": "https://commons.wikimedia.org/wiki/File:218318_splicesound_referee-whistle-blow-gymnasium.wav",
+  "dur": 2.93,
+  "query": "referee whistle blow"
+ },
+ "running_steps_1": {
+  "title": "File:BigSoundBank 1318",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1318.html",
+  "dur": 6.0,
+  "query": "running footsteps track"
+ },
+ "running_steps_2": {
+  "title": "File:BigSoundBank 0514",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0514.html",
+  "dur": 6.0,
+  "query": "running footsteps track"
+ },
+ "bike_bell_1": {
+  "title": "File:Bicycle-bell-3.wav",
+  "license": "CC0",
+  "artist": "Soundscape_Leuphana",
+  "url": "https://commons.wikimedia.org/wiki/File:Bicycle-bell-3.wav",
+  "dur": 0.78,
+  "query": "bicycle bell"
+ },
+ "bike_bell_2": {
+  "title": "File:Bicycle-bell-1.wav",
+  "license": "CC0",
+  "artist": "Soundscape_Leuphana",
+  "url": "https://commons.wikimedia.org/wiki/File:Bicycle-bell-1.wav",
+  "dur": 1.48,
+  "query": "bicycle bell"
+ },
+ "heartbeat_1": {
+  "title": "File:BigSoundBank 0218",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0218.html",
+  "dur": 5.96,
+  "query": "heartbeat"
+ },
+ "heartbeat_2": {
+  "title": "File:BigSoundBank 1929",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-1929.html",
+  "dur": 6.0,
+  "query": "heartbeat"
+ },
+ "applause_1": {
+  "title": "File:BigSoundBank 2363",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-2363.html",
+  "dur": 6.83,
+  "query": "applause clapping"
+ },
+ "applause_2": {
+  "title": "File:BigSoundBank 2479",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-2479.html",
+  "dur": 6.46,
+  "query": "applause clapping"
  }
 }
