@@ -290,13 +290,23 @@ class Performer:
         self.look = Vector((0, 0, 0)); self.fc = ch.get('face')
         self.held = hand_prop(self.av, e.get('prop'), e) if e.get('prop') else None
         self.peaks = stress_peaks(env, self.pl['talk'])
-    def _base(self, st, t):
-        if st['pose'] in ('walk', 'run', 'holdwalk', 'zwalk'):
-            slug = bt_avatar.act(st['pose']); return bt_avatar.sample(bt_avatar.emote(slug), t*st['ts']+self.ph), True
+    def _idle(self, t):
         L = bt_avatar.sample(self.idle, t*self.spd+self.ph)
         ra = self.e.get('relaxArms', 0.8)   # Dec 9: toy_idle holds the arms out like a toy; references stand relaxed, arms down
         if ra: L = _add(L, ARMS_DOWN(ra), 1.0, only=('RUA', 'LUA', 'RLA', 'LLA'), calm=1.0)
-        return L, False
+        return L
+    def _base(self, st, t):
+        if st['pose'] in ('walk', 'run', 'holdwalk', 'zwalk'):
+            slug = bt_avatar.act(st['pose'])
+            # Dec 16 (user: 'characters ki movement achi karo'): the leg cycle follows the distance really walked (no foot
+            # sliding while speeding up / slowing down) and blends in from / out to the idle stance by the real speed
+            wt = st.get('wt'); mv = st.get('mv', 1.0)
+            W_ = bt_avatar.sample(bt_avatar.emote(slug), (wt if wt is not None else t*st['ts'])+self.ph)
+            if mv < 0.999: W_ = _blend(self._idle(t), W_, sm(min(1.0, mv*1.6)))
+            lean = -3.0 if st['pose'] == 'run' else -1.2   # a little forward lean sells the weight (-X = forward)
+            W_ = _add(W_, {'UT': (lean*min(1.0, mv*1.4), 0, 0)})
+            return W_, mv > 0.3
+        return self._idle(t), False
     def _beat_pose(self, beat, t, base, moving, ctx):
         tb, a, f, o = beat; tl = t-tb
         if tb <= 0.02 and not bt_act.ACTIONS.get(a, ('', None, None))[2]: tl += 1.5   # holds that start the shot are already in place (no group arm-raise at frame 0)

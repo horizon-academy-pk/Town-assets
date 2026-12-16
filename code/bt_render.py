@@ -392,10 +392,14 @@ def shot(idx):
             if fx['type'] == 'impact':
                 for x in fx['times']: sparks(x, fx['pos'], t)
         put_cam(p, l, rl)
+        LZ = lambda ff: bt_cam.lens_at(cam, bt_cam.ease(cam, ff/max(1, n-1)))   # Dec 16: 'lens1' = zoom inside the shot
+        if cam.get('lens1') is not None: C.data.lens = LZ(f)
         if BLUR and extras:   # camera keys at the neighbouring frames so the renderer blurs the move (scene frame never changes)
             F0 = s.frame_current; C.animation_data_clear()
+            if cam.get('lens1') is not None: C.data.animation_data_clear()
             for df in (-1, 1, 0):
                 q, lq, rq = cam_pose(f+df); put_cam(q, lq, rq); C.keyframe_insert('location', frame=F0+df); C.keyframe_insert('rotation_euler', frame=F0+df)
+                if cam.get('lens1') is not None: C.data.lens = LZ(f+df); C.data.keyframe_insert('lens', frame=F0+df)
         ids = {ch['e'].get('id'): ch for ch in actors if ch['e'].get('id')}
         for ch in actors:
             tg = ch['e'].get('look')

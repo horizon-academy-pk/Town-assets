@@ -305,6 +305,9 @@ def render_setup(js):
     else: s.render.engine = 'BLENDER_EEVEE'; s.eevee.taa_render_samples = js.get('samples', 4)
     sz = os.environ.get('BT_SIZE')   # e.g. 1080x1920 for the final GPU render
     s.render.resolution_x, s.render.resolution_y = [int(v) for v in sz.split('x')] if sz else js.get('size', [540, 960])
+    land = str(js.get('aspect', '9:16')).replace(' ', '') in ('16:9', 'landscape', 'wide')   # Dec 16: 16:9 videos on request
+    if land != (s.render.resolution_x > s.render.resolution_y):   # job/env sizes are written portrait: swap for 16:9
+        s.render.resolution_x, s.render.resolution_y = s.render.resolution_y, s.render.resolution_x
     s.render.resolution_percentage = 100
     if os.environ.get('BT_EXT') == 'jpg': s.render.image_settings.file_format = 'JPEG'; s.render.image_settings.quality = 95
     s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'

@@ -11,6 +11,9 @@ Options: --frames DIR (default fr), --pattern 's%02d_%04d.png'
 import sys,os,json,math,subprocess,numpy as np,soundfile as sf
 from scipy.signal import resample_poly,butter,lfilter
 A=sys.argv[1:];SP=os.path.abspath(A[0]);W=os.path.dirname(SP);S=json.load(open(SP));SH=S['shots']
+LAND=str(S.get('aspect','9:16')).replace(' ','') in ('16:9','landscape','wide')   # Dec 16: 16:9 videos on request
+FW,FH=(1920,1080) if LAND else (1080,1920);CX=FW//2;CAPD=900 if LAND else 1300;TOPY=150 if LAND else 330
+if LAND and S.get('size') and S['size'][0]<S['size'][1]:S['size']=[S['size'][1],S['size'][0]]
 AUD=os.path.join(W,'audio');os.makedirs(AUD,exist_ok=True)
 def opt(k,d=None):return A[A.index(k)+1] if k in A else d
 def run(c,**k):subprocess.run(c,check=True,**k)
@@ -265,7 +268,7 @@ def mix(D,T,DUR):
 # ---------------- captions ----------------
 def ts(t):return f'0:{int(t//60):02d}:{t%60:05.2f}'
 def ass(D,T,DUR):
-    L=['[Script Info]','ScriptType: v4.00+','PlayResX: 1080','PlayResY: 1920','ScaledBorderAndShadow: yes','','[V4+ Styles]',
+    L=['[Script Info]','ScriptType: v4.00+',f'PlayResX: {FW}',f'PlayResY: {FH}','ScaledBorderAndShadow: yes','','[V4+ Styles]',
     'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
     'Style: W,Poppins,190,&H0000E1FF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,5,40,40,0,1',
     'Style: T,Poppins,140,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,2,0,1,9,2,5,40,40,0,1',
@@ -276,31 +279,31 @@ def ass(D,T,DUR):
     'Style: Q,Poppins,34,&H00E8E8E8,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,2,1,4,40,40,0,1',
     'Style: H,Poppins,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,0,8,40,40,60,1','','[Events]',
     'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
-    cy=S.get('capY',1300);hc=S.get('hotColor','&H004A4AFF&');CLEAN=S.get('capStyle')=='clean'
+    cy=S.get('capY',CAPD);hc=S.get('hotColor','&H004A4AFF&');CLEAN=S.get('capStyle')=='clean'
     for i,s in enumerate(SH):
         if not s.get('line') or s.get('caption') is False:continue
-        cy=s.get('capY',S.get('capY',1300))   # per-shot caption height (keep it off the faces)
+        cy=s.get('capY',S.get('capY',CAPD))   # per-shot caption height (keep it off the faces)
         dd=clip(i) or D[i]*0.8;ws=s['line'].split();tot=sum(len(w)+2 for w in ws);t=T[i]+0.05
         hot={h.lower() for h in s.get('hot',[])}
         for j,w in enumerate(ws):
             d=dd*(len(w)+2)/tot;e=min(T[i+1],t+d+(0.3 if j==len(ws)-1 else 0));ww=w.strip('.,!?;:"').lower()
             if S.get('capStyle')=='ref':   # Dec 9 reference (levels world + army): hard swap per word, small, thin outline, soft shadow, as spoken
                 c=hc if (ww in hot and S.get('hotColor')) else '&H00FFFFFF&'
-                txt=w.strip('.,;:"');yy=s.get('capY',S.get('capY',1290))
-                L.append(f'Dialogue: 1,{ts(t)},{ts(e)},R,,0,0,0,,{{\\pos(540,{yy})\\c{c}\\blur0.6}}{txt}');t+=d;continue
+                txt=w.strip('.,;:"');yy=s.get('capY',S.get('capY',CAPD-10))
+                L.append(f'Dialogue: 1,{ts(t)},{ts(e)},R,,0,0,0,,{{\\pos({CX},{yy})\\c{c}\\blur0.6}}{txt}');t+=d;continue
             if CLEAN:   # reference look: one word, white, as spoken, small pop
                 c=hc if (ww in hot and S.get('hotColor')) else '&H00FFFFFF&';txt=w.strip('.,;:"')
-                L.append(f'Dialogue: 1,{ts(t)},{ts(e)},C,,0,0,0,,{{\\pos(540,{cy})\\c{c}\\fscx88\\fscy88\\t(0,70,\\fscx100\\fscy100)}}{txt}');t+=d;continue
+                L.append(f'Dialogue: 1,{ts(t)},{ts(e)},C,,0,0,0,,{{\\pos({CX},{cy})\\c{c}\\fscx88\\fscy88\\t(0,70,\\fscx100\\fscy100)}}{txt}');t+=d;continue
             c=hc if ww in hot else '&H0000E1FF&'
             txt=w.strip('.,;:"').upper()
-            L.append(f'Dialogue: 1,{ts(t)},{ts(e)},W,,0,0,0,,{{\\pos(540,{cy})\\c{c}\\fscx70\\fscy70\\t(0,90,\\fscx100\\fscy100)}}{txt}');t+=d
+            L.append(f'Dialogue: 1,{ts(t)},{ts(e)},W,,0,0,0,,{{\\pos({CX},{cy})\\c{c}\\fscx70\\fscy70\\t(0,90,\\fscx100\\fscy100)}}{txt}');t+=d
     for i,s in enumerate(SH):
-        if s.get('text'):L.append(f'Dialogue: 2,{ts(T[i]+0.1)},{ts(T[i+1]-0.05)},T,,0,0,0,,{{\\pos(540,330)\\c&H2A2AE8&\\fscx40\\fscy40\\t(0,180,\\fscx100\\fscy100)}}{s["text"]}')
+        if s.get('text'):L.append(f'Dialogue: 2,{ts(T[i]+0.1)},{ts(T[i+1]-0.05)},T,,0,0,0,,{{\\pos({CX},{TOPY})\\c&H2A2AE8&\\fscx40\\fscy40\\t(0,180,\\fscx100\\fscy100)}}{s["text"]}')
         if s.get('badge'):L.append(f'Dialogue: 2,{ts(T[i]+0.4)},{ts(T[i+1])},B,,0,0,0,,{{\\pos(70,150)\\c&H3030FF&}}{s["badge"]}')
     if S.get('header'):L.append(f'Dialogue: 0,{ts(0)},{ts(DUR)},H,,0,0,0,,{S["header"]}')
     pv=S.get('povText')   # Dec 11 POV Shorts: 2-line hook fixed on top the whole video; 'hot' words turn red at hotAt; 'pov' word yellow
     if pv:
-        y=pv.get('y',330);hot=[w.lower() for w in pv.get('hot',[])];ha=pv.get('hotAt',DUR)
+        y=pv.get('y',TOPY);hot=[w.lower() for w in pv.get('hot',[])];ha=pv.get('hotAt',DUR)
         def fmt(on):
             out=[]
             for li in pv['lines']:
@@ -310,8 +313,8 @@ def ass(D,T,DUR):
                     ws.append('{\\c'+c+'}'+w_)
                 out.append(' '.join(ws))
             return '\\N'.join(out)
-        L.append(f'Dialogue: 1,{ts(0)},{ts(ha)},P,,0,0,0,,{{\\pos(540,{y})}}'+fmt(False))
-        L.append(f'Dialogue: 1,{ts(ha)},{ts(DUR)},P,,0,0,0,,{{\\pos(540,{y})}}'+fmt(True))
+        L.append(f'Dialogue: 1,{ts(0)},{ts(ha)},P,,0,0,0,,{{\\pos({CX},{y})}}'+fmt(False))
+        L.append(f'Dialogue: 1,{ts(ha)},{ts(DUR)},P,,0,0,0,,{{\\pos({CX},{y})}}'+fmt(True))
         if pv.get('handle'):L.append(f'Dialogue: 1,{ts(0)},{ts(DUR)},Q,,0,0,0,,{{\\pos(80,{y-112})}}'+pv['handle'])
     open(f'{W}/cap.ass','w').write('\n'.join(L))
 GLOW='split[ga][gb];[gb]curves=all=0/0 0.72/0 1/1,gblur=sigma=16[gc];[ga][gc]blend=all_mode=screen:all_opacity=0.45'   # bloom on lamps, neon, muzzle flashes
@@ -355,7 +358,7 @@ def overlays(im,ov,t,sh=None,D=1.0):
     ring    {t,dur,x,y,r}    red circle that draws on (look here)
     arrow   {t,dur,x,y,dx,dy} red arrow pointing at x,y from the direction dx,dy"""
     from PIL import Image,ImageDraw,ImageFont
-    w,h=im.size;dr=ImageDraw.Draw(im);q=w/1080
+    w,h=im.size;dr=ImageDraw.Draw(im);q=min(w,h)/1080
     for o in ov:
         u=t-o.get('t',0);D=o.get('dur',0.8)
         if u<0 or u>D:continue
@@ -441,7 +444,7 @@ def final():
         if SH[i].get('dipin'):g+=',fade=in:st=0:d=0.3'
         if SH[i].get('dipout'):g+=f',fade=out:st={max(0,d-0.35):.2f}:d=0.35'
         run(['ffmpeg','-v','error','-y','-framerate',str(fps),'-start_number','0','-i',ip,
-             '-vf',f'trim=end_frame={n},setpts=PTS-STARTPTS,{g},fps=30,scale=1080:1920:flags=lanczos,tpad=stop_mode=clone:stop_duration=2','-t',f'{d:.3f}',
+             '-vf',f'trim=end_frame={n},setpts=PTS-STARTPTS,{g},fps=30,scale={FW}:{FH}:flags=lanczos,tpad=stop_mode=clone:stop_duration=2','-t',f'{d:.3f}',
              '-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',f'{W}/v{i:02d}.mp4'])
         lst.write(f"file '{W}/v{i:02d}.mp4'\n")
     lst.close()

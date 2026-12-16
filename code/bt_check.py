@@ -12,6 +12,7 @@
 import sys, os, json, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bt_orient as O
+import bt_cam
 import bt_act   # acting plan + lint (shared with bt_render)
 
 SPREAD = ('cheer', 'scared', 'holdbreath', 'cower', 'shrug', 'point', 'dance')
@@ -86,7 +87,7 @@ def actors_of(sh, cast):
 
 def check(js, durs, only=None):
     rep = []; nerr = 0; frames = []
-    capY = js.get('capY', 1320); cap_ndc = 1-2*capY/1920
+    FH = O.frame_wh(js)[1]; capY = js.get('capY', 900 if O.is_landscape(js) else 1320); cap_ndc = 1-2*capY/FH
     for i, sh in enumerate(js['shots']):
         if only is not None and i not in only: continue
         msgs = []; D = durs[i] if i < len(durs) else 2.5
@@ -96,7 +97,7 @@ def check(js, durs, only=None):
         A = actors_of(sh, js.get('cast', {})); seen = set(); back_all = {}; small = {}; lowfeet = {}
         snaps = []
         for u in [k/8 for k in range(9)]:
-            t = u*D*sh.get('slow', 1.0); p, l = O.cam_at(cam, u)
+            t = u*D*sh.get('slow', 1.0); p, l = O.cam_at(cam, u); lens = bt_cam.lens_at(cam, bt_cam.ease(cam, u))
             why = cam_forbidden(SET, p)
             if why: M('ERROR', f'camera {why} at u={u:.2f} p=({p[0]:.1f},{p[1]:.1f},{p[2]:.1f})')
             for o in ob:
@@ -133,7 +134,7 @@ def check(js, durs, only=None):
                     if feet: lowfeet[u] = min(lowfeet.get(u, 2.0), feet[1])   # screen y (up = +1) of the lowest feet in frame
                     if tp and tp[1] > 1.0 and pr[1] < 0.95 and e['kind'] != 'crowd': M('WARN' if pr[1] > 0.55 else 'ERROR', f'{nm}: top of head cut off by the frame (u={u:.2f})')
                     if feet and tp: small.setdefault(nm, []).append(tp[1]-feet[1])
-                    if abs(pr[1]-(1-2*sh.get('capY', capY)/1920)) < 0.11 and abs(pr[0]) < 0.45 and e['kind'] != 'crowd': M('WARN', f'{nm}: caption sits on the face (move camera/capY)')
+                    if abs(pr[1]-(1-2*sh.get('capY', capY)/FH)) < 0.11 and abs(pr[0]) < 0.45 and e['kind'] != 'crowd': M('WARN', f'{nm}: caption sits on the face (move camera/capY)')
                     if dist < (3.0 if lens <= 28 else 5.0) and e['kind'] != 'crowd' and not e.get('back'): M('WARN', f'{nm}: camera {dist:.1f} from the face (Dec 9 bar: 3-10 units with lens 20-26, 5+ with lens 35-40)')
                     tocam = O.norm([p[0]-st['x'], p[1]-st['y'], 0]); fv = O.dot(O.front(st['rz']), tocam)
                     thr = 0.0 if e.get('look') == 'cam' else 0.2
@@ -176,7 +177,7 @@ def check(js, durs, only=None):
             vals = sorted(lowfeet.values()); fy = vals[len(vals)//2]   # median over the shot
             empty = max(0.0, min(100.0, (fy+1)*50))
             if empty > 30:
-                lvl = 'WARN' if cam.get('preset') in ('SKY_DROP', 'TOWN_FLYOVER', 'DRONE_RISE', 'OVERWATCH_HIGH', 'TOPDOWN_DESCEND') else 'ERROR'
+                lvl = 'WARN' if cam.get('preset') in ('SKY_DROP', 'TOWN_FLYOVER', 'DRONE_RISE', 'OVERWATCH_HIGH', 'TOPDOWN_DESCEND') or bt_cam.SIZE.get(cam.get('preset')) == 'far' else 'ERROR'
                 M(lvl, f'empty floor: the bottom {empty:.0f}% of the frame has nobody in it - camera lower/closer or a foreground character')
         if not A and not sh.get('insert'): M('WARN', 'no character in this shot (reference rule: every shot has a character)')
         if cam.get('p0') == cam.get('p1') and cam.get('l0') == cam.get('l1') and not cam.get('orbit'): M('WARN', 'camera does not move')
@@ -195,7 +196,7 @@ def check(js, durs, only=None):
 
 # ---------------- direction checks (Dec 10 2026, Tunnel Nine review) ----------------
 # user: 'speed zyada, camera tez, andar jaate hain to kon gun chala raha hai pata nahi, humour feel nahi hua'
-ESTABLISH = ('WIDE_ROOM', 'WIDE_REVERSE', 'WIDE_GROUP_DOLLY', 'WIDE_LOW_HERO', 'SKY_DROP', 'TOWN_FLYOVER', 'DRONE_RISE', 'OVERWATCH_HIGH', 'TWO_SHOT_ORBIT', 'SQUAD_WALK_TOWARD', 'TOPDOWN_DESCEND', 'CREST_PEEK')
+ESTABLISH = ('EXTREME_WIDE', 'AERIAL_ORBIT', 'PULL_BACK_REVEAL', 'CRANE_UP_REVEAL', 'WIDE_TO_CLOSE', 'FAR_LONG_LENS', 'WIDE_ROOM', 'WIDE_REVERSE', 'WIDE_GROUP_DOLLY', 'WIDE_LOW_HERO', 'SKY_DROP', 'TOWN_FLYOVER', 'DRONE_RISE', 'OVERWATCH_HIGH', 'TWO_SHOT_ORBIT', 'SQUAD_WALK_TOWARD', 'TOPDOWN_DESCEND', 'CREST_PEEK')
 COMEDY_SFX = ('record_scratch', 'boing', 'crickets', 'rimshot', 'slide_whistle', 'cartoon', 'gulp', 'squeak', 'honk', 'sad_trombone', 'pop')
 def _team(js, c):
     cn = c.get('cast', c.get('id', '')); spec = js.get('cast', {}).get(cn, {})
@@ -221,7 +222,7 @@ def direction(js, durs, rep):
     def M(i, lv, t):
         nonlocal nerr
         if i in R and (lv, t) not in R[i]: R[i].append((lv, t)); nerr += lv == 'ERROR'
-    sh = js['shots']; seen_loc = set(); prev_loc = None; side = {}; cent = {}; whips = []; tt = 0.0; sizes = []
+    sh = js['shots']; seen_loc = set(); prev_loc = None; side = {}; cent = {}; whips = []; tt = 0.0; sizes = []; fars = []; presets = []
     for i, s in enumerate(sh):
         D = durs[i] if i < len(durs) else 2.5; cam = s['cam']; t0 = tt; tt += D
         loc = (s.get('set', js.get('set')), bool(s.get('service')))
@@ -238,8 +239,12 @@ def direction(js, durs, rep):
         seen_loc.add(loc); prev_loc = loc
         # shot size for the coverage rhythm (view ~ frame height at the subject, in units)
         view = d*24/max(cam.get('lens', 26), 10)
-        size = 'insert' if s.get('insert') else cam['size'] if cam.get('size') in ('wide', 'med', 'close') else 'close' if cam.get('preset') in ('LOW_WIDE_CLOSE', 'ECU_REVEAL') else ('wide' if cam.get('preset') in ESTABLISH or view >= 13 else ('close' if view < 7.5 else 'med'))
-        sizes.append(size)
+        size = 'insert' if s.get('insert') else cam['size'] if cam.get('size') in ('wide', 'med', 'close') else {'far': 'wide'}.get(bt_cam.SIZE.get(cam.get('preset')), bt_cam.SIZE.get(cam.get('preset'))) if bt_cam.SIZE.get(cam.get('preset')) in ('far', 'wide', 'med', 'close') else 'close' if cam.get('preset') in ('LOW_WIDE_CLOSE', 'ECU_REVEAL') else ('wide' if cam.get('preset') in ESTABLISH or view >= 13 else ('close' if view < 7.5 else 'med'))
+        sizes.append(size); fars.append(bt_cam.SIZE.get(cam.get('preset')) == 'far' or view >= 30)
+        presets.append(cam.get('preset'))
+        # Dec 16 (user: 'camera movement karta rahe'): a dead camera is an error unless locked on purpose
+        mvd = math.dist(P0, P1)+0.6*math.dist(L0, L1)+(abs(cam['orbit'][1]-cam['orbit'][0])*0.15 if cam.get('orbit') else 0)+(abs(cam.get('lens1', cam.get('lens', 30))-cam.get('lens', 30))*0.2)
+        if mvd < 0.2 and not cam.get('still') and not s.get('insert') and not cam.get('_drift'): M(i, 'ERROR', 'camera does not move: use a preset, or "still": true for a deliberate locked shot')
         chars = [c for c in s.get('chars', [])]
         teams = {}
         for c in chars: teams.setdefault(_team(js, c), []).append(c)
@@ -294,6 +299,9 @@ def direction(js, durs, rep):
         sw = sum(z == 'wide' for z in nz)/len(nz); sc = sum(z == 'close' for z in nz)/len(nz)
         if sw < 0.25: M(0, 'ERROR', f'only {sw*100:.0f}% wide shots (need 25-35%): cinematic = wides + close-ups, not only medium/close')
         if sc < 0.2: M(0, 'WARN', f'only {sc*100:.0f}% close-ups: faces on the emotional beats need ECU / LOW_WIDE_CLOSE')
+    if len(sh) >= 12 and not any(fars): M(0, 'WARN', 'no FAR shot (EXTREME_WIDE / AERIAL_ORBIT / FAR_LONG_LENS / PULL_BACK_REVEAL): show the place from far away at least once per place')
+    for i in range(2, len(presets)):
+        if presets[i] and presets[i] == presets[i-1] == presets[i-2]: M(i, 'WARN', f'{presets[i]} three times in a row: vary the camera (wide / zoom / slide / arc)')
     for k, t in enumerate(whips):
         if sum(1 for u in whips if t <= u < t+12) > 1: M(0, 'WARN', f'{sum(1 for u in whips if t <= u < t+12)} whips within 12 s from {t:.0f}s: max 1 (fast moves kill clarity)'); break
     return nerr
