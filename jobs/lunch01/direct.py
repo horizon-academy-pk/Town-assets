@@ -61,7 +61,7 @@ shots = [
  dict(k=(5, 7), look=cold, noFix=True, trays=TR_COOL, sfx=['kid_laugh:0.5@0.2'],   # 3 cool table: Jake points at Sam and laughs, Mia giggles, Leo does NOT laugh
       cam=C((5.2, 8.8, 4.9), (5.4, 8.0, 4.85), [5.6, -2.3, 4.1], None, 22, 'med'),
       chars=[S('jake', JAKE, 'troll', [[0, 'point', 'troll', {'look': CH(SAM)}], [0.7, 'laugh', 'laugh', {'look': CH(MIA)}]]),
-             S('mia', MIA, 'giggle', [[0.2, 'keep', 'giggle', {'look': CH(SAM)}], [0.8, 'laugh', 'laugh', {'look': CH(JAKE)}]]),
+             S('mia', MIA, 'giggle', [[0.2, 'keep', 'giggle', {'look': CH(SAM)}], [0.8, 'laugh', 'laugh', {'look': CH(JAKE)}]], bg=True),
              S('leo', LEO_COOL, 'neutral', [[0, 'keep', 'confused', {'look': CH(JAKE)}], [0.7, 'keep', 'worried', {'look': CH(SAM)}]])]),
  dict(k=(7, 9), look=cold, insert=True, noFix=True, trays=TR_SAM, sfx=['rain_window:0.4@0'],   # 4 insert: Sam's untouched tray + the empty bench across
       cam=C((-8.4, 3.9, 3.7), (-8.0, 3.3, 3.55), (-6.6, -0.6, 2.7), None, 30, 'insert'),
@@ -82,7 +82,7 @@ shots = [
  dict(k=(17, 19), look=cold, noFix=True, trays=[t for t in TR_COOL if t[:2] != TR(LEO_COOL)[:2]], sfx=['record_scratch:0.35@0.9'],   # 9 Jake + Mia: 'where are you going?' Leo already standing
       cam=C((5.6, 10.4, 5.4), (5.8, 9.6, 5.3), [5.6, -2.8, 4.2], None, 20, 'med'),
       chars=[S('jake', JAKE, 'confused', [[0, 'shrug', 'confused', {'look': [3.2, 3.0, 4.8]}]]),
-             S('mia', MIA, 'gasp', [[0.2, 'keep', 'gasp', {'look': [3.2, 3.0, 4.8]}]]),
+             S('mia', MIA, 'gasp', [[0.2, 'keep', 'gasp', {'look': [3.2, 3.0, 4.8]}]], bg=True),
              P('leo', [3.4, -3.9], 'determined', [[0, 'hold', 'determined', {'look': [-7, -2.4, 4.4]}]], prop='tray', propShow='always', rz=[-7, -2.4])]),
  # =============== DROP 12.44: he walks across, the sun comes out ===============
  dict(k=(19, 23), look=warm, noFix=True, allowFloor=True, trays=TR_SAM+[t for t in TR_COOL if t[:2] != TR(LEO_COOL)[:2]], sfx=['whoosh:0.4@0', 'footsteps_concrete:0.35@0.2'],   # 10 WIDE: Leo walks across with his tray, sun beams
@@ -118,17 +118,17 @@ shots = [
       cam=C((-13.0, 19.0, 11.5), (-12.0, 18.0, 11.0), [-3.0, 0.5, 3.2], [-4.0, 0.5, 3.2], 18, 'wide'),
       chars=[S('leo', LEO_NEW, 'joy', [[0, 'keep', 'surprised', {'look': [0, 3.8, 4.4]}], [1.2, 'wave', 'joy', {'look': [0, 3.8, 4.4]}]], rz=[LEO_NEW[0], LEO_NEW[1]+5]),
              S('sam', SAM, 'awe', [[0, 'keep', 'awe', {'look': [0, 3.8, 4.4]}]]),
-             P('mia', [9.5, 4.4], 'happy', [[0, 'hold', 'happy']], to=[-2.8, 4.4], toDur=2.0, toAt=0.4, prop='tray', propShow='always'),
-             P('jake', [6.0, 4.4], 'smug', [[0, 'hold', 'smug']], to=[-11.2, 4.4], toDur=2.3, prop='tray', propShow='always'),
-             P('ash', [13.0, 4.4], 'happy', [[0, 'hold', 'happy']], to=[0.6, 3.2], toDur=1.8, toAt=0.7, prop='tray', propShow='always')] + BGK()),
+             P('mia', [9.5, 4.4], 'happy', [[0, 'hold', 'happy']], to=[-2.8, 4.4], toDur=2.0, toAt=0.4, prop='tray', propShow='always', bg=True),
+             P('jake', [6.0, 4.4], 'smug', [[0, 'hold', 'smug']], to=[-11.2, 4.4], toDur=2.3, prop='tray', propShow='always', bg=True),
+             P('ash', [13.0, 4.4], 'happy', [[0, 'hold', 'happy']], to=[0.6, 3.2], toDur=1.8, toAt=0.7, prop='tray', propShow='always', bg=True)] + BGK()),
  dict(k=(40, 42), look=warm, noFix=True, trays=TR_SAM+[TR(LEO_NEW), TR(NEAR(T1, 4.2), True, '#e85a9a'), TR(NEAR(T1, -4.2), True, '#3a9ad8')],
       sfx=['kid_laugh:0.45@0.3'],   # 18 the full table laughing in the sun
       cam=C((-10.0, 15.5, 10.0), (-4.5, 15.5, 10.0), [-6.6, -1.0, 3.4], [-5.6, -1.0, 3.4], 18, 'wide'),
       chars=[S('mia', NEAR(T1, 4.2), 'laugh', [[0, 'laugh', 'laugh', {'look': CH(SAM)}]], near=True, back=False, rz='cam'),
              S('sam', SAM, 'joy', [[0.2, 'laugh', 'joy', {'look': CH(LEO_NEW)}]]),
              S('leo', LEO_NEW, 'laugh', [[0, 'clap', 'laugh', {'look': CH(SAM)}]]),
-             S('jake', NEAR(T1, -4.2), 'laugh', [[0.1, 'laugh', 'laugh', {'look': CH(LEO_NEW)}]], near=True, back=False, rz='cam'),
-             P('ash', [0.6, 0.6], 'happy', [[0, 'talk', 'happy', {'look': CH(SAM)}]], rz='cam')]),
+             S('jake', NEAR(T1, -4.2), 'laugh', [[0.1, 'laugh', 'laugh', {'look': CH(LEO_NEW)}]], near=True, back=False, rz='cam', bg=True),
+             P('ash', [0.6, 0.6], 'happy', [[0, 'talk', 'happy', {'look': CH(SAM)}]], rz='cam', bg=True)]),
  # =============== NEXT DAY: the twist ===============
  dict(k=(42, 45), look=warm, noFix=True, allowFloor=True, trays=TR_SAM+[TR(LEO_NEW), TR(NEAR(T1, 4.2), True), TR(FAR(T4, 0), col='#b07ae0')],
       overlays=[{'type': 'title', 'text': 'NEXT DAY', 't': 0.1, 'dur': 1.5, 'y': 0.72}], sfx=['pop:0.3@0.1'],   # 19 WIDE: a new girl sits alone at the window table
@@ -142,10 +142,10 @@ shots = [
                prop='tray', propShow='always', rz='cam'),
              S('leo', LEO_NEW, 'proud', [[0, 'keep', 'curious', {'look': [-7, -3.9, 5]}], [0.8, 'keep', 'proud', {'look': [-7, -3.9, 5]}]], bg=True)]),
  dict(k=(47, 51), look=warm, noFix=True, allowFloor=True, trays=[TR(LEO_NEW), TR(NEAR(T1, 4.2), True), TR(FAR(T4, 0), col='#b07ae0')]+TR_BG[:2],
-      sfx=['footsteps_concrete:0.3@0', 'crowd_cheer:0.12@1.2'],   # 21 LOOP: the opening wide - Sam walks to her table, Leo winks at us
-      cam=WIDE0,
+      sfx=['footsteps_concrete:0.3@0', 'crowd_cheer:0.12@1.2'],   # 21 END: from behind the new girl's table - Sam walks to her with his tray, Leo winks in the back
+      cam=C((11.2, -10.3, 5.6), (11.0, -10.0, 5.5), [-1.0, -3.5, 4.2], [3.0, -5.0, 4.3], 22, 'wide'),
       chars=[P('sam', [-7.0, -3.9], 'happy', [[0, 'hold', 'happy']], to=[6.6, -5.0], via=[[-4.0, -4.3], [1.0, -4.6]], toDur=2.2, prop='tray', propShow='always'),
-             S('zoe', FAR(T4, 0), 'sad', [[0, 'keep', 'sad', {'look': [9.0, -8.6, 2.9]}], [1.6, 'keep', 'surprised', {'look': [6.6, -5.0, 4.6]}]]),
+             S('zoe', FAR(T4, 0), 'sad', [[0, 'keep', 'sad', {'look': [9.0, -8.6, 2.9]}], [1.6, 'keep', 'surprised', {'look': [6.6, -5.0, 4.6]}]], bg=True),
              S('leo', LEO_NEW, 'proud', [[0, 'keep', 'proud', {'look': [0, -4.6, 4.6]}], [1.4, 'keep', 'wink', {'look': 'cam'}]]),
              S('mia', NEAR(T1, 4.2), 'happy', [[0, 'keep', 'happy', {'look': [0, -4.6, 4.6]}]], near=True, bg=True)] + BGK()[:2]),
 ]

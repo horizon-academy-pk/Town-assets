@@ -689,7 +689,8 @@
      "rz": [
       9.8,
       3.7
-     ]
+     ],
+     "bg": true
     },
     {
      "id": "leo",
@@ -1554,7 +1555,8 @@
      "rz": [
       9.8,
       3.7
-     ]
+     ],
+     "bg": true
     },
     {
      "id": "leo",
@@ -2962,7 +2964,8 @@
      "toDur": 2.0,
      "toAt": 0.4,
      "prop": "tray",
-     "propShow": "always"
+     "propShow": "always",
+     "bg": true
     },
     {
      "id": "jake",
@@ -2983,7 +2986,8 @@
      ],
      "toDur": 2.3,
      "prop": "tray",
-     "propShow": "always"
+     "propShow": "always",
+     "bg": true
     },
     {
      "id": "ash",
@@ -3005,7 +3009,8 @@
      "toDur": 1.8,
      "toAt": 0.7,
      "prop": "tray",
-     "propShow": "always"
+     "propShow": "always",
+     "bg": true
     },
     {
      "id": "tw1",
@@ -3298,7 +3303,8 @@
       4.2
      ],
      "rz": "cam",
-     "back": false
+     "back": false,
+     "bg": true
     },
     {
      "id": "ash",
@@ -3320,7 +3326,8 @@
        }
       ]
      ],
-     "rz": "cam"
+     "rz": "cam",
+     "bg": true
     }
    ],
    "props": [],
@@ -3728,26 +3735,26 @@
    ],
    "cam": {
     "p0": [
-     -14.5,
-     15.0,
-     8.8
+     11.2,
+     -10.3,
+     5.6
     ],
     "p1": [
-     -13.2,
-     13.8,
-     8.4
+     11.0,
+     -10.0,
+     5.5
     ],
     "l0": [
-     1.0,
-     -3.0,
-     3.2
+     -1.0,
+     -3.5,
+     4.2
     ],
     "l1": [
-     1.4,
-     -3.0,
-     3.2
+     3.0,
+     -5.0,
+     4.3
     ],
-    "lens": 18,
+    "lens": 22,
     "dist": 1.0,
     "size": "wide",
     "ease": "inout"
@@ -3826,7 +3833,8 @@
      "rz": [
       9,
       -4.899999999999999
-     ]
+     ],
+     "bg": true
     },
     {
      "id": "leo",
