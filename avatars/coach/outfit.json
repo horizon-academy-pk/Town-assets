@@ -1,0 +1,54 @@
+{
+ "items": [
+  [
+   "short black hair@41",
+   109067476433117,
+   41,
+   "Short Black Hair"
+  ],
+  [
+   "blue baseball cap@8",
+   115358654064209,
+   8,
+   "Blue Baseball Cap"
+  ],
+  [
+   "whistle@43",
+   93610944411895,
+   43,
+   "Red Whistle "
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 109067476433117
+   },
+   {
+    "id": 115358654064209
+   },
+   {
+    "id": 93610944411895
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#B98A66",
+   "torsoColor": "#1F4FA0",
+   "leftArmColor": "#B98A66",
+   "rightArmColor": "#B98A66",
+   "leftLegColor": "#1A2030",
+   "rightLegColor": "#1A2030"
+  },
+  "scales": {
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "items": [
+  [
+   "blonde spiky hair@41",
+   94829917057977,
+   41,
+   "Blonde Spiky Hair"
+  ],
+  [
+   "red headband@8",
+   112635821908608,
+   8,
+   "Red Headband"
+  ],
+  [
+   "silver chain@43",
+   12419972478,
+   43,
+   "silver chain"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 94829917057977
+   },
+   {
+    "id": 112635821908608
+   },
+   {
+    "id": 12419972478
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#F0D2B0",
+   "torsoColor": "#C8202A",
+   "leftArmColor": "#F0D2B0",
+   "rightArmColor": "#F0D2B0",
+   "leftLegColor": "#1C1C22",
+   "rightLegColor": "#1C1C22"
+  },
+  "scales": {
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "items": [
+  [
+   "brown fade hair@41",
+   121464546228098,
+   41,
+   "Swept Drop Fade Hair Brown"
+  ],
+  [
+   "black backwards cap@8",
+   87288010402245,
+   8,
+   "Sleek Black Backwards Cap"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 121464546228098
+   },
+   {
+    "id": 87288010402245
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#D6A27A",
+   "torsoColor": "#C8202A",
+   "leftArmColor": "#D6A27A",
+   "rightArmColor": "#D6A27A",
+   "leftLegColor": "#1C1C22",
+   "rightLegColor": "#1C1C22"
+  },
+  "scales": {
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
