@@ -958,5 +958,45 @@
   "url": "https://commons.wikimedia.org/wiki/File:Touching_Moments_Three_-_Deeper_(ISRC_USUAN1100038).mp3",
   "dur": 205.87,
   "query": "Kevin MacLeod Touching Moments"
+ },
+ "mus_fun_1": {
+  "title": "File:Kevin MacLeod - Carefree.ogg",
+  "license": "CC BY 3.0",
+  "artist": "Kevin MacLeod",
+  "url": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Carefree.ogg",
+  "dur": 200.0,
+  "query": "Kevin MacLeod Carefree"
+ },
+ "mus_warm_1": {
+  "title": "File:Heartwarming (ISRC USUAN1100207).mp3",
+  "license": "CC BY 3.0",
+  "artist": "Kevin MacLeod",
+  "url": "https://commons.wikimedia.org/wiki/File:Heartwarming_(ISRC_USUAN1100207).mp3",
+  "dur": 71.69,
+  "query": "Kevin MacLeod Heartwarming"
+ },
+ "mus_epic3_1": {
+  "title": "File:Volatile Reaction (ISRC USUAN1400039).mp3",
+  "license": "CC BY 3.0",
+  "artist": "Kevin MacLeod",
+  "url": "https://commons.wikimedia.org/wiki/File:Volatile_Reaction_(ISRC_USUAN1400039).mp3",
+  "dur": 165.33,
+  "query": "Kevin MacLeod Volatile Reaction"
+ },
+ "mus_epic5_1": {
+  "title": "File:Undaunted (ISRC USUAN1400025).mp3",
+  "license": "CC BY 3.0",
+  "artist": "Kevin MacLeod",
+  "url": "https://commons.wikimedia.org/wiki/File:Undaunted_(ISRC_USUAN1400025).mp3",
+  "dur": 212.51,
+  "query": "Kevin MacLeod Undaunted"
+ },
+ "mus_epic6_1": {
+  "title": "File:Crusade (ISRC USUAN1100884).mp3",
+  "license": "CC BY 3.0",
+  "artist": "Kevin MacLeod",
+  "url": "https://commons.wikimedia.org/wiki/File:Crusade_(ISRC_USUAN1100884).mp3",
+  "dur": 198.71,
+  "query": "Kevin MacLeod Crusade"
  }
 }

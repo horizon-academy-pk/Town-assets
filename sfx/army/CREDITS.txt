@@ -59,9 +59,14 @@ marching_2: "When Johnny Comes Marching Home, U.S. Military Academy Band.oga" by
 medieval_market_1: "BigSoundBank 2728" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-2728.html
 medieval_market_2: "BigSoundBank 3379" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-3379.html
 morse_1: "Psalm 23 1 Morse Code.wav" by HamRadioOperator73 - CC0 - https://commons.wikimedia.org/wiki/File:Psalm_23_1_Morse_Code.wav
+mus_epic3_1: "Volatile Reaction (ISRC USUAN1400039).mp3" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Volatile_Reaction_(ISRC_USUAN1400039).mp3
+mus_epic5_1: "Undaunted (ISRC USUAN1400025).mp3" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Undaunted_(ISRC_USUAN1400025).mp3
+mus_epic6_1: "Crusade (ISRC USUAN1100884).mp3" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Crusade_(ISRC_USUAN1100884).mp3
 mus_fun2_1: "Sneaky Snitch by Kevin MacLeod.ogg" by Kevin MacLeod - CC BY 4.0 - https://commons.wikimedia.org/wiki/File:Sneaky_Snitch_by_Kevin_MacLeod.ogg
 mus_fun3_1: "Kevin MacLeod - Fluffing a Duck.ogg" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Fluffing_a_Duck.ogg
+mus_fun_1: "Kevin MacLeod - Carefree.ogg" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Carefree.ogg
 mus_warm2_1: "Touching Moments Three - Deeper (ISRC USUAN1100038).mp3" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Touching_Moments_Three_-_Deeper_(ISRC_USUAN1100038).mp3
+mus_warm_1: "Heartwarming (ISRC USUAN1100207).mp3" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Heartwarming_(ISRC_USUAN1100207).mp3
 parachute_1: "Guy Byam - D-Day parachute drop.flac" by Guy Byam - Public domain - https://commons.wikimedia.org/wiki/File:Guy_Byam_-_D-Day_parachute_drop.flac
 phone_buzz_1: "BigSoundBank 1035" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1035.html
 pigeon_coo_1: "Dove cooing.ogg" by mary905 - Public domain - https://commons.wikimedia.org/wiki/File:Dove_cooing.ogg
