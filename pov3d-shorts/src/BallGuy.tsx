@@ -6,6 +6,8 @@ import * as THREE from "three";
 import { canvasTex, cylG, M, mat, sphG, torG } from "../inkbeat/core/kit";
 const toonMat = (c: string) => mat({ c });
 import type { V3 } from "../inkbeat/types";
+import { refFaceMat } from "./refFace";
+import type { RefFace } from "./refFace";
 
 export type Eyes = "sad" | "open" | "wide" | "cry" | "hype" | "laugh" | "scream" | "happy" | "angry";
 export type MouthShape = "sing" | "o" | "grin" | "laugh" | "scream" | "wail" | "smile";
@@ -17,6 +19,15 @@ const LIMB_R = 0.021;
 // t-shirt body (lathe: wider at the chest, slightly narrower at the waist) and shorts
 const SHIRT_GEO = new THREE.LatheGeometry(
   [[0.0, -0.17], [0.1, -0.17], [0.098, -0.1], [0.104, 0.04], [0.112, 0.13], [0.095, 0.19], [0.045, 0.22], [0.0, 0.22]].map(([x, y]) => new THREE.Vector2(x, y)),
+  28,
+);
+// reference-style bodies: his narrow white block torso, her black dress flaring over the knees
+const REF_TORSO = new THREE.LatheGeometry(
+  [[0.0, -0.215], [0.058, -0.215], [0.062, -0.18], [0.062, 0.12], [0.056, 0.19], [0.03, 0.22], [0.0, 0.225]].map(([x, y]) => new THREE.Vector2(x, y)),
+  24,
+);
+const REF_DRESS = new THREE.LatheGeometry(
+  [[0.0, -0.34], [0.15, -0.34], [0.12, -0.2], [0.075, -0.02], [0.06, 0.1], [0.06, 0.17], [0.035, 0.215], [0.0, 0.22]].map(([x, y]) => new THREE.Vector2(x, y)),
   28,
 );
 const SLEEVE_GEO = new THREE.CylinderGeometry(0.042, 0.05, 0.13, 18);
@@ -308,7 +319,7 @@ export type GuyProps = {
   /** standing: world feet positions (legs solved with IK, knees bend forward). Omit = seated legs */
   feet?: [V3, V3];
   /** headwear: orange hard hat (default) or a backwards cap + big headphones */
-  hat?: "hard" | "cap" | "none";
+  hat?: "hard" | "cap" | "none" | "baseball" | "bun";
   /** funny extras */
   headScale?: number;
   nose?: string; // colour of a round cartoon nose
@@ -320,7 +331,9 @@ export type GuyProps = {
   bellySize?: number;
   hatColor?: string;
   /** look: classic stick (default) | gloves (white cartoon gloves + sneakers) | outfit (gloves + sneakers + t-shirt & shorts) */
-  look?: "classic" | "gloves" | "outfit";
+  look?: "classic" | "gloves" | "outfit" | "refman" | "refwoman";
+  /** reference-style face (before/after marriage) instead of the meme face */
+  ref?: RefFace;
   shirt?: string;
   shoe?: string;
   children?: React.ReactNode;
@@ -362,10 +375,16 @@ export const BallGuy: React.FC<GuyProps> = (p) => {
   });
   const hatOff = p.hatOff ?? [0, 0, 0];
   const look = p.look ?? "classic";
-  const limb = look === "classic" ? LIMB_R : 0.026;
+  const limb = look === "classic" ? LIMB_R : look === "refman" || look === "refwoman" ? 0.017 : 0.026;
   return (
     <group>
       <Hose a={hip} mid={spineMid} b={neck} r={0.025} />
+      {look === "refman" ? (
+        <mesh geometry={REF_TORSO} material={toonMat("#ffffff")} position={hip.clone().add(neck).multiplyScalar(0.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), up)} castShadow />
+      ) : null}
+      {look === "refwoman" ? (
+        <mesh geometry={REF_DRESS} material={toonMat("#16151a")} position={hip.clone().add(neck).multiplyScalar(0.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), up)} castShadow />
+      ) : null}
       {p.belly ? (
         <mesh geometry={sphG(0.16 * (p.bellySize ?? 1), 28)} material={toonMat(p.belly)} position={hip.clone().lerp(neck, 0.42).add(new THREE.Vector3(0, 0, 0.03 * (p.bellySize ?? 1)))} scale={[1, 1.12, 0.95]} castShadow />
       ) : null}
@@ -397,8 +416,8 @@ export const BallGuy: React.FC<GuyProps> = (p) => {
             </>
           )}
           <Hose a={a.sh} mid={a.elbow} b={a.hand} r={limb} />
-          {look === "classic" ? (
-            <mesh geometry={sphG(0.038, 16)} material={stickMat()} position={a.hand} scale={[1, 0.92, 1.1]} castShadow />
+          {look === "classic" || look === "refman" || look === "refwoman" ? (
+            <mesh geometry={sphG(0.034, 16)} material={stickMat()} position={a.hand} scale={[1, 0.92, 1.1]} castShadow />
           ) : (
             <group position={a.hand}>
               {/* white cartoon glove: puffy palm, cuff ring and a thumb */}
@@ -412,7 +431,7 @@ export const BallGuy: React.FC<GuyProps> = (p) => {
       {legs.map((l, i) => (
         <group key={i}>
           <Hose a={l.h} mid={l.knee} b={l.foot} r={limb} />
-          {look === "classic" ? (
+          {look === "classic" || look === "refman" || look === "refwoman" ? (
             <mesh geometry={sphG(0.045, 14)} material={stickMat()} position={l.foot} scale={[0.8, 0.55, 1.5]} />
           ) : (
             <group position={l.foot}>
@@ -428,7 +447,7 @@ export const BallGuy: React.FC<GuyProps> = (p) => {
       <group position={headC} rotation={[r[0], r[1], r[2]]} scale={[hs, hs, hs]}>
         <group scale={[1 + sq * 0.6, 1 - sq, 1 + sq * 0.6]}>
           <M g={sphG(HEAD_R, 48)} c="#f4f1ea" />
-          <mesh geometry={FACE_GEO} material={faceMat(p.eyes, p.mouth, p.open, !!p.blush)} renderOrder={2} />
+          <mesh geometry={FACE_GEO} material={p.ref ? refFaceMat(p.ref) : faceMat(p.eyes, p.mouth, p.open, !!p.blush)} renderOrder={2} />
         </group>
         {p.ears ? [-1, 1].map((k) => <M key={k} g={sphG(0.062, 18)} c="#f4f1ea" p={[k * HEAD_R * 0.98, -0.005, -0.01]} s={[0.42, 0.85, 0.62]} />) : null}
         {p.nose ? <M g={sphG(0.042, 20)} c={p.nose} p={[0, -0.012, HEAD_R * 0.99]} s={[1.05, 0.9, 0.95]} /> : null}
@@ -453,7 +472,24 @@ export const BallGuy: React.FC<GuyProps> = (p) => {
               <mesh key={k} geometry={cylG(0.0, 0.035, 0.13, 10)} material={stickMat()} position={[k * 0.045, HEAD_R * 0.95 + 0.04 - Math.abs(k) * 0.015, -0.01]} rotation={[-0.25, 0, -k * 0.32]} />
             ))
           : null}
-        {p.hat === "none" ? null : p.hat === "cap" ? (
+        {p.hat === "baseball" ? (
+          <group position={[hatOff[0], HEAD_R * 0.22 + hatOff[1], -0.01 + hatOff[2]]} rotation={[-0.2, 0, 0.12 + (p.hatTilt ?? 0)]}>
+            <M g={DOME_GEO} c={p.hatColor ?? "#5e2414"} s={[1.0, 0.86, 1.0]} />
+            <group position={[0.05, 0.012, HEAD_R * 0.86]} rotation={[0.12, 0.55, 0]}>
+              <M g={cylG(HEAD_R * 0.72, HEAD_R * 0.72, 0.014, 32, false, 0, Math.PI)} c="#4a1a0e" r={[0, -Math.PI / 2, 0]} s={[1, 1, 1.25]} />
+            </group>
+            <M g={sphG(0.016, 10)} c="#6e2a16" p={[0, HEAD_R * 0.92, 0]} />
+          </group>
+        ) : null}
+        {p.hat === "bun" ? (
+          <group>
+            <group rotation={[-0.95, 0, 0.22]}>
+              <M g={DOME_GEO} c="#16151a" s={[0.97, 0.97, 0.97]} />
+            </group>
+            <M g={sphG(HEAD_R * 0.46, 24)} c="#16151a" p={[-HEAD_R * 0.35, HEAD_R * 0.78, -HEAD_R * 0.55]} />
+          </group>
+        ) : null}
+        {p.hat === "none" || p.hat === "baseball" || p.hat === "bun" ? null : p.hat === "cap" ? (
           <group position={[hatOff[0], HEAD_R * 0.3 + hatOff[1], hatOff[2]]} rotation={[-0.18, Math.PI, (p.hatTilt ?? 0)]}>
             <M g={DOME_GEO} c={p.hatColor ?? "#7a2cff"} s={[1.0, 0.7, 1.0]} />
             <M g={cylG(HEAD_R * 0.62, HEAD_R * 0.62, 0.016, 28)} c={p.hatColor ?? "#7a2cff"} p={[0, 0.0, HEAD_R * 0.78]} s={[1, 1, 1.25]} />
