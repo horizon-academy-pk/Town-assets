@@ -799,5 +799,55 @@
    "proportion": 0,
    "bodyType": 0
   }
+ },
+ "pov_sam": {
+  "body": "",
+  "colors": {
+   "head": "#C08A62",
+   "leftArm": "#C08A62",
+   "rightArm": "#C08A62",
+   "torso": "#8C929C",
+   "leftLeg": "#3C4250",
+   "rightLeg": "#3C4250"
+  },
+  "items": [
+   "black curly hair@41",
+   "grey hoodie@11",
+   "dark jeans@12",
+   "black backpack@46"
+  ],
+  "scales": {
+   "height": 0.97,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "pov_newgirl": {
+  "body": "",
+  "colors": {
+   "head": "#8A5A3C",
+   "leftArm": "#8A5A3C",
+   "rightArm": "#8A5A3C",
+   "torso": "#7A4FC2",
+   "leftLeg": "#2E2E3A",
+   "rightLeg": "#2E2E3A"
+  },
+  "items": [
+   "black braids hair@41",
+   "purple hoodie@11",
+   "black jeans@12",
+   "purple backpack@46"
+  ],
+  "scales": {
+   "height": 0.97,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
  }
 }
