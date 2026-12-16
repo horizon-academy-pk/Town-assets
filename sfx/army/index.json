@@ -934,5 +934,29 @@
   "url": "https://bigsoundbank.com/sound-2479.html",
   "dur": 6.46,
   "query": "applause clapping"
+ },
+ "mus_fun2_1": {
+  "title": "File:Sneaky Snitch by Kevin MacLeod.ogg",
+  "license": "CC BY 4.0",
+  "artist": "Kevin MacLeod",
+  "url": "https://commons.wikimedia.org/wiki/File:Sneaky_Snitch_by_Kevin_MacLeod.ogg",
+  "dur": 136.59,
+  "query": "Kevin MacLeod Sneaky Snitch"
+ },
+ "mus_fun3_1": {
+  "title": "File:Kevin MacLeod - Fluffing a Duck.ogg",
+  "license": "CC BY 3.0",
+  "artist": "Kevin MacLeod",
+  "url": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Fluffing_a_Duck.ogg",
+  "dur": 67.35,
+  "query": "Kevin MacLeod Fluffing a Duck"
+ },
+ "mus_warm2_1": {
+  "title": "File:Touching Moments Three - Deeper (ISRC USUAN1100038).mp3",
+  "license": "CC BY 3.0",
+  "artist": "Kevin MacLeod",
+  "url": "https://commons.wikimedia.org/wiki/File:Touching_Moments_Three_-_Deeper_(ISRC_USUAN1100038).mp3",
+  "dur": 205.87,
+  "query": "Kevin MacLeod Touching Moments"
  }
 }
