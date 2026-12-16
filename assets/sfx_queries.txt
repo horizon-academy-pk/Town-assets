@@ -92,3 +92,11 @@ applause | applause clapping | 8 | 2
 morning_birds | morning birds suburb | 15 | 2
 box_open | wooden box open lid | 2 | 1
 slow_mo_whoosh | whoosh slow | 3 | 2
+mus_fun | Kevin MacLeod Carefree | 200 | 1
+mus_fun2 | Kevin MacLeod Sneaky Snitch | 200 | 1
+mus_fun3 | Kevin MacLeod Fluffing a Duck | 200 | 1
+mus_warm | Kevin MacLeod Heartwarming | 240 | 1
+mus_warm2 | Kevin MacLeod Touching Moments | 240 | 1
+mus_epic | Kevin MacLeod Rocket | 240 | 1
+mus_epic2 | Kevin MacLeod Movement Proposition | 240 | 1
+mus_win | Kevin MacLeod Inspired | 240 | 1
