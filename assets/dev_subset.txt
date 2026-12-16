@@ -95,3 +95,15 @@
 4k/models/sf/worn_school_lockers_977c17.glb
 4k/models/sf/school_hall_3a4dc0.glb
 4k/models/sf/monobloc_plastic_garden_chair_68089d.glb
+4k/tex/rubberized_track
+4k/tex/leafy_grass
+4k/tex/concrete_floor_02
+4k/models/sf/world_athletics_champs_participant_medal_e8a5a5.glb
+4k/models/sf/finish_line_70aecb.glb
+4k/models/sf/colorful_festival_bunting_banner_f8f0f6.glb
+4k/models/sf/traffic_cones_e03b1d.glb
+4k/models/sf/megaphone_737126.glb
+4k/models/sf/football_goal_modern_b6934d.glb
+4k/models/sf/10ft_x_10ft_casita_canopy_tent_one_choic_ae30d7.glb
+4k/models/ph/island_tree_01
+4k/models/ph/modular_chainlink_fence

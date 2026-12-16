@@ -81,7 +81,7 @@ def _mat_tex(name, tex, scale, tint=None, rough=None):
 
 def track_surface():
     """red rubber oval with white lane lines, start/finish line, lane numbers and exchange-zone marks (painted markings)"""
-    red = _mat_tex('trk_rubber', _tex('rubber_tiles', 'rubber', 'concrete_floor_worn_001'), 0.35, '#d2553a', 0.88)
+    red = _mat_tex('trk_rubber', _tex('rubberized_track', 'rubber_tiles', 'concrete_floor_worn_001'), 0.12, '#e06a4c', 0.88)
     white = mat('trk_line', '#f6f4ee', 0.6)
     # surface: two straights + two curve rings (meshes built from verts so the oval is exact)
     def ring(cx, a0, a1, r0, r1, z, m, name, n=48):
@@ -135,14 +135,14 @@ def infield():
     for (sz, loc) in (((100, 0.35, 0.02), (0, -30, 0.06)), ((100, 0.35, 0.02), (0, 30, 0.06)), ((0.35, 60, 0.02), (-50, 0, 0.06)), ((0.35, 60, 0.02), (50, 0, 0.06)), ((0.35, 60, 0.02), (0, 0, 0.06))):
         o = _cube(sz, loc, w); o['world'] = 1
     for sx in (-1, 1):
-        g = _place([_find('football goal', 'soccer goal', 'goal')], (sx*50, 0, 0), 90 if sx > 0 else -90, l=24, name=f'goal{sx}')
+        g = _place([f'{SF}/football_goal_modern_b6934d.glb'], (sx*50, 0, 0), 90 if sx > 0 else -90, l=24, name=f'goal{sx}')
         if not g:   # coded goal frame (fallback)
             for dy in (-12, 12): o = _cube((0.5, 0.5, 8), (sx*50, dy, 4), w); o['world'] = 1
             o = _cube((0.5, 24.5, 0.5), (sx*50, 0, 8), w); o['world'] = 1
 
 def grandstand(opts):
     """concrete stepped stand with plastic seats (real bleacher/grandstand model when the pack has one), roof canopy"""
-    model = _place([_find('grandstand'), _find('bleacher'), _find('stadium seat'), _find('tribune')], (0, -89, 0), 0, size=(GS['x1']-GS['x0'], GS['y1']-GS['y0']+2, GS['z1']+2), name='grandstand')
+    model = None   # coded stepped stand (crowd rows depend on its exact steps); the bleacher models in the pack are 5-row benches
     conc = _mat_tex('gs_conc', _tex('concrete_floor_02'), 0.08, '#e2ddd2', 0.8)
     seat_cols = ['#1f5fc8', '#f2c23a', '#e8483a', '#1f5fc8', '#f2f0ea', '#1f5fc8', '#f2c23a']
     if not model:
@@ -200,7 +200,7 @@ def school():
 def scoreboard(opts):
     """scoreboard behind the back straight facing the grandstand; its screen shows an image (shot key 'board' = image path)"""
     x, y = BOARD
-    m = _place([_find('scoreboard')], (x, y, 0), 0, h=30, name='board')
+    m = None   # coded frame: the LED image must sit exactly on its screen
     if not m:
         fr = mat('sb_frame', '#1a1d24', 0.4)
         for dx in (-9, 9): o = _cube((1.6, 1.6, 18), (x+dx, y, 9), mat('sb_leg', '#7a808a', 0.4)); o['world'] = 1
@@ -221,7 +221,7 @@ def sportsday(opts):
     rnd = random.Random(9)
     cols = ['#e8483a', '#f2c23a', '#1f5fc8', '#2ea86a', '#f28a2a', '#ffffff']
     for i, x in enumerate((96, 118, 140)):   # event tents east of the track
-        t = _place([_find('canopy tent'), _find('event tent'), _find('gazebo'), _find('tent')], (x, -86, 0), 0, h=13, name=f'tent{i}')
+        t = _place([f'{SF}/10ft_x_10ft_casita_canopy_tent_one_choic_ae30d7.glb', f'{SF}/one_choice_10ft_steel_casita_canopy_2fe8f3.glb'], (x, -86, 0), 0, h=13, name=f'tent{i}')
         if not t:
             tm = mat(f'tent{i}', cols[i % 4], 0.6); wm = mat('tentw', '#ffffff', 0.6)
             for (dx, dy) in ((-8, -8), (8, -8), (-8, 8), (8, 8)): o = _cube((0.4, 0.4, 9), (x+dx, -86+dy, 4.5), wm); o['world'] = 1
@@ -242,20 +242,23 @@ def sportsday(opts):
             o = _cube((0.35, 0.35, 26), (x, 76, 13), mat('pole', '#d8dce2', 0.3)); o['world'] = 1
             o = _cube((5.5, 0.08, 3.4), (x+2.9, 76, 23.8), mat(f'flag{i % 6}', cols[i % 6], 0.7)); o['world'] = 1
     # finish banner over the line + a podium + water table
-    fm = mat('fin_post', '#ffffff', 0.4)
-    for y in (-R0+0.6, -R1-0.6): o = _cube((0.6, 0.6, 14), (FINISH_X, y, 7), fm); o['world'] = 1
-    o = _cube((0.4, R1-R0+1.8, 3.0), (FINISH_X, -(R0+R1)/2, 13.2), mat('fin_banner', '#e8483a', 0.6)); o['world'] = 1
-    tt = _paint_text('FINISH', (FINISH_X-0.25, -(R0+R1)/2, 13.2), 2.3, 90, mat('fin_txt', '#ffffff', 0.4)); tt.rotation_euler = (math.radians(90), 0, math.radians(-90))
+    if not _place([f'{SF}/finish_line_70aecb.glb'], (FINISH_X, -(R0+R1)/2, 0), 90, l=R1-R0+3.0, name='finish_arch'):
+        fm = mat('fin_post', '#ffffff', 0.4)
+        for y in (-R0+0.6, -R1-0.6): o = _cube((0.6, 0.6, 14), (FINISH_X, y, 7), fm); o['world'] = 1
+        o = _cube((0.4, R1-R0+1.8, 3.0), (FINISH_X, -(R0+R1)/2, 13.2), mat('fin_banner', '#e8483a', 0.6)); o['world'] = 1
+        tt = _paint_text('FINISH', (FINISH_X-0.25, -(R0+R1)/2, 13.2), 2.3, 90, mat('fin_txt', '#ffffff', 0.4)); tt.rotation_euler = (math.radians(90), 0, math.radians(-90))
+    for i, x in enumerate((-90, -40, 40, 90)):   # festival bunting on its own poles along the outer edge of the home straight
+        _place([f'{SF}/colorful_festival_bunting_banner_f8f0f6.glb'], (x, -68.2, 0), 0, l=22, name=f'fbunt{i}')
     _place([_find('podium')], (20, -28, 0), 0, h=4, name='podium')
     tbl = _place([f'{PH}/wooden_table_02'], (-30, -28, 0), 0, size=(8, 3, 2.75), name='water_t')
-    for k in range(6): _place([_find('water bottle'), _find('bottle')], (-33+k*1.2, -28, 2.8), 0, h=1.1, name=f'bt{k}')
-    _place([_find('traffic cone'), _find('cone')], (FINISH_X+14, -36, 0), 0, h=2.2, name='cone1')
-    _place([_find('traffic cone'), _find('cone')], (FINISH_X+20, -36, 0), 0, h=2.2, name='cone2')
-    _place([_find('megaphone')], (-28.5, -27.6, 2.8), 30, l=1.6, name='mega')
+    for k in range(6): _place([_find('water bottle')], (-33+k*1.2, -28, 2.8), 0, h=1.1, name=f'bt{k}')
+    _place([f'{SF}/traffic_cones_e03b1d.glb'], (FINISH_X+14, -36, 0), 0, h=2.2, name='cone1')
+    _place([f'{SF}/traffic_cones_e03b1d.glb'], (FINISH_X+20, -36, 0), 0, h=2.2, name='cone2')
+    _place([f'{SF}/megaphone_737126.glb'], (-28.5, -27.6, 2.8), 30, l=1.6, name='mega')
 
 def practice_props(opts):
     """training props on a normal school day: cones, hurdles stacked, a bag of batons, the coach's bench"""
-    for k in range(5): _place([_find('traffic cone'), _find('cone')], (-50+k*8, -32, 0), 0, h=2.2, name=f'pc{k}')
+    for k in range(5): _place([f'{SF}/traffic_cones_e03b1d.glb'], (-50+k*8, -32, 0), 0, h=2.2, name=f'pc{k}')
     for k in range(3): _place([_find('hurdle')], (70+k*4, -30, 0), 90, l=4.5, name=f'hd{k}')
     _place([f'{PH}/painted_wooden_bench'], (10, -30, 0), 180, l=10, name='cbench')
     _place([_find('sports bag'), _find('duffel'), _find('backpack')], (13, -30.5, 2.1), 20, l=2.4, name='bag')
@@ -292,8 +295,6 @@ def _m2(name, col, rough=0.4, metal=0.0, em=None, e=0.0):
 def baton_obj(k=1.0, name='baton'):
     """relay baton: downloaded model when the pack has one, else an aluminium tube (red with gold bands), ~0.95 units long, vertical"""
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
-    mm = _place([_find('relay baton'), _find('baton')], (0, 0, -0.45*k), 0, h=0.95*k, name=name+'_m')
-    if mm: mm.parent = root; return root
     bpy.ops.mesh.primitive_cylinder_add(radius=0.11*k, depth=0.95*k, vertices=20, location=(0, 0, 0)); c = bpy.context.object
     c.data.materials.append(_m2('baton_red', '#e8302a', 0.25, 0.6)); c.parent = root
     for dz in (-0.4, 0.4):
@@ -304,7 +305,7 @@ def baton_obj(k=1.0, name='baton'):
 def medal_obj(k=1.0, name='medal'):
     """gold medal on a blue ribbon, the disc faces -Y (toward the camera when held up)"""
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
-    mm = _place([_find('gold medal'), _find('medal')], (0, 0, -0.35*k), 0, h=0.9*k, name=name+'_m')
+    mm = _place([f'{SF}/world_athletics_champs_participant_medal_e8a5a5.glb'], (0, 0, -0.55*k), 0, h=0.75*k, name=name+'_m')
     if mm: mm.parent = root; return root
     bpy.ops.mesh.primitive_cylinder_add(radius=0.34*k, depth=0.06*k, vertices=36, location=(0, 0, -0.3*k), rotation=(math.radians(90), 0, 0)); d = bpy.context.object
     d.data.materials.append(_m2('medal_gold', '#f2c23a', 0.18, 1.0, '#ffcc55', 0.4)); d.parent = root

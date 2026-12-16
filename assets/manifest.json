@@ -1034,6 +1034,46 @@
    {
     "q": "cheering crowd low poly",
     "limit": 2
+   },
+   {
+    "q": "wheelie bin",
+    "limit": 3
+   },
+   {
+    "q": "garbage bin street",
+    "limit": 2
+   },
+   {
+    "q": "flagpole",
+    "limit": 2
+   },
+   {
+    "q": "stadium floodlight",
+    "limit": 2
+   },
+   {
+    "q": "podium",
+    "limit": 2
+   },
+   {
+    "q": "starting block",
+    "limit": 2
+   },
+   {
+    "q": "plastic water bottle",
+    "limit": 2
+   },
+   {
+    "q": "stopwatch timer",
+    "limit": 2
+   },
+   {
+    "q": "wooden jewelry box",
+    "limit": 2
+   },
+   {
+    "q": "hurdle",
+    "limit": 2
    }
   ],
   "uids": []

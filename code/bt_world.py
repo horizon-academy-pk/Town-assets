@@ -259,7 +259,7 @@ def elm_summer(look='pov_dawn', opts=None):
     place(f'{PH}/fire_hydrant', (11, 28, 0), 0, height=2.8, name='hydrant', snow=False)
     import bt_track as T
     for k, b in enumerate(opts.get('bins', [])):   # curb trash bins (real model when the pack has one)
-        o = T._place([T._find('trash can'), T._find('trash bin'), T._find('garbage')], (b[0], b[1], 0), b[3] if len(b) > 3 else 0, h=4.2, name=f'bin{k}')
+        o = T._place([T._find('wheelie bin'), T._find('garbage bin')], (b[0], b[1], 0), b[3] if len(b) > 3 else 0, h=4.2, name=f'bin{k}')
         if not o:
             o = _cube((2.6, 2.6, 4.0), (b[0], b[1], 2.0), mat('bin', '#2e6a3a', 0.5)); o['world'] = 1
         o['fallT'] = b[2] if len(b) > 2 and b[2] is not None else -1; o['bin'] = 1
