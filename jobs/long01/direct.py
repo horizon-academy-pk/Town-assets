@@ -159,11 +159,11 @@ S(L(N, 'Sports Day. Last lap. Everybody was watching one kid.'),   # 0 drone ove
   overlays=[], sfx=['crowd_cheer:0.55@0', 'running_steps:0.35@0.4', 'heartbeat:0.4@1.2'], music='race')
 S(L(N, 'The slowest kid in the whole school.'),   # 1 lands beside Leo: low track-side follow, Blake behind him in the inside lane
   [leo_run(0, 2.4, s_leo0+v_leo*3.4, 'determined', act=[[0, 'keep', 'determined'], [1.2, 'keep', 'worried']]), blake_run(2.4, s_bl0+v_bl*3.4, 'angry', bg=True)],
-  TRK(A, s_leo0+v_leo*3.4, v_leo, 2.4, side=8.0, h=2.6, ahead=7, lens=22, size='med', chain=True), allowFloor=True, **SD,
+  TRK(A, s_leo0+v_leo*3.4, v_leo, 2.4, side=-9.0, h=2.6, ahead=7, lens=22, size='med', chain=True), allowFloor=True, **SD,
   sfx=['running_steps:0.5@0', 'breathing_heavy:0.4@0.3'])
 S(L(N, 'Ten days ago, nobody wanted him on the team.'),   # 2 ECU slow-mo on Leo's face -> freeze '10 DAYS EARLIER'
   [leo_run(0, 2.8, s_leo0+v_leo*5.8, 'determined', act=[[0, 'keep', 'determined'], [1.6, 'keep', 'scared']])],
-  TRK(A, s_leo0+v_leo*5.8, v_leo, 2.8, side=4.6, h=4.0, ahead=3, lens=30, size='close', fstop=2.8), **SD,
+  TRK(A, s_leo0+v_leo*5.8, v_leo, 2.8, side=-8.5, h=4.6, ahead=3, lens=24, size='close', fstop=2.8), **SD,
   freeze={'t': 2.0, 'dur': 0.9, 'label': '10 DAYS EARLIER', 'cx': 960, 'cy': 540, 'r': 0}, sfx=['heartbeat:0.6@0', 'record_scratch:0.4@2.0'])
 
 # ======================= CH 1: PICKED LAST (school_track, ordinary day) (ONER B) =======================
@@ -229,7 +229,7 @@ def sam_bike(y0, dur, face='excited', act=None, x=-1.4, **kw):
     return P('sam', (x, y0), face, act or [[0, 'keep', face]], to=[x, y0-VJ*dur], toDur=dur, ease='linear', ride='#2e86de', **kw)
 S(L(N, 'Day one. Six in the morning.'),   # 13 sunrise: from the sky down the street to the two kids (chapter card)
   [leo_jog(40, DN(13, 4.0)), sam_bike(40, DN(13, 4.0))],
-  C((0, 150, 70), (3.5, 40-VJ*DN(13, 4.0)-11, 5.0), (0, 40, 0), (2.0, 40-VJ*DN(13, 4.0)+1, 3.8), 20, 'far', ease='inout', blur=True, noPace=True), allowFloor=True, **EL, chapter='Training Day',
+  C((4, -40, 60), (3.5, 40-VJ*DN(13, 4.0)-11, 5.0), (0, 40, 0), (2.0, 40-VJ*DN(13, 4.0)+1, 3.8), 20, 'far', ease='inout', blur=True, noPace=True), allowFloor=True, **EL, chapter='Training Day',
   overlays=[{'type': 'title', 'text': 'DAY 1', 't': 0.3, 'dur': 1.4, 'y': 0.25, 'size': 110}], sfx=['morning_birds:0.4@0', 'bike_bell:0.4@1.6'], music='funny')
 y14 = 40-VJ*DN(13, 4.0); d14 = DN(14, 2.4)
 S(L('sam', "Coach Sam is here! Let's go, let's go!"),   # 14 camera leads them down the street (one take with 13)
@@ -453,7 +453,7 @@ S(L('jake', 'Leo! Open your hand!'),   # 55 Jake close, running, shouting (track
   TRK(A, 466, 12.8, 1.6, side=-9.5, h=4.2, ahead=4, lens=22, size='close'), **TALK)
 HO56, T56 = HANDOFF('jake', 'leo', A, 494.0, 3.4, t_r=1.0, d=0.85, vr=9.5)
 S(L(N, "Leo didn't look back. He trusted the hand behind him."),   # 56 THE handoff: Leo looks forward, hand open behind, Jake slaps the baton in (slow-mo, low)
-  HO56, C((E3[0]-4, E3[1]-8, 2.2), (E3[0]+20, E3[1]-8.5, 2.6), (E3[0]-3, E3[1], 3.4), (E3[0]+30, E3[1], 3.4), 24, 'close', ease='linear', noPace=True), **TALK, slow=0.5,
+  HO56, C((E3[0]-6, E3[1]-12.5, 3.0), (E3[0]+10, E3[1]-12.5, 3.0), (E3[0]-6, E3[1], 3.4), (E3[0]+12, E3[1], 3.4), 24, 'med', ease='linear', noPace=True), **TALK,
   sfx=['heartbeat:0.5@0', f'slow_mo_whoosh:0.4@{T56:.2f}'])
 s57 = 494.0+9.5*(3.4-1.0)
 S(L(N, 'And Leo ran.'),   # 57 wide-to-close: Leo bursts down the home straight
