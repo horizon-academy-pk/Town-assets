@@ -377,7 +377,7 @@ S(L('leo', 'Grandpa? What if I let them down?'),   # 39c grandpa comes in; Leo t
 S(L('grandpa', 'Nobody remembers who was fastest. They remember who they could count on.'),   # 39d ECU grandpa, hand on Leo's shoulder
   [P('grandpa', (2.0, -2.2), 'calm', [[0, 'keep', 'calm', {'look': [6.4, -6.6, 4.4]}], [1.6, 'nod', 'proud', {'look': [6.4, -6.6, 4.4]}]], rz=[6.4, -6.6]),
    P('leo', (6.4, -6.6), 'teary', [[0, 'keep', 'teary', {'look': [2.0, -2.2, 4.6]}], [2.6, 'keep', 'determined', {'look': [2.0, -2.2, 4.6]}]], rz=[2.0, -2.2], prop='baton', propShow='always', bg=True)],
-  {'preset': 'ECU_REVEAL', 'at': [2.0, -2.2, 0], 'yaw': 210}, **NI, pad=0.8)
+  C((6.6, 0.2, 5.0), (6.2, -0.1, 5.0), (2.0, -2.2, 4.9), None, 26, 'close', fstop=2.8), **NI, pad=0.8)
 
 # ======================= CH 4: SPORTS DAY (school_track + sportsday, bright sun) (ONER D) =======================
 S(L(N, 'Sports Day.'),   # 40 aerial orbit over the full stadium
@@ -423,7 +423,7 @@ S(L('coach', 'On your marks. Get set.'),   # 48 start line: Ash + 7B's first run
 S(L(N, ''),   # 49 WHISTLE: they explode off the line (crane up to the aerial)
   [RUN('ash', A, 0, 26, 1.9, 'determined', prop='baton', propShow='always'), RUN('rb', B, 0, 31, 1.9, 'determined', prop='baton', propShow='always'),
    P('coach', (FIN+6, -36.5), 'excited', [[0, 'point', 'excited', {'look': [60, -52, 3]}]], rz=[FIN, -52])] + crowd(-10, 40, (0, 1), SKIP),
-  C((FIN-7, -61, 2.6), (FIN+10, -88, 26), (FIN+4, -52, 3), (FIN+30, -40, 2), 20, 'wide', ease='inout', blur=True, noPace=True), **TALK, dur=1.9,
+  C((FIN-7, -61, 2.6), (FIN-6, -88, 26), (FIN+4, -52, 3), (FIN+30, -40, 2), 20, 'wide', ease='inout', blur=True, noPace=True), **TALK, dur=1.9,
   sfx=['whistle_blow:0.8@0', 'crowd_cheer:0.6@0.15', 'running_steps:0.4@0.1'])
 S(L(N, 'Seven B flew ahead. Of course they did.'),   # 50 aerial over the east curve: 7B pulls away (high, both lanes readable)
   [RUN('ash', A, 30, 30+11.5*3.0, 3.0, 'determined', prop='baton', propShow='always'), RUN('rb', B, 38, 38+13.6*3.0, 3.0, 'smug', prop='baton', propShow='always')],
@@ -454,7 +454,7 @@ S(L('jake', 'Leo! Open your hand!'),   # 55 Jake close, running, shouting (track
   TRK(A, 466, 12.8, 1.6, side=-9.5, h=4.2, ahead=4, lens=22, size='close'), **TALK)
 HO56, T56 = HANDOFF('jake', 'leo', A, 494.0, 3.4, t_r=1.0, d=0.85, vr=9.5)
 S(L(N, "Leo didn't look back. He trusted the hand behind him."),   # 56 THE handoff: Leo looks forward, hand open behind, Jake slaps the baton in (slow-mo, low)
-  HO56, C((E3[0]-6, E3[1]-12.5, 3.0), (E3[0]+10, E3[1]-12.5, 3.0), (E3[0]-6, E3[1], 3.4), (E3[0]+12, E3[1], 3.4), 24, 'med', ease='linear', noPace=True), **TALK,
+  HO56, C((E3[0]-6, E3[1]-9.5, 3.0), (E3[0]+10, E3[1]-9.5, 3.0), (E3[0]-6, E3[1], 3.4), (E3[0]+12, E3[1], 3.4), 24, 'med', ease='linear', noPace=True), **TALK,
   sfx=['heartbeat:0.5@0', f'slow_mo_whoosh:0.4@{T56:.2f}'])
 s57 = 494.0+9.5*(3.4-1.0)
 S(L(N, 'And Leo ran.'),   # 57 wide-to-close: Leo bursts down the home straight
