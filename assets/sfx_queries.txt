@@ -76,3 +76,19 @@ keyboard_typing | keyboard typing | 4 | 2
 card_shuffle | playing cards shuffle | 3 | 2
 pour | pouring water glass | 4 | 2
 phone_buzz | phone vibrate | 3 | 1
+whistle_blow | referee whistle blow | 3 | 2
+starter_pistol | starting pistol race start | 3 | 2
+running_steps | running footsteps track | 6 | 2
+crowd_stadium | stadium crowd cheering | 15 | 2
+crowd_gasp | crowd gasp | 3 | 2
+crowd_ooh | crowd ooh aww | 4 | 2
+trash_can_crash | metal trash can falling | 3 | 2
+bike_bell | bicycle bell | 2 | 2
+bike_ride | bicycle riding chain | 8 | 1
+heartbeat | heartbeat | 6 | 2
+breathing_heavy | heavy breathing running | 6 | 2
+baton_drop | metal stick drop clatter | 2 | 2
+applause | applause clapping | 8 | 2
+morning_birds | morning birds suburb | 15 | 2
+box_open | wooden box open lid | 2 | 1
+slow_mo_whoosh | whoosh slow | 3 | 2

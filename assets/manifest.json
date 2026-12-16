@@ -1,921 +1,1041 @@
 {
-  "_doc": "4K pack for Kaggle (dataset <user>/town-assets-4k). Built by .github/workflows/assets-4k.yml -> kaggle/build_assets.py. Files never go into git; catalog.json, credits.txt and contact sheets come back to assets/catalog/.",
-  "repo_folders": [
-    "rigs",
-    "faces",
-    "sets",
-    "bk",
-    "sfx",
-    "music",
-    "hdr",
-    "glb",
-    "mixamo",
-    "tex"
+ "_doc": "4K pack for Kaggle (dataset <user>/town-assets-4k). Built by .github/workflows/assets-4k.yml -> kaggle/build_assets.py. Files never go into git; catalog.json, credits.txt and contact sheets come back to assets/catalog/.",
+ "repo_folders": [
+  "rigs",
+  "faces",
+  "sets",
+  "bk",
+  "sfx",
+  "music",
+  "hdr",
+  "glb",
+  "mixamo",
+  "tex"
+ ],
+ "hdri": {
+  "res": "4k",
+  "ids": [
+   {
+    "id": "braustuble_alley",
+    "as": "alley"
+   },
+   {
+    "id": "abandoned_garage",
+    "as": "garage"
+   },
+   {
+    "id": "homecoming_center_rooftop",
+    "as": "roof"
+   },
+   {
+    "id": "goegap",
+    "as": "goegap"
+   },
+   {
+    "id": "blaubeuren_night"
+   },
+   {
+    "id": "blue_lagoon_night"
+   },
+   {
+    "id": "blaubeuren_church_square"
+   },
+   {
+    "id": "cedar_bridge_sunset_1"
+   },
+   {
+    "id": "abandoned_parking"
+   },
+   {
+    "id": "cambridge"
+   }
   ],
-  "hdri": {
-    "res": "4k",
-    "ids": [
-      {
-        "id": "braustuble_alley",
-        "as": "alley"
-      },
-      {
-        "id": "abandoned_garage",
-        "as": "garage"
-      },
-      {
-        "id": "homecoming_center_rooftop",
-        "as": "roof"
-      },
-      {
-        "id": "goegap",
-        "as": "goegap"
-      },
-      {
-        "id": "blaubeuren_night"
-      },
-      {
-        "id": "blue_lagoon_night"
-      },
-      {
-        "id": "blaubeuren_church_square"
-      },
-      {
-        "id": "cedar_bridge_sunset_1"
-      },
-      {
-        "id": "abandoned_parking"
-      },
-      {
-        "id": "cambridge"
-      }
+  "queries": [
+   {
+    "categories": [
+     "outdoor",
+     "night"
     ],
-    "queries": [
-      {
-        "categories": [
-          "outdoor",
-          "night"
-        ],
-        "limit": 6
-      },
-      {
-        "categories": [
-          "skies",
-          "midday"
-        ],
-        "limit": 4
-      },
-      {
-        "categories": [
-          "skies",
-          "sunrise-sunset"
-        ],
-        "limit": 3
-      },
-      {
-        "categories": [
-          "outdoor",
-          "overcast",
-          "nature"
-        ],
-        "limit": 3
-      },
-      {
-        "categories": [
-          "indoor",
-          "artificial light"
-        ],
-        "limit": 4
-      },
-      {
-        "categories": [
-          "outdoor",
-          "nature",
-          "clear"
-        ],
-        "limit": 3
-      },
-      {
-        "categories": [
-          "outdoor",
-          "nature",
-          "partly cloudy"
-        ],
-        "limit": 3
-      },
-      {
-        "categories": [
-          "outdoor",
-          "morning-afternoon",
-          "nature"
-        ],
-        "limit": 2
-      }
-    ]
-  },
-  "textures": {
-    "res": "4k",
-    "maps": [
-      "Diffuse",
-      "nor_gl",
-      "Rough",
-      "AO",
-      "Displacement",
-      "arm"
+    "limit": 6
+   },
+   {
+    "categories": [
+     "skies",
+     "midday"
     ],
-    "keywords": [
-      {
-        "k": "asphalt",
-        "limit": 3
-      },
-      {
-        "k": "brick",
-        "limit": 4
-      },
-      {
-        "k": "concrete",
-        "limit": 3
-      },
-      {
-        "k": "cobblestone",
-        "limit": 2
-      },
-      {
-        "k": "snow",
-        "limit": 3
-      },
-      {
-        "k": "grass",
-        "limit": 2
-      },
-      {
-        "k": "forrest_ground",
-        "limit": 1
-      },
-      {
-        "k": "leaves",
-        "limit": 2
-      },
-      {
-        "k": "wood_floor",
-        "limit": 2
-      },
-      {
-        "k": "planks",
-        "limit": 2
-      },
-      {
-        "k": "plaster",
-        "limit": 2
-      },
-      {
-        "k": "roof",
-        "limit": 2
-      },
-      {
-        "k": "tiles",
-        "limit": 2
-      },
-      {
-        "k": "fabric",
-        "limit": 2
-      },
-      {
-        "k": "metal",
-        "limit": 2
-      },
-      {
-        "k": "rock",
-        "limit": 2
-      },
-      {
-        "k": "gravel",
-        "limit": 2
-      },
-      {
-        "k": "rocky",
-        "limit": 2
-      },
-      {
-        "k": "sand",
-        "limit": 2
-      },
-      {
-        "k": "mud",
-        "limit": 1
-      },
-      {
-        "k": "cliff",
-        "limit": 1
-      },
-      {
-        "k": "dirt",
-        "limit": 2
-      },
-      {
-        "k": "rust",
-        "limit": 1
-      },
-      {
-        "k": "tunnel",
-        "limit": 1
-      }
-    ]
-  },
-  "models": {
-    "res": "2k",
-    "keywords": [
-      {
-        "k": "tree",
-        "limit": 6
-      },
-      {
-        "k": "pine",
-        "limit": 3
-      },
-      {
-        "k": "bush",
-        "limit": 3
-      },
-      {
-        "k": "fern",
-        "limit": 1
-      },
-      {
-        "k": "lamp",
-        "limit": 4
-      },
-      {
-        "k": "bench",
-        "limit": 2
-      },
-      {
-        "k": "barrel",
-        "limit": 2
-      },
-      {
-        "k": "crate",
-        "limit": 2
-      },
-      {
-        "k": "chair",
-        "limit": 4
-      },
-      {
-        "k": "table",
-        "limit": 4
-      },
-      {
-        "k": "sofa",
-        "limit": 2
-      },
-      {
-        "k": "shelf",
-        "limit": 2
-      },
-      {
-        "k": "cabinet",
-        "limit": 2
-      },
-      {
-        "k": "television",
-        "limit": 1
-      },
-      {
-        "k": "chandelier",
-        "limit": 2
-      },
-      {
-        "k": "lantern",
-        "limit": 2
-      },
-      {
-        "k": "bottle",
-        "limit": 3
-      },
-      {
-        "k": "rock",
-        "limit": 3
-      },
-      {
-        "k": "fence",
-        "limit": 2
-      },
-      {
-        "k": "sign",
-        "limit": 2
-      },
-      {
-        "k": "hydrant",
-        "limit": 1
-      },
-      {
-        "k": "pumpkin",
-        "limit": 1
-      },
-      {
-        "k": "cash_register",
-        "limit": 1
-      },
-      {
-        "k": "desk",
-        "limit": 2
-      },
-      {
-        "k": "jerrycan",
-        "limit": 1
-      },
-      {
-        "k": "radio",
-        "limit": 2
-      },
-      {
-        "k": "binocular",
-        "limit": 1
-      },
-      {
-        "k": "ammo",
-        "limit": 2
-      },
-      {
-        "k": "tent",
-        "limit": 1
-      },
-      {
-        "k": "tool",
-        "limit": 1
-      },
-      {
-        "k": "rail",
-        "limit": 2
-      },
-      {
-        "k": "truck",
-        "limit": 1
-      },
-      {
-        "k": "wheelbarrow",
-        "limit": 1
-      },
-      {
-        "k": "bucket",
-        "limit": 1
-      },
-      {
-        "k": "fountain",
-        "limit": 1
-      },
-      {
-        "k": "cart",
-        "limit": 1
-      },
-      {
-        "k": "well",
-        "limit": 1
-      },
-      {
-        "k": "hay",
-        "limit": 1
-      },
-      {
-        "k": "sword",
-        "limit": 1
-      },
-      {
-        "k": "shield",
-        "limit": 1
-      },
-      {
-        "k": "mug",
-        "limit": 2
-      },
-      {
-        "k": "cup",
-        "limit": 2
-      },
-      {
-        "k": "glass",
-        "limit": 2
-      },
-      {
-        "k": "jug",
-        "limit": 1
-      },
-      {
-        "k": "vase",
-        "limit": 2
-      },
-      {
-        "k": "plant",
-        "limit": 4
-      },
-      {
-        "k": "frame",
-        "limit": 2
-      },
-      {
-        "k": "book",
-        "limit": 2
-      },
-      {
-        "k": "clock",
-        "limit": 1
-      },
-      {
-        "k": "pillow",
-        "limit": 2
-      },
-      {
-        "k": "fruit",
-        "limit": 2
-      },
-      {
-        "k": "plate",
-        "limit": 2
-      },
-      {
-        "k": "kettle",
-        "limit": 1
-      },
-      {
-        "k": "rug",
-        "limit": 1
-      },
-      {
-        "k": "boot",
-        "limit": 2
-      },
-      {
-        "k": "shoe",
-        "limit": 2
-      }
-    ]
-  },
-  "sketchfab": {
-    "_doc": "CC0 / CC-BY only (credit goes in the video description from credits.txt). Picked by likes; I review the contact sheet and pin good uids in 'uids'.",
-    "max_faces": 400000,
-    "licenses": [
-      "cc0",
-      "by"
+    "limit": 4
+   },
+   {
+    "categories": [
+     "skies",
+     "sunrise-sunset"
     ],
-    "queries": [
-      {
-        "q": "suburban house",
-        "limit": 4
-      },
-      {
-        "q": "american house",
-        "limit": 3
-      },
-      {
-        "q": "school building",
-        "limit": 3
-      },
-      {
-        "q": "brick building",
-        "limit": 4
-      },
-      {
-        "q": "storefront",
-        "limit": 3
-      },
-      {
-        "q": "city street modular",
-        "limit": 3
-      },
-      {
-        "q": "diner restaurant",
-        "limit": 2
-      },
-      {
-        "q": "gas station",
-        "limit": 2
-      },
-      {
-        "q": "warehouse interior",
-        "limit": 2
-      },
-      {
-        "q": "office interior",
-        "limit": 2
-      },
-      {
-        "q": "bar interior",
-        "limit": 2
-      },
-      {
-        "q": "living room",
-        "limit": 2
-      },
-      {
-        "q": "kitchen interior",
-        "limit": 2
-      },
-      {
-        "q": "classic car",
-        "limit": 4
-      },
-      {
-        "q": "police car",
-        "limit": 2
-      },
-      {
-        "q": "pickup truck",
-        "limit": 2
-      },
-      {
-        "q": "school bus",
-        "limit": 1
-      },
-      {
-        "q": "street lamp",
-        "limit": 2
-      },
-      {
-        "q": "picket fence",
-        "limit": 1
-      },
-      {
-        "q": "autumn tree",
-        "limit": 3
-      },
-      {
-        "q": "snowy pine tree",
-        "limit": 2
-      },
-      {
-        "q": "frozen lake",
-        "limit": 1
-      },
-      {
-        "q": "horse",
-        "limit": 2
-      },
-      {
-        "q": "dog",
-        "limit": 2
-      },
-      {
-        "q": "train station platform",
-        "limit": 3
-      },
-      {
-        "q": "railway station",
-        "limit": 2
-      },
-      {
-        "q": "subway tunnel",
-        "limit": 2
-      },
-      {
-        "q": "railway tunnel",
-        "limit": 2
-      },
-      {
-        "q": "mine tunnel",
-        "limit": 1
-      },
-      {
-        "q": "train locomotive",
-        "limit": 2
-      },
-      {
-        "q": "train wagon",
-        "limit": 2
-      },
-      {
-        "q": "military base",
-        "limit": 3
-      },
-      {
-        "q": "army tent",
-        "limit": 2
-      },
-      {
-        "q": "sandbags",
-        "limit": 2
-      },
-      {
-        "q": "military jeep",
-        "limit": 2
-      },
-      {
-        "q": "military truck",
-        "limit": 2
-      },
-      {
-        "q": "army helicopter",
-        "limit": 2
-      },
-      {
-        "q": "bunker",
-        "limit": 2
-      },
-      {
-        "q": "watchtower",
-        "limit": 2
-      },
-      {
-        "q": "barbed wire",
-        "limit": 1
-      },
-      {
-        "q": "military radio",
-        "limit": 1
-      },
-      {
-        "q": "binoculars",
-        "limit": 1
-      },
-      {
-        "q": "ammo crate",
-        "limit": 2
-      },
-      {
-        "q": "military crate",
-        "limit": 1
-      },
-      {
-        "q": "checkpoint barrier",
-        "limit": 1
-      },
-      {
-        "q": "searchlight",
-        "limit": 1
-      },
-      {
-        "q": "mountain terrain",
-        "limit": 3
-      },
-      {
-        "q": "low poly mountain",
-        "limit": 2
-      },
-      {
-        "q": "bridge",
-        "limit": 2
-      },
-      {
-        "q": "river terrain",
-        "limit": 1
-      },
-      {
-        "q": "desert outpost",
-        "limit": 1
-      },
-      {
-        "q": "hangar",
-        "limit": 1
-      },
-      {
-        "q": "cargo plane",
-        "limit": 1
-      },
-      {
-        "q": "military boat",
-        "limit": 1
-      },
-      {
-        "q": "soldier helmet",
-        "limit": 1
-      },
-      {
-        "q": "night vision goggles",
-        "limit": 1
-      },
-      {
-        "q": "parachute",
-        "limit": 1
-      },
-      {
-        "q": "medieval town",
-        "limit": 3
-      },
-      {
-        "q": "medieval house",
-        "limit": 3
-      },
-      {
-        "q": "castle",
-        "limit": 3
-      },
-      {
-        "q": "castle wall",
-        "limit": 2
-      },
-      {
-        "q": "market stall",
-        "limit": 2
-      },
-      {
-        "q": "medieval fountain",
-        "limit": 1
-      },
-      {
-        "q": "training dummy",
-        "limit": 1
-      },
-      {
-        "q": "tudor house",
-        "limit": 2
-      },
-      {
-        "q": "medieval tavern",
-        "limit": 1
-      },
-      {
-        "q": "blacksmith",
-        "limit": 1
-      },
-      {
-        "q": "windmill",
-        "limit": 1
-      },
-      {
-        "q": "dining room interior",
-        "limit": 3
-      },
-      {
-        "q": "modern kitchen interior",
-        "limit": 3
-      },
-      {
-        "q": "dining table chairs",
-        "limit": 2
-      },
-      {
-        "q": "korean stew pot",
-        "limit": 2
-      },
-      {
-        "q": "grilled fish plate",
-        "limit": 2
-      },
-      {
-        "q": "glass of water",
-        "limit": 1
-      },
-      {
-        "q": "headphones",
-        "limit": 2
-      },
-      {
-        "q": "bedroom interior",
-        "limit": 3
-      },
-      {
-        "q": "classroom interior",
-        "limit": 2
-      },
-      {
-        "q": "school hallway lockers",
-        "limit": 2
-      },
-      {
-        "q": "school cafeteria",
-        "limit": 2
-      },
-      {
-        "q": "playground",
-        "limit": 2
-      },
-      {
-        "q": "supermarket interior",
-        "limit": 2
-      },
-      {
-        "q": "bus interior",
-        "limit": 1
-      },
-      {
-        "q": "birthday cake",
-        "limit": 1
-      },
-      {
-        "q": "sofa living room",
-        "limit": 2
-      },
-      {
-        "q": "hospital room",
-        "limit": 1
-      },
-      {
-        "q": "backyard",
-        "limit": 2
-      },
-      {
-        "q": "smartphone",
-        "limit": 3
-      },
-      {
-        "q": "laptop",
-        "limit": 3
-      },
-      {
-        "q": "wifi router",
-        "limit": 3
-      },
-      {
-        "q": "playing cards deck",
-        "limit": 3
-      },
-      {
-        "q": "juice pitcher",
-        "limit": 2
-      },
-      {
-        "q": "drinking glass juice",
-        "limit": 2
-      },
-      {
-        "q": "refrigerator",
-        "limit": 2
-      },
-      {
-        "q": "office desk chair",
-        "limit": 2
-      },
-      {
-        "q": "desk lamp",
-        "limit": 2
-      },
-      {
-        "q": "picture frame",
-        "limit": 2
-      },
-      {
-        "q": "child drawing paper",
-        "limit": 2
-      },
-      {
-        "q": "power plug cable",
-        "limit": 2
-      },
-      {
-        "q": "power strip",
-        "limit": 2
-      },
-      {
-        "q": "sneakers",
-        "limit": 3
-      },
-      {
-        "q": "military boots",
-        "limit": 3
-      },
-      {
-        "q": "kitchen cabinets counter",
-        "limit": 2
-      },
-      {
-        "q": "fruit bowl",
-        "limit": 1
-      },
-      {
-        "q": "potted plant indoor",
-        "limit": 2
-      },
-      {
-        "q": "wall clock",
-        "limit": 1
-      },
-      {
-        "q": "fridge magnets",
-        "limit": 1
-      },
-      {
-        "q": "cushion pillow",
-        "limit": 1
-      },
-      {
-        "q": "lunch tray",
-        "limit": 3
-      },
-      {
-        "q": "cafeteria tray food",
-        "limit": 2
-      },
-      {
-        "q": "juice box",
-        "limit": 3
-      },
-      {
-        "q": "milk carton",
-        "limit": 2
-      },
-      {
-        "q": "chocolate chip cookie",
-        "limit": 1
-      },
-      {
-        "q": "school backpack",
-        "limit": 2
-      },
-      {
-        "q": "school cafeteria interior",
-        "limit": 2
-      }
+    "limit": 3
+   },
+   {
+    "categories": [
+     "outdoor",
+     "overcast",
+     "nature"
     ],
-    "uids": []
-  }
+    "limit": 3
+   },
+   {
+    "categories": [
+     "indoor",
+     "artificial light"
+    ],
+    "limit": 4
+   },
+   {
+    "categories": [
+     "outdoor",
+     "nature",
+     "clear"
+    ],
+    "limit": 3
+   },
+   {
+    "categories": [
+     "outdoor",
+     "nature",
+     "partly cloudy"
+    ],
+    "limit": 3
+   },
+   {
+    "categories": [
+     "outdoor",
+     "morning-afternoon",
+     "nature"
+    ],
+    "limit": 2
+   }
+  ]
+ },
+ "textures": {
+  "res": "4k",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough",
+   "AO",
+   "Displacement",
+   "arm"
+  ],
+  "keywords": [
+   {
+    "k": "asphalt",
+    "limit": 3
+   },
+   {
+    "k": "brick",
+    "limit": 4
+   },
+   {
+    "k": "concrete",
+    "limit": 3
+   },
+   {
+    "k": "cobblestone",
+    "limit": 2
+   },
+   {
+    "k": "snow",
+    "limit": 3
+   },
+   {
+    "k": "grass",
+    "limit": 2
+   },
+   {
+    "k": "forrest_ground",
+    "limit": 1
+   },
+   {
+    "k": "leaves",
+    "limit": 2
+   },
+   {
+    "k": "wood_floor",
+    "limit": 2
+   },
+   {
+    "k": "planks",
+    "limit": 2
+   },
+   {
+    "k": "plaster",
+    "limit": 2
+   },
+   {
+    "k": "roof",
+    "limit": 2
+   },
+   {
+    "k": "tiles",
+    "limit": 2
+   },
+   {
+    "k": "fabric",
+    "limit": 2
+   },
+   {
+    "k": "metal",
+    "limit": 2
+   },
+   {
+    "k": "rock",
+    "limit": 2
+   },
+   {
+    "k": "gravel",
+    "limit": 2
+   },
+   {
+    "k": "rocky",
+    "limit": 2
+   },
+   {
+    "k": "sand",
+    "limit": 2
+   },
+   {
+    "k": "mud",
+    "limit": 1
+   },
+   {
+    "k": "cliff",
+    "limit": 1
+   },
+   {
+    "k": "dirt",
+    "limit": 2
+   },
+   {
+    "k": "rust",
+    "limit": 1
+   },
+   {
+    "k": "tunnel",
+    "limit": 1
+   },
+   {
+    "k": "rubber",
+    "limit": 2
+   },
+   {
+    "k": "painted_concrete",
+    "limit": 1
+   }
+  ]
+ },
+ "models": {
+  "res": "2k",
+  "keywords": [
+   {
+    "k": "tree",
+    "limit": 6
+   },
+   {
+    "k": "pine",
+    "limit": 3
+   },
+   {
+    "k": "bush",
+    "limit": 3
+   },
+   {
+    "k": "fern",
+    "limit": 1
+   },
+   {
+    "k": "lamp",
+    "limit": 4
+   },
+   {
+    "k": "bench",
+    "limit": 2
+   },
+   {
+    "k": "barrel",
+    "limit": 2
+   },
+   {
+    "k": "crate",
+    "limit": 2
+   },
+   {
+    "k": "chair",
+    "limit": 4
+   },
+   {
+    "k": "table",
+    "limit": 4
+   },
+   {
+    "k": "sofa",
+    "limit": 2
+   },
+   {
+    "k": "shelf",
+    "limit": 2
+   },
+   {
+    "k": "cabinet",
+    "limit": 2
+   },
+   {
+    "k": "television",
+    "limit": 1
+   },
+   {
+    "k": "chandelier",
+    "limit": 2
+   },
+   {
+    "k": "lantern",
+    "limit": 2
+   },
+   {
+    "k": "bottle",
+    "limit": 3
+   },
+   {
+    "k": "rock",
+    "limit": 3
+   },
+   {
+    "k": "fence",
+    "limit": 2
+   },
+   {
+    "k": "sign",
+    "limit": 2
+   },
+   {
+    "k": "hydrant",
+    "limit": 1
+   },
+   {
+    "k": "pumpkin",
+    "limit": 1
+   },
+   {
+    "k": "cash_register",
+    "limit": 1
+   },
+   {
+    "k": "desk",
+    "limit": 2
+   },
+   {
+    "k": "jerrycan",
+    "limit": 1
+   },
+   {
+    "k": "radio",
+    "limit": 2
+   },
+   {
+    "k": "binocular",
+    "limit": 1
+   },
+   {
+    "k": "ammo",
+    "limit": 2
+   },
+   {
+    "k": "tent",
+    "limit": 1
+   },
+   {
+    "k": "tool",
+    "limit": 1
+   },
+   {
+    "k": "rail",
+    "limit": 2
+   },
+   {
+    "k": "truck",
+    "limit": 1
+   },
+   {
+    "k": "wheelbarrow",
+    "limit": 1
+   },
+   {
+    "k": "bucket",
+    "limit": 1
+   },
+   {
+    "k": "fountain",
+    "limit": 1
+   },
+   {
+    "k": "cart",
+    "limit": 1
+   },
+   {
+    "k": "well",
+    "limit": 1
+   },
+   {
+    "k": "hay",
+    "limit": 1
+   },
+   {
+    "k": "sword",
+    "limit": 1
+   },
+   {
+    "k": "shield",
+    "limit": 1
+   },
+   {
+    "k": "mug",
+    "limit": 2
+   },
+   {
+    "k": "cup",
+    "limit": 2
+   },
+   {
+    "k": "glass",
+    "limit": 2
+   },
+   {
+    "k": "jug",
+    "limit": 1
+   },
+   {
+    "k": "vase",
+    "limit": 2
+   },
+   {
+    "k": "plant",
+    "limit": 4
+   },
+   {
+    "k": "frame",
+    "limit": 2
+   },
+   {
+    "k": "book",
+    "limit": 2
+   },
+   {
+    "k": "clock",
+    "limit": 1
+   },
+   {
+    "k": "pillow",
+    "limit": 2
+   },
+   {
+    "k": "fruit",
+    "limit": 2
+   },
+   {
+    "k": "plate",
+    "limit": 2
+   },
+   {
+    "k": "kettle",
+    "limit": 1
+   },
+   {
+    "k": "rug",
+    "limit": 1
+   },
+   {
+    "k": "boot",
+    "limit": 2
+   },
+   {
+    "k": "shoe",
+    "limit": 2
+   }
+  ]
+ },
+ "sketchfab": {
+  "_doc": "CC0 / CC-BY only (credit goes in the video description from credits.txt). Picked by likes; I review the contact sheet and pin good uids in 'uids'.",
+  "max_faces": 400000,
+  "licenses": [
+   "cc0",
+   "by"
+  ],
+  "queries": [
+   {
+    "q": "suburban house",
+    "limit": 4
+   },
+   {
+    "q": "american house",
+    "limit": 3
+   },
+   {
+    "q": "school building",
+    "limit": 3
+   },
+   {
+    "q": "brick building",
+    "limit": 4
+   },
+   {
+    "q": "storefront",
+    "limit": 3
+   },
+   {
+    "q": "city street modular",
+    "limit": 3
+   },
+   {
+    "q": "diner restaurant",
+    "limit": 2
+   },
+   {
+    "q": "gas station",
+    "limit": 2
+   },
+   {
+    "q": "warehouse interior",
+    "limit": 2
+   },
+   {
+    "q": "office interior",
+    "limit": 2
+   },
+   {
+    "q": "bar interior",
+    "limit": 2
+   },
+   {
+    "q": "living room",
+    "limit": 2
+   },
+   {
+    "q": "kitchen interior",
+    "limit": 2
+   },
+   {
+    "q": "classic car",
+    "limit": 4
+   },
+   {
+    "q": "police car",
+    "limit": 2
+   },
+   {
+    "q": "pickup truck",
+    "limit": 2
+   },
+   {
+    "q": "school bus",
+    "limit": 1
+   },
+   {
+    "q": "street lamp",
+    "limit": 2
+   },
+   {
+    "q": "picket fence",
+    "limit": 1
+   },
+   {
+    "q": "autumn tree",
+    "limit": 3
+   },
+   {
+    "q": "snowy pine tree",
+    "limit": 2
+   },
+   {
+    "q": "frozen lake",
+    "limit": 1
+   },
+   {
+    "q": "horse",
+    "limit": 2
+   },
+   {
+    "q": "dog",
+    "limit": 2
+   },
+   {
+    "q": "train station platform",
+    "limit": 3
+   },
+   {
+    "q": "railway station",
+    "limit": 2
+   },
+   {
+    "q": "subway tunnel",
+    "limit": 2
+   },
+   {
+    "q": "railway tunnel",
+    "limit": 2
+   },
+   {
+    "q": "mine tunnel",
+    "limit": 1
+   },
+   {
+    "q": "train locomotive",
+    "limit": 2
+   },
+   {
+    "q": "train wagon",
+    "limit": 2
+   },
+   {
+    "q": "military base",
+    "limit": 3
+   },
+   {
+    "q": "army tent",
+    "limit": 2
+   },
+   {
+    "q": "sandbags",
+    "limit": 2
+   },
+   {
+    "q": "military jeep",
+    "limit": 2
+   },
+   {
+    "q": "military truck",
+    "limit": 2
+   },
+   {
+    "q": "army helicopter",
+    "limit": 2
+   },
+   {
+    "q": "bunker",
+    "limit": 2
+   },
+   {
+    "q": "watchtower",
+    "limit": 2
+   },
+   {
+    "q": "barbed wire",
+    "limit": 1
+   },
+   {
+    "q": "military radio",
+    "limit": 1
+   },
+   {
+    "q": "binoculars",
+    "limit": 1
+   },
+   {
+    "q": "ammo crate",
+    "limit": 2
+   },
+   {
+    "q": "military crate",
+    "limit": 1
+   },
+   {
+    "q": "checkpoint barrier",
+    "limit": 1
+   },
+   {
+    "q": "searchlight",
+    "limit": 1
+   },
+   {
+    "q": "mountain terrain",
+    "limit": 3
+   },
+   {
+    "q": "low poly mountain",
+    "limit": 2
+   },
+   {
+    "q": "bridge",
+    "limit": 2
+   },
+   {
+    "q": "river terrain",
+    "limit": 1
+   },
+   {
+    "q": "desert outpost",
+    "limit": 1
+   },
+   {
+    "q": "hangar",
+    "limit": 1
+   },
+   {
+    "q": "cargo plane",
+    "limit": 1
+   },
+   {
+    "q": "military boat",
+    "limit": 1
+   },
+   {
+    "q": "soldier helmet",
+    "limit": 1
+   },
+   {
+    "q": "night vision goggles",
+    "limit": 1
+   },
+   {
+    "q": "parachute",
+    "limit": 1
+   },
+   {
+    "q": "medieval town",
+    "limit": 3
+   },
+   {
+    "q": "medieval house",
+    "limit": 3
+   },
+   {
+    "q": "castle",
+    "limit": 3
+   },
+   {
+    "q": "castle wall",
+    "limit": 2
+   },
+   {
+    "q": "market stall",
+    "limit": 2
+   },
+   {
+    "q": "medieval fountain",
+    "limit": 1
+   },
+   {
+    "q": "training dummy",
+    "limit": 1
+   },
+   {
+    "q": "tudor house",
+    "limit": 2
+   },
+   {
+    "q": "medieval tavern",
+    "limit": 1
+   },
+   {
+    "q": "blacksmith",
+    "limit": 1
+   },
+   {
+    "q": "windmill",
+    "limit": 1
+   },
+   {
+    "q": "dining room interior",
+    "limit": 3
+   },
+   {
+    "q": "modern kitchen interior",
+    "limit": 3
+   },
+   {
+    "q": "dining table chairs",
+    "limit": 2
+   },
+   {
+    "q": "korean stew pot",
+    "limit": 2
+   },
+   {
+    "q": "grilled fish plate",
+    "limit": 2
+   },
+   {
+    "q": "glass of water",
+    "limit": 1
+   },
+   {
+    "q": "headphones",
+    "limit": 2
+   },
+   {
+    "q": "bedroom interior",
+    "limit": 3
+   },
+   {
+    "q": "classroom interior",
+    "limit": 2
+   },
+   {
+    "q": "school hallway lockers",
+    "limit": 2
+   },
+   {
+    "q": "school cafeteria",
+    "limit": 2
+   },
+   {
+    "q": "playground",
+    "limit": 2
+   },
+   {
+    "q": "supermarket interior",
+    "limit": 2
+   },
+   {
+    "q": "bus interior",
+    "limit": 1
+   },
+   {
+    "q": "birthday cake",
+    "limit": 1
+   },
+   {
+    "q": "sofa living room",
+    "limit": 2
+   },
+   {
+    "q": "hospital room",
+    "limit": 1
+   },
+   {
+    "q": "backyard",
+    "limit": 2
+   },
+   {
+    "q": "smartphone",
+    "limit": 3
+   },
+   {
+    "q": "laptop",
+    "limit": 3
+   },
+   {
+    "q": "wifi router",
+    "limit": 3
+   },
+   {
+    "q": "playing cards deck",
+    "limit": 3
+   },
+   {
+    "q": "juice pitcher",
+    "limit": 2
+   },
+   {
+    "q": "drinking glass juice",
+    "limit": 2
+   },
+   {
+    "q": "refrigerator",
+    "limit": 2
+   },
+   {
+    "q": "office desk chair",
+    "limit": 2
+   },
+   {
+    "q": "desk lamp",
+    "limit": 2
+   },
+   {
+    "q": "picture frame",
+    "limit": 2
+   },
+   {
+    "q": "child drawing paper",
+    "limit": 2
+   },
+   {
+    "q": "power plug cable",
+    "limit": 2
+   },
+   {
+    "q": "power strip",
+    "limit": 2
+   },
+   {
+    "q": "sneakers",
+    "limit": 3
+   },
+   {
+    "q": "military boots",
+    "limit": 3
+   },
+   {
+    "q": "kitchen cabinets counter",
+    "limit": 2
+   },
+   {
+    "q": "fruit bowl",
+    "limit": 1
+   },
+   {
+    "q": "potted plant indoor",
+    "limit": 2
+   },
+   {
+    "q": "wall clock",
+    "limit": 1
+   },
+   {
+    "q": "fridge magnets",
+    "limit": 1
+   },
+   {
+    "q": "cushion pillow",
+    "limit": 1
+   },
+   {
+    "q": "lunch tray",
+    "limit": 3
+   },
+   {
+    "q": "cafeteria tray food",
+    "limit": 2
+   },
+   {
+    "q": "juice box",
+    "limit": 3
+   },
+   {
+    "q": "milk carton",
+    "limit": 2
+   },
+   {
+    "q": "chocolate chip cookie",
+    "limit": 1
+   },
+   {
+    "q": "school backpack",
+    "limit": 2
+   },
+   {
+    "q": "school cafeteria interior",
+    "limit": 2
+   },
+   {
+    "q": "athletics stadium",
+    "limit": 4
+   },
+   {
+    "q": "running track",
+    "limit": 4
+   },
+   {
+    "q": "stadium bleachers",
+    "limit": 3
+   },
+   {
+    "q": "grandstand seats",
+    "limit": 3
+   },
+   {
+    "q": "relay baton",
+    "limit": 3
+   },
+   {
+    "q": "gold medal",
+    "limit": 3
+   },
+   {
+    "q": "trophy cup",
+    "limit": 2
+   },
+   {
+    "q": "stadium scoreboard",
+    "limit": 3
+   },
+   {
+    "q": "starting blocks athletics",
+    "limit": 2
+   },
+   {
+    "q": "hurdle athletics",
+    "limit": 2
+   },
+   {
+    "q": "bunting flags",
+    "limit": 3
+   },
+   {
+    "q": "event tent canopy",
+    "limit": 3
+   },
+   {
+    "q": "trash can",
+    "limit": 3
+   },
+   {
+    "q": "bicycle",
+    "limit": 4
+   },
+   {
+    "q": "whistle",
+    "limit": 2
+   },
+   {
+    "q": "megaphone",
+    "limit": 2
+   },
+   {
+    "q": "traffic cone",
+    "limit": 2
+   },
+   {
+    "q": "finish line",
+    "limit": 3
+   },
+   {
+    "q": "football goal",
+    "limit": 2
+   },
+   {
+    "q": "sports water bottle",
+    "limit": 2
+   },
+   {
+    "q": "stopwatch",
+    "limit": 2
+   },
+   {
+    "q": "school sign",
+    "limit": 2
+   },
+   {
+    "q": "flag pole",
+    "limit": 2
+   },
+   {
+    "q": "stadium light tower",
+    "limit": 2
+   },
+   {
+    "q": "cardboard box",
+    "limit": 2
+   },
+   {
+    "q": "porch steps",
+    "limit": 2
+   },
+   {
+    "q": "podium winners",
+    "limit": 2
+   },
+   {
+    "q": "cheering crowd low poly",
+    "limit": 2
+   }
+  ],
+  "uids": []
+ }
 }
