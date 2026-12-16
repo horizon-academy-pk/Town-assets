@@ -13,15 +13,17 @@ const pose = (wave: boolean): GuyProps => ({
   headRot: [0.05, 0.15, 0.08], handL: [-0.3, 0.95, 0.12], handR: wave ? [0.32, 1.6, 0.08] : [0.3, 0.95, 0.12],
   poleR: [1, 0.2, -0.1], eyes: "happy", mouth: "laugh", open: 0.55, blush: true,
 });
-const LOOKS: { x: number; p: Partial<GuyProps>; label: string }[] = [
-  { x: -1.4, p: { look: "classic" }, label: "A  classic" },
-  { x: 0, p: { look: "gloves", shoe: "#e8182f" }, label: "B  gloves + sneakers" },
-  { x: 1.4, p: { look: "outfit", shirt: "#ff6a1f", shoe: "#1f5bff" }, label: "C  full outfit" },
+const G: Partial<GuyProps> = { look: "gloves", shoe: "#e8182f" };
+export const LOOKS: { x: number; p: Partial<GuyProps>; label: string }[] = [
+  { x: 0, p: { ...G, hat: "none", hair: "three", mustache: true, nose: "#f2b8a0", ears: true, belly: "#f6f6f2", bellySize: 1.05, shoe: "#7a4a22" }, label: "D  Chacha" },
+  { x: 0, p: { ...G, headScale: 1.55, hat: "cap", hatColor: "#ff2e4d", nose: "#ff2a2a", ears: true }, label: "E  Bobblehead" },
+  { x: 0, p: { ...G, headScale: 1.12, hat: "none", hair: "spike", glasses: true, ears: true, shoe: "#22c55e" }, label: "F  Nerd" },
+  { x: 0, p: { ...G, belly: "#ff7a1a", bellySize: 1.5, nose: "#f2b8a0", shoe: "#1f5bff" }, label: "G  Gol-Matol" },
 ];
 export const CharSamples: React.FC = () => {
   const fonts = useFonts();
   const f = useCurrentFrame();
-  const l = LOOKS[f % 3];
+  const l = LOOKS[f % LOOKS.length];
   if (!fonts) return <AbsoluteFill style={{ background: "#7ab8f0" }} />;
   return (
     <AbsoluteFill style={{ background: "#7ab8f0" }}>

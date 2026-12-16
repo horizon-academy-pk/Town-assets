@@ -308,7 +308,16 @@ export type GuyProps = {
   /** standing: world feet positions (legs solved with IK, knees bend forward). Omit = seated legs */
   feet?: [V3, V3];
   /** headwear: orange hard hat (default) or a backwards cap + big headphones */
-  hat?: "hard" | "cap";
+  hat?: "hard" | "cap" | "none";
+  /** funny extras */
+  headScale?: number;
+  nose?: string; // colour of a round cartoon nose
+  ears?: boolean;
+  mustache?: boolean;
+  hair?: "three" | "spike";
+  glasses?: boolean;
+  belly?: string; // colour of a round belly / vest
+  bellySize?: number;
   hatColor?: string;
   /** look: classic stick (default) | gloves (white cartoon gloves + sneakers) | outfit (gloves + sneakers + t-shirt & shorts) */
   look?: "classic" | "gloves" | "outfit";
@@ -328,7 +337,8 @@ export const BallGuy: React.FC<GuyProps> = (p) => {
   const hip = V(p.hip);
   const neck = V(p.neck);
   const up = neck.clone().sub(hip).normalize();
-  const headC = neck.clone().add(up.clone().multiplyScalar(HEAD_R * 0.9));
+  const hs = p.headScale ?? 1;
+  const headC = neck.clone().add(up.clone().multiplyScalar(HEAD_R * 0.9 * hs));
   const r = p.headRot ?? [0, 0, 0];
   const sq = p.squash ?? 0;
   // spine bends with the lean: the middle sits a little behind the straight line
@@ -356,6 +366,9 @@ export const BallGuy: React.FC<GuyProps> = (p) => {
   return (
     <group>
       <Hose a={hip} mid={spineMid} b={neck} r={0.025} />
+      {p.belly ? (
+        <mesh geometry={sphG(0.16 * (p.bellySize ?? 1), 28)} material={toonMat(p.belly)} position={hip.clone().lerp(neck, 0.42).add(new THREE.Vector3(0, 0, 0.03 * (p.bellySize ?? 1)))} scale={[1, 1.12, 0.95]} castShadow />
+      ) : null}
       {(p.look ?? "classic") !== "classic" ? <mesh geometry={sphG(0.03, 14)} material={stickMat()} position={hip} /> : null}
       {look !== "classic" ? (
         <>
@@ -412,12 +425,35 @@ export const BallGuy: React.FC<GuyProps> = (p) => {
         </group>
       ))}
       {/* head (squash & stretch around its bottom) */}
-      <group position={headC} rotation={[r[0], r[1], r[2]]}>
+      <group position={headC} rotation={[r[0], r[1], r[2]]} scale={[hs, hs, hs]}>
         <group scale={[1 + sq * 0.6, 1 - sq, 1 + sq * 0.6]}>
           <M g={sphG(HEAD_R, 48)} c="#f4f1ea" />
           <mesh geometry={FACE_GEO} material={faceMat(p.eyes, p.mouth, p.open, !!p.blush)} renderOrder={2} />
         </group>
-        {p.hat === "cap" ? (
+        {p.ears ? [-1, 1].map((k) => <M key={k} g={sphG(0.062, 18)} c="#f4f1ea" p={[k * HEAD_R * 0.98, -0.005, -0.01]} s={[0.42, 0.85, 0.62]} />) : null}
+        {p.nose ? <M g={sphG(0.042, 20)} c={p.nose} p={[0, -0.012, HEAD_R * 0.99]} s={[1.05, 0.9, 0.95]} /> : null}
+        {p.mustache
+          ? [-1, 1].map((k) => <M key={k} g={sphG(0.05, 18)} c="#1a1214" p={[k * 0.045, -0.052, HEAD_R * 0.93]} r={[0, 0, k * 0.35]} s={[1.25, 0.42, 0.55]} />)
+          : null}
+        {p.glasses ? (
+          <group position={[0, 0.03, HEAD_R * 0.97]}>
+            {[-1, 1].map((k) => (
+              <M key={k} g={torG(0.05, 0.008, Math.PI * 2)} c="#1a1214" p={[k * 0.062, 0, 0]} />
+            ))}
+            <M g={cylG(0.006, 0.006, 0.026, 8)} c="#1a1214" p={[0, 0.006, 0.004]} r={[0, 0, Math.PI / 2]} />
+          </group>
+        ) : null}
+        {p.hair === "three"
+          ? [-1, 0, 1].map((k) => (
+              <Hose key={k} a={new THREE.Vector3(k * 0.035, HEAD_R * 0.97, 0)} mid={new THREE.Vector3(k * 0.06, HEAD_R * 1.25, 0.02)} b={new THREE.Vector3(k * 0.1 + 0.03, HEAD_R * 1.32, 0.05)} r={0.006} />
+            ))
+          : null}
+        {p.hair === "spike"
+          ? [-2, -1, 0, 1, 2].map((k) => (
+              <mesh key={k} geometry={cylG(0.0, 0.035, 0.13, 10)} material={stickMat()} position={[k * 0.045, HEAD_R * 0.95 + 0.04 - Math.abs(k) * 0.015, -0.01]} rotation={[-0.25, 0, -k * 0.32]} />
+            ))
+          : null}
+        {p.hat === "none" ? null : p.hat === "cap" ? (
           <group position={[hatOff[0], HEAD_R * 0.3 + hatOff[1], hatOff[2]]} rotation={[-0.18, Math.PI, (p.hatTilt ?? 0)]}>
             <M g={DOME_GEO} c={p.hatColor ?? "#7a2cff"} s={[1.0, 0.7, 1.0]} />
             <M g={cylG(HEAD_R * 0.62, HEAD_R * 0.62, 0.016, 28)} c={p.hatColor ?? "#7a2cff"} p={[0, 0.0, HEAD_R * 0.78]} s={[1, 1, 1.25]} />
