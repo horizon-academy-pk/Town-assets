@@ -123,7 +123,7 @@ def pov_lunch(look='pov_cold', opts=None):
         except Exception: pass
         g.data.materials.append(gm); g['world'] = 1
     # outside: sky, trees, school yard, rain
-    if warm: H._sky('#58a8ff', '#ffc070', 1.6)
+    if warm: H._sky('#3f8fff', '#ffa040', 0.85)
     else: H._sky('#76849a', '#a8b2c0', 1.0)
     for k, (x, y) in enumerate(((-34, -42), (-16, -50), (4, -46), (20, -52), (38, -40))):
         W.place(f'{W.AS}/glb/lite/pine_sapling_medium.glb', (x, y, -2), k*50, height=24+k*3, name=f'tree{k}', snow=False)
