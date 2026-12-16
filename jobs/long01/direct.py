@@ -572,8 +572,8 @@ for i, s in enumerate(shots):
 story = {'title': 'The Slowest Kid', 'slug': 'long01', 'aspect': '16:9', 'fps': 24, 'size': [450, 800], 'samples': 3, 'gpuSamples': 16,
          'capStyle': 'ref', 'capY': 900, 'voiceFx': 'natural', 'tempo': 1.0, 'pitch': 0, 'pad': 0.22, 'rim': True, 'lufs': -14,
          'musicVol': 0.22, 'sfxVol': 0.5, 'cast': CAST, 'shots': shots, 'music': 'none'}
-MF = {'race': 'file:jobs/long01/music/glory_run.mp3', 'school': 'file:jobs/long01/music/cartoon_capers.mp3', 'funny': 'file:jobs/long01/music/cartoon_capers.mp3',
-      'warm': 'file:jobs/long01/music/first_steps.mp3', 'tense': 'file:jobs/long01/music/cartoon_capers.mp3', 'win': 'file:jobs/long01/music/glory_run.mp3', 'none': 'none'}
+MF = {'race': 'file:sfx/army/mus_epic3_1.mp3', 'school': 'file:sfx/army/mus_fun_1.mp3', 'funny': 'file:sfx/army/mus_fun_1.mp3',
+      'warm': 'file:sfx/army/mus_warm2_1.mp3', 'tense': 'file:sfx/army/mus_fun_1.mp3', 'win': 'file:sfx/army/mus_epic5_1.mp3', 'none': 'none'}   # Kevin MacLeod (CC BY), user rejected the Flow tracks
 story['musicChanges'] = [{'shot': i, 'music': MF[sh.pop('music')]} for i, sh in enumerate(shots) if sh.get('music')]
 def extend(sh, D):
     """runners/riders keep moving until the shot really ends (durations come from the voice), tracking cameras follow them"""

@@ -31246,31 +31246,31 @@
  "musicChanges": [
   {
    "shot": 0,
-   "music": "file:jobs/long01/music/glory_run.mp3"
+   "music": "file:sfx/army/mus_epic3_1.mp3"
   },
   {
    "shot": 3,
-   "music": "file:jobs/long01/music/cartoon_capers.mp3"
+   "music": "file:sfx/army/mus_fun_1.mp3"
   },
   {
    "shot": 13,
-   "music": "file:jobs/long01/music/cartoon_capers.mp3"
+   "music": "file:sfx/army/mus_fun_1.mp3"
   },
   {
    "shot": 26,
-   "music": "file:jobs/long01/music/first_steps.mp3"
+   "music": "file:sfx/army/mus_warm2_1.mp3"
   },
   {
    "shot": 37,
-   "music": "file:jobs/long01/music/cartoon_capers.mp3"
+   "music": "file:sfx/army/mus_fun_1.mp3"
   },
   {
    "shot": 44,
-   "music": "file:jobs/long01/music/first_steps.mp3"
+   "music": "file:sfx/army/mus_warm2_1.mp3"
   },
   {
    "shot": 47,
-   "music": "file:jobs/long01/music/glory_run.mp3"
+   "music": "file:sfx/army/mus_epic3_1.mp3"
   },
   {
    "shot": 73,
@@ -31278,7 +31278,7 @@
   },
   {
    "shot": 76,
-   "music": "file:jobs/long01/music/glory_run.mp3"
+   "music": "file:sfx/army/mus_epic5_1.mp3"
   }
  ]
 }
