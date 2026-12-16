@@ -1,0 +1,969 @@
+{
+ "noob": {
+  "body": "",
+  "colors": {
+   "head": "#F5CD30",
+   "leftArm": "#F5CD30",
+   "rightArm": "#F5CD30",
+   "torso": "#0D69AC",
+   "leftLeg": "#A4BD47",
+   "rightLeg": "#A4BD47"
+  },
+  "items": [
+   "cool black sunglasses@42"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "pinkgirl": {
+  "body": "",
+  "colors": {
+   "head": "#F2C9A8",
+   "leftArm": "#F2C9A8",
+   "rightArm": "#F2C9A8",
+   "torso": "#F06AA8",
+   "leftLeg": "#F4F0F4",
+   "rightLeg": "#F4F0F4"
+  },
+  "items": [
+   "pink long hair@41",
+   "pink cat ear headphones@8",
+   "heart necklace@43",
+   "pink crop top@11",
+   "white pants@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "buff": {
+  "body": "",
+  "colors": {
+   "head": "#B07A50",
+   "leftArm": "#B07A50",
+   "rightArm": "#B07A50",
+   "torso": "#C8202A",
+   "leftLeg": "#1E1E24",
+   "rightLeg": "#1E1E24"
+  },
+  "items": [
+   "buzz cut@41",
+   "gold chain@43",
+   "black sunglasses@42",
+   "red tank top@11",
+   "black shorts@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "grandma": {
+  "body": "",
+  "colors": {
+   "head": "#F2DCC4",
+   "leftArm": "#F2DCC4",
+   "rightArm": "#F2DCC4",
+   "torso": "#9C88C8",
+   "leftLeg": "#8A8A94",
+   "rightLeg": "#8A8A94"
+  },
+  "items": [
+   "white hair bun@41",
+   "round glasses@42",
+   "pearl necklace@43",
+   "purple cardigan@11",
+   "grey pants@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "police": {
+  "body": "",
+  "colors": {
+   "head": "#C69A75",
+   "leftArm": "#C69A75",
+   "rightArm": "#C69A75",
+   "torso": "#1F3A6E",
+   "leftLeg": "#1A2338",
+   "rightLeg": "#1A2338"
+  },
+  "items": [
+   "police hat@8",
+   "police uniform@11",
+   "police pants@12",
+   "short brown hair@41"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "gentleman": {
+  "body": "",
+  "colors": {
+   "head": "#EAB892",
+   "leftArm": "#EAB892",
+   "rightArm": "#EAB892",
+   "torso": "#1C1C22",
+   "leftLeg": "#1C1C22",
+   "rightLeg": "#1C1C22"
+  },
+  "items": [
+   "top hat@8",
+   "monocle@42",
+   "bow tie@43",
+   "black suit@11",
+   "black dress pants@12",
+   "grey slick hair@41"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "emo": {
+  "body": "",
+  "colors": {
+   "head": "#EAD2C0",
+   "leftArm": "#EAD2C0",
+   "rightArm": "#EAD2C0",
+   "torso": "#16161A",
+   "leftLeg": "#2A2A30",
+   "rightLeg": "#2A2A30"
+  },
+  "items": [
+   "black emo hair@41",
+   "black headphones@8",
+   "silver chain@43",
+   "black hoodie@11",
+   "black ripped jeans@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "streetboy": {
+  "body": "",
+  "colors": {
+   "head": "#C69A75",
+   "leftArm": "#C69A75",
+   "rightArm": "#C69A75",
+   "torso": "#D8262E",
+   "leftLeg": "#3A5A8C",
+   "rightLeg": "#3A5A8C"
+  },
+  "items": [
+   "red backwards cap@8",
+   "brown messy hair@41",
+   "gold chain@43",
+   "black backpack@46",
+   "red hoodie@11",
+   "blue jeans@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "max": {
+  "body": "",
+  "colors": {
+   "head": "#EAB892",
+   "leftArm": "#EAB892",
+   "rightArm": "#EAB892",
+   "torso": "#2B6CC4",
+   "leftLeg": "#22314F",
+   "rightLeg": "#22314F"
+  },
+  "items": [
+   "blue winter jacket@11",
+   "blue jeans@12",
+   "brown spiky hair@41",
+   "goggles@41|8|42",
+   "yellow scarf@43|41",
+   "smile@18"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "lily": {
+  "body": "",
+  "colors": {
+   "head": "#F2C9A0",
+   "leftArm": "#F2C9A0",
+   "rightArm": "#F2C9A0",
+   "torso": "#C42B3A",
+   "leftLeg": "#1E1E26",
+   "rightLeg": "#1E1E26"
+  },
+  "items": [
+   "red winter coat@11",
+   "black leggings@12",
+   "white beanie@8|41",
+   "long brown hair@41",
+   "smiling girl@18"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "twin_a": {
+  "body": "",
+  "colors": {
+   "head": "#C69A75",
+   "leftArm": "#C69A75",
+   "rightArm": "#C69A75",
+   "torso": "#3E9A4A",
+   "leftLeg": "#5A4632",
+   "rightLeg": "#5A4632"
+  },
+  "items": [
+   "green winter jacket@11",
+   "brown pants@12",
+   "orange beanie@8|41",
+   "grin@18"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "twin_b": {
+  "body": "",
+  "colors": {
+   "head": "#C69A75",
+   "leftArm": "#C69A75",
+   "rightArm": "#C69A75",
+   "torso": "#E2B62A",
+   "leftLeg": "#22314F",
+   "rightLeg": "#22314F"
+  },
+  "items": [
+   "yellow jacket@11",
+   "blue beanie@8|41"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "danny": {
+  "body": "",
+  "colors": {
+   "head": "#F0D2B8",
+   "leftArm": "#F0D2B8",
+   "rightArm": "#F0D2B8",
+   "torso": "#C0622B",
+   "leftLeg": "#4A3A2A",
+   "rightLeg": "#4A3A2A"
+  },
+  "items": [
+   "brown jacket@11",
+   "red scarf@43|41",
+   "green beanie@8|41"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "rose": {
+  "body": "",
+  "colors": {
+   "head": "#F0D8C0",
+   "leftArm": "#F0D8C0",
+   "rightArm": "#F0D8C0",
+   "torso": "#8A2A2A",
+   "leftLeg": "#5A3A28",
+   "rightLeg": "#5A3A28"
+  },
+  "items": [
+   "grandma hair@41",
+   "red cardigan@11",
+   "long brown skirt@12",
+   "round glasses@42|41",
+   "smile@18"
+  ],
+  "scales": {
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "henry": {
+  "body": "",
+  "colors": {
+   "head": "#E8C0A0",
+   "leftArm": "#E8C0A0",
+   "rightArm": "#E8C0A0",
+   "torso": "#2B5CB4",
+   "leftLeg": "#1A2A4A",
+   "rightLeg": "#1A2A4A"
+  },
+  "items": [
+   "blue uniform@11",
+   "navy flat cap@8",
+   "mustache@42|41|43",
+   "brown messenger bag@46|41"
+  ],
+  "scales": {
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "army_cap": {
+  "body": "",
+  "colors": {
+   "head": "#EAB892",
+   "leftArm": "#EAB892",
+   "rightArm": "#EAB892",
+   "torso": "#5B6340",
+   "leftLeg": "#4B5234",
+   "rightLeg": "#4B5234"
+  },
+  "items": [
+   "multicam shirt@11",
+   "multicam pants@12",
+   "military helmet night vision@8",
+   "plate carrier@45|46|47",
+   "military headset@42|8"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "army_scout": {
+  "body": "",
+  "colors": {
+   "head": "#C69A75",
+   "leftArm": "#C69A75",
+   "rightArm": "#C69A75",
+   "torso": "#4E6B3A",
+   "leftLeg": "#3F5530",
+   "rightLeg": "#3F5530"
+  },
+  "items": [
+   "woodland camo shirt@11",
+   "woodland camo pants@12",
+   "army helmet@8",
+   "tactical vest@45|46"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "army_radio": {
+  "body": "",
+  "colors": {
+   "head": "#F0D2B8",
+   "leftArm": "#F0D2B8",
+   "rightArm": "#F0D2B8",
+   "torso": "#6E7356",
+   "leftLeg": "#55593F",
+   "rightLeg": "#55593F"
+  },
+  "items": [
+   "digital camo shirt@11",
+   "digital camo pants@12",
+   "boonie hat@8",
+   "radio backpack@46"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "army_sniper": {
+  "body": "",
+  "colors": {
+   "head": "#A0734B",
+   "leftArm": "#A0734B",
+   "rightArm": "#A0734B",
+   "torso": "#4F5A3A",
+   "leftLeg": "#434B30",
+   "rightLeg": "#434B30"
+  },
+  "items": [
+   "ghillie shirt@11",
+   "camo pants@12",
+   "military cap@8"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "army_gen": {
+  "body": "",
+  "colors": {
+   "head": "#E0B090",
+   "leftArm": "#E0B090",
+   "rightArm": "#E0B090",
+   "torso": "#3F4A33",
+   "leftLeg": "#2E3524",
+   "rightLeg": "#2E3524"
+  },
+  "items": [
+   "military officer uniform@11",
+   "camo pants@12",
+   "red beret@8",
+   "grey hair@41"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "army_rival": {
+  "body": "",
+  "colors": {
+   "head": "#EAB892",
+   "leftArm": "#EAB892",
+   "rightArm": "#EAB892",
+   "torso": "#B89A6A",
+   "leftLeg": "#A88C60",
+   "rightLeg": "#A88C60"
+  },
+  "items": [
+   "desert camo shirt@11",
+   "desert camo pants@12",
+   "black combat helmet@8",
+   "tan backpack@46"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "knight_green": {
+  "body": "",
+  "colors": {
+   "head": "#EAB892",
+   "leftArm": "#EAB892",
+   "rightArm": "#EAB892",
+   "torso": "#2F6B34",
+   "leftLeg": "#3A3A3A",
+   "rightLeg": "#3A3A3A"
+  },
+  "items": [
+   "knight tunic@11",
+   "chainmail pants@12",
+   "kettle helmet@8"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "knight_dark": {
+  "body": "",
+  "colors": {
+   "head": "#EAB892",
+   "leftArm": "#EAB892",
+   "rightArm": "#EAB892",
+   "torso": "#202024",
+   "leftLeg": "#202024",
+   "rightLeg": "#202024"
+  },
+  "items": [
+   "black knight armor@11",
+   "black armor pants@12",
+   "black knight helmet@8",
+   "black cape@46"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "squire": {
+  "body": "",
+  "colors": {
+   "head": "#F0D2B8",
+   "leftArm": "#F0D2B8",
+   "rightArm": "#F0D2B8",
+   "torso": "#ECE8E0",
+   "leftLeg": "#2A2A2E",
+   "rightLeg": "#2A2A2E"
+  },
+  "items": [
+   "orange spiky anime hair@41",
+   "white hoodie@11",
+   "black pants@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "army_brooks": {
+  "body": "",
+  "colors": {
+   "head": "#EAB892",
+   "leftArm": "#EAB892",
+   "rightArm": "#EAB892",
+   "torso": "#7A7C72",
+   "leftLeg": "#6A6C62",
+   "rightLeg": "#6A6C62"
+  },
+  "items": [
+   "woodland camo shirt@11",
+   "woodland camo pants@12",
+   "combat helmet@8"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "princess": {
+  "body": "",
+  "colors": {
+   "head": "#F2CDB0",
+   "leftArm": "#F2CDB0",
+   "rightArm": "#F2CDB0",
+   "torso": "#B8263A",
+   "leftLeg": "#3A2A40",
+   "rightLeg": "#3A2A40"
+  },
+  "items": [
+   "long navy hair ponytail@41",
+   "red cloak@46",
+   "red dress@11",
+   "dark pants@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "oldman": {
+  "body": "",
+  "colors": {
+   "head": "#E8C8A8",
+   "leftArm": "#E8C8A8",
+   "rightArm": "#E8C8A8",
+   "torso": "#6A5A8C",
+   "leftLeg": "#4A3E64",
+   "rightLeg": "#4A3E64"
+  },
+  "items": [
+   "white beard@42|43",
+   "round glasses@42",
+   "monk robe@11",
+   "robe pants@12",
+   "bald@41"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "pov_kid": {
+  "body": "",
+  "colors": {
+   "head": "#F0D2B0",
+   "leftArm": "#F0D2B0",
+   "rightArm": "#F0D2B0",
+   "torso": "#7FA6CF",
+   "leftLeg": "#E8E6E2",
+   "rightLeg": "#E8E6E2"
+  },
+  "items": [
+   "blonde messy hair@41",
+   "white headphones@43|8",
+   "denim jacket white hoodie@11",
+   "white pants@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "pov_mom": {
+  "body": "",
+  "colors": {
+   "head": "#F0D2B0",
+   "leftArm": "#F0D2B0",
+   "rightArm": "#F0D2B0",
+   "torso": "#F2C4CE",
+   "leftLeg": "#A9C4E2",
+   "rightLeg": "#A9C4E2"
+  },
+  "items": [
+   "blonde long hair@41",
+   "pink shirt@11",
+   "light blue jeans@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "pov_dad": {
+  "body": "",
+  "colors": {
+   "head": "#EDC9A6",
+   "leftArm": "#EDC9A6",
+   "rightArm": "#EDC9A6",
+   "torso": "#1E1E22",
+   "leftLeg": "#1E1E22",
+   "rightLeg": "#1E1E22"
+  },
+  "items": [
+   "black messy hair@41",
+   "black suit tie@11",
+   "black suit pants@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "pov_sister": {
+  "body": "",
+  "colors": {
+   "head": "#E9BE98",
+   "leftArm": "#E9BE98",
+   "rightArm": "#E9BE98",
+   "torso": "#F4C542",
+   "leftLeg": "#3A4A7A",
+   "rightLeg": "#3A4A7A"
+  },
+  "items": [
+   "brown pigtails hair@41",
+   "yellow hoodie@11",
+   "blue jeans@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "pov_grandpa": {
+  "body": "",
+  "colors": {
+   "head": "#E2B796",
+   "leftArm": "#E2B796",
+   "rightArm": "#E2B796",
+   "torso": "#7A5A3A",
+   "leftLeg": "#4A4A50",
+   "rightLeg": "#4A4A50"
+  },
+  "items": [
+   "white hair@41",
+   "round glasses@42",
+   "brown cardigan@11",
+   "grey pants@12"
+  ],
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "pov_sam": {
+  "body": "",
+  "colors": {
+   "head": "#C08A62",
+   "leftArm": "#C08A62",
+   "rightArm": "#C08A62",
+   "torso": "#8C929C",
+   "leftLeg": "#3C4250",
+   "rightLeg": "#3C4250"
+  },
+  "items": [
+   "black curly hair@41",
+   "grey hoodie@11",
+   "dark jeans@12",
+   "black backpack@46"
+  ],
+  "scales": {
+   "height": 0.97,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "pov_newgirl": {
+  "body": "",
+  "colors": {
+   "head": "#8A5A3C",
+   "leftArm": "#8A5A3C",
+   "rightArm": "#8A5A3C",
+   "torso": "#7A4FC2",
+   "leftLeg": "#2E2E3A",
+   "rightLeg": "#2E2E3A"
+  },
+  "items": [
+   "black braids hair@41",
+   "purple hoodie@11",
+   "black jeans@12",
+   "purple backpack@46"
+  ],
+  "scales": {
+   "height": 0.97,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "coach": {
+  "body": "",
+  "colors": {
+   "head": "#B98A66",
+   "leftArm": "#B98A66",
+   "rightArm": "#B98A66",
+   "torso": "#1F4FA0",
+   "leftLeg": "#1A2030",
+   "rightLeg": "#1A2030"
+  },
+  "items": [
+   "short black hair@41",
+   "blue baseball cap@8",
+   "whistle@43"
+  ],
+  "scales": {
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "rival_cap": {
+  "body": "",
+  "colors": {
+   "head": "#F0D2B0",
+   "leftArm": "#F0D2B0",
+   "rightArm": "#F0D2B0",
+   "torso": "#C8202A",
+   "leftLeg": "#1C1C22",
+   "rightLeg": "#1C1C22"
+  },
+  "items": [
+   "blonde spiky hair@41",
+   "red headband@8",
+   "silver chain@43"
+  ],
+  "scales": {
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "rival_b": {
+  "body": "",
+  "colors": {
+   "head": "#8A5A3A",
+   "leftArm": "#8A5A3A",
+   "rightArm": "#8A5A3A",
+   "torso": "#C8202A",
+   "leftLeg": "#1C1C22",
+   "rightLeg": "#1C1C22"
+  },
+  "items": [
+   "black dreadlocks@41",
+   "black sweatband@8|47"
+  ],
+  "scales": {
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "rival_c": {
+  "body": "",
+  "colors": {
+   "head": "#F2C9A8",
+   "leftArm": "#F2C9A8",
+   "rightArm": "#F2C9A8",
+   "torso": "#C8202A",
+   "leftLeg": "#1C1C22",
+   "rightLeg": "#1C1C22"
+  },
+  "items": [
+   "red ponytail hair@41"
+  ],
+  "scales": {
+   "height": 1.04,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ },
+ "rival_d": {
+  "body": "",
+  "colors": {
+   "head": "#D6A27A",
+   "leftArm": "#D6A27A",
+   "rightArm": "#D6A27A",
+   "torso": "#C8202A",
+   "leftLeg": "#1C1C22",
+   "rightLeg": "#1C1C22"
+  },
+  "items": [
+   "brown fade hair@41",
+   "black backwards cap@8"
+  ],
+  "scales": {
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  }
+ }
+}
