@@ -143,9 +143,20 @@ VERB = {   # word stem -> (action, face)
     'dizzy': ('emote:dizzy', 'dizzy'), 'fell': ('fall', 'dizzy'), 'tripped': ('fall', 'dizzy'), 'confus': ('emote:confused', 'confused'),
     'surpris': ('gasp', 'surprised'), 'disappear': ('slump', 'sad'), 'beg': ('present', 'sad'), 'stop': ('stop', 'shocked'), 'high-five': ('emote:high_five', 'joy'),
 }
-HERO_WORDS = ('i', "i'm", "i'd", "i'll", 'me', 'my', 'myself', 'we', 'us')
+# Dec 17: real Roblox emotes downloaded for narration acting (anims/raw) override the procedural ones where they read better
+VERB.update({'angry': ('emote:angry', 'angry'), 'mad': ('emote:angry', 'angry'), 'bored': ('emote:bored', 'bored'), 'bow': ('emote:bow', 'happy'),
+    'cry': ('emote:cry', 'cry'), 'cried': ('emote:cry', 'cry'), 'sob': ('emote:cry', 'cry'), 'tantrum': ('emote:tantrum', 'furious'),
+    'facepalm': ('emote:facepalm', 'grumpy'), 'hug': ('emote:hug', 'love'), 'kneel': ('emote:kneel', 'sad'), 'knelt': ('emote:kneel', 'sad'),
+    'yawn': ('emote:yawn', 'sleepy'), 'stretch': ('emote:stretch', 'happy'), 'tired': ('emote:tired', 'tired'), 'excited': ('emote:excited_jumping', 'excited'),
+    'shock': ('emote:shocked', 'shocked'), 'shocked': ('emote:shocked', 'shocked'), 'hide': ('emote:hide', 'scared'), 'hid': ('emote:hide', 'scared'),
+    'peek': ('emote:wall_peek_r', 'curious'), 'nod': ('emote:head_nod', None), 'agree': ('emote:nodding_yes', 'happy'), 'shook': ('emote:head_shake', None),
+    'refus': ('emote:no', 'grumpy'), 'clap': ('emote:clap_emote', 'happy'), 'applaud': ('emote:slow_clap', 'happy'), 'goodbye': ('emote:goodbye', 'happy'),
+    'determined': ('emote:determined', 'determined'), 'proud': ('emote:proud_salute', 'proud'), 'panic': ('emote:panic_run', 'panic'),
+    'frustrat': ('emote:cute_frustrated_anime_rage', 'furious'), 'fist-bump': ('emote:fist_bump', 'joy'), 'cheer': ('emote:jump_and_cheer_knight_studios', 'excited'),
+    'sat': ('emote:sit', None), 'shrug': ('emote:idk', 'confused'), 'look': ('emote:looking_around', 'curious'), 'search': ('emote:looking_around', 'curious')})
+HERO_WORDS = ('i', "i'm", "i'd", "i'll", "i've", 'we')   # subject forms only: 'she hugged me' stays hers
 NOT_VERB = {'look', 'looked'}   # 'looked at' stays a gaze change, not a gesture, unless it is 'looked around'
-STEMS = {'giggl', 'refus', 'terrif', 'embarrass', 'celebrat', 'salut', 'tremb', 'smil', 'confus', 'surpris'}
+STEMS = {'frustrat', 'giggl', 'refus', 'terrif', 'embarrass', 'celebrat', 'salut', 'tremb', 'smil', 'confus', 'surpris'}
 NEG = {"didn't", 'not', 'never', "don't", "couldn't", "wasn't", "won't", "can't", 'no', "wouldn't", 'without'}
 def _verb(w):
     for k in sorted(VERB, key=len, reverse=True):
