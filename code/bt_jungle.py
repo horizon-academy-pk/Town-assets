@@ -94,13 +94,13 @@ def _simple_tree(xy, h, k):
 def vegetation(seed=21):
     rnd = random.Random(seed); trees = _pool(TREES); plants = _pool(PLANTS); n = 0
     lite = os.environ.get('BT_ENGINE') == 'WORKBENCH'   # animatic on free CPU runners: a lighter jungle (millions of leaf polys made 1 min/frame)
-    NT, NP, NE = (90, 140, 40) if lite else (260, 520, 70)
+    NT, NP, NE = (90, 140, 40) if lite else (110, 420, 70)   # Dec 17: 260 real trees = dark canopy + 50 s/frame on CPU
     for k in range(NT):   # canopy trees, dense near the path so every shot has leaves around the kids
-        x = rnd.choice([-1, 1])*(12+abs(rnd.gauss(0, 30))); y = rnd.uniform(-10, 470)
+        x = rnd.choice([-1, 1])*(26+abs(rnd.gauss(0, 34))); y = rnd.uniform(-10, 470)   # trees stand back: sunlight reaches the path
         if abs(x) > 150 or not _clear(x, y): continue
         hh = rnd.uniform(34, 62)
         if lite: _simple_tree((x, y), hh, k)   # animatic: coded stand-in trees (real leafy trees = 40 s/frame on CPU WORKBENCH)
-        else: W.place(trees[k % len(trees)], (x, y, 0), rnd.uniform(0, 360), height=hh, name=f'jtree{k}', snow=False)
+        else: W.place(trees[k % len(trees)], (x, y, 0), rnd.uniform(0, 360), height=hh*0.8, name=f'jtree{k}', snow=False)
         n += 1
     for k in range(NP):   # undergrowth: ferns, banana leaves, bushes
         x = rnd.uniform(-120, 120); y = rnd.uniform(-14, 470)
@@ -270,12 +270,12 @@ def decal(d, k=0):
     bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y, z)); o = _w(bpy.context.object); o.scale = (w, h, 1); o.rotation_euler.z = math.radians(rz); o.data.materials.append(m); o.name = f'decal{k}'
 
 def lights(look):
-    cfg = {'jungle_day': (4.4, (1.0, 0.93, 0.78), 55, -30), 'jungle_dawn': (3.6, (1.0, 0.74, 0.48), 16, 60), 'jungle_storm': (1.6, (0.78, 0.86, 1.0), 50, -30)}
+    cfg = {'jungle_day': (5.2, (1.0, 0.93, 0.78), 55, -30), 'jungle_dawn': (4.4, (1.0, 0.74, 0.48), 16, 60), 'jungle_storm': (1.6, (0.78, 0.86, 1.0), 50, -30)}
     e, col, elev, az = cfg.get(look, cfg['jungle_day'])
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(90-elev), 0, math.radians(az))); s = bpy.context.object
     s.data.energy = e; s.data.color = col; s.data.angle = math.radians(2.5); s.name = 'sun'
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(20), 0, math.radians(az+180))); f = bpy.context.object
-    f.data.energy = 0.9 if look != 'jungle_storm' else 0.7; f.data.color = (0.75, 0.95, 0.7); f.data.angle = math.radians(30); f.name = 'fill'   # green bounce from the leaves
+    f.data.energy = 1.6 if look != 'jungle_storm' else 1.1; f.data.color = (0.75, 0.95, 0.7); f.data.angle = math.radians(30); f.name = 'fill'   # green bounce from the leaves
     try: f.data.cycles.cast_shadow = False
     except Exception: pass
 
