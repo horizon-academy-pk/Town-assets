@@ -1,0 +1,23 @@
+# Re-collect the frame artifacts of an animatic.yml run into a release, split into <2 GB parts
+# (a full 1280x720 final = ~2.3 GB of JPGs, over the 2 GB release-asset limit).
+name: collect-frames
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: 'animatic.yml run id', required: true}
+      job: {description: 'job slug', required: true}
+permissions: {contents: write, actions: read}
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: art, merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}"}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          ls art | wc -l
+          (cd art && tar -cf ../frames.tar *.jpg)
+          split -b 1900m -d frames.tar frames.tar.part
+          tag="frames-${{ inputs.job }}-${{ inputs.run_id }}"
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --prerelease -t "$tag" -n "final frames" frames.tar.part*
