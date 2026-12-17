@@ -59,7 +59,7 @@ shots = [
       chars=[P('mia', MIA, 'troll', [[0, 'selfie', 'troll', {'look': 'cam'}], [0.8, 'keep', 'smug', {'look': 'cam'}]], prop='phone', propShow='always', rz=[MIA[0], MIA[1]+6])]),
  # ---- the whole house ----
  dict(k=(21, 22), allowFloor=True, noFix=True, sfx=['crowd_cheer:0.0@0'],   # 11 WIDE: mom on the floor, dad facepalm, grandpa winks, Mia selfie, Leo in the middle
-      cam=C((13.0, 9.5, 9.6), (11.6, 8.4, 9.0), (0.2, -2.0, 2.6), None, 18, 'wide'),
+      cam=C((2.4, 14.5, 11.5), (2.0, 13.2, 10.8), (1.4, -1.8, 2.2), None, 16, 'wide'),
       chars=[P('leo', LEO, 'cringe', [[0, 'keep', 'cringe']], prop='paper', paperImg=CARD, propShow='always', rz='cam'),
              P('mom', MOM, 'ko', [[0, 'fall', 'ko']], poseEnd='fall'), P('dad', DAD, 'deadpan', [[0, 'facepalm', 'deadpan']], rz=[DAD[0], DAD[1]+6]),
              P('grandpa', GPA, 'wink', [[0, 'keep', 'wink']], sit=True, z=0.3, rz='cam'), P('mia', MIA, 'troll', [[0, 'selfie', 'troll']], prop='phone', propShow='always', rz=[MIA[0], MIA[1]+6])]),
