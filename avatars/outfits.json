@@ -963,5 +963,55 @@
    "proportion": 0,
    "bodyType": 0
   }
+ },
+ "dad_young": {
+  "body": "",
+  "colors": {
+   "head": "#EDC9A6",
+   "leftArm": "#EDC9A6",
+   "rightArm": "#EDC9A6",
+   "torso": "#141416",
+   "leftLeg": "#22252c",
+   "rightLeg": "#22252c"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "items": [
+   "black long rocker hair@41",
+   "black leather jacket shirt@11",
+   "black ripped jeans@12",
+   "black sunglasses@42"
+  ]
+ },
+ "mom_young": {
+  "body": "",
+  "colors": {
+   "head": "#F0D2B0",
+   "leftArm": "#F0D2B0",
+   "rightArm": "#F0D2B0",
+   "torso": "#ff4fa3",
+   "leftLeg": "#f4f4f4",
+   "rightLeg": "#f4f4f4"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "items": [
+   "blonde big curly 80s hair@41",
+   "neon pink 80s crop top shirt@11",
+   "white shorts with knee socks pants@12",
+   "pink heart sunglasses@42"
+  ]
  }
 }
