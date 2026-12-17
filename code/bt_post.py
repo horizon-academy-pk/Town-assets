@@ -316,6 +316,9 @@ def ass(D,T,DUR):
         L.append(f'Dialogue: 1,{ts(0)},{ts(ha)},P,,0,0,0,,{{\\pos({CX},{y})}}'+fmt(False))
         L.append(f'Dialogue: 1,{ts(ha)},{ts(DUR)},P,,0,0,0,,{{\\pos({CX},{y})}}'+fmt(True))
         if pv.get('handle'):L.append(f'Dialogue: 1,{ts(0)},{ts(DUR)},Q,,0,0,0,,{{\\pos(80,{y-112})}}'+pv['handle'])
+    for i,s in enumerate(SH):   # Dec 17 (YourNoobDude refs): speaker/segment label, big bold white, LEFT aligned at ~23% height, cut with the shot
+        lb=s.get('label')
+        if lb:L.append(f'Dialogue: 3,{ts(T[i])},{ts(T[i+1])},P,,0,0,0,,{{\\an7\\pos({int(FW*0.06)},{int(FH*0.205)})\\fs{int(FW*0.085)}\\bord5\\shad3}}'+lb)
     open(f'{W}/cap.ass','w').write('\n'.join(L))
 GLOW='split[ga][gb];[gb]curves=all=0/0 0.72/0 1/1,gblur=sigma=16[gc];[ga][gc]blend=all_mode=screen:all_opacity=0.45'   # bloom on lamps, neon, muzzle flashes
 GRADE={'horror':'eq=saturation=0.74:contrast=1.15:gamma=1.03,colorbalance=bs=0.08:gs=0.03:rs=-0.05:rh=0.03,'+GLOW+',vignette=PI/4.6,noise=alls=4:allf=t',
