@@ -114,7 +114,7 @@
        3.0
       ]
      ],
-     "toDur": 1.7,
+     "toDur": 1.5,
      "pose": "walk",
      "poseEnd": "idle",
      "prop": "paper",
@@ -124,7 +124,7 @@
    ],
    "allowFloor": true,
    "props": [],
-   "dur": 2.348,
+   "dur": 2.109,
    "line": "",
    "caption": false,
    "look": "pov_warm"
@@ -180,7 +180,7 @@
     }
    },
    "chars": [],
-   "dur": 1.0,
+   "dur": 1.143,
    "line": "",
    "caption": false,
    "look": "pov_warm"
@@ -262,7 +262,7 @@
     }
    ],
    "props": [],
-   "dur": 1.0,
+   "dur": 1.143,
    "line": "",
    "caption": false,
    "look": "pov_warm"
@@ -337,7 +337,7 @@
     }
    ],
    "props": [],
-   "dur": 1.5,
+   "dur": 1.143,
    "line": "",
    "caption": false,
    "look": "pov_warm"
@@ -415,7 +415,7 @@
     }
    ],
    "props": [],
-   "dur": 1.0,
+   "dur": 1.143,
    "line": "",
    "caption": false,
    "look": "pov_warm"
@@ -485,7 +485,7 @@
     }
    ],
    "props": [],
-   "dur": 1.5,
+   "dur": 1.143,
    "line": "",
    "caption": false,
    "look": "pov_warm"
@@ -556,7 +556,7 @@
    ],
    "props": [],
    "sfx": [],
-   "dur": 1.0,
+   "dur": 1.143,
    "line": "",
    "caption": false,
    "look": "pov_warm"
@@ -632,7 +632,7 @@
     }
    ],
    "props": [],
-   "dur": 1.5,
+   "dur": 1.143,
    "line": "",
    "caption": false,
    "look": "pov_warm"
@@ -698,7 +698,7 @@
     }
    ],
    "props": [],
-   "dur": 1.0,
+   "dur": 1.143,
    "line": "",
    "caption": false,
    "look": "pov_warm"
@@ -768,7 +768,7 @@
     }
    ],
    "props": [],
-   "dur": 1.5,
+   "dur": 1.143,
    "line": "",
    "caption": false,
    "look": "pov_warm"
@@ -894,7 +894,7 @@
     }
    ],
    "props": [],
-   "dur": 1.0,
+   "dur": 0.571,
    "line": "",
    "caption": false,
    "look": "pov_warm"
@@ -966,18 +966,18 @@
     }
    ],
    "props": [],
-   "dur": 2.3,
+   "dur": 1.663,
    "line": "",
    "caption": false,
    "look": "pov_warm"
   }
  ],
  "kind": "pov",
- "musicFile": "song.mp3",
+ "musicFile": "song_ref.mp3",
  "musicStart": 0.0,
  "musicVol": 0.8,
  "sfxVol": 0.3,
- "fadeOut": 0.8,
+ "fadeOut": 0.3,
  "lufs": -14,
  "camPace": 1.0,
  "povText": {
