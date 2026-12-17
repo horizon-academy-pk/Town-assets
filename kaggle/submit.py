@@ -8,7 +8,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = {v: os.environ.get(v) for v in ('KAGGLE_USERNAME', 'KAGGLE_API_TOKEN', 'KAGGLE_KEY', 'KAGGLE_CONFIG_DIR')}
 def accounts():
     """logged-in accounts: 1 = main (KAGGLE_*), 2 = wife's account (KAGGLE_*2), each with its own kernel/datasets/GPU quota"""
-    return [1] + ([2] if os.environ.get('KAGGLE_USERNAME2') else [])
+    return [1]   # Dec 17: user - never send renders to account 2 again (it stays logged in only for collecting old results)
 def use(acct):
     """point the kaggle CLI + KERNEL/JOBDS/ASSETDS at account 1 or 2"""
     global U, KERNEL, JOBDS, ASSETDS, ACCT

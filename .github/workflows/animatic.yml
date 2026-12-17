@@ -11,6 +11,7 @@ on:
       step: {description: 'render every Nth frame', default: '3'}
       size: {description: 'WxH', default: '640x360'}
       shots: {description: 'optional comma list of shots (empty = all)', default: ''}
+      engine: {description: 'workbench (fast preview) | cycles (final quality on CPU)', default: 'workbench'}
 permissions:
   contents: write
 jobs:
@@ -58,6 +59,7 @@ jobs:
             fonts
             anims
             assets
+            glb/lite
             jobs/${{ inputs.job }}
       - run: mv town /home/claude/town-assets
       - uses: actions/setup-python@v5
@@ -77,15 +79,16 @@ jobs:
       - name: Render
         working-directory: /home/claude/town-assets
         env:
-          BT_ENGINE: WORKBENCH
+          BT_ENGINE: ${{ inputs.engine == 'cycles' && 'CYCLES' || 'WORKBENCH' }}
+          BT_GPU: ${{ inputs.engine == 'cycles' && '1' || '' }}
           BT_STEP: ${{ inputs.step }}
           BT_SIZE: ${{ inputs.size }}
           BT_SCAN: '0'
           BT_EXT: jpg
           OUT: /home/claude/out
         run: |
-          python code/bt_render.py jobs/${{ inputs.job }}/${{ inputs.job }}.json --shots ${{ matrix.shots }} > /tmp/r.log 2>&1 || { tail -30 /tmp/r.log; exit 1; }
-          grep -c Saved /tmp/r.log; ls /home/claude/out | wc -l
+          [ -z "$BT_GPU" ] && unset BT_GPU; /usr/bin/time -v python code/bt_render.py jobs/${{ inputs.job }}/${{ inputs.job }}.json --shots ${{ matrix.shots }} > /tmp/r.log 2>&1 || { tail -30 /tmp/r.log; exit 1; }
+          grep -c Saved /tmp/r.log; ls /home/claude/out | wc -l; grep -E 's/frame|Maximum resident|Elapsed' /tmp/r.log | tail -8
       - uses: actions/upload-artifact@v4
         with:
           name: fr-${{ matrix.k }}
