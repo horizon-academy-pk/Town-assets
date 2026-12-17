@@ -118,7 +118,7 @@ def vegetation(seed=21):
             if _clear(x, y): W.place(rocks, (x, y, 0), rnd.uniform(0, 360), height=rnd.uniform(2, 5), name=f'jrock{k}', snow=False)
     # hanging vines: thin green curves from the canopy over the path
     vine = _m('vine', '#3f7a2a', 0.7)
-    for k in range(40):
+    for k in range(0):   # Dec 17: the coded vines read as green sticks hanging from the sky - off
         y = rnd.uniform(0, 340); x = rnd.choice([-1, 1])*rnd.uniform(4, 11); L = rnd.uniform(8, 18)
         bpy.ops.mesh.primitive_cylinder_add(radius=0.12, depth=L, vertices=6, location=(x, y, 34-L/2)); o = _w(bpy.context.object); o.data.materials.append(vine)
         o.rotation_euler = (rnd.uniform(-0.15, 0.15), rnd.uniform(-0.15, 0.15), 0)
