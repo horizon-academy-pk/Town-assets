@@ -27,12 +27,15 @@ jobs:
           def call(url, body=None):
               h = {'xi-api-key': K, 'Content-Type': 'application/json'}
               r = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers=h, method='POST' if body else 'GET')
-              with urllib.request.urlopen(r, timeout=600) as f: return json.loads(f.read())
+              try:
+                  with urllib.request.urlopen(r, timeout=600) as f: return json.loads(f.read())
+              except urllib.error.HTTPError as e:
+                  b = e.read()[:400]; print('HTTP', e.code, b); raise urllib.error.HTTPError(e.url, e.code, b.decode(errors='ignore'), e.hdrs, None)
           left = None
           try:
               s = call('https://api.elevenlabs.io/v1/user/subscription'); left = s['character_limit']-s['character_count']
               print('tier', s.get('tier'), 'used', s['character_count'], 'limit', s['character_limit'], 'left', left)
-          except urllib.error.HTTPError as e: print('subscription check failed', e.code, e.read()[:300])
+          except urllib.error.HTTPError as e: print('subscription check failed', e.code)
           print('key length', len(K))
           txt = open(f'{J}/el_prompt.txt').read().strip(); print('script chars', len(txt))
           if os.environ['CHECK'] == 'true': sys.exit(0)
