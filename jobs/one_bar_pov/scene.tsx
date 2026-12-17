@@ -92,7 +92,7 @@ function signal(g,x,y,r,c){
 function screen(b){
  const bg=g.createLinearGradient(0,0,0,1030);bg.addColorStop(0,'#312453');bg.addColorStop(1,'#13122d');g.fillStyle=bg;g.fillRect(0,0,540,1030)
  text(g,'6:42',76,54,30);rect(g,209,17,122,35,18,'#080a19');rect(g,440,31,61,24,7,'#fff');rect(g,445,36,48,14,4,'#32c99a')
- const on=b>=8.55&&b<28.65, n=b<12?1:Math.round(1+46*smooth(12.05,14.16,b)), warn=n>2
+ const on=b>=8.55&&b<28.65, n=b<12?1:Math.round(1+46*smooth(12.05,13.62,b)), warn=n>2
  let c=!on?'#9d97bb':warn?'#ff5163':'#54f9b7'
  text(g,'My Hotspot',270,164,61)
  if(b<8.55){
@@ -129,7 +129,7 @@ function person(i,b,f){
  let dance=smooth(start,start+.55,b)*(1-smooth(hero?11.62:28.74,hero?12.1:29.14,b))
  const stun=smooth(15.98,16.2,b)*(1-smooth(17.18,18,b)),sulk=smooth(28.9,29.4,b),panic=hero?stun:smooth(28.95,29.17,b)*(1-smooth(30.24,31,b))
  const shock=hero?max(stun,smooth(17.25,18.25,b)*(1-smooth(20,21,b))):panic
- const read=hero?max(smooth(3.2,4,b)*(1-smooth(9,9.5,b)),smooth(11.36,12,b)*(1-smooth(15.96,16.02,b)),smooth(25.35,26,b)*(1-smooth(29.97,30.01,b))):0
+ const read=hero?max(smooth(3.2,4,b)*(1-smooth(8.99,9.29,b)),smooth(11.36,12,b)*(1-smooth(15.99,16.02,b)),smooth(25.35,26,b)*(1-smooth(29.99,30.01,b))):0
  const still=hero?(1-smooth(2.6,3.5,b)):0, pout=hero?smooth(20,21,b)*(1-smooth(28.8,29.1,b)):0
  const nod=sin(b*2*pi),armwave=cos(phase),sway=sw*(.024+.128*dance)*(1-read)
  const squat=dance*(.19*(1-lift)+.19*(1-smooth(.3,1.1,Math.abs(b-23.96)))),jump=dance*.115*pow(lift,3)
@@ -182,7 +182,7 @@ function shot(b,neck,held){
  else if(b<9||b>=12&&b<16||b>=26&&b<30){
  const a=b<9?4:b<16?12:26,u=q(a,a+3)
  pos=[.733-.074*u,1.53,-.607+.15*u];at=[.15,1.302,.44];fov=43
- }else if(b<12){pos=[.54-1.56*q(9,12),1.07,5.08-.28*q(9,12)];at=[-.54,1.05,-.1];roll=.033*sin(pi*b)}
+ }else if(b<12){pos=[.54-1.56*q(9,12),1.07,4.63-.255*q(9,12)];at=[-.54,1.05,-.1];fov=46.5;roll=.033*sin(pi*b)}
  else if(b<18){pos=[.24-.3*q(16,18),1.41,1.98-.64*q(16,17.9)];at=[0,1.422,.04];roll=.045*sin(b*17)*(1-q(16,16.9))}
  else if(b<22){let u=1-(1-cl((b-18)/4))**3;pos=[1.55*u,1.62+2.11*u,3.12+5.06*u];at=[0,1.05,-.78*u];fov=51}
  else if(b<26){let u=q(22,26);pos=[-2.15+3.03*u,.51+.56*u,4.8];at=[-.39+.58*u,1.04,-.36];fov=51;roll=.049*sin(pi*b)}
