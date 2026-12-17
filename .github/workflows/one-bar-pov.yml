@@ -1,0 +1,56 @@
+name: POV One Bar Dance on Modal
+on:
+  push:
+    branches: [pov/one-bar-dance]
+    paths: ['jobs/one_bar_pov/**', '.github/workflows/one-bar-pov.yml']
+permissions:
+  contents: read
+concurrency:
+  group: one-bar-pov
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pov3d-shorts
+            inkbeat-shorts/project
+            sfx/army
+            music
+            jobs/one_bar_pov
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Modal
+        run: python -m pip install modal==1.7.0
+      - name: Check Modal connection
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          test -n "$MODAL_TOKEN_ID" && test -n "$MODAL_TOKEN_SECRET" || { echo "::error::Missing Modal credentials"; exit 1; }
+          modal app list > /dev/null
+      - name: Stage animation
+        if: hashFiles('jobs/one_bar_pov/render.py') != ''
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install numpy
+          bash jobs/one_bar_pov/stage.sh
+      - name: Render 1080x1920
+        if: hashFiles('jobs/one_bar_pov/render.py') != ''
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: cd "$RUNNER_TEMP/onebar" && modal run render.py
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('jobs/one_bar_pov/render.py') != ''
+        with:
+          name: One-Bar-Dance
+          path: ${{ runner.temp }}/onebar/One_Bar_Dance.mp4
+          if-no-files-found: error
+          retention-days: 7
