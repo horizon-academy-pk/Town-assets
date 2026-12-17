@@ -242,7 +242,7 @@ def shot(idx):
     K = cam.get('dist', CLOSE if cam.get('lens', 30) >= 34 else WIDE)
     P = []
     for j in (0, 1):
-        L = Vector(cam['l%d' % j]); p = L+(Vector(cam['p%d' % j])-L)*K; p.z = max(0.7, p.z); P.append(p)
+        L = Vector(cam['l%d' % j]); p = L+(Vector(cam['p%d' % j])-L)*K; p.z = max(cam.get('floorZ', 0.0)+0.7, p.z); P.append(p)
     lamps = sorted([o for o in bpy.data.objects if o.type == 'LIGHT' and o.name.startswith('lamp_')], key=lambda o: (o.location-P[0]).length)
     for o in lamps[sh.get('maxLamps', 24 if GPU else 6):]: bpy.data.objects.remove(o)   # EEVEE cost grows with every light (Cycles copes with many)
     n = max(1, round(D*FPS))

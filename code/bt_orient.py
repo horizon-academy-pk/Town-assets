@@ -43,7 +43,7 @@ def cam_at(cam, u):
         p, l = bt_cam.path_at(cam, e); return p, l
     P = []
     for j in (0, 1):
-        L = V(cam['l%d' % j]); p = add(L, mul(sub(V(cam['p%d' % j]), L), K)); p[2] = max(0.7, p[2]); P.append(p)
+        L = V(cam['l%d' % j]); p = add(L, mul(sub(V(cam['p%d' % j]), L), K)); p[2] = max(cam.get('floorZ', 0.0)+0.7, p[2]); P.append(p)   # Dec 17: floorZ for pits (jungle ravine floor z -26)
     p = lerp(P[0], P[1], e); l = lerp(V(cam['l0']), V(cam['l1']), e)
     if cam.get('orbit'):
         a = math.radians(cam['orbit'][0]+(cam['orbit'][1]-cam['orbit'][0])*e); r = cam.get('r', 10); L0 = V(l)

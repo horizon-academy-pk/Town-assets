@@ -151,7 +151,7 @@ def check(js, durs, only=None):
                 if inframe:
                     seen.add(nm)
                     if feet: lowfeet[u] = min(lowfeet.get(u, 2.0), feet[1])   # screen y (up = +1) of the lowest feet in frame
-                    if tp and tp[1] > 1.0 and pr[1] < 0.95 and e['kind'] != 'crowd': M('WARN' if pr[1] > 0.55 else 'ERROR', f'{nm}: top of head cut off by the frame (u={u:.2f})')
+                    if tp and tp[1] > 1.0 and pr[1] < 0.95 and e['kind'] != 'crowd' and not e.get('crop'): M('WARN' if pr[1] > 0.55 else 'ERROR', f'{nm}: top of head cut off by the frame (u={u:.2f})')
                     if feet and tp: small.setdefault(nm, []).append(tp[1]-feet[1])
                     if abs(pr[1]-(1-2*sh.get('capY', capY)/FH)) < 0.11 and abs(pr[0]) < 0.45 and e['kind'] != 'crowd': M('WARN', f'{nm}: caption sits on the face (move camera/capY)')
                     if dist < (3.0 if lens <= 28 else 5.0) and e['kind'] != 'crowd' and not e.get('back'): M('WARN', f'{nm}: camera {dist:.1f} from the face (Dec 9 bar: 3-10 units with lens 20-26, 5+ with lens 35-40)')

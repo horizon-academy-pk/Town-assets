@@ -111,8 +111,8 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "chapter": "The Jungle",
    "sfx": [
-    "jungle_birds:0.5@0",
-    "wind_leaves:0.3@0"
+    "jungle_ambience:0.5@0",
+    "leaves_rustle:0.3@0"
    ],
    "pad": 0.5,
    "autoAct": true,
@@ -219,7 +219,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "crickets:0.3@0"
+    "crickets_g1:0.3@0"
    ],
    "pad": 0.3,
    "autoAct": true,
@@ -254,9 +254,30 @@
     }
    ],
    "cam": {
-    "preset": "WIDE_LOW_HERO",
-    "at": "leo",
-    "yaw": 180
+    "p0": [
+     0.0,
+     -50.0,
+     5.4
+    ],
+    "p1": [
+     0.0,
+     -46.8,
+     5.2
+    ],
+    "l0": [
+     0,
+     -34.0,
+     4.1
+    ],
+    "l1": [
+     0,
+     -34.0,
+     4.1
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
    },
    "set": "jungle",
    "look": "jungle_day",
@@ -264,6 +285,7 @@
    "sfx": [
     "footsteps_gravel:0.4@0.3"
    ],
+   "noPace": true,
    "pad": 0.3,
    "autoAct": true,
    "calm": true,
@@ -305,28 +327,28 @@
    ],
    "cam": {
     "p0": [
-     5,
-     -4.0,
-     4
+     4.23,
+     -21.06,
+     4.6
     ],
     "p1": [
-     4,
-     -7.0,
-     3.6
+     3.8,
+     -20.16,
+     4.56
     ],
     "l0": [
      0,
-     -18.0,
-     2
+     -12.0,
+     4.1
     ],
     "l1": [
      0,
-     -18.0,
-     2
+     -12.0,
+     4.1
     ],
     "lens": 24,
     "dist": 1.0,
-    "size": "wide",
+    "size": "med",
     "ease": "inout"
    },
    "props": [
@@ -355,7 +377,8 @@
    "sfx": [
     "dog_bark:0.5@0.1"
    ],
-   "pad": 0.3,
+   "noPace": true,
+   "pad": 0.2,
    "autoAct": true,
    "calm": true,
    "hero": "leo"
@@ -404,7 +427,7 @@
     }
    ],
    "sfx": [
-    "drum_hit:0.6@0.1"
+    "snare_roll_g1:0.6@0.1"
    ],
    "autoAct": true,
    "calm": true,
@@ -583,6 +606,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "focus": "r1",
+   "sfx": [],
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -675,13 +699,13 @@
      7.5,
      8,
      4.5,
-     0,
+     180,
      "img/tv_storm.png"
     ]
    ],
    "sfx": [
     "tv_static:0.15@0",
-    "thunder_distant:0.4@2.4"
+    "thunder:0.4@2.4"
    ],
    "pad": 0.3,
    "autoAct": true,
@@ -754,7 +778,7 @@
      7.5,
      8,
      4.5,
-     0,
+     180,
      "img/tv_storm.png"
     ]
    ],
@@ -811,26 +835,26 @@
    ],
    "cam": {
     "p0": [
-     7,
-     -6,
-     2.2
+     7.08,
+     -6.46,
+     5.0
     ],
     "p1": [
-     6.5,
-     -4.5,
-     2.0
+     6.62,
+     -5.19,
+     4.88
     ],
     "l0": [
-     4.2,
-     -0.5,
-     1.2
+     4,
+     2,
+     4.1
     ],
     "l1": [
      4,
-     0.5,
-     2.6
+     2,
+     4.1
     ],
-    "lens": 22,
+    "lens": 26,
     "dist": 1.0,
     "size": "med",
     "ease": "inout"
@@ -861,6 +885,7 @@
     "dog_pant:0.4@0.2",
     "paper_drop:0.5@1.6"
    ],
+   "noPace": true,
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -896,6 +921,7 @@
    },
    "set": "pov_home",
    "look": "pov_warm",
+   "sfx": [],
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -940,7 +966,7 @@
      6.8,
      4.6,
      5.75,
-     0,
+     180,
      "img/journal_r1.png"
     ]
    ],
@@ -991,7 +1017,7 @@
      6.8,
      4.6,
      5.75,
-     0,
+     180,
      "img/journal_r2.png"
     ]
    ],
@@ -1042,13 +1068,13 @@
      6.8,
      4.6,
      5.75,
-     0,
+     180,
      "img/journal_r3.png"
     ]
    ],
    "sfx": [
     "pencil_scratch:0.25@0.2",
-    "drum_hit:0.35@1.0"
+    "snare_roll_g1:0.35@1.0"
    ],
    "pad": 0.25,
    "autoAct": true,
@@ -1094,7 +1120,7 @@
      6.8,
      4.6,
      5.75,
-     0,
+     180,
      "img/journal_r4.png"
     ]
    ],
@@ -1189,6 +1215,7 @@
    },
    "set": "pov_home",
    "look": "pov_warm",
+   "sfx": [],
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -1231,8 +1258,8 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "chapter": "Blue and Red",
    "sfx": [
-    "jungle_birds:0.4@0",
-    "birds_flutter:0.4@1.5"
+    "jungle_ambience:0.4@0",
+    "wing_flap:0.4@1.5"
    ],
    "pad": 0.5,
    "autoAct": true,
@@ -1333,29 +1360,29 @@
    ],
    "cam": {
     "p0": [
-     6,
-     66,
-     2.2
+     7.31,
+     60.99,
+     4.4
     ],
     "p1": [
-     6,
-     82,
-     2.0
+     6.68,
+     61.89,
+     4.4
     ],
     "l0": [
      1,
-     74,
-     0.5
+     70,
+     4.1
     ],
     "l1": [
      1,
-     88,
-     1
+     70,
+     4.1
     ],
     "lens": 24,
     "dist": 1.0,
     "size": "med",
-    "ease": "linear"
+    "ease": "inout"
    },
    "props": [
     {
@@ -1431,10 +1458,10 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "dog_sniff:0.5@0"
+    "animal_sniff:0.5@0"
    ],
-   "pad": 0.2,
    "noPace": true,
+   "pad": 0.2,
    "autoAct": true,
    "calm": true,
    "hero": "leo"
@@ -1524,32 +1551,31 @@
      "rz": [
       3.6,
       92.0
-     ],
-     "crouch": true
+     ]
     }
    ],
    "cam": {
     "p0": [
-     6.6,
-     88.0,
-     4
+     5.4,
+     98.93,
+     4.9
     ],
     "p1": [
-     6.1,
-     89.0,
-     3.4
+     5.0,
+     98.24,
+     4.8
     ],
     "l0": [
-     3.0,
+     1.4,
      92.0,
-     0.6
+     4.1
     ],
     "l1": [
-     3.0,
+     1.4,
      92.0,
-     0.6
+     4.1
     ],
-    "lens": 24,
+    "lens": 26,
     "dist": 1.0,
     "size": "med",
     "ease": "inout"
@@ -1567,6 +1593,8 @@
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "noPace": true,
+   "sfx": [],
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -1610,7 +1638,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "wind_leaves:0.3@0"
+    "leaves_rustle:0.3@0"
    ],
    "pad": 0.3,
    "autoAct": true,
@@ -1733,6 +1761,7 @@
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [],
    "pad": 0.3,
    "autoAct": true,
    "calm": true,
@@ -1767,6 +1796,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "focus": "leo",
+   "sfx": [],
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -1896,15 +1926,38 @@
     }
    ],
    "cam": {
-    "preset": "PUSH_ZOOM",
-    "at": "leo",
-    "yaw": 200
+    "p0": [
+     17.11,
+     130.41,
+     4.6
+    ],
+    "p1": [
+     16.64,
+     132.15,
+     4.56
+    ],
+    "l0": [
+     14,
+     142.0,
+     4.1
+    ],
+    "l1": [
+     14,
+     142.0,
+     4.1
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
    },
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "netTrap": true,
-   "pad": 0.2,
+   "noPace": true,
+   "sfx": [],
+   "pad": 0.3,
    "autoAct": true,
    "calm": true,
    "hero": "leo"
@@ -1944,23 +1997,23 @@
    "cam": {
     "p0": [
      10,
-     146.0,
-     5
+     145.0,
+     4
     ],
     "p1": [
      11,
-     148.0,
-     5.5
+     147.0,
+     4.4
     ],
     "l0": [
-     25.0,
-     157.0,
-     4
+     24.0,
+     156.0,
+     3
     ],
     "l1": [
      26.0,
      160.0,
-     7
+     6.5
     ],
     "lens": 22,
     "dist": 1.0,
@@ -1974,7 +2027,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "net_snap:0.9@0.3",
+    "rope_snap:0.9@0.3",
     "whoosh:0.5@0.32"
    ],
    "shake": [
@@ -2012,31 +2065,31 @@
       26.0,
       160.0
      ],
-     "lie": true
+     "sit": true
     }
    ],
    "cam": {
     "p0": [
-     19,
-     149.0,
-     1.2
+     24.39,
+     163.41,
+     1.8
     ],
     "p1": [
-     19.5,
-     150.0,
-     1.4
+     24.05,
+     162.47,
+     2.1
     ],
     "l0": [
-     26.0,
-     160.0,
-     9.5
+     21,
+     154.0,
+     4.8
     ],
     "l1": [
-     26.0,
-     160.0,
-     9.5
+     21,
+     154.0,
+     4.8
     ],
-    "lens": 20,
+    "lens": 22,
     "dist": 1.0,
     "size": "wide",
     "ease": "inout"
@@ -2050,6 +2103,7 @@
    "sfx": [
     "rope_creak:0.4@0.2"
    ],
+   "noPace": true,
    "pad": 0.3,
    "autoAct": true,
    "calm": true,
@@ -2091,6 +2145,7 @@
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [],
    "pad": 0.25,
    "autoAct": true,
    "calm": true,
@@ -2127,33 +2182,30 @@
    ],
    "cam": {
     "p0": [
-     32.0,
-     176.0,
-     4.5
+     20.0,
+     153.0,
+     5
     ],
     "p1": [
-     31.0,
-     174.0,
-     3.5
+     21.5,
+     155.0,
+     4.2
     ],
     "l0": [
-     28.0,
-     172.0,
-     0.8
+     26.0,
+     160.0,
+     1.4
     ],
     "l1": [
-     28.0,
-     172.0,
-     0.8
+     26.0,
+     160.0,
+     1.4
     ],
-    "lens": 24,
+    "lens": 26,
     "dist": 1.0,
-    "size": "med",
+    "size": "insert",
     "ease": "inout"
    },
-   "netUp": [
-    -1
-   ],
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
@@ -2162,7 +2214,9 @@
    "sfx": [
     "heartbeat:0.4@0.4"
    ],
-   "pad": 0.2,
+   "netTorn": true,
+   "insert": true,
+   "pad": 0.25,
    "autoAct": true,
    "calm": true,
    "hero": "leo"
@@ -2224,6 +2278,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "chapter": "The Drumming",
+   "sfx": [],
    "pad": 0.5,
    "noPace": true,
    "autoAct": true,
@@ -2396,8 +2451,8 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
     "river:0.6@0",
-    "splash:0.7@1.1",
-    "dog_yelp:0.6@1.0"
+    "water_splash:0.7@1.1",
+    "dog_whine:0.6@1.0"
    ],
    "pad": 0.2,
    "autoAct": true,
@@ -2440,26 +2495,26 @@
    ],
    "cam": {
     "p0": [
-     -8,
-     241.0,
-     2.0
+     -10.58,
+     243.61,
+     4.4
     ],
     "p1": [
-     -7,
-     242.0,
-     2.4
+     -9.23,
+     243.52,
+     4.4
     ],
     "l0": [
-     -3,
-     244.5,
-     1.5
+     -1.6,
+     243.0,
+     4.1
     ],
     "l1": [
-     -3,
-     244.5,
-     1.5
+     -1.6,
+     243.0,
+     4.1
     ],
-    "lens": 22,
+    "lens": 24,
     "dist": 1.0,
     "size": "med",
     "ease": "inout"
@@ -2483,8 +2538,9 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
     "river:0.6@0",
-    "splash:0.5@0.2"
+    "water_splash:0.5@0.2"
    ],
+   "noPace": true,
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -2569,9 +2625,9 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
     "river:0.6@0",
-    "splash:0.2@0.6",
-    "splash:0.2@1.3",
-    "splash:0.2@2.0"
+    "water_splash:0.2@0.6",
+    "water_splash:0.2@1.3",
+    "water_splash:0.2@2.0"
    ],
    "pad": 0.3,
    "noPace": true,
@@ -2617,6 +2673,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "banners": [],
+   "sfx": [],
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -2650,9 +2707,7 @@
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
-   "sfx": [
-    "silence:1@0"
-   ],
+   "sfx": [],
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -2696,7 +2751,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "chest_drum:0.9@0.0"
+    "gorilla_chest:0.9@0.0"
    ],
    "pad": 0.3,
    "autoAct": true,
@@ -2733,7 +2788,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "chest_drum:0.9@0.2"
+    "gorilla_chest:0.9@0.2"
    ],
    "pad": 0.2,
    "autoAct": true,
@@ -2769,28 +2824,28 @@
    ],
    "cam": {
     "p0": [
-     1.5,
-     281.0,
-     0.8
+     -1.39,
+     289.88,
+     1.8
     ],
     "p1": [
-     1.3,
-     281.6,
-     0.8
+     -1.25,
+     289.09,
+     2.32
     ],
     "l0": [
      0,
      282.0,
-     0.4
+     1.0
     ],
     "l1": [
      0,
      282.0,
-     0.4
+     1.0
     ],
-    "lens": 24,
+    "lens": 28,
     "dist": 1.0,
-    "size": "insert",
+    "size": "med",
     "ease": "inout"
    },
    "set": "jungle",
@@ -2799,7 +2854,8 @@
    "sfx": [
     "heartbeat:0.7@0"
    ],
-   "pad": 0.25,
+   "noPace": true,
+   "pad": 0.2,
    "autoAct": true,
    "calm": true,
    "hero": "leo"
@@ -2938,7 +2994,7 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
     "leaves_rustle:0.7@0",
-    "heavy_steps:0.6@0.8"
+    "footsteps_gravel:0.6@0.8"
    ],
    "pad": 0.3,
    "autoAct": true,
@@ -2968,18 +3024,39 @@
     }
    ],
    "cam": {
-    "preset": "LOW_POWER_ORBIT",
-    "at": "gorilla",
-    "yaw": 180
+    "p0": [
+     5,
+     276.0,
+     2.2
+    ],
+    "p1": [
+     3,
+     280.0,
+     2.6
+    ],
+    "l0": [
+     0,
+     296.0,
+     8.5
+    ],
+    "l1": [
+     0,
+     296.0,
+     9.5
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
    },
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "chest_drum:1.0@0.1",
-    "roar:0.5@1.4"
+    "gorilla_chest:1.0@0.1",
+    "gorilla_roar:0.5@1.4"
    ],
-   "pad": 0.2,
+   "pad": 0.3,
    "autoAct": true,
    "calm": true,
    "hero": "leo"
@@ -3066,8 +3143,8 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "heavy_steps:0.6@0",
-    "breath_heavy:0.7@2.0"
+    "footsteps_gravel:0.6@0",
+    "animal_sniff:0.7@2.0"
    ],
    "pad": 0.2,
    "autoAct": true,
@@ -3117,7 +3194,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "breath_heavy:0.8@0.3"
+    "animal_sniff:0.8@0.3"
    ],
    "pad": 0.2,
    "autoAct": true,
@@ -3143,7 +3220,8 @@
      "rz": [
       0,
       282.0
-     ]
+     ],
+     "crop": true
     },
     {
      "id": "leo",
@@ -3167,37 +3245,39 @@
    ],
    "cam": {
     "p0": [
-     -3.5,
-     282.6,
-     4.2
+     4.59,
+     288.55,
+     4.6
     ],
     "p1": [
-     -3.0,
-     283.0,
-     4.0
+     4.13,
+     287.9,
+     4.56
     ],
     "l0": [
      0,
-     283.0,
-     3.6
+     282.0,
+     4.1
     ],
     "l1": [
      0,
-     283.0,
-     3.6
+     282.0,
+     4.1
     ],
     "lens": 28,
     "dist": 1.0,
-    "size": "insert",
+    "size": "med",
     "ease": "inout"
    },
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "sniff:0.8@0.3"
+    "animal_sniff:0.8@0.3"
    ],
-   "pad": 0.25,
+   "noPace": true,
+   "insert": true,
+   "pad": 0.2,
    "autoAct": true,
    "calm": true,
    "hero": "leo"
@@ -3280,6 +3360,7 @@
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [],
    "pad": 0.45,
    "autoAct": true,
    "calm": true,
@@ -3345,7 +3426,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "gulp:0.6@1.0"
+    "cartoon_gulp:0.6@1.0"
    ],
    "pad": 0.2,
    "autoAct": true,
@@ -3454,7 +3535,7 @@
    "chapter": "The Ravine",
    "sfx": [
     "footsteps_gravel:0.35@0",
-    "heavy_steps:0.4@0.5"
+    "footsteps_gravel:0.4@0.5"
    ],
    "pad": 0.5,
    "noPace": true,
@@ -3527,7 +3608,7 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "allowFloor": true,
    "sfx": [
-    "wind_leaves:0.4@0"
+    "leaves_rustle:0.4@0"
    ],
    "pad": 0.45,
    "autoAct": true,
@@ -3589,6 +3670,27 @@
       376.5
      ],
      "bg": true
+    },
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 5.0,
+     "y": 379.0,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -4.6,
+      376.5
+     ],
+     "sit": true,
+     "bg": true
     }
    ],
    "cam": {
@@ -3621,9 +3723,7 @@
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
-   "sfx": [
-    "music_sting_hope:0.6@0.5"
-   ],
+   "sfx": [],
    "allowFloor": true,
    "pad": 0.45,
    "autoAct": true,
@@ -3664,6 +3764,27 @@
       348.5,
       5
      ]
+    },
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 5.0,
+     "y": 379.0,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -4.6,
+      376.5
+     ],
+     "sit": true,
+     "bg": true
     }
    ],
    "cam": {
@@ -3697,6 +3818,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "focus": "grandpa",
+   "sfx": [],
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -3731,42 +3853,65 @@
       0,
       348.5
      ]
+    },
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 5.0,
+     "y": 379.0,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -4.6,
+      376.5
+     ],
+     "sit": true,
+     "bg": true
     }
    ],
    "cam": {
     "p0": [
-     -1.6,
-     372.5,
-     -23.8
+     -0.09,
+     369.89,
+     -20.8
     ],
     "p1": [
-     -2.0,
-     373.1,
-     -24.0
+     -0.77,
+     370.88,
+     -20.86
     ],
     "l0": [
-     -3.8,
-     375.5,
-     -25.2
+     -4.6,
+     376.5,
+     -21.4
     ],
     "l1": [
-     -3.8,
-     375.5,
-     -25.2
+     -4.6,
+     376.5,
+     -21.4
     ],
-    "lens": 28,
+    "lens": 26,
     "dist": 1.0,
-    "size": "insert",
-    "ease": "inout"
+    "size": "med",
+    "ease": "inout",
+    "floorZ": -24.4
    },
    "babyNet": true,
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "grunt:0.4@0.6"
+    "cartoon_thunk_g1:0.4@0.6"
    ],
-   "pad": 0.25,
+   "noPace": true,
+   "pad": 0.2,
    "autoAct": true,
    "calm": true,
    "hero": "leo"
@@ -3796,9 +3941,31 @@
     }
    ],
    "cam": {
-    "preset": "PUSH_ZOOM",
-    "at": "baby",
-    "yaw": 0
+    "p0": [
+     6.22,
+     372.11,
+     -23.58
+    ],
+    "p1": [
+     5.97,
+     373.49,
+     -23.7
+    ],
+    "l0": [
+     5.0,
+     379.0,
+     -24.48
+    ],
+    "l1": [
+     5.0,
+     379.0,
+     -24.48
+    ],
+    "lens": 28,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout",
+    "floorZ": -26.0
    },
    "babyNet": true,
    "set": "jungle",
@@ -3806,8 +3973,9 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "allowFloor": true,
    "sfx": [
-    "baby_whimper:0.6@0.4"
+    "monkey_baby:0.6@0.4"
    ],
+   "noPace": true,
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -3872,7 +4040,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "baby_whimper:0.4@0.2"
+    "monkey_baby:0.4@0.2"
    ],
    "allowFloor": true,
    "pad": 0.3,
@@ -3910,17 +4078,41 @@
     }
    ],
    "cam": {
-    "preset": "MEDIUM_PUSH",
-    "at": "grandpa",
-    "yaw": 60
+    "p0": [
+     10.39,
+     383.5,
+     -21.4
+    ],
+    "p1": [
+     9.23,
+     382.82,
+     -21.44
+    ],
+    "l0": [
+     2.6,
+     379.0,
+     -21.9
+    ],
+    "l1": [
+     2.6,
+     379.0,
+     -21.9
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout",
+    "floorZ": -26.0
    },
    "babyNet": true,
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "slip:0.5@0.8"
+    "whoosh:0.5@0.8"
    ],
+   "noPace": true,
+   "allowFloor": true,
    "pad": 0.2,
    "grade": "flashback",
    "autoAct": true,
@@ -3979,15 +4171,39 @@
     }
    ],
    "cam": {
-    "preset": "TWO_SHOT_ORBIT",
-    "at": "grandpa",
-    "yaw": 80
+    "p0": [
+     10.18,
+     372.45,
+     -22.1
+    ],
+    "p1": [
+     8.96,
+     373.32,
+     -22.22
+    ],
+    "l0": [
+     2.0,
+     378.2,
+     -23.0
+    ],
+    "l1": [
+     2.0,
+     378.2,
+     -23.0
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout",
+    "floorZ": -26.0
    },
    "babyNet": true,
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
-   "pad": 0.2,
+   "noPace": true,
+   "sfx": [],
+   "pad": 0.3,
    "grade": "flashback",
    "autoAct": true,
    "calm": true,
@@ -4031,6 +4247,7 @@
    "set": "jungle",
    "look": "jungle_dawn",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [],
    "pad": 0.45,
    "grade": "flashback",
    "autoAct": true,
@@ -4073,7 +4290,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "rewind:0.5@0"
+    "record_scratch:0.5@0"
    ],
    "pad": 0.2,
    "autoAct": true,
@@ -4134,6 +4351,27 @@
       0,
       348.5
      ]
+    },
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 5.0,
+     "y": 379.0,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -4.6,
+      376.5
+     ],
+     "sit": true,
+     "bg": true
     }
    ],
    "cam": {
@@ -4166,6 +4404,7 @@
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [],
    "pad": 0.3,
    "autoAct": true,
    "calm": true,
@@ -4203,12 +4442,54 @@
       348.5,
       30
      ]
+    },
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 5.0,
+     "y": 379.0,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -4.6,
+      376.5
+     ],
+     "sit": true,
+     "bg": true
     }
    ],
    "cam": {
-    "preset": "LOW_WIDE_CLOSE",
-    "at": "leo",
-    "yaw": 0
+    "p0": [
+     -1.81,
+     355.26,
+     5.4
+    ],
+    "p1": [
+     -1.54,
+     354.25,
+     5.2
+    ],
+    "l0": [
+     0.0,
+     348.5,
+     5.0
+    ],
+    "l1": [
+     0.0,
+     348.5,
+     5.0
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
    },
    "babyNet": true,
    "set": "jungle",
@@ -4216,9 +4497,10 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "rain": true,
    "sfx": [
-    "rain_light:0.5@0.3",
-    "thunder_distant:0.5@1.0"
+    "rain_window:0.5@0.3",
+    "thunder:0.5@1.0"
    ],
+   "noPace": true,
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -4226,7 +4508,29 @@
   },
   {
    "line": "The storm wasn't coming tomorrow night. It was coming now.",
-   "chars": [],
+   "chars": [
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 5.0,
+     "y": 379.0,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -4.6,
+      376.5
+     ],
+     "sit": true,
+     "bg": true
+    }
+   ],
    "cam": {
     "p0": [
      0,
@@ -4299,12 +4603,54 @@
       6,
       370
      ]
+    },
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 5.0,
+     "y": 379.0,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -4.6,
+      376.5
+     ],
+     "sit": true,
+     "bg": true
     }
    ],
    "cam": {
-    "preset": "ARC_MEDIUM",
-    "at": "leo",
-    "yaw": 160
+    "p0": [
+     1.87,
+     358.26,
+     4.8
+    ],
+    "p1": [
+     2.71,
+     357.02,
+     4.72
+    ],
+    "l0": [
+     7.5,
+     350.0,
+     4.1
+    ],
+    "l1": [
+     7.5,
+     350.0,
+     4.1
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
    },
    "rope": true,
    "babyNet": true,
@@ -4314,8 +4660,9 @@
    "rain": true,
    "sfx": [
     "rain_heavy:0.5@0",
-    "rope_whoosh:0.6@1.6"
+    "whoosh:0.6@1.6"
    ],
+   "noPace": true,
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -4379,12 +4726,55 @@
       -3.0999999999999996,
       374.5
      ]
+    },
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 5.0,
+     "y": 379.0,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -4.6,
+      376.5
+     ],
+     "sit": true,
+     "bg": true
     }
    ],
    "cam": {
-    "preset": "TWO_SHOT_ORBIT",
-    "at": "leo",
-    "yaw": 90
+    "p0": [
+     -17.2,
+     377.03,
+     -19.6
+    ],
+    "p1": [
+     -15.79,
+     376.52,
+     -20.0
+    ],
+    "l0": [
+     -3.1,
+     371.9,
+     -21.9
+    ],
+    "l1": [
+     -3.1,
+     371.9,
+     -21.9
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout",
+    "floorZ": -26.0
    },
    "rope": true,
    "babyNet": true,
@@ -4392,7 +4782,10 @@
    "look": "jungle_storm",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "rain": true,
-   "pad": 0.2,
+   "noPace": true,
+   "allowFloor": true,
+   "sfx": [],
+   "pad": 0.3,
    "autoAct": true,
    "calm": true,
    "hero": "leo"
@@ -4426,12 +4819,55 @@
       371.9
      ],
      "look": "cam"
+    },
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 5.0,
+     "y": 379.0,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -4.6,
+      376.5
+     ],
+     "sit": true,
+     "bg": true
     }
    ],
    "cam": {
-    "preset": "LOW_WIDE_CLOSE",
-    "at": "grandpa",
-    "yaw": 40
+    "p0": [
+     -0.53,
+     367.45,
+     -21.4
+    ],
+    "p1": [
+     -0.92,
+     368.51,
+     -21.44
+    ],
+    "l0": [
+     -3.1,
+     374.5,
+     -21.9
+    ],
+    "l1": [
+     -3.1,
+     374.5,
+     -21.9
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout",
+    "floorZ": -26.0
    },
    "rope": true,
    "babyNet": true,
@@ -4440,6 +4876,9 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "rain": true,
    "focus": "grandpa",
+   "noPace": true,
+   "allowFloor": true,
+   "sfx": [],
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -4471,6 +4910,27 @@
       -3.0999999999999996,
       374.5
      ]
+    },
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 5.0,
+     "y": 379.0,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -4.6,
+      376.5
+     ],
+     "sit": true,
+     "bg": true
     }
    ],
    "cam": {
@@ -4497,7 +4957,8 @@
     "lens": 30,
     "dist": 1.0,
     "size": "insert",
-    "ease": "inout"
+    "ease": "inout",
+    "floorZ": -26.0
    },
    "rope": true,
    "babyNet": true,
@@ -4507,8 +4968,8 @@
    "rain": true,
    "allowFloor": true,
    "sfx": [
-    "click:0.8@0.6",
-    "shing:0.5@0.7"
+    "metal_click:0.8@0.6",
+    "sword_draw:0.5@0.7"
    ],
    "pad": 0.25,
    "autoAct": true,
@@ -4552,8 +5013,7 @@
      "rz": [
       5.0,
       379.0
-     ],
-     "crouch": true
+     ]
     },
     {
      "id": "baby",
@@ -4577,9 +5037,31 @@
     }
    ],
    "cam": {
-    "preset": "MEDIUM_PUSH",
-    "at": "leo",
-    "yaw": 70
+    "p0": [
+     5.51,
+     386.25,
+     -20.4
+    ],
+    "p1": [
+     5.2,
+     385.4,
+     -20.64
+    ],
+    "l0": [
+     2.4,
+     377.8,
+     -21.9
+    ],
+    "l1": [
+     2.4,
+     377.8,
+     -21.9
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout",
+    "floorZ": -26.0
    },
    "rope": true,
    "babyNet": true,
@@ -4588,10 +5070,11 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "rain": true,
    "sfx": [
-    "rope_cut:0.6@0.6",
-    "rope_cut:0.6@1.6",
-    "rope_cut:0.6@2.6"
+    "knife_cut:0.6@0.6",
+    "knife_cut:0.6@1.6",
+    "knife_cut:0.6@2.6"
    ],
+   "noPace": true,
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -4651,9 +5134,31 @@
     }
    ],
    "cam": {
-    "preset": "TWO_SHOT_ORBIT",
-    "at": "leo",
-    "yaw": 60
+    "p0": [
+     3.63,
+     386.78,
+     -21.0
+    ],
+    "p1": [
+     3.57,
+     385.88,
+     -21.12
+    ],
+    "l0": [
+     3.0,
+     377.8,
+     -21.9
+    ],
+    "l1": [
+     3.0,
+     377.8,
+     -21.9
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout",
+    "floorZ": -26.0
    },
    "rope": true,
    "babyNet": false,
@@ -4663,8 +5168,10 @@
    "rain": true,
    "sfx": [
     "rope_snap:0.6@0.2",
-    "baby_happy:0.6@0.6"
+    "monkey_baby:0.6@0.6"
    ],
+   "noPace": true,
+   "allowFloor": true,
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -4693,9 +5200,30 @@
     }
    ],
    "cam": {
-    "preset": "LOW_POWER_ORBIT",
-    "at": "gorilla",
-    "yaw": 0
+    "p0": [
+     0.0,
+     374.5,
+     2.8
+    ],
+    "p1": [
+     0.0,
+     371.9,
+     4.0
+    ],
+    "l0": [
+     0,
+     348.5,
+     8.8
+    ],
+    "l1": [
+     0,
+     348.5,
+     8.8
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
    },
    "rope": true,
    "set": "jungle",
@@ -4703,10 +5231,11 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "rain": true,
    "sfx": [
-    "roar:1.0@0.2",
+    "gorilla_roar:1.0@0.2",
     "thunder:0.5@1.0"
    ],
-   "pad": 0.2,
+   "noPace": true,
+   "pad": 0.3,
    "autoAct": true,
    "calm": true,
    "hero": "leo"
@@ -4779,7 +5308,7 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "rain": true,
    "sfx": [
-    "water_rush:0.8@0"
+    "river:0.8@0"
    ],
    "pad": 0.3,
    "autoAct": true,
@@ -4870,7 +5399,7 @@
    "chapter": "The Bridge",
    "sfx": [
     "rain_heavy:0.5@0",
-    "water_rush:0.6@0",
+    "river:0.6@0",
     "rope_creak:0.5@0.5"
    ],
    "pad": 0.5,
@@ -4894,7 +5423,7 @@
        "tired"
       ]
      ],
-     "lie": true
+     "sit": true
     },
     {
      "id": "leo",
@@ -4909,29 +5438,29 @@
        "relieved"
       ]
      ],
-     "lie": true
+     "sit": true
     }
    ],
    "cam": {
     "p0": [
-     16.4,
-     340.0,
-     6
+     14.4,
+     336.74,
+     5.3
     ],
     "p1": [
-     14.4,
-     342.0,
-     9
+     13.75,
+     337.87,
+     4.9
     ],
     "l0": [
-     6.4,
-     350.0,
-     0
+     7.9,
+     348.0,
+     3.0
     ],
     "l1": [
-     6.4,
-     350.0,
-     0
+     7.9,
+     348.0,
+     3.0
     ],
     "lens": 22,
     "dist": 1.0,
@@ -4950,8 +5479,9 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "rain": true,
    "sfx": [
-    "water_rush:0.7@0"
+    "river:0.7@0"
    ],
+   "noPace": true,
    "allowFloor": true,
    "pad": 0.3,
    "autoAct": true,
@@ -5023,7 +5553,7 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "rain": true,
    "sfx": [
-    "flood:0.9@0"
+    "river:0.9@0"
    ],
    "pad": 0.2,
    "autoAct": true,
@@ -5077,7 +5607,7 @@
    "rain": true,
    "allowFloor": true,
    "sfx": [
-    "flood:0.7@0"
+    "river:0.7@0"
    ],
    "pad": 0.2,
    "autoAct": true,
@@ -5122,7 +5652,7 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "rain": true,
    "sfx": [
-    "heavy_steps:0.6@0.2"
+    "footsteps_gravel:0.6@0.2"
    ],
    "allowFloor": true,
    "pad": 0.3,
@@ -5164,26 +5694,26 @@
    ],
    "cam": {
     "p0": [
-     -6.0,
-     272.0,
-     8
+     -12,
+     224,
+     7
     ],
     "p1": [
-     -10.0,
-     266.0,
-     12
+     -16,
+     220,
+     9
     ],
     "l0": [
-     24.0,
-     270.0,
-     20
+     22,
+     274,
+     15
     ],
     "l1": [
-     24.0,
-     260.0,
-     8
+     22,
+     262,
+     6
     ],
-    "lens": 20,
+    "lens": 26,
     "dist": 1.0,
     "size": "far",
     "ease": "inout"
@@ -5200,7 +5730,7 @@
    "sfx": [
     "wood_crack:0.9@1.0",
     "tree_fall:1.0@1.6",
-    "big_splash:0.9@3.2"
+    "water_splash:0.9@3.2"
    ],
    "shake": [
     3.2
@@ -5215,23 +5745,23 @@
    "chars": [],
    "cam": {
     "p0": [
-     -16.0,
-     210.0,
-     20
+     -40,
+     300,
+     26
     ],
     "p1": [
-     -6.0,
-     214.0,
-     24
+     -30,
+     306,
+     30
     ],
     "l0": [
-     24.0,
-     255.0,
+     22,
+     255,
      2
     ],
     "l1": [
-     24.0,
-     255.0,
+     22,
+     255,
      2
     ],
     "lens": 22,
@@ -5246,8 +5776,7 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "rain": false,
    "sfx": [
-    "flood:0.6@0",
-    "music_sting_hope:0.6@0.2"
+    "river:0.6@0"
    ],
    "pad": 0.45,
    "autoAct": true,
@@ -5308,9 +5837,30 @@
     }
    ],
    "cam": {
-    "preset": "LOW_TRACK_SIDE",
-    "at": "leo",
-    "yaw": 270
+    "p0": [
+     38.02,
+     267.38,
+     9.1
+    ],
+    "p1": [
+     38.02,
+     267.38,
+     9.0
+    ],
+    "l0": [
+     24.5,
+     271.0,
+     8.3
+    ],
+    "l1": [
+     24.5,
+     271.0,
+     8.3
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
    },
    "treeDown": true,
    "flood": true,
@@ -5338,11 +5888,12 @@
     }
    ],
    "sfx": [
-    "flood:0.5@0",
-    "wood_creak:0.4@0.5"
+    "river:0.5@0",
+    "rope_creak:0.4@0.5"
    ],
+   "noPace": true,
    "allowFloor": true,
-   "pad": 0.2,
+   "pad": 0.3,
    "autoAct": true,
    "calm": true,
    "hero": "leo"
@@ -5425,6 +5976,7 @@
    "set": "jungle",
    "look": "jungle_dawn",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [],
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -5500,9 +6052,7 @@
    "set": "jungle",
    "look": "jungle_dawn",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
-   "sfx": [
-    "music_swell:0.5@0"
-   ],
+   "sfx": [],
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -5571,6 +6121,7 @@
    "set": "jungle",
    "look": "jungle_dawn",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [],
    "pad": 0.45,
    "autoAct": true,
    "calm": true,
@@ -5703,7 +6254,7 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "chapter": "Home",
    "sfx": [
-    "birds_morning:0.5@0"
+    "birds_forest:0.5@0"
    ],
    "pad": 0.5,
    "autoAct": true,
@@ -5841,6 +6392,7 @@
    "set": "jungle",
    "look": "jungle_dawn",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [],
    "pad": 0.3,
    "autoAct": true,
    "calm": true,
@@ -5886,13 +6438,11 @@
      2.4,
      2.0,
      2.4,
-     180,
+     0,
      "img/handprint.png"
     ]
    ],
-   "sfx": [
-    "music_sting_mystery:0.6@0.8"
-   ],
+   "sfx": [],
    "pad": 0.25,
    "autoAct": true,
    "calm": true,
@@ -5957,6 +6507,7 @@
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [],
    "pad": 0.45,
    "autoAct": true,
    "calm": true,
@@ -6005,6 +6556,7 @@
      "size": 130
     }
    ],
+   "sfx": [],
    "autoAct": true,
    "calm": true,
    "hero": "leo"
