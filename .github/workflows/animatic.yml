@@ -30,7 +30,8 @@ jobs:
           durs = json.load(open(f"jobs/{job}/durs.json")); want = "${{ inputs.shots }}".strip()
           shots = [int(x) for x in want.split(',')] if want else list(range(len(durs)))
           fps = json.load(open(f"jobs/{job}/{job}.json")).get('fps', 24)
-          cost = {i: 150 + durs[i]*fps/step*20 for i in shots}     # ~150 s setup + ~20 s/frame
+          js = json.load(open(f"jobs/{job}/{job}.json"))
+          cost = {i: 150 + durs[i]*fps/step*(6 + 0.35*len(js['shots'][i].get('chars', []))) for i in shots}   # crowds dominate frame time
           n = max(1, min(n, len(shots), 20)); bins = [[0, []] for _ in range(n)]
           for i in sorted(shots, key=lambda i: -cost[i]):
               b = min(bins, key=lambda b: b[0]); b[0] += cost[i]; b[1].append(i)

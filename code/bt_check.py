@@ -128,7 +128,7 @@ def check(js, durs, only=None):
                     else: rz, note = O.target_rz(e, [x, y, 0], p, others)
                     st = dict(x=x, y=y, rz=rz, pose='snowman', note=note); hz = 5.25*e.get('s', 1.0); top = 6.9*e.get('s', 1.0)
                 else:
-                    st = O.actor_state(e, t, p, others); hz = 4.5; top = 5.6 if not any(a in e.get('acc', []) for a in ('tophat', 'fedora')) else 6.4
+                    st = O.actor_state(e, t, p, others); zz = e.get('z', 0) or 0; hz = 4.5+zz; top = (5.6 if not any(a in e.get('acc', []) for a in ('tophat', 'fedora')) else 6.4)+zz
                     if 'clamped' in st['note']: M('FIXED', f"{e.get('id')}: rz {e.get('rz')} would hide the face -> turned toward the camera")
                     if 'walk-without-to' in st['note']: M('FIXED', f"{e.get('id')}: walk pose without 'to' (walking in place) -> idle")
                     if e.get('to') and e.get('pose', 'idle') not in O.MOVE_POSES and e['kind'] == 'char' and st['note'] == 'travel': M('FIXED', f"{e.get('id')}: moving with pose {e.get('pose', 'idle')} -> walk/run while moving")
@@ -138,7 +138,7 @@ def check(js, durs, only=None):
                     for o in ob:
                         if math.hypot(st['x']-o[1], st['y']-o[2]) < o[3]+0.7: M('ERROR', f"{e.get('id')} stands inside the {o[0]} at ({o[1]:.0f},{o[2]:.0f})")
                         elif o[4] > hz and seg_dist((p[0], p[1]), (st['x'], st['y']), (o[1], o[2])) < o[3]*0.9 and math.hypot(p[0]-o[1], p[1]-o[2]) > o[3]: M('ERROR', f"{e.get('id')}'s face blocked by the {o[0]} at ({o[1]:.0f},{o[2]:.0f}) u={u:.2f}")
-                feet = O.project(p, l, lens, [st['x'], st['y'], 0.2]); tp = O.project(p, l, lens, [st['x'], st['y'], top])
+                feet = O.project(p, l, lens, [st['x'], st['y'], 0.2+(e.get('z', 0) or 0)]); tp = O.project(p, l, lens, [st['x'], st['y'], top])
                 dist = math.dist(p, head); nm = e.get('id', e['kind'])
                 if dist < 2.2: M('ERROR', f'camera inside {nm} (dist {dist:.1f})')
                 inframe = pr is not None and abs(pr[0]) < 0.95 and abs(pr[1]) < 0.97
@@ -185,6 +185,32 @@ def check(js, durs, only=None):
                 elif e.get('kind') != 'crowd': M('ERROR', f'{nm}: face never visible (back to camera)')
         for nm, hs in small.items():
             if max(hs) < 0.09: M('WARN', f'{nm}: tiny on screen ({max(hs)*50:.0f}% of frame height)')
+        # Dec 17 (long01 user verdict: 'bol rahe hain lekin face dusri taraf', mom's 'that's my son' with the camera elsewhere):
+        # whoever speaks must be in frame, facing the camera and big enough to read, most of the shot ('vo':true / 'reaction':true to skip)
+        if not sh.get('reaction'):
+            for e in A:
+                if not (e.get('talk') or e.get('focus')) or e.get('vo') or e['kind'] != 'char': continue
+                okf = 0; ins = 0; big = 0; n = 0
+                for u, p, l, S_ in snaps:
+                    if u < 0.12 or u > 0.88: continue
+                    st = next((s for s in S_ if s['e'] is e), None)
+                    if not st: continue
+                    n += 1; pr = st.get('pr')
+                    if pr is None or abs(pr[0]) > 0.9 or abs(pr[1]) > 0.95: continue
+                    ins += 1
+                    tocam = O.norm([p[0]-st['x'], p[1]-st['y'], 0])
+                    g = e.get('look')   # the HEAD turns to the look target on top of the body: judge the gaze, not the clamped body
+                    if g is None: g = next((b[3]['look'] for b in e.get('act', []) if len(b) > 3 and isinstance(b[3], dict) and 'look' in b[3]), None)
+                    if g is None and isinstance(e.get('rz'), (list, str)): g = e['rz']
+                    if isinstance(g, str): g = others.get(g) if g != 'cam' else p
+                    gv = O.norm([g[0]-st['x'], g[1]-st['y'], 0]) if isinstance(g, (list, tuple)) and math.hypot(g[0]-st['x'], g[1]-st['y']) > 0.3 else O.front(st['rz'])
+                    okf += O.dot(gv, tocam) > 0.35 and O.dot(O.front(st['rz']), tocam) > 0.3
+                    zz = e.get('z', 0) or 0; feet = O.project(p, l, lens, [st['x'], st['y'], 0.2+zz]); tp = O.project(p, l, lens, [st['x'], st['y'], 5.6+zz])
+                    big += bool(feet and tp and (tp[1]-feet[1]) > 0.28)
+                nm = e.get('id')
+                if n and ins < 0.6*n: M('ERROR', f'FOCUS {nm} is out of frame most of the line - put the camera on whoever talks (or "vo":true)')
+                elif n and okf < 0.6*n: M('ERROR', f'FOCUS {nm} faces away from the camera while talking - camera in front of the face (3/4 or front)')
+                elif n and big < 0.5*n: M('ERROR', f'FOCUS {nm} too small while talking (< 14% of frame height) - closer / longer lens')
         if A and not seen and not sh.get('insert'): M('WARN', 'nobody in frame (empty shot)')
         # Dec 10 (direct01 v2: the establishing shot was 60% empty floor): subjects must anchor the lower part of the frame
         if lowfeet and not sh.get('insert') and not cam.get('back') and not sh.get('allowFloor') and not all(c.get('sit') for c in A):   # seated people: legs/table fill the bottom

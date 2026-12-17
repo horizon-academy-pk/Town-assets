@@ -212,7 +212,7 @@ S(L('jake', 'Great. Then we already lost.'),   # 10 Jake turns away (facepalm), 
   [JAKE_C('grumpy', [[0, 'facepalm', 'grumpy'], [1.0, 'keep', 'angry']], rz='cam', look='cam'), P('leo', LINE['leo'], 'sad', [[0, 'keep', 'sad', {'look': H(JAKE)}]], rz=EAST, bg=True)],
   {'preset': 'ARC_MEDIUM', 'at': 'jake', 'yaw': 25}, **PR)
 S(L(N, "Leo didn't say a word. He just put his headphones on."),   # 11 ECU Leo: hands to the headphones, eyes close
-  [P('leo', LINE['leo'], 'sad', [[0, 'keep', 'sad', {'look': [8, -57, 3.0]}], [0.4*2.8, 'handshead', 'teary'], [0.75*2.8, 'keep', 'sleepy']], rz=[20, -62])],
+  [P('leo', LINE['leo'], 'sad', [[0, 'keep', 'sad', {'look': [8, -57, 3.0]}], [0.4*2.8, 'sigh', 'teary', {'look': [6, -62, 0.5]}], [0.75*2.8, 'keep', 'sad', {'look': [6, -62, 0.5]}]], rz=[20, -62])],
   {'preset': 'PUSH_ZOOM', 'at': 'leo', 'yaw': 35}, **PR, sfx=['heartbeat:0.25@0.2'])
 S(L(N, 'Sports Day was in ten days.'),   # 12 insert: the poster on the fence, push in
   [P('leo', (-4.0, -71.0), 'sad', [[0, 'keep', 'sad', {'look': [-20, -74, 6]}]], rz=[-20, -74], bg=True)],
@@ -534,6 +534,41 @@ S(L(N, 'Were you ever picked last? Tell me your story in the comments.'),   # 73
   C((40, 10, 46), (-40, 30, 70), (18, -58, 2), (0, -50, 0), 20, 'far', ease='inout', noPace=True), allowFloor=True, **TALK,
   overlays=[{'type': 'title', 'text': 'WERE YOU EVER|PICKED LAST?', 't': 0.4, 'dur': 4.0, 'y': 0.3, 'size': 110}], sfx=['crowd_cheer:0.3@0'])
 
+
+# ---------------- Dec 17 v2: LEO NARRATES (first person, one free Kokoro voice) ----------------
+# user: 'ek hi narrator ho, Leo khud, baqi saare scene wo bataye, visuals se scene samajh aayen' -> no character lip-sync at all
+NARR = ["Sports Day. Last lap. Everybody was watching me.", "The slowest kid in the whole school.", "Ten days ago, nobody wanted me on the team.",
+ "Every year at Sports Day, I finished last.", "Coach made Jake captain. He had to pick three runners.", "Jake picked fast. Ash. Then Mia.",
+ "Then there was one spot left. And one kid. Me.", "Jake asked if they could just run with three.", "",
+ "Coach said no. Four runners. I was on Jake's team.", "Jake said, great. Then we already lost.", "I didn't say a word. I just wanted to disappear.",
+ "Sports Day was in ten days.", "Day one. Six in the morning.", "My best friend Sam showed up as my coach.", "Sam had a bike, a whistle, and zero plan.",
+ "He kept yelling faster. I got slower.", "I looked back at Sam, and forgot to look forward.", "", "Sam's new rule. Eyes on the road.",
+ "Day two. I tripped over my own shoelace.", "Sam said that wasn't even a real obstacle.", "Day four. I was still slow. But now I had fans.",
+ "My mom made me a banner.", "It was bigger than our house.", "And on the porch, someone was watching every step.",
+ "Grandpa said I ran just like he used to.", "Slow?", "The slowest on his whole team.", "Then Grandpa opened an old box. Inside was a gold medal.",
+ "He won? But he was the slowest!", "His team had three fast kids. And him.", "Every other team dropped the baton. His team never did.",
+ "Races aren't won by legs, he said. They're won by hands.", "Fast kids lose relays all the time. They drop the baton.",
+ "Never look back. Open your hand. Trust the one behind you.", "So we practised the handoff. Again. And again. With my eyes closed.",
+ "Day nine. The last practice.", "Jake's team dropped the baton once.", "Twice.", "Jake could not believe it.",
+ "Then the baton reached me. Clean. Perfect. Gone.", "For the first time, Jake didn't laugh.", "What's harder? Being fast, or being trusted? Tell me below.",
+ "The night before Sports Day, I couldn't sleep.", "What if I let them down?", "Grandpa said, nobody remembers who was fastest. They remember who they could count on.",
+ "Sports Day.", "The whole town came to watch.", "And my mom brought the banner. Again.", "And there they were. Class Seven B. Undefeated for three years.",
+ "Their captain, Blake, called me their mascot.", "Then Jake said I was our anchor.", "Me? The anchor runs last. Everyone would see me lose.",
+ "Jake said, you never drop it. That's why.", "On your marks. Get set.", "", "Seven B flew ahead. Of course they did.", "Ash to Mia. Clean.",
+ "Then Seven B's runner looked back.", "And their baton hit the track.", "Mia to Jake. Seven B was still ahead. But closer.",
+ "I stood in the zone. The whole school was screaming.", "I heard Jake behind me. Open your hand!", "I didn't look back. I trusted the hand behind me.",
+ "And I ran.", "The slowest kid in school was in front.", "My legs were burning.", "But Seven B's anchor was the fastest kid in school.",
+ "Sam was screaming my name.", "Grandpa whispered, don't look back.", "Ten meters. Five.", "We hit the line together.", "Nobody breathed.",
+ "Then the scoreboard flashed.", "Seven A. By one hand.", "Sam went crazy.", "Jake said, told you. You never drop it.",
+ "In the stands, Grandpa held up his medal from nineteen seventy one.", "And Mom kept yelling, that's my son!", "Blake came over. Nice hands, anchor.",
+ "Thanks, I said. Nice running, captain.", "I'm still the slowest kid on the team.", "I'm just the one everybody trusts.",
+ "Were you ever picked last? Tell me your story in the comments."]
+assert len(NARR) == len(shots), (len(NARR), len(shots))
+for _i, _s in enumerate(shots):
+    if _s['line'] or NARR[_i]: _s['line'] = NARR[_i]; _s['_who'] = 'narrator'
+    for _c in _s['chars']: _c.pop('talk', None)
+VOICE['narrator'] = 3.0   # am_puck +3 semitones = a boy's voice
+
 # ---------------- acting filler: no character goes 2.2 s without a new beat (subtle face changes, the life layer does the rest) ----------------
 VAR = {'happy': 'joy', 'joy': 'happy', 'sad': 'teary', 'teary': 'sad', 'determined': 'proud', 'proud': 'determined', 'neutral': 'calm', 'calm': 'neutral',
        'excited': 'joy', 'worried': 'nervous', 'nervous': 'worried', 'smug': 'troll', 'troll': 'smug', 'angry': 'furious', 'furious': 'angry',
@@ -567,7 +602,7 @@ for i, s in enumerate(shots):
     if s['line'] and 'pad' not in s:
         sz = s['cam'].get('size') or {'EXTREME_WIDE': 'far', 'AERIAL_ORBIT': 'far', 'PULL_BACK_REVEAL': 'far', 'FAR_LONG_LENS': 'far', 'WIDE_ROOM': 'wide',
                                       'CRANE_UP_REVEAL': 'wide', 'WIDE_LOW_HERO': 'wide', 'WIDE_TO_CLOSE': 'wide', 'ECU_REVEAL': 'close'}.get(s['cam'].get('preset'), 'med')
-        s['pad'] = {'far': 1.6, 'wide': 1.15, 'insert': 0.8, 'close': 0.7}.get(sz, 0.65)
+        s['pad'] = {'far': 1.9, 'wide': 1.4, 'insert': 1.0, 'close': 0.9}.get(sz, 0.85)   # Dec 17 v2: visuals carry the story, give them time
         if s.get('chapter'): s['pad'] = max(s['pad'], 1.8)
         if s.get('punch'): s['pad'] = 0.6
 story = {'title': 'The Slowest Kid', 'slug': 'long01', 'aspect': '16:9', 'fps': 24, 'size': [450, 800], 'samples': 3, 'gpuSamples': 16,
@@ -605,6 +640,42 @@ if DURS and len(DURS) == len(shots):
     for i, sh in enumerate(shots): extend(sh, DURS[i]); fill(sh, DURS[i])
 else:
     for sh in shots: extend(sh, 99); sh['cam'].pop('_trk', None)
+
+# ---------------- Dec 17 v2 camera pass (user: 'face dusri taraf', handoff from behind, team pick unclear) ----------------
+import bt_orient as _O
+SUBJ = {4: 'coach', 7: 'jake', 9: 'coach', 10: 'jake', 14: 'sam', 16: 'sam', 19: 'sam', 21: 'sam', 23: 'mom', 24: 'leo', 26: 'grandpa', 27: 'leo', 28: 'grandpa',
+        30: 'leo', 31: 'grandpa', 32: 'grandpa', 33: 'grandpa', 40: 'jake', 45: 'leo', 46: 'grandpa', 49: 'mom', 51: 'blake', 52: 'jake',
+        53: 'leo', 54: 'jake', 63: 'jake', 69: 'sam', 70: 'grandpa', 76: 'sam', 77: 'jake', 79: 'mom', 80: 'blake', 81: 'leo'}
+def _ch(sh, i): return next((c for c in sh['chars'] if c.get('id') == i), None)
+def _gaze(e, x, y):
+    g = e.get('look')
+    if g is None: g = next((b[3]['look'] for b in e.get('act', []) if len(b) > 3 and isinstance(b[3], dict) and isinstance(b[3].get('look'), list)), None)
+    if not isinstance(g, list) and isinstance(e.get('rz'), list): g = e['rz']
+    if isinstance(g, list) and math.hypot(g[0]-x, g[1]-y) > 0.5: a = math.atan2(g[1]-y, g[0]-x); return math.cos(a), math.sin(a)
+    return None
+def SPKCAM(i, who, ang=38, dist=7.5, lens=26, dz=0.3, push=0.85, frame_with=None):
+    """camera in front of 'who' (ang degrees off his gaze, toward the side that also sees frame_with), easy push-in; follows him if he moves"""
+    sh = shots[i]; e = _ch(sh, who); Dd = DURS[i]
+    pts = []
+    for t in (0.0, Dd):
+        x, y, mv, k, d = _O.travel(e, t)
+        g = (d[0]/math.hypot(d[0], d[1]), d[1]/math.hypot(d[0], d[1])) if mv and d and math.hypot(d[0], d[1]) > 0.3 else _gaze(e, x, y) or (0.0, 1.0)
+        pts.append((x, y, g))
+    zh = (e.get('z', 0) or 0)+(3.3 if e.get('sit') else 4.4)
+    sg = 1
+    if frame_with:
+        o = _ch(sh, frame_with); x, y, g = pts[0]
+        if o: sg = 1 if (g[0]*(o['y']-y)-g[1]*(o['x']-x)) < 0 else -1   # turn to the side away from the partner so he stays in frame
+    def cam_for(x, y, g, dd):
+        a = math.atan2(g[1], g[0])+math.radians(ang)*sg; return [x+math.cos(a)*dd, y+math.sin(a)*dd, zh+dz]
+    (x0, y0, g0), (x1, y1, g1) = pts
+    c = C(cam_for(x0, y0, g0, dist), cam_for(x1, y1, g1, dist*push), [x0, y0, zh-0.2], [x1, y1, zh-0.2], lens, 'med', ease='linear' if (x0, y0) != (x1, y1) else 'inout')
+    sh['cam'] = c; sh['noPace'] = True
+for _i, _w in SUBJ.items():
+    _e = _ch(shots[_i], _w)
+    if _e: _e['focus'] = True
+
+exec(open(f'{D}/camfix.py').read()) if os.path.exists(f'{D}/camfix.py') else None
 json.dump(story, open(f'{D}/long01.json', 'w'), indent=1)
 open(f'{D}/lines.gen.txt', 'w').write('\n'.join(lines)+'\n')
 print(len(shots), 'shots')

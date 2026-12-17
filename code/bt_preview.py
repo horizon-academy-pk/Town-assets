@@ -12,7 +12,7 @@ LAND = str(JS.get('aspect', '9:16')).replace(' ', '') in ('16:9', 'landscape', '
 tmp = os.path.join(WORK, '_pv'); os.makedirs(tmp, exist_ok=True)
 lst = []; audio = []; sr = 24000; last = None
 for i, sh in enumerate(JS['shots']):
-    fs = sorted(glob.glob(f'{FR}/s{i:02d}_*.png'))
+    fs = sorted((glob.glob(f'{FR}/s{i:02d}_*.png') or glob.glob(f'{FR}/s{i:02d}_*.jpg')))
     if not fs: continue
     last = fs[-1]
     n = max(1, round(DURS[i]*FPS)); step = max(1, n//max(1, len(fs))) if len(fs) > 1 else n
@@ -28,13 +28,13 @@ for i, sh in enumerate(JS['shots']):
 lst.append(f"file '{last}'")
 open(f'{tmp}/list.txt', 'w').write('\n'.join(lst)); sf.write(f'{tmp}/a.wav', np.concatenate(audio), sr)
 out = os.path.join(WORK, 'preview.mp4')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/list.txt', '-i', f'{tmp}/a.wav', '-vf', 'fps=24,scale=' + ('480:270' if LAND else '270:480') + ',format=yuv420p',
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/list.txt', '-i', f'{tmp}/a.wav', '-vf', 'fps=24,scale=' + ('640:360' if LAND else '270:480') + ',format=yuv420p',
                 '-c:v', 'libx264', '-crf', '26', '-c:a', 'aac', '-b:a', '96k', '-shortest', out])
 print('preview', out)
 if '--sheets' in sys.argv:   # one sheet per shot: 8 moments, labelled with time + spoken word
     od = os.path.join(WORK, 'acting'); os.makedirs(od, exist_ok=True)
     for i, sh in enumerate(JS['shots']):
-        fs = sorted(glob.glob(f'{FR}/s{i:02d}_*.png'))
+        fs = sorted((glob.glob(f'{FR}/s{i:02d}_*.png') or glob.glob(f'{FR}/s{i:02d}_*.jpg')))
         if not fs: continue
         W = bt_act.words(sh.get('line', ''), os.path.join(WORK, 'audio', f's{i:02d}.wav'), DURS[i])
         pick = [fs[round(k*(len(fs)-1)/7)] for k in range(8)] if len(fs) >= 8 else fs

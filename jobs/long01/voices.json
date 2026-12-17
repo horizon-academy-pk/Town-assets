@@ -1,4 +1,1 @@
-{"narrator": ["am_liam", "en-us", 1.0],
- "leo": ["af_sky", "en-us", 1.0], "sam": ["am_puck", "en-us", 1.05], "jake": ["am_eric", "en-us", 1.0],
- "mia": ["af_bella", "en-us", 1.0], "coach": ["am_michael", "en-us", 1.0], "mom": ["af_heart", "en-us", 1.0],
- "grandpa": ["bm_lewis", "en-gb", 0.92], "blake": ["am_fenrir", "en-us", 1.0]}
+{"narrator": ["am_puck", "en-us", 1.0], "leo": ["af_sky", "en-us", 1.0], "sam": ["am_puck", "en-us", 1.05], "jake": ["am_eric", "en-us", 1.0], "mia": ["af_bella", "en-us", 1.0], "coach": ["am_michael", "en-us", 1.0], "mom": ["af_heart", "en-us", 1.0], "grandpa": ["bm_lewis", "en-gb", 0.92], "blake": ["am_fenrir", "en-us", 1.0]}

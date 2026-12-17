@@ -187,7 +187,7 @@
  },
  "shots": [
   {
-   "line": "Sports Day. Last lap. Everybody was watching one kid.",
+   "line": "Sports Day. Last lap. Everybody was watching me.",
    "chars": [
     {
      "id": "leo",
@@ -213,37 +213,29 @@
       ]
      ],
      "to": [
-      11.3,
+      -9.22,
       -54.7
      ],
-     "toDur": 6.11,
+     "toDur": 4.482,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       -54.69,
+       -54.4,
        -54.7
       ],
       [
-       -43.69,
+       -43.1,
        -54.7
       ],
       [
-       -32.7,
+       -31.81,
        -54.7
       ],
       [
-       -21.7,
-       -54.7
-      ],
-      [
-       -10.7,
-       -54.7
-      ],
-      [
-       0.3,
+       -20.51,
        -54.7
       ]
      ],
@@ -274,41 +266,33 @@
       ]
      ],
      "to": [
-      11.51,
+      -10.31,
       -50.5
      ],
-     "toDur": 6.11,
+     "toDur": 4.482,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       -60.13,
+       -60.35,
        -50.5
       ],
       [
-       -49.9,
+       -50.34,
        -50.5
       ],
       [
-       -39.66,
+       -40.33,
        -50.5
       ],
       [
-       -29.43,
+       -30.32,
        -50.5
       ],
       [
-       -19.19,
-       -50.5
-      ],
-      [
-       -8.96,
-       -50.5
-      ],
-      [
-       1.28,
+       -20.31,
        -50.5
       ]
      ]
@@ -348,11 +332,6 @@
        3.2,
        "keep",
        "happy"
-      ],
-      [
-       5.2,
-       "keep",
-       "joy"
       ]
      ],
      "z": 1.857,
@@ -405,11 +384,6 @@
        3.0,
        "keep",
        "joy"
-      ],
-      [
-       5.0,
-       "keep",
-       "happy"
       ]
      ],
      "z": 1.857,
@@ -460,11 +434,6 @@
        3.1,
        "keep",
        "happy"
-      ],
-      [
-       5.1,
-       "keep",
-       "joy"
       ]
      ],
      "z": 1.857,
@@ -514,11 +483,6 @@
        3.4,
        "keep",
        "bored"
-      ],
-      [
-       5.4,
-       "keep",
-       "deadpan"
       ],
       [
        1.0,
@@ -3678,8 +3642,9 @@
     "running_steps:0.35@0.4",
     "heartbeat:0.4@1.2"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.6
+   "pad": 1.9
   },
   {
    "line": "The slowest kid in the whole school.",
@@ -3703,21 +3668,21 @@
       ]
      ],
      "to": [
-      13.94,
+      7.39,
       -54.7
      ],
-     "toDur": 2.92,
+     "toDur": 2.4,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       -10.59,
+       -12.77,
        -54.7
       ],
       [
-       1.68,
+       -2.69,
        -54.7
       ]
      ],
@@ -3737,27 +3702,27 @@
        "angry"
       ],
       [
-       2.0,
+       0.9,
        "keep",
        "furious"
       ]
      ],
      "to": [
-      14.32,
+      7.36,
       -50.5
      ],
-     "toDur": 2.92,
+     "toDur": 2.4,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       -11.76,
+       -14.08,
        -50.5
       ],
       [
-       1.28,
+       -3.36,
        -50.5
       ]
      ],
@@ -3771,7 +3736,7 @@
      2.6
     ],
     "p1": [
-     16.04,
+     9.49,
      -63.7,
      2.6
     ],
@@ -3781,7 +3746,7 @@
      3.6
     ],
     "l1": [
-     14.99,
+     8.44,
      -54.7,
      3.6
     ],
@@ -3801,11 +3766,12 @@
     "running_steps:0.5@0",
     "breathing_heavy:0.4@0.3"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.65
+   "pad": 0.85
   },
   {
-   "line": "Ten days ago, nobody wanted him on the team.",
+   "line": "Ten days ago, nobody wanted me on the team.",
    "chars": [
     {
      "id": "leo",
@@ -3826,25 +3792,21 @@
       ]
      ],
      "to": [
-      48.47,
+      47.08,
       -54.7
      ],
-     "toDur": 3.26,
+     "toDur": 3.15,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       17.66,
+       20.62,
        -54.7
       ],
       [
-       27.93,
-       -54.7
-      ],
-      [
-       38.2,
+       33.85,
        -54.7
       ]
      ],
@@ -3859,7 +3821,7 @@
      4.6
     ],
     "p1": [
-     49.37,
+     47.98,
      -63.2,
      4.6
     ],
@@ -3869,7 +3831,7 @@
      3.6
     ],
     "l1": [
-     48.92,
+     47.53,
      -54.7,
      3.6
     ],
@@ -3896,11 +3858,12 @@
     "heartbeat:0.6@0",
     "record_scratch:0.4@2.0"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.7
+   "pad": 0.9
   },
   {
-   "line": "Every year at Sports Day, Leo finished last.",
+   "line": "Every year at Sports Day, I finished last.",
    "chars": [
     {
      "id": "tw1",
@@ -3925,11 +3888,6 @@
        2.0,
        "keep",
        "calm"
-      ],
-      [
-       4.0,
-       "keep",
-       "neutral"
       ],
       [
        1.0,
@@ -3973,11 +3931,6 @@
        "calm"
       ],
       [
-       4.2,
-       "keep",
-       "neutral"
-      ],
-      [
        1.0,
        "nod",
        "neutral"
@@ -4017,11 +3970,6 @@
        2.4,
        "keep",
        "calm"
-      ],
-      [
-       4.4,
-       "keep",
-       "neutral"
       ],
       [
        1.0,
@@ -4222,11 +4170,6 @@
        "joy"
       ],
       [
-       4.0,
-       "keep",
-       "happy"
-      ],
-      [
        1.0,
        "nod",
        "happy"
@@ -4260,11 +4203,6 @@
        2.0,
        "keep",
        "troll"
-      ],
-      [
-       4.0,
-       "keep",
-       "smug"
       ],
       [
        1.0,
@@ -4329,11 +4267,12 @@
     "whistle_blow:0.35@0.2",
     "kid_laugh:0.15@1.5"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.8
+   "pad": 1.9
   },
   {
-   "line": "Relay team! Jake, you're captain. Pick your three.",
+   "line": "Coach made Jake captain. He had to pick three runners.",
    "chars": [
     {
      "id": "tw1",
@@ -4358,11 +4297,6 @@
        2.0,
        "keep",
        "calm"
-      ],
-      [
-       4.0,
-       "keep",
-       "neutral"
       ],
       [
        1.0,
@@ -4675,7 +4609,7 @@
       -51,
       4.4
      ],
-     "talk": true
+     "focus": true
     },
     {
      "id": "jake",
@@ -4709,36 +4643,36 @@
    ],
    "cam": {
     "p0": [
-     40,
-     -20,
-     14
+     6.41,
+     -46.12,
+     4.7
     ],
     "p1": [
-     5.5,
-     -41.0,
-     6.0
+     7.32,
+     -46.78,
+     4.7
     ],
     "l0": [
-     4,
-     -52,
-     3.5
+     12.5,
+     -50.5,
+     4.2
     ],
     "l1": [
-     12.0,
-     -53.0,
-     4.0
+     12.5,
+     -50.5,
+     4.2
     ],
-    "lens": 20,
+    "lens": 26,
     "dist": 1.0,
-    "size": "wide",
-    "ease": "out",
-    "chain": true
+    "size": "med",
+    "ease": "inout"
    },
    "set": "school_track",
    "look": "pov_sun",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.15
+   "pad": 1.4
   },
   {
    "line": "Jake picked fast. Ash. Then Mia.",
@@ -4886,11 +4820,6 @@
        }
       ],
       [
-       2.6,
-       "keep",
-       "calm"
-      ],
-      [
        1.0,
        "nod",
        "neutral"
@@ -4927,11 +4856,6 @@
        }
       ],
       [
-       2.8,
-       "keep",
-       "calm"
-      ],
-      [
        1.0,
        "nod",
        "neutral"
@@ -4964,11 +4888,6 @@
        0.9,
        "fistpump",
        "proud"
-      ],
-      [
-       2.9,
-       "keep",
-       "determined"
       ]
      ],
      "to": [
@@ -5051,11 +4970,6 @@
          4.4
         ]
        }
-      ],
-      [
-       3.0,
-       "keep",
-       "troll"
       ]
      ],
      "bg": false,
@@ -5108,26 +5022,26 @@
    ],
    "cam": {
     "p0": [
-     35,
-     -42,
-     9.5
+     19.0,
+     -53.0,
+     5.6
     ],
     "p1": [
-     35,
-     -64,
-     9.0
+     18.5,
+     -57.0,
+     5.4
     ],
     "l0": [
-     4,
-     -50,
-     3.4
+     2.0,
+     -50.0,
+     3.6
     ],
     "l1": [
-     7,
-     -58,
+     4.0,
+     -58.0,
      3.4
     ],
-    "lens": 20,
+    "lens": 24,
     "dist": 1.0,
     "size": "wide",
     "ease": "inout"
@@ -5139,10 +5053,11 @@
     "footsteps_gravel:0.3@0.4",
     "footsteps_gravel:0.3@1.2"
    ],
-   "pad": 1.15
+   "vpitch": 3.0,
+   "pad": 1.4
   },
   {
-   "line": "Then there was one spot left. And one kid.",
+   "line": "Then there was one spot left. And one kid. Me.",
    "chars": [
     {
      "id": "leo",
@@ -5359,24 +5274,24 @@
    ],
    "cam": {
     "p0": [
-     0.0,
-     -24.0,
-     15.0
+     9.5,
+     -46.0,
+     5.4
     ],
     "p1": [
-     2.0,
-     -30.0,
-     11.0
+     8.5,
+     -47.5,
+     5.2
     ],
     "l0": [
-     0,
-     -55.4,
-     2.0
+     4.0,
+     -58.0,
+     3.4
     ],
     "l1": [
-     0,
-     -55.4,
-     2.6
+     3.5,
+     -57.5,
+     3.4
     ],
     "lens": 22,
     "dist": 1.0,
@@ -5390,10 +5305,11 @@
    "sfx": [
     "crickets:0.25@0.3"
    ],
-   "pad": 0.4
+   "pad": 0.4,
+   "vpitch": 3.0
   },
   {
-   "line": "Coach... can we just run with three?",
+   "line": "Jake asked if they could just run with three.",
    "chars": [
     {
      "id": "jake",
@@ -5436,7 +5352,7 @@
       12.5,
       -50.5
      ],
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
@@ -5473,7 +5389,7 @@
    "sfx": [
     "record_scratch:0.3@0.1"
    ],
-   "vpitch": 1.2,
+   "vpitch": 3.0,
    "pad": 0.6
   },
   {
@@ -5602,10 +5518,11 @@
    "dur": 1.7,
    "sfx": [
     "kid_laugh:0.5@0.0"
-   ]
+   ],
+   "vpitch": 3.0
   },
   {
-   "line": "Four runners, Jake. Leo's on your team.",
+   "line": "Coach said no. Four runners. I was on Jake's team.",
    "chars": [
     {
      "id": "coach",
@@ -5637,6 +5554,11 @@
          4.0
         ]
        }
+      ],
+      [
+       3.0,
+       "keep",
+       "proud"
       ]
      ],
      "prop": "clipboard",
@@ -5650,21 +5572,44 @@
       8,
       -60
      ],
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
-    "preset": "LOW_WIDE_CLOSE",
-    "at": "coach",
-    "yaw": 60
+    "p0": [
+     16.52,
+     -56.83,
+     4.7
+    ],
+    "p1": [
+     15.92,
+     -55.88,
+     4.7
+    ],
+    "l0": [
+     12.5,
+     -50.5,
+     4.2
+    ],
+    "l1": [
+     12.5,
+     -50.5,
+     4.2
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
    },
    "set": "school_track",
    "look": "pov_sun",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85,
+   "noPace": true
   },
   {
-   "line": "Great. Then we already lost.",
+   "line": "Jake said, great. Then we already lost.",
    "chars": [
     {
      "id": "jake",
@@ -5686,7 +5631,7 @@
      ],
      "rz": "cam",
      "look": "cam",
-     "talk": true
+     "focus": true
     },
     {
      "id": "leo",
@@ -5733,11 +5678,11 @@
    "set": "school_track",
    "look": "pov_sun",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
-   "vpitch": 1.2,
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85
   },
   {
-   "line": "Leo didn't say a word. He just put his headphones on.",
+   "line": "I didn't say a word. I just wanted to disappear.",
    "chars": [
     {
      "id": "leo",
@@ -5760,13 +5705,27 @@
       ],
       [
        1.1199999999999999,
-       "handshead",
-       "teary"
+       "sigh",
+       "teary",
+       {
+        "look": [
+         6,
+         -62,
+         0.5
+        ]
+       }
       ],
       [
        2.0999999999999996,
        "keep",
-       "sleepy"
+       "sad",
+       {
+        "look": [
+         6,
+         -62,
+         0.5
+        ]
+       }
       ]
      ],
      "rz": [
@@ -5786,7 +5745,8 @@
    "sfx": [
     "heartbeat:0.25@0.2"
    ],
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85
   },
   {
    "line": "Sports Day was in ten days.",
@@ -5809,11 +5769,6 @@
          6
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "teary"
       ],
       [
        1.0,
@@ -5872,7 +5827,8 @@
    "sfx": [
     "clock_tick:0.35@0"
    ],
-   "pad": 0.8
+   "vpitch": 3.0,
+   "pad": 1.0
   },
   {
    "line": "Day one. Six in the morning.",
@@ -5897,9 +5853,9 @@
      ],
      "to": [
       1.5,
-      17.25
+      19.2585
      ],
-     "toDur": 3.5,
+     "toDur": 3.191,
      "ease": "linear",
      "pose": "run"
     },
@@ -5923,9 +5879,9 @@
      ],
      "to": [
       -1.4,
-      17.25
+      19.2585
      ],
-     "toDur": 3.5,
+     "toDur": 3.191,
      "ease": "linear",
      "ride": "#2e86de"
     }
@@ -5938,7 +5894,7 @@
     ],
     "p1": [
      3.5,
-     6.25,
+     8.26,
      5.0
     ],
     "l0": [
@@ -5948,7 +5904,7 @@
     ],
     "l1": [
      2.0,
-     18.25,
+     20.26,
      3.8
     ],
     "lens": 20,
@@ -5965,7 +5921,7 @@
    "bins": [
     [
      9.4,
-     -48.2,
+     -37.4,
      null
     ]
    ],
@@ -5989,17 +5945,18 @@
     "morning_birds:0.4@0",
     "bike_bell:0.4@1.6"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.8
+   "pad": 1.9
   },
   {
-   "line": "Coach Sam is here! Let's go, let's go!",
+   "line": "My best friend Sam showed up as my coach.",
    "chars": [
     {
      "id": "leo",
      "cast": "leo",
      "x": 1.5,
-     "y": 17.25,
+     "y": 19.26,
      "face": "tired",
      "act": [
       [
@@ -6009,7 +5966,7 @@
        {
         "look": [
          5,
-         11.25,
+         13.258500000000002,
          4.6
         ]
        }
@@ -6022,9 +5979,9 @@
      ],
      "to": [
       1.5,
-      -4.407999999999998
+      0.6425000000000018
      ],
-     "toDur": 3.332,
+     "toDur": 2.864,
      "ease": "linear",
      "pose": "run"
     },
@@ -6032,63 +5989,51 @@
      "id": "sam",
      "cast": "sam",
      "x": -1.4,
-     "y": 17.25,
+     "y": 19.26,
      "face": "excited",
      "act": [
       [
        0,
        "wave",
        "excited",
-       {
-        "look": [
-         1.5,
-         17.25,
-         4.4
-        ]
-       }
+       {}
       ],
       [
        1.0,
        "keep",
        "excited",
-       {
-        "look": [
-         1.5,
-         17.25,
-         4.4
-        ]
-       }
+       {}
       ]
      ],
      "to": [
       -1.4,
-      -4.407999999999998
+      0.6425000000000018
      ],
-     "toDur": 3.332,
+     "toDur": 2.864,
      "ease": "linear",
      "ride": "#2e86de",
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
     "p0": [
      3.5,
-     6.25,
+     8.26,
      5.0
     ],
     "p1": [
      3.0,
-     -12.41,
+     -7.36,
      4.6
     ],
     "l0": [
      2.0,
-     18.25,
+     20.26,
      3.8
     ],
     "l1": [
      0.5,
-     -4.41,
+     0.64,
      3.9
     ],
     "lens": 22,
@@ -6104,7 +6049,7 @@
    "bins": [
     [
      9.4,
-     -48.2,
+     -37.4,
      null
     ]
    ],
@@ -6113,9 +6058,9 @@
     -4.0,
     -90
    ],
-   "vpitch": 1.5,
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.65
+   "pad": 0.85
   },
   {
    "line": "Sam had a bike, a whistle, and zero plan.",
@@ -6124,7 +6069,7 @@
      "id": "leo",
      "cast": "leo",
      "x": 1.5,
-     "y": -4.41,
+     "y": 0.64,
      "face": "tired",
      "act": [
       [
@@ -6140,9 +6085,9 @@
      ],
      "to": [
       1.5,
-      -28.718
+      -17.921499999999998
      ],
-     "toDur": 3.74,
+     "toDur": 2.856,
      "ease": "linear",
      "pose": "run"
     },
@@ -6150,7 +6095,7 @@
      "id": "sam",
      "cast": "sam",
      "x": -1.4,
-     "y": -7.41,
+     "y": -2.36,
      "face": "smug",
      "act": [
       [
@@ -6171,9 +6116,9 @@
      ],
      "to": [
       -1.4,
-      -31.718
+      -20.921499999999998
      ],
-     "toDur": 3.74,
+     "toDur": 2.856,
      "ease": "linear",
      "ride": "#2e86de"
     }
@@ -6181,22 +6126,22 @@
    "cam": {
     "p0": [
      13,
-     -9.41,
+     -4.36,
      3.6
     ],
     "p1": [
      13,
-     -33.72,
+     -22.92,
      3.6
     ],
     "l0": [
      0,
-     -5.91,
+     -0.86,
      3.6
     ],
     "l1": [
      0,
-     -30.22,
+     -19.42,
      3.6
     ],
     "lens": 24,
@@ -6211,7 +6156,7 @@
    "bins": [
     [
      9.4,
-     -48.2,
+     -37.4,
      null
     ]
    ],
@@ -6223,17 +6168,18 @@
    "sfx": [
     "bike_bell:0.3@0.5"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.65
+   "pad": 0.85
   },
   {
-   "line": "Faster! Faster! Leo, that's slower!",
+   "line": "He kept yelling faster. I got slower.",
    "chars": [
     {
      "id": "leo",
      "cast": "leo",
      "x": 1.5,
-     "y": -28.72,
+     "y": -17.92,
      "face": "tired",
      "act": [
       [
@@ -6248,18 +6194,13 @@
        {
         "look": "cam"
        }
-      ],
-      [
-       2.9,
-       "keep",
-       "bored"
       ]
      ],
      "to": [
       1.5,
-      -34.218
+      -23.421499999999998
      ],
-     "toDur": 3.46,
+     "toDur": 2.37,
      "pose": "walk",
      "ease": "out"
     },
@@ -6267,71 +6208,54 @@
      "id": "sam",
      "cast": "sam",
      "x": -2.2,
-     "y": -26.72,
+     "y": -15.92,
      "face": "angry",
      "act": [
       [
        0,
        "point",
        "angry",
-       {
-        "look": [
-         1.5,
-         -31.718,
-         4.4
-        ]
-       }
+       {}
       ],
       [
        0.8,
        "shake",
        "furious",
-       {
-        "look": [
-         1.5,
-         -32.718,
-         4.4
-        ]
-       }
-      ],
-      [
-       2.8,
-       "keep",
-       "angry"
+       {}
       ]
      ],
      "to": [
       -2.2,
-      -49.86
+      -31.96
      ],
-     "toDur": 3.56,
+     "toDur": 2.47,
      "ease": "linear",
      "ride": "#2e86de",
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
     "p0": [
      2.8,
-     -42.72,
+     -31.92,
      4.2
     ],
     "p1": [
      2.8,
-     -45.72,
+     -34.92,
      4.2
     ],
     "l0": [
-     2.8,
-     -28.72,
+     0.3,
+     -17.92,
      4.0
     ],
     "l1": [
-     2.8,
-     -32.72,
+     0.3,
+     -21.92,
      4.0
     ],
-    "lens": 22,
+    "lens": 20,
     "dist": 1.0,
     "size": "med",
     "ease": "linear",
@@ -6344,7 +6268,7 @@
    "bins": [
     [
      9.4,
-     -48.2,
+     -37.4,
      null
     ]
    ],
@@ -6357,18 +6281,18 @@
    "sfx": [
     "slide_whistle:0.35@0.9"
    ],
-   "vpitch": 1.5,
+   "vpitch": 3.0,
    "noPace": true,
    "pad": 0.6
   },
   {
-   "line": "Leo looked back at Sam, and forgot to look forward.",
+   "line": "I looked back at Sam, and forgot to look forward.",
    "chars": [
     {
      "id": "leo",
      "cast": "leo",
      "x": 6.8,
-     "y": -32.22,
+     "y": -21.42,
      "face": "laugh",
      "act": [
       [
@@ -6378,7 +6302,7 @@
        {
         "look": [
          5,
-         -22.218000000000004,
+         -11.421499999999998,
          4.4
         ]
        }
@@ -6390,7 +6314,7 @@
        {
         "look": [
          5,
-         -22.218000000000004,
+         -11.421499999999998,
          4.4
         ]
        }
@@ -6403,9 +6327,9 @@
      ],
      "to": [
       8.6,
-      -45.0
+      -34.199999999999996
      ],
-     "toDur": 4.24,
+     "toDur": 2.98,
      "ease": "linear",
      "pose": "run"
     },
@@ -6413,7 +6337,7 @@
      "id": "sam",
      "cast": "sam",
      "x": 4.0,
-     "y": -27.22,
+     "y": -16.42,
      "face": "laugh",
      "act": [
       [
@@ -6423,7 +6347,7 @@
        {
         "look": [
          7.5,
-         -34.218,
+         -23.421499999999998,
          4.4
         ]
        }
@@ -6436,9 +6360,9 @@
      ],
      "to": [
       4.0,
-      -55.43
+      -36.41
      ],
-     "toDur": 4.34,
+     "toDur": 3.08,
      "ease": "linear",
      "ride": "#2e86de",
      "bg": true
@@ -6447,22 +6371,22 @@
    "cam": {
     "p0": [
      5.6,
-     -57.2,
+     -46.4,
      2.4
     ],
     "p1": [
      5.9,
-     -55.7,
+     -44.9,
      2.6
     ],
     "l0": [
      9.0,
-     -40.22,
+     -29.42,
      3.8
     ],
     "l1": [
      9.8,
-     -45.2,
+     -34.4,
      3.6
     ],
     "lens": 22,
@@ -6477,7 +6401,7 @@
    "bins": [
     [
      9.4,
-     -48.2,
+     -37.4,
      null
     ]
    ],
@@ -6489,8 +6413,9 @@
    "sfx": [
     "running_steps:0.3@0"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.65
+   "pad": 0.85
   },
   {
    "line": "",
@@ -6499,7 +6424,7 @@
      "id": "leo",
      "cast": "leo",
      "x": 9.7,
-     "y": -45.0,
+     "y": -34.2,
      "face": "surprised",
      "act": [
       [
@@ -6518,7 +6443,7 @@
      ],
      "to": [
       10.0,
-      -46.800000000000004
+      -36.0
      ],
      "toDur": 0.3,
      "pose": "run",
@@ -6528,7 +6453,7 @@
      "id": "sam",
      "cast": "sam",
      "x": 4.0,
-     "y": -36.2,
+     "y": -25.4,
      "face": "shocked",
      "act": [
       [
@@ -6538,7 +6463,7 @@
        {
         "look": [
          10,
-         -48.2,
+         -37.4,
          3
         ]
        }
@@ -6550,7 +6475,7 @@
        {
         "look": [
          10,
-         -48.2,
+         -37.4,
          3
         ]
        }
@@ -6558,7 +6483,7 @@
      ],
      "to": [
       5.11,
-      -51.76
+      -40.96
      ],
      "toDur": 2.0,
      "ride": "#2e86de",
@@ -6568,22 +6493,22 @@
    "cam": {
     "p0": [
      -2.0,
-     -58.2,
+     -47.4,
      5.2
     ],
     "p1": [
      -1.4,
-     -57.2,
+     -46.4,
      5.0
     ],
     "l0": [
      8.6,
-     -47.2,
+     -36.4,
      2.6
     ],
     "l1": [
      8.6,
-     -47.2,
+     -36.4,
      2.6
     ],
     "lens": 22,
@@ -6598,7 +6523,7 @@
    "bins": [
     [
      9.4,
-     -48.2,
+     -37.4,
      0.28
     ]
    ],
@@ -6618,16 +6543,17 @@
     "trash_can_crash:0.7@0.26",
     "boing:0.5@0.4",
     "body_fall:0.5@0.5"
-   ]
+   ],
+   "vpitch": 3.0
   },
   {
-   "line": "Okay. New rule. Eyes on the road.",
+   "line": "Sam's new rule. Eyes on the road.",
    "chars": [
     {
      "id": "leo",
      "cast": "leo",
      "x": 10.0,
-     "y": -46.8,
+     "y": -36.0,
      "face": "dizzy",
      "act": [
       [
@@ -6650,7 +6576,7 @@
      "id": "sam",
      "cast": "sam",
      "x": 6.2,
-     "y": -47.2,
+     "y": -36.4,
      "face": "deadpan",
      "act": [
       [
@@ -6660,7 +6586,7 @@
        {
         "look": [
          10,
-         -46.800000000000004,
+         -36.0,
          0.5
         ]
        }
@@ -6672,28 +6598,41 @@
        {
         "look": [
          10,
-         -60.2,
+         -49.4,
          1
         ]
        }
-      ],
-      [
-       2.8,
-       "keep",
-       "bored"
       ]
      ],
      "ride": "#2e86de",
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
-    "preset": "TOPDOWN_DESCEND",
-    "at": [
-     8.4,
-     -47.0,
-     0
-    ]
+    "p0": [
+     12.56,
+     -40.37,
+     4.7
+    ],
+    "p1": [
+     11.61,
+     -39.78,
+     4.7
+    ],
+    "l0": [
+     6.2,
+     -36.4,
+     4.2
+    ],
+    "l1": [
+     6.2,
+     -36.4,
+     4.2
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
    },
    "set": "elm_street",
    "look": "pov_dawn",
@@ -6702,7 +6641,7 @@
    "bins": [
     [
      9.4,
-     -48.2,
+     -37.4,
      -5.0
     ]
    ],
@@ -6714,11 +6653,12 @@
    "sfx": [
     "morning_birds:0.25@0"
    ],
-   "vpitch": 1.5,
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85,
+   "noPace": true
   },
   {
-   "line": "Day two. Leo tripped over his own shoelace.",
+   "line": "Day two. I tripped over my own shoelace.",
    "chars": [
     {
      "id": "leo",
@@ -6741,11 +6681,6 @@
        1.35,
        "fall",
        "dizzy"
-      ],
-      [
-       3.35,
-       "keep",
-       "deadpan"
       ]
      ],
      "to": [
@@ -6777,9 +6712,9 @@
      ],
      "to": [
       5.0,
-      11.3
+      19.64
      ],
-     "toDur": 3.8,
+     "toDur": 2.52,
      "ease": "linear",
      "ride": "#2e86de",
      "bg": true
@@ -6836,10 +6771,11 @@
     "boing:0.4@1.35"
    ],
    "pad": 0.6,
+   "vpitch": 3.0,
    "noPace": true
   },
   {
-   "line": "That is not even a real obstacle!",
+   "line": "Sam said that wasn't even a real obstacle.",
    "chars": [
     {
      "id": "sam",
@@ -6871,7 +6807,7 @@
       1.5,
       18
      ],
-     "talk": true
+     "focus": true
     },
     {
      "id": "leo",
@@ -6920,11 +6856,11 @@
    "sfx": [
     "crickets:0.3@1.4"
    ],
-   "vpitch": 1.5,
+   "vpitch": 3.0,
    "pad": 0.6
   },
   {
-   "line": "Day four. Leo was still slow. But now he had fans.",
+   "line": "Day four. I was still slow. But now I had fans.",
    "chars": [
     {
      "id": "leo",
@@ -6942,18 +6878,13 @@
        2.0,
        "keep",
        "determined"
-      ],
-      [
-       4.0,
-       "keep",
-       "tired"
       ]
      ],
      "to": [
       2.0,
-      -21.41
+      -17.23
      ],
-     "toDur": 5.09,
+     "toDur": 4.31,
      "pose": "run",
      "ease": "linear"
     },
@@ -6980,11 +6911,6 @@
        2.0,
        "keep",
        "joy"
-      ],
-      [
-       4.0,
-       "keep",
-       "excited"
       ]
      ],
      "rz": [
@@ -7015,11 +6941,6 @@
        2.0,
        "keep",
        "joy"
-      ],
-      [
-       4.0,
-       "keep",
-       "happy"
       ],
       [
        1.0,
@@ -7099,10 +7020,11 @@
     "morning_birds:0.3@0",
     "running_steps:0.25@0"
    ],
+   "vpitch": 3.0,
    "pad": 1.8
   },
   {
-   "line": "Look, sweetie! I made you a banner!",
+   "line": "My mom made me a banner.",
    "chars": [
     {
      "id": "mom",
@@ -7134,18 +7056,13 @@
          4.4
         ]
        }
-      ],
-      [
-       3.0,
-       "keep",
-       "joy"
       ]
      ],
      "rz": [
       4,
       -8
      ],
-     "talk": true
+     "focus": true
     },
     {
      "id": "leo",
@@ -7177,11 +7094,6 @@
          8
         ]
        }
-      ],
-      [
-       2.9,
-       "keep",
-       "gasp"
       ],
       [
        1.0,
@@ -7229,10 +7141,11 @@
     "pop:0.35@0.3",
     "fanfare:0.25@0.9"
    ],
-   "pad": 1.15
+   "vpitch": 3.0,
+   "pad": 1.4
   },
   {
-   "line": "Mom, it's bigger than our house.",
+   "line": "It was bigger than our house.",
    "chars": [
     {
      "id": "leo",
@@ -7256,7 +7169,7 @@
       ]
      ],
      "rz": "cam",
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
@@ -7289,7 +7202,7 @@
    "sfx": [
     "crickets:0.3@0.2"
    ],
-   "vpitch": 1.5,
+   "vpitch": 3.0,
    "pad": 0.6
   },
   {
@@ -7379,10 +7292,11 @@
    "sfx": [
     "clock_tick:0.15@0"
    ],
-   "pad": 1.6
+   "vpitch": 3.0,
+   "pad": 1.9
   },
   {
-   "line": "You run just like I used to.",
+   "line": "Grandpa said I ran just like he used to.",
    "chars": [
     {
      "id": "grandpa",
@@ -7413,7 +7327,7 @@
       1.5999999999999996,
       4.3
      ],
-     "talk": true
+     "focus": true
     },
     {
      "id": "leo",
@@ -7485,6 +7399,7 @@
    "set": "pov_home",
    "look": "pov_warm",
    "chapter": "Grandpa's Secret",
+   "vpitch": 3.0,
    "pad": 1.8
   },
   {
@@ -7549,7 +7464,7 @@
       1.5999999999999996,
       4.3
      ],
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
@@ -7581,11 +7496,11 @@
    "set": "pov_home",
    "look": "pov_warm",
    "dur": 1.4,
-   "vpitch": 1.5,
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85
   },
   {
-   "line": "The slowest on my whole team.",
+   "line": "The slowest on his whole team.",
    "chars": [
     {
      "id": "grandpa",
@@ -7600,7 +7515,7 @@
        "laugh"
       ],
       [
-       2.0,
+       0.9,
        "keep",
        "joy"
       ]
@@ -7616,7 +7531,7 @@
       1.5999999999999996,
       4.3
      ],
-     "talk": true
+     "focus": true
     },
     {
      "id": "leo",
@@ -7629,11 +7544,6 @@
        0.3,
        "keep",
        "surprised"
-      ],
-      [
-       2.3,
-       "keep",
-       "curious"
       ],
       [
        1.0,
@@ -7685,10 +7595,11 @@
    "sfx": [
     "kid_laugh:0.1@0.2"
    ],
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85
   },
   {
-   "line": "Grandpa opened an old box. Inside was a gold medal.",
+   "line": "Then Grandpa opened an old box. Inside was a gold medal.",
    "chars": [
     {
      "id": "grandpa",
@@ -7769,10 +7680,11 @@
     "box_open:0.5@0.9",
     "fanfare:0.2@1.5"
    ],
-   "pad": 0.8
+   "vpitch": 3.0,
+   "pad": 1.0
   },
   {
-   "line": "You won? But you were the slowest!",
+   "line": "He won? But he was the slowest!",
    "chars": [
     {
      "id": "grandpa",
@@ -7787,7 +7699,7 @@
        "proud"
       ],
       [
-       2.0,
+       0.9,
        "keep",
        "determined"
       ]
@@ -7842,7 +7754,7 @@
       1.5999999999999996,
       4.3
      ],
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
@@ -7880,11 +7792,11 @@
     0,
     true
    ],
-   "vpitch": 1.5,
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85
   },
   {
-   "line": "My team had three fast kids. And me.",
+   "line": "His team had three fast kids. And him.",
    "chars": [
     {
      "id": "grandpa",
@@ -7902,11 +7814,6 @@
        1.2,
        "laugh",
        "laugh"
-      ],
-      [
-       3.2,
-       "keep",
-       "joy"
       ]
      ],
      "sit": true,
@@ -7922,7 +7829,7 @@
      ],
      "prop": "medal",
      "propShow": "always",
-     "talk": true
+     "focus": true
     },
     {
      "id": "leo",
@@ -7940,11 +7847,6 @@
        1.3,
        "laugh",
        "giggle"
-      ],
-      [
-       3.3,
-       "keep",
-       "happy"
       ]
      ],
      "sit": true,
@@ -7995,10 +7897,11 @@
     0,
     true
    ],
-   "pad": 1.15
+   "vpitch": 3.0,
+   "pad": 1.4
   },
   {
-   "line": "Every other team dropped the baton. We never did.",
+   "line": "Every other team dropped the baton. His team never did.",
    "chars": [
     {
      "id": "grandpa",
@@ -8023,11 +7926,6 @@
        1.6,
        "nod",
        "proud"
-      ],
-      [
-       3.6,
-       "keep",
-       "determined"
       ]
      ],
      "sit": true,
@@ -8038,23 +7936,46 @@
       -1.1,
       1.5999999999999996
      ],
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
-    "preset": "LOW_WIDE_CLOSE",
-    "at": "grandpa",
-    "yaw": 200
+    "p0": [
+     -3.22,
+     3.09,
+     3.9
+    ],
+    "p1": [
+     -3.28,
+     1.97,
+     3.9
+    ],
+    "l0": [
+     -3.6,
+     -4.4,
+     3.4
+    ],
+    "l1": [
+     -3.6,
+     -4.4,
+     3.4
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
    },
    "set": "pov_home",
    "look": "pov_warm",
    "sfx": [
     "fanfare:0.12@1.5"
    ],
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85,
+   "noPace": true
   },
   {
-   "line": "Races aren't won by legs, Leo. They're won by hands.",
+   "line": "Races aren't won by legs, he said. They're won by hands.",
    "chars": [
     {
      "id": "grandpa",
@@ -8078,11 +7999,6 @@
        {
         "look": "cam"
        }
-      ],
-      [
-       3.81,
-       "keep",
-       "determined"
       ]
      ],
      "sit": true,
@@ -8090,7 +8006,7 @@
      "rz": "cam",
      "prop": "medal",
      "propShow": "always",
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
@@ -8103,7 +8019,8 @@
    "sfx": [
     "heartbeat:0.15@0"
    ],
-   "pad": 0.7
+   "vpitch": 3.0,
+   "pad": 0.9
   },
   {
    "line": "Fast kids lose relays all the time. They drop the baton.",
@@ -8229,7 +8146,8 @@
     "baton_drop:0.6@1.4",
     "clang_wobble:0.3@1.4"
    ],
-   "pad": 1.15
+   "vpitch": 3.0,
+   "pad": 1.4
   },
   {
    "line": "Never look back. Open your hand. Trust the one behind you.",
@@ -8266,7 +8184,10 @@
        }
       ]
      ],
-     "rz": "cam",
+     "rz": [
+      -1.0,
+      12.0
+     ],
      "prop": "baton",
      "propAt": 2.55
     },
@@ -8300,52 +8221,49 @@
          3.0
         ]
        }
-      ],
-      [
-       4.38,
-       "keep",
-       "determined"
       ]
      ],
      "prop": "baton",
      "propUntil": 2.652,
-     "rz": "cam",
-     "talk": true
+     "rz": [
+      -1.0,
+      12.0
+     ]
     }
    ],
    "cam": {
     "p0": [
      6.5,
-     4.0,
-     4.6
+     4.5,
+     4.9
     ],
     "p1": [
      5.8,
-     3.4,
-     4.6
+     4.0,
+     4.7
     ],
     "l0": [
      -1.0,
-     0.0,
-     4.0
+     -1.0,
+     3.5
     ],
     "l1": [
      -1.0,
-     0.2,
-     4.2
+     -1.0,
+     3.5
     ],
-    "lens": 26,
+    "lens": 22,
     "dist": 1.0,
-    "size": "med",
-    "ease": "inout",
-    "lens1": 34
+    "size": "wide",
+    "ease": "inout"
    },
    "set": "pov_home",
    "look": "pov_warm",
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85
   },
   {
-   "line": "So they practised the handoff. Again. And again. With their eyes closed.",
+   "line": "So we practised the handoff. Again. And again. With my eyes closed.",
    "chars": [
     {
      "id": "leo",
@@ -8380,7 +8298,10 @@
        "joy"
       ]
      ],
-     "rz": "cam",
+     "rz": [
+      -1.0,
+      12.0
+     ],
      "prop": "baton",
      "propAt": 1.0
     },
@@ -8433,33 +8354,36 @@
        "determined"
       ]
      ],
-     "rz": "cam",
+     "rz": [
+      -1.0,
+      12.0
+     ],
      "prop": "baton",
      "propUntil": 1.0
     }
    ],
    "cam": {
     "p0": [
-     5.5,
-     3.5,
-     6.5
+     7.5,
+     2.0,
+     5.2
     ],
     "p1": [
-     -6.5,
-     3.0,
-     6.5
+     5.0,
+     6.0,
+     5.0
     ],
     "l0": [
      -1.0,
      -1.2,
-     3.2
+     3.4
     ],
     "l1": [
      -1.0,
-     -1.2,
-     3.2
+     -0.8,
+     3.4
     ],
-    "lens": 20,
+    "lens": 22,
     "dist": 1.0,
     "size": "wide",
     "ease": "inout"
@@ -8469,7 +8393,8 @@
    "sfx": [
     "clock_tick:0.2@0"
    ],
-   "pad": 1.15
+   "vpitch": 3.0,
+   "pad": 1.4
   },
   {
    "line": "Day nine. The last practice.",
@@ -8648,8 +8573,9 @@
      "size": 110
     }
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.8
+   "pad": 1.9
   },
   {
    "line": "Jake's team dropped the baton once.",
@@ -8715,18 +8641,18 @@
       ]
      ],
      "to": [
-      -78.08,
-      51.63
+      -77.6,
+      51.79
      ],
-     "toDur": 2.03,
+     "toDur": 1.9739999999999998,
      "toAt": 0.6,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       -69.25,
-       53.91
+       -69.0,
+       53.96
       ]
      ],
      "bg": false
@@ -8778,8 +8704,9 @@
     "running_steps:0.3@0",
     "baton_drop:0.6@1.70"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.65
+   "pad": 0.85
   },
   {
    "line": "Twice.",
@@ -8910,10 +8837,11 @@
     "baton_drop:0.6@1.25",
     "crowd_ooh:0.2@1.2"
    ],
-   "pad": 1.15
+   "vpitch": 3.0,
+   "pad": 1.4
   },
   {
-   "line": "Who is even holding it right?!",
+   "line": "Jake could not believe it.",
    "chars": [
     {
      "id": "jake",
@@ -8940,7 +8868,7 @@
       ]
      ],
      "rz": "cam",
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
@@ -8961,11 +8889,11 @@
    "sfx": [
     "sad_trombone:0.25@1.1"
    ],
-   "vpitch": 1.2,
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85
   },
   {
-   "line": "Then the baton reached Leo. Clean. Perfect. Gone.",
+   "line": "Then the baton reached me. Clean. Perfect. Gone.",
    "chars": [
     {
      "id": "jake",
@@ -9030,33 +8958,20 @@
        1.85,
        "keep",
        "determined"
-      ],
-      [
-       3.85,
-       "keep",
-       "proud"
       ]
      ],
      "to": [
-      -19.16,
+      -31.9,
       -54.7
      ],
-     "toDur": 3.8599999999999994,
+     "toDur": 2.6470000000000002,
      "toAt": 0.7,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       -49.56,
-       -54.7
-      ],
-      [
-       -39.43,
-       -54.7
-      ],
-      [
-       -29.29,
+       -45.79,
        -54.7
       ]
      ],
@@ -9067,26 +8982,26 @@
    ],
    "cam": {
     "p0": [
-     -71.69,
-     -63.7,
-     1.9
+     -80.74,
+     -56.8,
+     5.4
     ],
     "p1": [
-     -45.69,
-     -63.7,
-     2.0
+     -44.36,
+     -57.83,
+     5.4
     ],
     "l0": [
-     -65.69,
-     -54.7,
-     3.3
-    ],
-    "l1": [
-     -41.69,
+     -59.69,
      -54.7,
      3.4
     ],
-    "lens": 20,
+    "l1": [
+     -27.93,
+     -55.18,
+     3.4
+    ],
+    "lens": 24,
     "dist": 1.0,
     "size": "med",
     "ease": "linear"
@@ -9098,8 +9013,9 @@
     "running_steps:0.4@0",
     "whoosh:0.35@1.45"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.65
+   "pad": 0.85
   },
   {
    "line": "For the first time, Jake didn't laugh.",
@@ -9177,7 +9093,8 @@
    "set": "school_track",
    "look": "pov_warm",
    "hdr": "kloppenheim_06_puresky",
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85
   },
   {
    "line": "What's harder? Being fast, or being trusted? Tell me below.",
@@ -9299,10 +9216,11 @@
      "size": 96
     }
    ],
-   "pad": 1.6
+   "vpitch": 3.0,
+   "pad": 1.9
   },
   {
-   "line": "The night before Sports Day, Leo couldn't sleep.",
+   "line": "The night before Sports Day, I couldn't sleep.",
    "chars": [
     {
      "id": "leo",
@@ -9361,10 +9279,11 @@
    "sfx": [
     "clock_tick:0.3@0"
    ],
-   "pad": 0.6
+   "pad": 0.6,
+   "vpitch": 3.0
   },
   {
-   "line": "Grandpa? What if I let them down?",
+   "line": "What if I let them down?",
    "chars": [
     {
      "id": "leo",
@@ -9386,12 +9305,7 @@
        }
       ],
       [
-       2.0,
-       "keep",
-       "teary"
-      ],
-      [
-       1.0,
+       0.92,
        "nod",
        "sad"
       ]
@@ -9402,7 +9316,7 @@
      ],
      "prop": "baton",
      "propShow": "always",
-     "talk": true
+     "focus": true
     },
     {
      "id": "grandpa",
@@ -9424,7 +9338,7 @@
        }
       ],
       [
-       2.0,
+       0.9,
        "keep",
        "neutral"
       ]
@@ -9443,22 +9357,40 @@
     }
    ],
    "cam": {
-    "preset": "ARC_MEDIUM",
-    "at": [
-     4.2,
-     -4.4,
-     0
+    "p0": [
+     -1.09,
+     -6.28,
+     4.7
     ],
-    "yaw": 150
+    "p1": [
+     0.03,
+     -6.33,
+     4.7
+    ],
+    "l0": [
+     6.4,
+     -6.6,
+     4.2
+    ],
+    "l1": [
+     6.4,
+     -6.6,
+     4.2
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
    },
    "set": "pov_home",
    "look": "pov_warm",
    "night": true,
-   "vpitch": 1.5,
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85,
+   "noPace": true
   },
   {
-   "line": "Nobody remembers who was fastest. They remember who they could count on.",
+   "line": "Grandpa said, nobody remembers who was fastest. They remember who they could count on.",
    "chars": [
     {
      "id": "grandpa",
@@ -9495,18 +9427,13 @@
        3.6,
        "keep",
        "determined"
-      ],
-      [
-       5.6,
-       "keep",
-       "proud"
       ]
      ],
      "rz": [
       6.4,
       -6.6
      ],
-     "talk": true
+     "focus": true
     },
     {
      "id": "leo",
@@ -9561,35 +9488,36 @@
    ],
    "cam": {
     "p0": [
-     6.6,
-     0.2,
-     5.0
+     2.91,
+     -9.64,
+     4.7
     ],
     "p1": [
-     6.2,
-     -0.1,
-     5.0
+     2.78,
+     -8.53,
+     4.7
     ],
     "l0": [
      2.0,
      -2.2,
-     4.9
+     4.2
     ],
     "l1": [
      2.0,
      -2.2,
-     4.9
+     4.2
     ],
     "lens": 26,
     "dist": 1.0,
-    "size": "close",
-    "ease": "inout",
-    "fstop": 2.8
+    "size": "med",
+    "ease": "inout"
    },
    "set": "pov_home",
    "look": "pov_warm",
    "night": true,
-   "pad": 0.8
+   "pad": 0.8,
+   "vpitch": 3.0,
+   "noPace": true
   },
   {
    "line": "Sports Day.",
@@ -14516,8 +14444,9 @@
     "crowd_stadium:0.5@0",
     "crowd_cheer:0.4@0"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.8
+   "pad": 1.9
   },
   {
    "line": "The whole town came to watch.",
@@ -16093,10 +16022,11 @@
     "crowd_cheer:0.5@0",
     "applause:0.3@0.6"
    ],
-   "pad": 1.15
+   "vpitch": 3.0,
+   "pad": 1.4
   },
   {
-   "line": "Go, Leo! That's my son!",
+   "line": "And my mom brought the banner. Again.",
    "chars": [
     {
      "id": "mom",
@@ -16137,7 +16067,7 @@
       -16.0,
       -40
      ],
-     "talk": true
+     "focus": true
     },
     {
      "id": "grandpa",
@@ -16297,6 +16227,7 @@
     "crowd_cheer:0.4@0",
     "cartoon_gulp:0.35@1.2"
    ],
+   "vpitch": 3.0,
    "pad": 0.6
   },
   {
@@ -16329,7 +16260,7 @@
       8.0,
       -47.5
      ],
-     "toDur": 5.48,
+     "toDur": 4.62,
      "pose": "walk",
      "ease": "out"
     },
@@ -16360,7 +16291,7 @@
       12.0,
       -47.5
      ],
-     "toDur": 5.48,
+     "toDur": 4.62,
      "pose": "walk",
      "ease": "out"
     },
@@ -16391,7 +16322,7 @@
       16.0,
       -47.5
      ],
-     "toDur": 5.48,
+     "toDur": 4.62,
      "pose": "walk",
      "ease": "out"
     },
@@ -16422,7 +16353,7 @@
       20.0,
       -47.5
      ],
-     "toDur": 5.48,
+     "toDur": 4.62,
      "pose": "walk",
      "ease": "out"
     }
@@ -16462,11 +16393,12 @@
     "footsteps_concrete:0.3@0",
     "heartbeat:0.3@0.4"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.15
+   "pad": 1.4
   },
   {
-   "line": "Nice team. Who's the last guy, your mascot?",
+   "line": "Their captain, Blake, called me their mascot.",
    "chars": [
     {
      "id": "blake",
@@ -16498,11 +16430,6 @@
          4.2
         ]
        }
-      ],
-      [
-       2.9,
-       "keep",
-       "smug"
       ]
      ],
      "rz": [
@@ -16515,7 +16442,7 @@
       4.6
      ],
      "bg": false,
-     "talk": true
+     "focus": true
     },
     {
      "id": "rd",
@@ -16530,7 +16457,7 @@
        "laugh"
       ],
       [
-       2.8,
+       0.9,
        "keep",
        "joy"
       ]
@@ -16569,11 +16496,6 @@
        2.0,
        "keep",
        "troll"
-      ],
-      [
-       4.0,
-       "keep",
-       "smug"
       ]
      ],
      "rz": [
@@ -16610,11 +16532,6 @@
        2.0,
        "keep",
        "troll"
-      ],
-      [
-       4.0,
-       "keep",
-       "smug"
       ]
      ],
      "rz": [
@@ -16651,11 +16568,6 @@
        2.0,
        "keep",
        "worried"
-      ],
-      [
-       4.0,
-       "keep",
-       "nervous"
       ],
       [
        1.0,
@@ -16699,11 +16611,6 @@
        "worried"
       ],
       [
-       4.0,
-       "keep",
-       "nervous"
-      ],
-      [
        1.0,
        "nod",
        "nervous"
@@ -16745,11 +16652,6 @@
        "worried"
       ],
       [
-       4.0,
-       "keep",
-       "nervous"
-      ],
-      [
        1.0,
        "nod",
        "nervous"
@@ -16789,11 +16691,6 @@
        2.0,
        "keep",
        "worried"
-      ],
-      [
-       4.0,
-       "keep",
-       "nervous"
       ],
       [
        1.0,
@@ -16847,11 +16744,11 @@
    "sfx": [
     "kid_laugh:0.2@1.2"
    ],
-   "vpitch": 1.2,
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85
   },
   {
-   "line": "He's our anchor.",
+   "line": "Then Jake said I was our anchor.",
    "chars": [
     {
      "id": "leo",
@@ -16873,9 +16770,9 @@
        }
       ],
       [
-       0.9,
-       "keep",
-       "curious"
+       1.0,
+       "nod",
+       "surprised"
       ]
      ],
      "rz": [
@@ -16931,7 +16828,7 @@
       4.6
      ],
      "bg": false,
-     "talk": true
+     "focus": true
     },
     {
      "id": "mia",
@@ -16953,9 +16850,9 @@
        }
       ],
       [
-       0.9,
-       "keep",
-       "worried"
+       1.0,
+       "nod",
+       "nervous"
       ]
      ],
      "rz": [
@@ -16989,9 +16886,9 @@
        }
       ],
       [
-       0.9,
-       "keep",
-       "worried"
+       1.0,
+       "nod",
+       "nervous"
       ]
      ],
      "rz": [
@@ -17019,11 +16916,11 @@
    "sfx": [
     "record_scratch:0.25@0"
    ],
-   "vpitch": 1.2,
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85
   },
   {
-   "line": "Me? Anchor runs last. Everyone will see if I lose.",
+   "line": "Me? The anchor runs last. Everyone would see me lose.",
    "chars": [
     {
      "id": "leo",
@@ -17071,25 +16968,46 @@
       -58.5,
       4.4
      ],
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
-    "preset": "MEDIUM_PUSH",
-    "at": "leo",
-    "yaw": 200,
-    "scale": 0.75
+    "p0": [
+     17.91,
+     -53.88,
+     4.7
+    ],
+    "p1": [
+     17.02,
+     -54.58,
+     4.7
+    ],
+    "l0": [
+     12.0,
+     -58.5,
+     4.2
+    ],
+    "l1": [
+     12.0,
+     -58.5,
+     4.2
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
    },
    "set": "school_track",
    "look": "pov_sun",
    "sportsday": true,
    "board": "img/board_blank.png",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
-   "vpitch": 1.5,
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85,
+   "noPace": true
   },
   {
-   "line": "You never drop it. That's why.",
+   "line": "Jake said, you never drop it. That's why.",
    "chars": [
     {
      "id": "jake",
@@ -17129,7 +17047,7 @@
      ],
      "prop": "baton",
      "propUntil": 0.9,
-     "talk": true
+     "focus": true
     },
     {
      "id": "leo",
@@ -17172,21 +17090,39 @@
     }
    ],
    "cam": {
-    "preset": "WIDE_GROUP_DOLLY",
-    "at": [
-     14.0,
-     -58.5,
-     0
+    "p0": [
+     10.09,
+     -53.88,
+     4.7
     ],
-    "yaw": 180
+    "p1": [
+     10.98,
+     -54.58,
+     4.7
+    ],
+    "l0": [
+     16.0,
+     -58.5,
+     4.2
+    ],
+    "l1": [
+     16.0,
+     -58.5,
+     4.2
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
    },
    "set": "school_track",
    "look": "pov_sun",
    "sportsday": true,
    "board": "img/board_blank.png",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
-   "vpitch": 1.2,
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85,
+   "noPace": true
   },
   {
    "line": "On your marks. Get set.",
@@ -17297,18 +17233,34 @@
      "rz": [
       30.0,
       -52
-     ],
-     "talk": true
+     ]
     }
    ],
    "cam": {
-    "preset": "LOW_TRACK_SIDE",
-    "at": [
-     31.0,
-     -52.0,
-     0
+    "p0": [
+     46.0,
+     -62.0,
+     3.4
     ],
-    "yaw": 270
+    "p1": [
+     45.0,
+     -61.0,
+     3.6
+    ],
+    "l0": [
+     31.0,
+     -50.0,
+     3.0
+    ],
+    "l1": [
+     31.0,
+     -50.0,
+     3.0
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
    },
    "set": "school_track",
    "look": "pov_sun",
@@ -17319,7 +17271,8 @@
     "crowd_ooh:0.2@0",
     "heartbeat:0.45@0.3"
    ],
-   "pad": 0.5
+   "pad": 0.5,
+   "vpitch": 3.0
   },
   {
    "line": "",
@@ -18369,6 +18322,7 @@
     "crowd_cheer:0.6@0.15",
     "running_steps:0.4@0.1"
    ],
+   "vpitch": 3.0,
    "noPace": true
   },
   {
@@ -18393,26 +18347,26 @@
       ]
      ],
      "to": [
-      101.97,
-      -35.08
+      100.61,
+      -36.64
      ],
-     "toDur": 4.16,
+     "toDur": 3.98,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       71.86,
-       -53.4
+       71.36,
+       -53.51
       ],
       [
-       83.16,
-       -49.55
+       82.22,
+       -49.98
       ],
       [
-       93.36,
-       -43.35
+       92.12,
+       -44.28
       ]
      ],
      "prop": "baton",
@@ -18437,30 +18391,30 @@
       ]
      ],
      "to": [
-      108.36,
-      -14.54
+      107.6,
+      -16.87
      ],
-     "toDur": 4.16,
+     "toDur": 3.98,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       78.85,
-       -46.85
+       78.39,
+       -47.03
       ],
       [
-       88.79,
-       -41.49
+       87.98,
+       -42.04
       ],
       [
-       97.29,
-       -34.06
+       96.28,
+       -35.13
       ],
       [
-       103.92,
-       -24.92
+       102.92,
+       -26.61
       ]
      ],
      "prop": "baton",
@@ -18469,28 +18423,28 @@
    ],
    "cam": {
     "p0": [
-     70,
-     -95,
-     34
+     68.59,
+     -66.17,
+     4.5
     ],
     "p1": [
-     125,
-     -45,
-     30
+     114.88,
+     -37.95,
+     4.5
     ],
     "l0": [
-     72,
-     -30,
-     2
+     66.19,
+     -54.35,
+     3.6
     ],
     "l1": [
-     98,
-     8,
-     2
+     104.5,
+     -31.82,
+     3.6
     ],
-    "lens": 24,
+    "lens": 22,
     "dist": 1.0,
-    "size": "far",
+    "size": "wide",
     "ease": "linear"
    },
    "set": "school_track",
@@ -18498,8 +18452,9 @@
    "sportsday": true,
    "board": "img/board_blank.png",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.6
+   "pad": 1.9
   },
   {
    "line": "Ash to Mia. Clean.",
@@ -18619,8 +18574,9 @@
     "running_steps:0.4@0",
     "crowd_cheer:0.3@1.20"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.65
+   "pad": 0.85
   },
   {
    "line": "Then Seven B's runner looked back.",
@@ -18700,18 +18656,18 @@
       ]
      ],
      "to": [
-      -72.93,
-      48.82
+      -73.47,
+      48.67
      ],
-     "toDur": 2.04,
+     "toDur": 2.121,
      "toAt": 0.3,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       -65.92,
-       50.15
+       -66.2,
+       50.12
       ]
      ],
      "bg": false
@@ -18748,8 +18704,9 @@
    "sportsday": true,
    "board": "img/board_blank.png",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.65
+   "pad": 0.85
   },
   {
    "line": "And their baton hit the track.",
@@ -18844,7 +18801,8 @@
     "baton_drop:0.7@0.4",
     "crowd_gasp:0.5@0.45"
    ],
-   "pad": 0.8
+   "vpitch": 3.0,
+   "pad": 1.0
   },
   {
    "line": "Mia to Jake. Seven B was still ahead. But closer.",
@@ -18865,42 +18823,33 @@
        2.0,
        "keep",
        "proud"
-      ],
-      [
-       4.0,
-       "keep",
-       "determined"
       ]
      ],
      "to": [
-      -105.39,
-      -30.53
+      -109.62,
+      -23.02
      ],
-     "toDur": 4.7,
+     "toDur": 4.026,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       -111.85,
-       17.43
+       -111.94,
+       17.17
       ],
       [
-       -114.16,
-       7.69
+       -114.23,
+       7.13
       ],
       [
-       -114.65,
-       -2.31
+       -114.61,
+       -3.15
       ],
       [
-       -113.31,
-       -12.23
-      ],
-      [
-       -110.19,
-       -21.75
+       -113.05,
+       -13.32
       ]
      ],
      "prop": "baton",
@@ -18922,38 +18871,29 @@
        2.0,
        "keep",
        "nervous"
-      ],
-      [
-       4.0,
-       "keep",
-       "worried"
       ]
      ],
      "to": [
-      -96.26,
-      -35.15
+      -101.4,
+      -28.92
      ],
-     "toDur": 4.7,
+     "toDur": 4.026,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       -110.12,
-       6.22
+       -110.21,
+       5.43
       ],
       [
-       -110.25,
-       -5.03
+       -110.06,
+       -6.62
       ],
       [
-       -107.89,
-       -16.04
-      ],
-      [
-       -103.14,
-       -26.25
+       -107.07,
+       -18.29
       ]
      ],
      "prop": "baton",
@@ -18996,11 +18936,12 @@
     "running_steps:0.4@0",
     "crowd_cheer:0.4@0"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.15
+   "pad": 1.4
   },
   {
-   "line": "Leo stood in the zone. The whole school was screaming.",
+   "line": "I stood in the zone. The whole school was screaming.",
    "chars": [
     {
      "id": "leo",
@@ -19032,11 +18973,6 @@
          4.4
         ]
        }
-      ],
-      [
-       3.6,
-       "keep",
-       "proud"
       ],
       [
        1.0,
@@ -19100,10 +19036,11 @@
     "crowd_stadium:0.6@0",
     "heartbeat:0.4@0.8"
    ],
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85
   },
   {
-   "line": "Leo! Open your hand!",
+   "line": "I heard Jake behind me. Open your hand!",
    "chars": [
     {
      "id": "jake",
@@ -19121,52 +19058,61 @@
        0.2,
        "keep",
        "excited"
+      ],
+      [
+       2.2,
+       "keep",
+       "joy"
       ]
      ],
      "to": [
-      -60.53,
+      -50.58,
       -54.7
      ],
-     "toDur": 2.122,
+     "toDur": 2.899,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       -73.95,
-       -52.89
+       -75.12,
+       -52.57
+      ],
+      [
+       -62.95,
+       -54.62
       ]
      ],
      "prop": "baton",
      "propShow": "always",
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
     "p0": [
-     -90.0,
-     -56.76,
-     4.2
+     -81.59,
+     -54.22,
+     4.6
     ],
     "p1": [
-     -59.35,
-     -64.2,
-     4.2
+     -45.65,
+     -61.08,
+     4.6
     ],
     "l0": [
-     -86.0,
-     -48.13,
-     3.6
+     -86.52,
+     -47.84,
+     4.2
     ],
     "l1": [
-     -59.93,
+     -50.58,
      -54.7,
-     3.6
+     4.2
     ],
-    "lens": 22,
+    "lens": 24,
     "dist": 1.0,
-    "size": "close",
+    "size": "med",
     "ease": "linear"
    },
    "set": "school_track",
@@ -19174,12 +19120,12 @@
    "sportsday": true,
    "board": "img/board_blank.png",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
-   "vpitch": 1.2,
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.7
+   "pad": 0.9
   },
   {
-   "line": "Leo didn't look back. He trusted the hand behind him.",
+   "line": "I didn't look back. I trusted the hand behind me.",
    "chars": [
     {
      "id": "jake",
@@ -19197,11 +19143,6 @@
        1.3,
        "reach",
        "determined"
-      ],
-      [
-       3.3,
-       "keep",
-       "proud"
       ]
      ],
      "to": [
@@ -19247,17 +19188,17 @@
       ]
      ],
      "to": [
-      -33.47,
+      -36.89,
       -54.7
      ],
-     "toDur": 2.76,
+     "toDur": 2.4,
      "toAt": 1.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       -46.58,
+       -48.29,
        -54.7
       ]
      ],
@@ -19268,23 +19209,23 @@
    ],
    "cam": {
     "p0": [
-     -65.69,
-     -64.2,
-     3.0
+     -85.62,
+     -55.06,
+     5.4
     ],
     "p1": [
-     -49.69,
-     -64.2,
-     3.0
+     -51.18,
+     -57.27,
+     5.4
     ],
     "l0": [
-     -65.69,
+     -59.69,
      -54.7,
      3.4
     ],
     "l1": [
-     -47.69,
-     -54.7,
+     -34.64,
+     -55.35,
      3.4
     ],
     "lens": 24,
@@ -19301,11 +19242,12 @@
     "heartbeat:0.5@0",
     "slow_mo_whoosh:0.4@1.85"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.65
+   "pad": 0.85
   },
   {
-   "line": "And Leo ran.",
+   "line": "And I ran.",
    "chars": [
     {
      "id": "leo",
@@ -19417,8 +19359,9 @@
     "crowd_cheer:0.6@0",
     "running_steps:0.5@0"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.15
+   "pad": 1.4
   },
   {
    "line": "The slowest kid in school was in front.",
@@ -19442,25 +19385,25 @@
       ]
      ],
      "to": [
-      27.62,
+      26.98,
       -54.7
      ],
-     "toDur": 3.32,
+     "toDur": 3.269,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       -3.75,
+       -3.91,
        -54.7
       ],
       [
-       6.71,
+       6.38,
        -54.7
       ],
       [
-       17.16,
+       16.68,
        -54.7
       ]
      ],
@@ -19486,25 +19429,25 @@
       ]
      ],
      "to": [
-      28.28,
+      27.59,
       -50.5
      ],
-     "toDur": 3.32,
+     "toDur": 3.269,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       -5.09,
+       -5.26,
        -50.5
       ],
       [
-       6.03,
+       5.69,
        -50.5
       ],
       [
-       17.15,
+       16.64,
        -50.5
       ]
      ],
@@ -19769,7 +19712,7 @@
      9.0
     ],
     "p1": [
-     16.02,
+     15.38,
      -74.7,
      9.0
     ],
@@ -19779,7 +19722,7 @@
      3.6
     ],
     "l1": [
-     14.82,
+     14.18,
      -54.7,
      3.6
     ],
@@ -19797,11 +19740,12 @@
    "sfx": [
     "crowd_cheer:0.6@0"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.15
+   "pad": 1.4
   },
   {
-   "line": "His legs were burning.",
+   "line": "My legs were burning.",
    "chars": [
     {
      "id": "leo",
@@ -19822,17 +19766,17 @@
       ]
      ],
      "to": [
-      42.49,
+      41.23,
       -54.7
      ],
-     "toDur": 2.1,
+     "toDur": 2.0,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       29.26,
+       28.63,
        -54.7
       ]
      ],
@@ -19847,7 +19791,7 @@
      1.2
     ],
     "p1": [
-     43.09,
+     41.83,
      -59.2,
      1.2
     ],
@@ -19857,7 +19801,7 @@
      3.6
     ],
     "l1": [
-     42.79,
+     41.53,
      -54.7,
      3.6
     ],
@@ -19875,8 +19819,9 @@
     "breathing_heavy:0.6@0",
     "running_steps:0.6@0"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.7
+   "pad": 0.9
   },
   {
    "line": "But Seven B's anchor was the fastest kid in school.",
@@ -19900,26 +19845,26 @@
       ]
      ],
      "to": [
-      83.51,
-      -44.69
+      81.46,
+      -45.72
      ],
-     "toDur": 3.51,
+     "toDur": 3.341,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       48.66,
+       48.08,
        -50.5
       ],
       [
-       60.59,
+       59.44,
        -50.5
       ],
       [
-       72.4,
-       -48.95
+       70.72,
+       -49.35
       ]
      ],
      "prop": "baton",
@@ -19944,26 +19889,26 @@
       ]
      ],
      "to": [
-      84.55,
-      -48.88
+      82.63,
+      -49.8
      ],
-     "toDur": 3.51,
+     "toDur": 3.341,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       52.29,
+       51.75,
        -54.7
       ],
       [
-       63.34,
-       -54.6
+       62.28,
+       -54.65
       ],
       [
-       74.23,
-       -52.82
+       72.69,
+       -53.21
       ]
      ],
      "prop": "baton",
@@ -19978,8 +19923,8 @@
      3.0
     ],
     "p1": [
-     81.78,
-     -37.68,
+     80.04,
+     -38.63,
      3.0
     ],
     "l0": [
@@ -19988,8 +19933,8 @@
      3.6
     ],
     "l1": [
-     84.31,
-     -44.27,
+     82.27,
+     -45.33,
      3.6
     ],
     "lens": 24,
@@ -20006,11 +19951,12 @@
     "heartbeat:0.5@0",
     "running_steps:0.5@0"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.65
+   "pad": 0.85
   },
   {
-   "line": "Run, Leo, run!",
+   "line": "Sam was screaming my name.",
    "chars": [
     {
      "id": "mom",
@@ -20139,7 +20085,7 @@
       -7.2,
       -40
      ],
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
@@ -20176,11 +20122,11 @@
    "sfx": [
     "crowd_cheer:0.5@0"
    ],
-   "vpitch": 1.5,
-   "pad": 1.15
+   "vpitch": 3.0,
+   "pad": 1.4
   },
   {
-   "line": "Don't look back. Don't look back.",
+   "line": "Grandpa whispered, don't look back.",
    "chars": [
     {
      "id": "grandpa",
@@ -20214,7 +20160,7 @@
      "prop": "medal",
      "propShow": "always",
      "rz": "cam",
-     "talk": true
+     "focus": true
     }
    ],
    "cam": {
@@ -20253,7 +20199,8 @@
    "sfx": [
     "heartbeat:0.6@0"
    ],
-   "pad": 0.7
+   "vpitch": 3.0,
+   "pad": 0.9
   },
   {
    "line": "Ten meters. Five.",
@@ -20277,17 +20224,17 @@
       ]
      ],
      "to": [
-      34.1,
+      31.01,
       -54.7
      ],
-     "toDur": 2.21,
+     "toDur": 1.901,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       23.05,
+       21.5,
        -54.7
       ]
      ],
@@ -20313,17 +20260,17 @@
       ]
      ],
      "to": [
-      35.1,
+      32.01,
       -50.5
      ],
-     "toDur": 2.21,
+     "toDur": 1.901,
      "toAt": 0.0,
      "ease": "linear",
      "pose": "run",
      "poseEnd": "run",
      "via": [
       [
-       24.05,
+       22.5,
        -50.5
       ]
      ],
@@ -20366,11 +20313,12 @@
    "sfx": [
     "heartbeat:0.7@0"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.65
+   "pad": 0.85
   },
   {
-   "line": "They hit the line together.",
+   "line": "We hit the line together.",
    "chars": [
     {
      "id": "leo",
@@ -20447,33 +20395,29 @@
    ],
    "cam": {
     "p0": [
-     30.5,
-     -52.6,
-     26
+     33.2,
+     -67.5,
+     7.0
     ],
     "p1": [
-     30.5,
-     -52.6,
-     24
+     32.8,
+     -67.0,
+     7.0
     ],
     "l0": [
      30.0,
-     -52.6,
-     0
+     -52.5,
+     3.0
     ],
     "l1": [
      30.0,
-     -52.6,
-     0
+     -52.5,
+     3.0
     ],
-    "lens": 22,
+    "lens": 26,
     "dist": 1.0,
     "size": "wide",
-    "ease": "linear",
-    "roll": [
-     0,
-     0
-    ]
+    "ease": "inout"
    },
    "allowFloor": true,
    "set": "school_track",
@@ -20485,11 +20429,11 @@
    "fx": [
     {
      "type": "flash",
-     "t": 0.55
+     "t": 0.38
     }
    ],
    "freeze": {
-    "t": 0.6,
+    "t": 0.42,
     "dur": 0.7,
     "label": "PHOTO FINISH",
     "cx": 960,
@@ -20500,8 +20444,9 @@
     "camera_shutter:0.6@0.55",
     "crowd_gasp:0.5@0.6"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.15
+   "pad": 1.4
   },
   {
    "line": "Nobody breathed.",
@@ -21808,6 +21753,7 @@
    "sfx": [
     "heartbeat:0.6@0"
    ],
+   "vpitch": 3.0,
    "pad": 1.8
   },
   {
@@ -21851,7 +21797,8 @@
     1.1,
     "img/board_7a.png"
    ],
-   "pad": 1.6
+   "vpitch": 3.0,
+   "pad": 1.9
   },
   {
    "line": "Seven A. By one hand.",
@@ -21891,10 +21838,11 @@
    "sfx": [
     "fanfare:0.5@0.1"
    ],
-   "pad": 0.8
+   "vpitch": 3.0,
+   "pad": 1.0
   },
   {
-   "line": "He did it! He did it!",
+   "line": "Sam went crazy.",
    "chars": [
     {
      "id": "f0_0",
@@ -23259,7 +23207,7 @@
        "joy"
       ],
       [
-       2.0,
+       0.9,
        "keep",
        "happy"
       ]
@@ -23292,7 +23240,7 @@
        "joy"
       ],
       [
-       2.0,
+       0.9,
        "keep",
        "happy"
       ]
@@ -23339,7 +23287,7 @@
       -7.2,
       -40
      ],
-     "talk": true
+     "focus": true
     },
     {
      "id": "vex",
@@ -23426,11 +23374,11 @@
     "crowd_cheer:0.9@0",
     "applause:0.6@0.2"
    ],
-   "vpitch": 1.5,
-   "pad": 1.15
+   "vpitch": 3.0,
+   "pad": 1.4
   },
   {
-   "line": "Told you. You never drop it.",
+   "line": "Jake said, told you. You never drop it.",
    "chars": [
     {
      "id": "leo",
@@ -23510,7 +23458,7 @@
      "toDur": 1.0,
      "pose": "run",
      "poseEnd": "idle",
-     "talk": true
+     "focus": true
     },
     {
      "id": "mia",
@@ -23568,13 +23516,30 @@
     }
    ],
    "cam": {
-    "preset": "ARC_MEDIUM",
-    "at": [
-     58.5,
-     -54.7,
-     0
+    "p0": [
+     69.0,
+     -63.0,
+     5.4
     ],
-    "yaw": 170
+    "p1": [
+     68.0,
+     -62.0,
+     5.2
+    ],
+    "l0": [
+     57.0,
+     -54.5,
+     4.0
+    ],
+    "l1": [
+     57.0,
+     -54.5,
+     4.0
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
    },
    "set": "school_track",
    "look": "pov_sun",
@@ -23584,11 +23549,11 @@
    "sfx": [
     "crowd_cheer:0.5@0"
    ],
-   "vpitch": 1.2,
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85
   },
   {
-   "line": "In the stands, Grandpa held up a medal from nineteen seventy one.",
+   "line": "In the stands, Grandpa held up his medal from nineteen seventy one.",
    "chars": [
     {
      "id": "grandpa",
@@ -23713,10 +23678,11 @@
    "sfx": [
     "fanfare:0.3@0.8"
    ],
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85
   },
   {
-   "line": "That's my son! That's my son!",
+   "line": "And Mom kept yelling, that's my son!",
    "chars": [
     {
      "id": "mom",
@@ -23734,11 +23700,6 @@
        0.8,
        "jump",
        "excited"
-      ],
-      [
-       2.8,
-       "keep",
-       "joy"
       ]
      ],
      "z": 1.857,
@@ -23755,7 +23716,7 @@
       -16.0,
       -40
      ],
-     "talk": true
+     "focus": true
     },
     {
      "id": "grandpa",
@@ -23787,11 +23748,6 @@
          3.5
         ]
        }
-      ],
-      [
-       3.0,
-       "keep",
-       "joy"
       ]
      ],
      "z": 1.857,
@@ -23837,11 +23793,6 @@
          3.5
         ]
        }
-      ],
-      [
-       3.1,
-       "keep",
-       "happy"
       ]
      ],
      "z": 1.857,
@@ -23886,11 +23837,6 @@
          3.5
         ]
        }
-      ],
-      [
-       3.4,
-       "keep",
-       "bored"
       ],
       [
        1.0,
@@ -24213,30 +24159,29 @@
    ],
    "cam": {
     "p0": [
-     -8.0,
-     -50,
-     9
+     -11.5,
+     -65.14,
+     7.26
     ],
     "p1": [
-     -13.5,
-     -67.64,
-     6.26
+     -13.6,
+     -68.34,
+     6.66
     ],
     "l0": [
      -16.0,
      -76.14,
-     5.36
+     6.06
     ],
     "l1": [
      -16.0,
      -76.14,
-     6.46
+     6.26
     ],
-    "lens": 22,
+    "lens": 26,
     "dist": 1.0,
-    "size": "wide",
-    "ease": "inout",
-    "lens1": 30
+    "size": "med",
+    "ease": "inout"
    },
    "set": "school_track",
    "look": "pov_sun",
@@ -24247,10 +24192,11 @@
     "crowd_cheer:0.5@0",
     "kid_laugh:0.2@0.8"
    ],
-   "pad": 1.15
+   "vpitch": 3.0,
+   "pad": 1.4
   },
   {
-   "line": "Hey. Nice hands, anchor.",
+   "line": "Blake came over. Nice hands, anchor.",
    "chars": [
     {
      "id": "blake",
@@ -24291,7 +24237,7 @@
      "toDur": 1.0,
      "pose": "walk",
      "poseEnd": "idle",
-     "talk": true
+     "focus": true
     },
     {
      "id": "leo",
@@ -24313,6 +24259,11 @@
        }
       ],
       [
+       2.0,
+       "keep",
+       "curious"
+      ],
+      [
        1.0,
        "nod",
        "surprised"
@@ -24328,26 +24279,26 @@
    ],
    "cam": {
     "p0": [
-     71.0,
-     -57.0,
-     4.8
+     57.5,
+     -59.5,
+     5.8
     ],
     "p1": [
-     70.0,
-     -57.6,
-     4.8
+     58.2,
+     -58.6,
+     5.6
     ],
     "l0": [
-     62.0,
-     -51.2,
-     4.2
+     64.0,
+     -47.7,
+     4.4
     ],
     "l1": [
-     62.0,
-     -51.2,
-     4.2
+     64.0,
+     -47.9,
+     4.4
     ],
-    "lens": 24,
+    "lens": 26,
     "dist": 1.0,
     "size": "med",
     "ease": "inout"
@@ -24357,11 +24308,12 @@
    "sportsday": true,
    "board": "img/board_blank.png",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
-   "vpitch": 1.2,
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85,
+   "noPace": true
   },
   {
-   "line": "Thanks. Nice running, captain.",
+   "line": "Thanks, I said. Nice running, captain.",
    "chars": [
     {
      "id": "leo",
@@ -24401,7 +24353,7 @@
      ],
      "prop": "baton",
      "propShow": "always",
-     "talk": true
+     "focus": true
     },
     {
      "id": "blake",
@@ -24442,9 +24394,30 @@
     }
    ],
    "cam": {
-    "preset": "LOW_WIDE_CLOSE",
-    "at": "leo",
-    "yaw": -140
+    "p0": [
+     58.42,
+     -43.81,
+     4.7
+    ],
+    "p1": [
+     58.66,
+     -45.45,
+     4.7
+    ],
+    "l0": [
+     60.0,
+     -54.7,
+     4.2
+    ],
+    "l1": [
+     60.0,
+     -54.7,
+     4.2
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
    },
    "set": "school_track",
    "look": "pov_sun",
@@ -24454,11 +24427,12 @@
    "sfx": [
     "applause:0.4@0.6"
    ],
-   "vpitch": 1.5,
-   "pad": 0.65
+   "vpitch": 3.0,
+   "pad": 0.85,
+   "noPace": true
   },
   {
-   "line": "Leo was still the slowest kid on the team.",
+   "line": "I'm still the slowest kid on the team.",
    "chars": [
     {
      "id": "leo",
@@ -25113,10 +25087,11 @@
    "sfx": [
     "crowd_cheer:0.4@0"
    ],
-   "pad": 1.15
+   "vpitch": 3.0,
+   "pad": 1.4
   },
   {
-   "line": "He was just the one everybody trusted.",
+   "line": "I'm just the one everybody trusts.",
    "chars": [
     {
      "id": "leo",
@@ -28364,7 +28339,8 @@
    "sfx": [
     "crowd_cheer:0.4@0"
    ],
-   "pad": 1.6
+   "vpitch": 3.0,
+   "pad": 1.9
   },
   {
    "line": "Were you ever picked last? Tell me your story in the comments.",
@@ -31450,8 +31426,9 @@
    "sfx": [
     "crowd_cheer:0.3@0"
    ],
+   "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.6
+   "pad": 1.9
   }
  ],
  "music": "none",
