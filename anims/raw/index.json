@@ -766,5 +766,485 @@
    107763519173466
   ],
   "kw": "sword slash"
+ },
+ "angry": {
+  "emote": 129879311578190,
+  "name": "Angry",
+  "anims": [
+   84693029711980
+  ],
+  "kw": "angry"
+ },
+ "cry": {
+  "emote": 71255142141848,
+  "name": "Cry",
+  "anims": [
+   122135310076605
+  ],
+  "kw": "cry"
+ },
+ "facepalm": {
+  "emote": 98397659371921,
+  "name": "Facepalm",
+  "anims": [
+   90235096925415
+  ],
+  "kw": "facepalm"
+ },
+ "yawning": {
+  "emote": 134136515482353,
+  "name": "Yawning",
+  "anims": [
+   72466840745262
+  ],
+  "kw": "yawn"
+ },
+ "yawn": {
+  "emote": 133519456318114,
+  "name": "Yawn",
+  "anims": [
+   102728834520956
+  ],
+  "kw": "yawn"
+ },
+ "stretch": {
+  "emote": 98690366480441,
+  "name": "Stretch",
+  "anims": [
+   74528193842168
+  ],
+  "kw": "stretch"
+ },
+ "juri_stretch": {
+  "emote": 115147831847291,
+  "name": "Juri Stretch",
+  "anims": [
+   80287523379952
+  ],
+  "kw": "stretch"
+ },
+ "stretch_out": {
+  "emote": 123318274791914,
+  "name": "Stretch out",
+  "anims": [
+   85707619585088
+  ],
+  "kw": "stretch"
+ },
+ "bow": {
+  "emote": 86282543313368,
+  "name": "Bow",
+  "anims": [
+   123795400786810
+  ],
+  "kw": "bow"
+ },
+ "tantrum": {
+  "emote": 71543059621817,
+  "name": "Tantrum",
+  "anims": [
+   134316499564797
+  ],
+  "kw": "tantrum"
+ },
+ "child_s_tantrum": {
+  "emote": 104628550103800,
+  "name": "Child's Tantrum",
+  "anims": [
+   133542662229944
+  ],
+  "kw": "tantrum"
+ },
+ "shocked": {
+  "emote": 124594509997508,
+  "name": "Shocked",
+  "anims": [
+   105086953510541
+  ],
+  "kw": "shocked"
+ },
+ "hug": {
+  "emote": 138749979042361,
+  "name": "\ud83e\udd70 Hug",
+  "anims": [
+   86411091727507
+  ],
+  "kw": "hug"
+ },
+ "bored": {
+  "emote": 5230661597,
+  "name": "Bored",
+  "anims": [
+   10713992055
+  ],
+  "kw": "bored"
+ },
+ "tired": {
+  "emote": 134882569134968,
+  "name": "Tired",
+  "anims": [
+   139993791932759
+  ],
+  "kw": "tired"
+ },
+ "excited_yes": {
+  "emote": 106391222049620,
+  "name": "Excited Yes",
+  "anims": [
+   95789756977535
+  ],
+  "kw": "excited"
+ },
+ "excited": {
+  "emote": 137259285788018,
+  "name": "Excited",
+  "anims": [
+   129152313979425
+  ],
+  "kw": "excited"
+ },
+ "excited_jumping": {
+  "emote": 107785096168432,
+  "name": "Excited Jumping",
+  "anims": [
+   103352490415970
+  ],
+  "kw": "excited"
+ },
+ "panic_run": {
+  "emote": 79338722896418,
+  "name": "Panic Run",
+  "anims": [
+   131462725467743
+  ],
+  "kw": "panic"
+ },
+ "panic_sit": {
+  "emote": 70979411692949,
+  "name": "Panic Sit",
+  "anims": [
+   125350904355078
+  ],
+  "kw": "panic"
+ },
+ "yungblud_happier_jump": {
+  "emote": 15610015346,
+  "name": "Yungblud Happier Jump",
+  "anims": [
+   15609995579
+  ],
+  "kw": "jump"
+ },
+ "jump_twirl": {
+  "emote": 98768793881080,
+  "name": "Jump Twirl",
+  "anims": [
+   80286771850536
+  ],
+  "kw": "jump"
+ },
+ "jump_and_cheer_knight_studios": {
+  "emote": 91825914019996,
+  "name": "Jump and Cheer! Knight Studios",
+  "anims": [
+   130491919825409
+  ],
+  "kw": "jump"
+ },
+ "kneel": {
+  "emote": 130475032129149,
+  "name": "Kneel",
+  "anims": [
+   97289604747197
+  ],
+  "kw": "kneel"
+ },
+ "honor_knight_kneel_dark_souls": {
+  "emote": 89198573930777,
+  "name": "Honor Knight Kneel Dark Souls",
+  "anims": [
+   100977940619849
+  ],
+  "kw": "kneel"
+ },
+ "nodding_yes": {
+  "emote": 93390034833597,
+  "name": "Nodding Yes",
+  "anims": [
+   120299714490840
+  ],
+  "kw": "nod"
+ },
+ "cartoony_nod": {
+  "emote": 95529768904817,
+  "name": "Cartoony Nod",
+  "anims": [
+   138402617370393
+  ],
+  "kw": "nod"
+ },
+ "head_nod": {
+  "emote": 97758548682195,
+  "name": "Head Nod",
+  "anims": [
+   121463031917387
+  ],
+  "kw": "nod"
+ },
+ "razy_head_shake": {
+  "emote": 132930406353963,
+  "name": "\u0421razy Head Shake",
+  "anims": [
+   96792019468866
+  ],
+  "kw": "head shake"
+ },
+ "head_shake": {
+  "emote": 129579733620258,
+  "name": "Head Shake",
+  "anims": [
+   129178399609563
+  ],
+  "kw": "head shake"
+ },
+ "hip_shake": {
+  "emote": 104595144561229,
+  "name": "Hip shake",
+  "anims": [
+   136560720908968
+  ],
+  "kw": "head shake"
+ },
+ "gg_clap": {
+  "emote": 96000089668734,
+  "name": "GG Clap",
+  "anims": [
+   125116001683108
+  ],
+  "kw": "clap"
+ },
+ "clap_emote": {
+  "emote": 127685028369556,
+  "name": "Clap Emote",
+  "anims": [
+   122441636226526
+  ],
+  "kw": "clap"
+ },
+ "slow_clap": {
+  "emote": 130701667219650,
+  "name": "Slow Clap",
+  "anims": [
+   122025850183110
+  ],
+  "kw": "clap"
+ },
+ "fist_bump": {
+  "emote": 111795260190990,
+  "name": "Fist bump",
+  "anims": [
+   111763475590858
+  ],
+  "kw": "fist pump"
+ },
+ "fist_pump_house_jack_dance": {
+  "emote": 101463533915222,
+  "name": "Fist Pump House Jack Dance",
+  "anims": [
+   122231854072117
+  ],
+  "kw": "fist pump"
+ },
+ "pump_me_up": {
+  "emote": 120261366206359,
+  "name": "Pump Me Up",
+  "anims": [
+   112719930810740
+  ],
+  "kw": "fist pump"
+ },
+ "looking_around": {
+  "emote": 77036420367941,
+  "name": "Looking Around",
+  "anims": [
+   80097179639631
+  ],
+  "kw": "look around"
+ },
+ "looking_over_shoulder": {
+  "emote": 92939480539367,
+  "name": "Looking Over Shoulder",
+  "anims": [
+   129719165074782
+  ],
+  "kw": "look around"
+ },
+ "crying_look_around": {
+  "emote": 79168192145905,
+  "name": "Crying Look Around",
+  "anims": [
+   112586864748620
+  ],
+  "kw": "look around"
+ },
+ "wall_peek_r": {
+  "emote": 121811796008419,
+  "name": "Wall Peek (R)",
+  "anims": [
+   73379616414564
+  ],
+  "kw": "peek"
+ },
+ "wall_peek_l": {
+  "emote": 123671647250039,
+  "name": "Wall Peek (L)",
+  "anims": [
+   122596226421792
+  ],
+  "kw": "peek"
+ },
+ "wall_peek_2_0_r": {
+  "emote": 87148779358359,
+  "name": "Wall Peek 2.0 (R)",
+  "anims": [
+   92753913253191
+  ],
+  "kw": "peek"
+ },
+ "cute_frustrated_anime_rage": {
+  "emote": 95352206745737,
+  "name": "Cute Frustrated Anime Rage",
+  "anims": [
+   130469942548605
+  ],
+  "kw": "frustrated"
+ },
+ "goodbye": {
+  "emote": 73764268035201,
+  "name": "GoodBye",
+  "anims": [
+   79703578875203
+  ],
+  "kw": "goodbye"
+ },
+ "hello_goodbye_wave": {
+  "emote": 83441514138665,
+  "name": "\u2661 Hello GoodBye Wave \ud83d\udc4b",
+  "anims": [
+   76119154585829
+  ],
+  "kw": "goodbye"
+ },
+ "goodbye_baby_miss_a": {
+  "emote": 83464401525076,
+  "name": "Goodbye Baby \u2014 miss A",
+  "anims": [
+   91293622798314
+  ],
+  "kw": "goodbye"
+ },
+ "sit": {
+  "emote": 90221568176994,
+  "name": "Sit",
+  "anims": [
+   82658426526777
+  ],
+  "kw": "sit"
+ },
+ "idk": {
+  "emote": 121312515850397,
+  "name": "Idk",
+  "anims": [
+   72590463587171
+  ],
+  "kw": "idk"
+ },
+ "idk_pose": {
+  "emote": 74966799295148,
+  "name": "IDK Pose",
+  "anims": [
+   90890643704698
+  ],
+  "kw": "idk"
+ },
+ "yes": {
+  "emote": 92808909764332,
+  "name": "Yes.",
+  "anims": [
+   71577481766072
+  ],
+  "kw": "yes"
+ },
+ "no": {
+  "emote": 95992192839529,
+  "name": "No",
+  "anims": [
+   73943193993966
+  ],
+  "kw": "no"
+ },
+ "proud_heel_stretch": {
+  "emote": 137746067965316,
+  "name": "Proud Heel Stretch",
+  "anims": [
+   89388087354145
+  ],
+  "kw": "proud"
+ },
+ "proud_salute": {
+  "emote": 97802837636309,
+  "name": "Proud Salute",
+  "anims": [
+   140534385761652
+  ],
+  "kw": "proud"
+ },
+ "proud_death": {
+  "emote": 83586224556994,
+  "name": "Proud death !",
+  "anims": [
+   107189172663814
+  ],
+  "kw": "proud"
+ },
+ "determined": {
+  "emote": 126032847185352,
+  "name": "Determined",
+  "anims": [
+   122661923333650
+  ],
+  "kw": "determined"
+ },
+ "zombie_running_emote": {
+  "emote": 109309110450822,
+  "name": "Zombie Running Emote",
+  "anims": [
+   134292054694905
+  ],
+  "kw": "running"
+ },
+ "running_in_circles": {
+  "emote": 102379962480574,
+  "name": "running in circles",
+  "anims": [
+   109450968344029
+  ],
+  "kw": "running"
+ },
+ "running_away_danger": {
+  "emote": 128722082440377,
+  "name": "RUNNING AWAY! DANGER",
+  "anims": [
+   90220723448748
+  ],
+  "kw": "running"
+ },
+ "hide": {
+  "emote": 84868707350198,
+  "name": "Hide",
+  "anims": [
+   124737787515623
+  ],
+  "kw": "hide"
  }
 }
