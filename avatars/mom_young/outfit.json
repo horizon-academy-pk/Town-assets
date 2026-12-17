@@ -1,0 +1,45 @@
+{
+ "items": [
+  [
+   "blonde big curly 80s hair@41",
+   14938141320,
+   41,
+   "Long Curly 80s Blonde Hair"
+  ],
+  [
+   "pink heart sunglasses@42",
+   72285320836865,
+   42,
+   "Pink Heart Sunglasses"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 14938141320
+   },
+   {
+    "id": 72285320836865
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#F0D2B0",
+   "torsoColor": "#ff4fa3",
+   "leftArmColor": "#F0D2B0",
+   "rightArmColor": "#F0D2B0",
+   "leftLegColor": "#f4f4f4",
+   "rightLegColor": "#f4f4f4"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

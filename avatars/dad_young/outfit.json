@@ -1,0 +1,45 @@
+{
+ "items": [
+  [
+   "black long rocker hair@41",
+   15717250086,
+   41,
+   "Long Hime Hair in Black"
+  ],
+  [
+   "black sunglasses@42",
+   16855968427,
+   42,
+   "Black Sunglasses"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 15717250086
+   },
+   {
+    "id": 16855968427
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#EDC9A6",
+   "torsoColor": "#141416",
+   "leftArmColor": "#EDC9A6",
+   "rightArmColor": "#EDC9A6",
+   "leftLegColor": "#22252c",
+   "rightLegColor": "#22252c"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

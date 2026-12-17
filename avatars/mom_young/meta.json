@@ -1,0 +1,37 @@
+{
+ "camera": {
+  "position": {
+   "x": -2.48163,
+   "y": 105.243,
+   "z": -4.92286
+  },
+  "direction": {
+   "x": -0.405579,
+   "y": 0.40558,
+   "z": -0.819152
+  },
+  "fov": 70.0
+ },
+ "aabb": {
+  "min": {
+   "x": -2.0,
+   "y": 100.01,
+   "z": -0.774781
+  },
+  "max": {
+   "x": 2.0,
+   "y": 105.513,
+   "z": 0.953399
+  }
+ },
+ "mtl": "1DAY-e8e3328fc42de136bacc5a9f1a9b55be",
+ "obj": "1DAY-8d2ebe0a5cd72b98ed2e630d8873d3af",
+ "textures": [
+  "1DAY-263f314bbe19f2afeca6d4b0c580516d",
+  "1DAY-c5532dbf7fa27db73eb5761bb9a19169",
+  "1DAY-ffb35b3ad950af0045558f963c40a6cb",
+  "1DAY-3d88847d03a0ba5df6e0a61ec727b0eb",
+  "1DAY-f93eea33f2a7bd6b5368f30f270f2002",
+  "1DAY-016af0804ea5dfd4a0a87fb4af2fe8fa"
+ ]
+}
