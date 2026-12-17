@@ -1106,6 +1106,74 @@
    {
     "q": "disco ball",
     "limit": 1
+   },
+   {
+    "q": "jungle tree",
+    "limit": 4
+   },
+   {
+    "q": "tropical palm tree",
+    "limit": 3
+   },
+   {
+    "q": "banana plant",
+    "limit": 2
+   },
+   {
+    "q": "jungle plants pack",
+    "limit": 3
+   },
+   {
+    "q": "jungle vines",
+    "limit": 2
+   },
+   {
+    "q": "tropical fern",
+    "limit": 2
+   },
+   {
+    "q": "rope bridge",
+    "limit": 3
+   },
+   {
+    "q": "rope coil",
+    "limit": 2
+   },
+   {
+    "q": "compass old",
+    "limit": 2
+   },
+   {
+    "q": "flashlight",
+    "limit": 2
+   },
+   {
+    "q": "fishing net",
+    "limit": 2
+   },
+   {
+    "q": "dog animated walk",
+    "limit": 4
+   },
+   {
+    "q": "fallen tree log",
+    "limit": 2
+   },
+   {
+    "q": "mossy rock",
+    "limit": 2
+   },
+   {
+    "q": "waterfall river",
+    "limit": 2
+   },
+   {
+    "q": "backpack",
+    "limit": 2
+   },
+   {
+    "q": "journal book",
+    "limit": 2
    }
   ],
   "uids": []

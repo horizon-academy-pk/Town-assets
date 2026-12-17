@@ -1013,5 +1013,69 @@
    "white shorts@12",
    "pink heart sunglasses@42"
   ]
+ },
+ "gorilla": {
+  "body": "gorilla",
+  "colors": {
+   "head": "#3a3532",
+   "leftArm": "#3a3532",
+   "rightArm": "#3a3532",
+   "torso": "#3a3532",
+   "leftLeg": "#3a3532",
+   "rightLeg": "#3a3532"
+  },
+  "scales": {
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "items": []
+ },
+ "gorilla2": {
+  "body": "monkey",
+  "colors": {
+   "head": "#3a3532",
+   "leftArm": "#3a3532",
+   "rightArm": "#3a3532",
+   "torso": "#3a3532",
+   "leftLeg": "#3a3532",
+   "rightLeg": "#3a3532"
+  },
+  "scales": {
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "items": []
+ },
+ "ranger": {
+  "body": "",
+  "colors": {
+   "head": "#E8C4A0",
+   "leftArm": "#E8C4A0",
+   "rightArm": "#E8C4A0",
+   "torso": "#e8792a",
+   "leftLeg": "#4a5a3a",
+   "rightLeg": "#4a5a3a"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "items": [
+   "short brown hair@41",
+   "orange rescue shirt@11",
+   "cargo pants@12"
+  ]
  }
 }
