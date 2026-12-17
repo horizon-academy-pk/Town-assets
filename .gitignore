@@ -3,3 +3,8 @@ __pycache__/
 4k/
 anims/*.json
 !anims/acts.json
+jobs/long02/mix.wav
+jobs/long02/preview.mp4
+jobs/long02/facecache/
+jobs/long02/_pv/
+jobs/long02/v*.mp4

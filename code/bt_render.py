@@ -140,7 +140,7 @@ def shot(idx):
             o = bt_world.place(p['path'], (p.get('x', 0), p.get('y', 0), p.get('z', 0)), p.get('rz', 0), p.get('height'), p.get('length'), name=p.get('name', 'model'), snow=p.get('snow', True))
             if o and (p.get('to') or p.get('trot')):   # Dec 17 Long #2: a dog that trots along a path (hop + sway), turns where it goes
                 pts = [(p.get('x', 0), p.get('y', 0))]+[tuple(v) for v in p.get('via', [])]+([tuple(p['to'])] if p.get('to') else [])
-                TROT.append((o, pts, p.get('toDur', 2.0), p.get('toAt', 0.0), p.get('z', 0), p.get('rz', 0), p.get('hop', 0.35)))
+                TROT.append((o, pts, p.get('toDur', 2.0), p.get('toAt', 0.0), p.get('z', 0), p.get('face', 90), p.get('hop', 0.35), p.get('z1')))
         elif p.get('type') == 'hole':
             objs = bt_world.ice_hole((p.get('x', 0), p.get('y', 0)), p.get('r', 4.5))
             if p.get('at') is not None:   # Dec 11: the ice breaks open at t (scales out from the centre)
@@ -394,14 +394,15 @@ def shot(idx):
             import bt_school
             if NOSET: bt_school.frame_fx(t, sh)
             else: bt_school.frame(t, sh)
-        for o, pts, dd, t0, z0, rz0, hop in TROT:
+        for o, pts, dd, t0, z0, rz0, hop, z1 in TROT:
             u = max(0.0, min(1.0, (t-t0)/max(0.1, dd))); moving = 0 < (t-t0) < dd and len(pts) > 1
             if len(pts) > 1:
                 L = [math.hypot(pts[i+1][0]-pts[i][0], pts[i+1][1]-pts[i][1]) for i in range(len(pts)-1)]; d = u*sum(L); i = 0
                 while i < len(L)-1 and d > L[i]: d -= L[i]; i += 1
                 k = d/max(1e-6, L[i]); x = pts[i][0]+(pts[i+1][0]-pts[i][0])*k; y = pts[i][1]+(pts[i+1][1]-pts[i][1])*k
                 o.location.x, o.location.y = x, y; o.rotation_euler.z = math.atan2(pts[i+1][1]-pts[i][1], pts[i+1][0]-pts[i][0])+math.radians(rz0)
-            o.location.z = z0+(abs(math.sin(t*9.0))*hop if moving else abs(math.sin(t*2.2))*0.04)
+            zb = z0+((z1-z0)*u if z1 is not None else 0.0)   # lifted (out of the water)
+            o.location.z = zb+(abs(math.sin(t*9.0))*hop if moving and z1 is None else abs(math.sin(t*2.2))*0.04)
             o.rotation_euler.x = math.sin(t*9.0)*0.06 if moving else 0.0
         for o, a0, a1, dd, t0 in MOVERS:   # cars ease out to a stop at 'to'
             k = max(0, min(1, (t-t0)/max(0.1, dd))); k = 1-(1-k)**2; o.location = a0.lerp(a1, k)

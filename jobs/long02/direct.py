@@ -38,7 +38,7 @@ def WALK(i, a, b, face='determined', run=False, t0=0.0, dur=None, act=None, **k)
     if dur is None: e['_fit'] = True
     return e
 def dog(xy, rz=0, to=None, dur=None, t0=0.0, z=0.0, via=None):
-    d = {'type': 'model', 'path': DOG, 'x': xy[0], 'y': xy[1], 'z': z, 'rz': rz, 'height': 2.6, 'name': 'scout', 'snow': False, 'trot': True}
+    d = {'type': 'model', 'path': DOG, 'x': xy[0], 'y': xy[1], 'z': z, 'rz': rz+90, 'face': 90, 'height': 2.6, 'name': 'scout', 'snow': False, 'trot': True}
     if to: d.update(to=list(to), toDur=dur or 2.0, toAt=t0, _fit=dur is None)
     if via: d['via'] = via
     return d
@@ -56,7 +56,7 @@ JS = dict(set='jungle', look='jungle_storm', hdr=SKY, rain=True)
 JD = dict(set='jungle', look='jungle_dawn', hdr=SKY)
 HM = dict(set='pov_home', look='pov_warm')
 FT = JG.FIRST_TREE; FY = JG.FENCE_Y; FK = JG.FORK_Y; NET = JG.NET_XY; RV = JG.RIVER; RAV = JG.RAV; RZ = RAV['z']
-GR = (JG.ROCK_G[0]+2.4, JG.ROCK_G[1]-1.5); BB = JG.BABY
+GR = JG.ROCK_G; BB = JG.BABY
 EDGE = (0.0, RAV['y0']-3.5)   # Leo at the ravine edge, looking down (+Y)
 FLASH = {'grade': 'flashback'}
 
@@ -156,7 +156,7 @@ S(N(), [P('gorilla', (0.4, RV[1]+15.5), 'neutral', [[0, 'keep', 'neutral']], rz=
   C((-3.5, RV[1]+12.6, 4.2), (-3.0, RV[1]+13.0, 4.0), (0, RV[1]+13.0, 3.6), None, 28, 'insert'), **J, sfx=['sniff:0.8@0.3'])            # 49 sniffs the journal
 S(N(), [WALK('gorilla', (0.4, RV[1]+15.5), (2, RV[1]+30), 'neutral', dur=1.8, act=[[0, 'keep', 'neutral'], [2.0, 'keep', 'neutral', {'look': [0, RV[1]+12, 4]}]]),
         P('leo', (0, RV[1]+12), 'confused', [[0, 'keep', 'scared'], [1.6, 'keep', 'confused', {'look': [2, RV[1]+30, 6]}]], rz=[0, RV[1]+60], bg=True)],
-  PR('FAR_LONG_LENS', 'gorilla', yaw=200), **J)                                                                                         # 50 turns around... and waits
+  PR('FAR_LONG_LENS', 'gorilla', yaw=150), **J)                                                                                         # 50 turns around... and waits
 S(N(), [P('leo', (0, RV[1]+12), 'nervous', [[0, 'keep', 'nervous', {'look': [-1.5, RV[1]+11, 0.5]}], [1.4, 'shrug', 'worried', {'look': 'cam'}]], rz=[0, RV[1]+40])],
   PR('TWO_SHOT_ORBIT', 'leo', yaw=170), props=[dog((-1.6, RV[1]+11), 30)], **J, sfx=['gulp:0.6@1.0'])                                    # 51 eat me or show me the way?
 
@@ -166,11 +166,11 @@ S(N(), [WALK('gorilla', (1, RV[1]+40), (1, 330), 'neutral', dur=None), WALK('leo
   **J, chapter='The Ravine', music='warm', sfx=['footsteps_gravel:0.35@0', 'heavy_steps:0.4@0.5'])                                        # 52 following her (Scout glued to his legs)
 S(N(), [P('gorilla', (7, RAV['y0']-5), 'neutral', [[0, 'keep', 'neutral', {'look': [0, 370, RZ]}]], rz=[0, 370]), P('leo', EDGE, 'nervous', [[0, 'keep', 'nervous', {'look': [0, 370, RZ]}]], rz=[0, 370])],
   PR('EXTREME_WIDE', 'leo', yaw=200), babyNet=True, **J, allowFloor=True, sfx=['wind_leaves:0.4@0'])                                                        # 53 the ravine
-S(N(), [P('grandpa', GR, 'joy', [[0, 'wave', 'joy', {'look': [0, EDGE[1], 5]}]], z=RZ+1.6, sit=True, rz=[0, EDGE[1]]), P('leo', EDGE, 'shocked', [[0, 'keep', 'shocked', {'look': [GR[0], GR[1], RZ]}]], rz=[GR[0], GR[1]], bg=True)],
+S(N(), [P('grandpa', GR, 'joy', [[0, 'wave', 'joy', {'look': [0, EDGE[1], 5]}]], z=RZ+3.0, sit=True, rz=[0, EDGE[1]]), P('leo', EDGE, 'shocked', [[0, 'keep', 'shocked', {'look': [GR[0], GR[1], RZ]}]], rz=[GR[0], GR[1]], bg=True)],
   C((0, EDGE[1]-2, 10), (0.5, EDGE[1]+1, 8), (GR[0], GR[1], RZ+3), None, 30, 'far'), babyNet=True, **J, sfx=['music_sting_hope:0.6@0.5'])   # 54 Grandpa at the bottom
-S(N(), [P('grandpa', GR, 'excited', [[0, 'armsup', 'excited', {'look': [0, EDGE[1], 5]}]], z=RZ+1.6, sit=True, rz=[0, EDGE[1]], look=[0, EDGE[1], 5])],
+S(N(), [P('grandpa', GR, 'excited', [[0, 'armsup', 'excited', {'look': [0, EDGE[1], 5]}]], z=RZ+3.0, sit=True, rz=[0, EDGE[1]], look=[0, EDGE[1], 5])],
   C((GR[0]+2, GR[1]-10, RZ+5.5), (GR[0]+1.5, GR[1]-8, RZ+5.0), (GR[0], GR[1], RZ+5.0), None, 26, 'med'), babyNet=True, **J, focus='grandpa')   # 55 'Leo?! What are you doing here?!'
-S(N(), [P('grandpa', GR, 'hurt', [[0, 'keep', 'hurt', {'look': [GR[0]+1.2, GR[1]-1.5, RZ]}]], z=RZ+1.6, sit=True, rz=[0, EDGE[1]])],
+S(N(), [P('grandpa', GR, 'hurt', [[0, 'keep', 'hurt', {'look': [GR[0]+1.2, GR[1]-1.5, RZ]}]], z=RZ+3.0, sit=True, rz=[0, EDGE[1]])],
   C((GR[0]+3, GR[1]-4, RZ+2.2), (GR[0]+2.6, GR[1]-3.4, RZ+2.0), (GR[0]+0.8, GR[1]-1, RZ+0.8), None, 28, 'insert'), babyNet=True, **J, sfx=['grunt:0.4@0.6'])   # 56 the hurt ankle
 S(N(), [P('baby', (BB[0], BB[1]), 'neutral', [[0, 'keep', 'neutral']], z=RZ, rz=[BB[0], BB[1]-10], sit=True)],
   PR('PUSH_ZOOM', 'baby', yaw=0), babyNet=True, **J, allowFloor=True, sfx=['baby_whimper:0.6@0.4'])                                                        # 57 a baby gorilla in a red net
@@ -186,7 +186,7 @@ S(N(), [P('gorilla', (-9, RAV['y0']-5), 'neutral', [[0, 'keep', 'neutral', {'loo
 S(N(), [P('r1', (0, FY-26), 'scared', [[0, 'point', 'terrified', {'look': [0, 40, 8]}]], rz='cam', look='cam')], PR('LOW_WIDE_CLOSE', 'r1', yaw=0), **J,
   sfx=['rewind:0.5@0'])                                                                                                                 # 62 match-cut to the searcher
 S(N(), [P('gorilla', (7, RAV['y0']-5), 'neutral', [[0, 'keep', 'neutral', {'look': [BB[0], BB[1], RZ]}]], rz=[0, 370]),
-        P('grandpa', GR, 'calm', [[0, 'keep', 'calm', {'look': [7, RAV['y0']-5, 10]}]], z=RZ+1.6, sit=True, rz=[0, EDGE[1]])],
+        P('grandpa', GR, 'calm', [[0, 'keep', 'calm', {'look': [7, RAV['y0']-5, 10]}]], z=RZ+3.0, sit=True, rz=[0, EDGE[1]])],
   C((-18, 372, 6), (-16, 370, 4), (0, 366, RZ+8), None, 20, 'wide'), babyNet=True, **J)                                                  # 63 protecting him (mother above, Grandpa below)
 S(N(), [P('leo', EDGE, 'surprised', [[0, 'keep', 'surprised', {'look': [0, EDGE[1], 30]}]], rz=[0, 370], look=[0, EDGE[1], 30])], PR('LOW_WIDE_CLOSE', 'leo', yaw=0),
   babyNet=True, **JS, sfx=['rain_light:0.5@0.3', 'thunder_distant:0.5@1.0'])                                                               # 64 a drop on my face
@@ -316,7 +316,64 @@ for _s in shots:
         n = x.split(':')[0].split('@')[0]; m = SFXMAP.get(n, n)
         if m: out.append(m + x[len(n):])
     _s['sfx'] = out
-for _i in (1, 6, 53, 57, 74, 77, 80): shots[_i]['allowFloor'] = True   # establishing / looking down into the ravine / over the flood: the ground IS the subject
+
+# ======================= v2 fixes (user review of animatic v1, Dec 17) =======================
+# 1) stepping stones: Leo + Scout walk ON the stones (top z 1.2), not through them
+for _i in (35, 36, 37):
+    for _c in shots[_i]['chars']:
+        if _c['id'] == 'leo': _c['z'] = 1.2
+for _k in ('p0', 'p1', 'l0', 'l1'): shots[37]['cam'][_k][2] += 2.0
+shots[36]['chars'] = [P('leo', (-1.6, RV[0]+3.4), 'panic', [[0, 'reach', 'panic', {'look': [-4.2, RV[0]+5.5, 0.4]}], [1.1, 'hold', 'determined', {'look': [-4.2, RV[0]+5.5, 1.0]}], [2.4, 'hug', 'relieved']], z=1.2, rz=[-4.2, RV[0]+5.5])]
+shots[36]['props'] = [dog((-4.6, RV[0]+5.8), 0, to=(-2.2, RV[0]+3.9), dur=1.6, t0=1.0, z=-1.0) | {'z1': 2.6}]   # pulled up out of the water into his arms
+FC(36, 'leo', 50, 13, 0.6, 24, 0.9, 'med')
+shots[37]['props'] = [dog((0, RV[0]-1), 90, to=(0, RV[1]+2), dur=None, z=1.2)]
+# 2) baby gorilla rides on Leo's back (climb + log crossing)
+def BACK(e, dz=2.3):
+    b = dict(e); b.update(id='baby', cast='baby', face='happy', act=[[0, 'keep', 'happy']], z=round((e.get('z') or 0)+dz, 2), sit=True, contact=True, bg=True)
+    b['y'] = round(e['y']-0.9, 2)
+    if e.get('to'): b['to'] = [e['to'][0], round(e['to'][1]-0.9, 2)]
+    return b
+_l = next(c for c in shots[73]['chars'] if c['id'] == 'leo'); _l['contact'] = True; shots[73]['chars'].append(BACK(_l))
+shots[80]['chars'] = [WALK('leo', (BT[0]+0.5, RV[1]+1), (BT[0]+0.5, RV[0]-6), 'determined', z=4.8, contact=True), WALK('grandpa', (BT[0]+0.5, RV[1]+5.5), (BT[0]+0.5, RV[0]-1.5), 'determined', z=4.8, contact=True)]
+shots[80]['chars'].append(BACK(shots[80]['chars'][0]))
+shots[80]['props'] = [dog((BT[0]+0.5, RV[1]-2.5), -90, to=(BT[0]+0.5, RV[0]-9.5), dur=None, z=4.8)]
+# 3) the tree falls ACROSS the river: side-on cameras that see both banks
+shots[78]['cam'] = C((-38, 262, 12), (-42, 258, 15), (22, 270, 16), (22, 256, 5), 22, 'far')
+shots[79]['cam'] = C((-6, 214, 14), (-10, 208, 20), (24, 252, 4), None, 22, 'far')
+shots[77]['cam'] = C((2, 302, 7), (5, 304, 8), (BT[0]-1.5, BT[1]+3.8, 9), None, 24, 'wide')
+shots[80]['cam'] = C((BT[0]-22, RV[0]-16, 10), (BT[0]-19, RV[0]-12, 10), (BT[0]+0.5, RV[1]-4, 6), (BT[0]+0.5, RV[0]+2, 6), 22, 'far'); shots[80]['noPace'] = True
+# 4) no empty frames under the voice: a person on screen in every narrated shot
+shots[2]['chars'] = [P('leo', (2, FY-8), 'sad', [[0, 'keep', 'sad', {'look': [0, 30, 5]}]], rz=[0, 30])]
+shots[2]['cam'] = C((7, FY-24, 4.5), (6, FY-21, 4.5), (1, FY+6, 4.0), None, 22, 'wide')
+shots[30]['chars'] = [P('leo', (NET[0]+3, NET[1]-6), 'shocked', [[0, 'keep', 'shocked', {'look': [NET[0]+8, NET[1]-3, 7]}]], rz=[NET[0]+8, NET[1]-3])]
+shots[30]['cam'] = C((NET[0]-6, NET[1]-14, 6), (NET[0]-4, NET[1]-12, 6.5), (NET[0]+6, NET[1]-4, 5.5), None, 22, 'wide'); shots[30].pop('insert', None)
+shots[34]['chars'] = [P('leo', (0, RV[0]-5), 'thinking', [[0, 'keep', 'thinking', {'look': [0, RV[0]+8, 0]}]], rz=[0, RV[0]+8])]
+shots[34]['cam'] = C((9, RV[0]-11, 7), (8, RV[0]-8, 7.5), (0, RV[0]+8, 0.5), None, 22, 'wide'); shots[34].pop('insert', None)
+shots[40]['chars'] = [P('leo', (0, RV[1]+12), 'scared', [[0, 'flinch', 'scared']], rz=[0, RV[1]+60])]
+shots[40]['cam'] = C((2.5, RV[1]+2, 5.5), (2.5, RV[1]+5, 5.5), (0, RV[1]+50, 9), None, 22, 'wide', shake=[0.3, 0.9, 1.5])
+shots[64]['chars'] = [P('leo', EDGE, 'worried', [[0, 'keep', 'worried', {'look': [0, 340, 30]}]], rz=[0, 340])]
+shots[64]['cam'] = C((10, EDGE[1]-16, 6), (12, EDGE[1]-22, 14), (0, EDGE[1], 6), (0, 380, 20), 22, 'far')
+shots[86]['chars'] = [P('leo', (FT[0]-3.5, FY-4.5), 'awe', [[0, 'keep', 'curious', {'look': [FT[0]-0.5, FY+0.2, 2.5]}], ['w:handprint', 'reach', 'awe']], rz=[FT[0]-0.5, FY+0.2])]
+shots[86]['cam'] = C((FT[0]-11, FY-12, 5.5), (FT[0]-9, FY-10, 5), (FT[0]-1.5, FY, 3.0), None, 24, 'med'); shots[86].pop('insert', None)
+shots[17]['cam'] = C((3, 12, 6), (2, 10, 5.6), (-2, 3, 4.6), None, 24, 'med')     # lid rusted shut (v1: camera was inside the wall)
+# 5) mom crying in the kitchen: her own clear shot (dad + TV in the next one)
+for _c in shots[8]['chars']:
+    if _c['id'] == 'mom': _c['rz'] = [6, 4]
+FC(8, 'mom', 15, 12, 0.6, 24, 0.9, 'med')
+# 6) 16:9 = step back: medium/close cameras 1.45x further from the subject, every preset 1.4x (whole bodies + the place)
+for _i, _s in enumerate(shots):
+    _c = _s['cam']
+    if _s.get('insert') or _c.get('size') == 'insert': continue
+    if 'preset' in _c: _c['scale'] = max(_c.get('scale', 1.0), 1.4); continue
+    k = {'close': 1.6, 'med': 1.45, 'wide': 1.15}.get(_c.get('size'), 1.0)
+    if _c.get('floorZ') is not None: k = 1.0   # inside the ravine: walls are close (FC distances already set)
+    if k == 1.0: continue
+    for a, b in (('p0', 'l0'), ('p1', 'l1')):
+        p, l = _c[a], _c[b]; _c[a] = [round(l[0]+(p[0]-l[0])*k, 2), round(l[1]+(p[1]-l[1])*k, 2), round(l[2]+(p[2]-l[2])*k*0.7, 2)]
+        if _c.get('floorZ') is not None: _c[a][2] = max(_c[a][2], _c['floorZ']+1.5)
+    _c['lens'] = min(_c.get('lens', 24), 24)
+
+for _i in (1, 6, 11, 16, 26, 37, 53, 57, 74, 77, 80): shots[_i]['allowFloor'] = True   # establishing / looking down into the ravine / over the flood: the ground IS the subject
 for _c in shots[81]['chars']: _c['contact'] = True                      # handing the baby back
 
 # ---------------- finish ----------------

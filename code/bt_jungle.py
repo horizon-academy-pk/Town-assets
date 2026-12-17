@@ -45,8 +45,8 @@ def _tex(name, tex, scale, tint, rough=0.9):
 def _w(o): o['world'] = 1; return o
 
 # ---------------- vegetation ----------------
-TREES = ['@glb/lite/island_tree_01.glb', '@glb/lite/island_tree_02.glb', '@glb/lite/mango_tree.glb', '@glb/lite/tree_small_02.glb', 'jungle tree', 'tropical palm']   # @ = repo path (decimated: full PH trees used 6+ GB)
-PLANTS = ['banana plant', 'tropical fern', 'fern_02', 'nettle_plant', 'wild_rooibos_bush']   # full PH plants (decimated ones lost their leaf alpha: black spikes)
+TREES = ['@glb/lite/island_tree_01.glb', '@glb/lite/island_tree_02.glb', '@glb/lite/mango_tree.glb', '@glb/lite/tree_small_02.glb']   # @ = repo path (decimated: full PH trees used 6+ GB)
+PLANTS = ['fern_02', 'nettle_plant', 'wild_rooibos_bush']   # full PH plants (decimated ones lost their leaf alpha: black spikes)
 def _pool(keys):
     out = []
     for k in keys:
@@ -158,16 +158,16 @@ def river(flood=False):
 
 def big_tree(fall=None, down=False):
     """the far-bank tree that the gorilla pushes over: a pivot empty at its base (falls toward -Y across the river)"""
-    piv = bpy.data.objects.new('bigtree_pivot', None); bpy.context.scene.collection.objects.link(piv); piv.location = (BIG_TREE[0], BIG_TREE[1], 0)
+    piv = bpy.data.objects.new('bigtree_pivot', None); bpy.context.scene.collection.objects.link(piv); piv.location = (BIG_TREE[0], BIG_TREE[1], 2.4)   # lying trunk rests ON the bank/water (top z 4.8)
     bark = _tex('jg_bark', 'bark_brown_02', 0.2, '#6a4a30', 0.9) if os.path.isdir(f'{W.TX}/bark_brown_02') else _m('jg_bark', '#6a4a30', 0.9)
-    bpy.ops.mesh.primitive_cylinder_add(radius=2.4, depth=58, vertices=16, location=(0, 0, 29)); t = _w(bpy.context.object); t.data.materials.append(bark); t.parent = piv; t.name = 'bigtree_trunk'
+    bpy.ops.mesh.primitive_cylinder_add(radius=2.4, depth=58, vertices=16, location=(0, 0, 26.6)); t = _w(bpy.context.object); t.data.materials.append(bark); t.parent = piv; t.name = 'bigtree_trunk'
     leaf = _m('jg_crown', '#3f8f2a', 0.8)
     for k, (dx, dy, dz, r) in enumerate(((0, 0, 58, 10), (5, 3, 54, 7), (-5, -2, 55, 7), (2, -5, 60, 6))):
         bpy.ops.mesh.primitive_ico_sphere_add(radius=r, subdivisions=2, location=(dx, dy, dz)); c = _w(bpy.context.object); c.data.materials.append(leaf); c.parent = piv; c.scale.z = 0.7
     for k, a in enumerate((0, 120, 240)):   # root flares
         bpy.ops.mesh.primitive_cone_add(radius1=1.6, depth=5, location=(math.cos(math.radians(a))*2.2, math.sin(math.radians(a))*2.2, 1.6)); r = _w(bpy.context.object); r.data.materials.append(bark); r.parent = piv; r.rotation_euler = (0, math.radians(60), math.radians(a)); r.name = f'root{k}'
     STATE['tree'] = (piv, fall, down)
-    if down: piv.rotation_euler.x = math.radians(-88)
+    if down: piv.rotation_euler.x = math.radians(88)   # +X rotation tips the top toward -Y = across the river
 
 def ravine(water=None, rope=False, baby_net=True):
     r = RAV; cliff = _tex('jg_cliff', 'cliff_side', 0.06, '#8a7a62', 0.95)
@@ -293,7 +293,7 @@ def frame(t, sh, cam=None):
             u = max(0.0, min(1.0, (t-fall[0])/max(0.1, fall[1]))); u = u**2.2
             bounce = 0.0
             if t > fall[0]+fall[1]: v = t-fall[0]-fall[1]; bounce = math.sin(v*14)*math.exp(-v*5)*3
-            piv.rotation_euler.x = math.radians(-88*u+bounce)
+            piv.rotation_euler.x = math.radians(88*u-bounce)
     if 'ravwater' in STATE:
         t0, t1, z0, z1 = STATE['ravwater']; o = bpy.data.objects.get('rav_water')
         if o: u = max(0.0, min(1.0, (t-t0)/max(0.1, t1-t0))); o.location.z = z0+(z1-z0)*u
