@@ -882,7 +882,6 @@
    "set": "pov_home",
    "look": "pov_warm",
    "sfx": [
-    "dog_pant:0.4@0.2",
     "paper_drop:0.5@1.6"
    ],
    "noPace": true,
@@ -1457,9 +1456,7 @@
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
-   "sfx": [
-    "animal_sniff:0.5@0"
-   ],
+   "sfx": [],
    "noPace": true,
    "pad": 0.2,
    "autoAct": true,
@@ -1891,7 +1888,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "dog_whine:0.5@0.5"
+    "dog_bark:0.5@0.5"
    ],
    "pad": 0.3,
    "autoAct": true,
@@ -2452,7 +2449,7 @@
    "sfx": [
     "river:0.6@0",
     "water_splash:0.7@1.1",
-    "dog_whine:0.6@1.0"
+    "dog_bark:0.6@1.0"
    ],
    "pad": 0.2,
    "autoAct": true,
@@ -3143,8 +3140,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "sfx": [
-    "footsteps_gravel:0.6@0",
-    "animal_sniff:0.7@2.0"
+    "footsteps_gravel:0.6@0"
    ],
    "pad": 0.2,
    "autoAct": true,
@@ -3193,9 +3189,7 @@
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
-   "sfx": [
-    "animal_sniff:0.8@0.3"
-   ],
+   "sfx": [],
    "pad": 0.2,
    "autoAct": true,
    "calm": true,
@@ -3272,9 +3266,7 @@
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
-   "sfx": [
-    "animal_sniff:0.8@0.3"
-   ],
+   "sfx": [],
    "noPace": true,
    "insert": true,
    "pad": 0.2,
@@ -3972,9 +3964,7 @@
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "allowFloor": true,
-   "sfx": [
-    "monkey_baby:0.6@0.4"
-   ],
+   "sfx": [],
    "noPace": true,
    "pad": 0.2,
    "autoAct": true,
@@ -4039,9 +4029,7 @@
    "set": "jungle",
    "look": "jungle_day",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
-   "sfx": [
-    "monkey_baby:0.4@0.2"
-   ],
+   "sfx": [],
    "allowFloor": true,
    "pad": 0.3,
    "grade": "flashback",
@@ -5167,8 +5155,7 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "rain": true,
    "sfx": [
-    "rope_snap:0.6@0.2",
-    "monkey_baby:0.6@0.6"
+    "rope_snap:0.6@0.2"
    ],
    "noPace": true,
    "allowFloor": true,
@@ -5729,7 +5716,7 @@
    "rain": true,
    "sfx": [
     "wood_crack:0.9@1.0",
-    "tree_fall:1.0@1.6",
+    "wood_crack:1.0@1.6",
     "water_splash:0.9@3.2"
    ],
    "shake": [

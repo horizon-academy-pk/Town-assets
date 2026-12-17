@@ -307,8 +307,8 @@ SFXMAP = {'chest_drum': 'gorilla_chest', 'roar': 'gorilla_roar', 'jungle_birds':
           'wind_leaves': 'leaves_rustle', 'crickets': 'crickets_g1', 'splash': 'water_splash', 'big_splash': 'water_splash', 'gulp': 'cartoon_gulp',
           'thunder_distant': 'thunder', 'rain_light': 'rain_window', 'flood': 'river', 'water_rush': 'river', 'heavy_steps': 'footsteps_gravel',
           'drum_hit': 'snare_roll_g1', 'net_snap': 'rope_snap', 'rope_whoosh': 'whoosh', 'rope_cut': 'knife_cut', 'click': 'metal_click', 'shing': 'sword_draw',
-          'sniff': 'animal_sniff', 'dog_sniff': 'animal_sniff', 'dog_yelp': 'dog_whine', 'baby_whimper': 'monkey_baby', 'baby_happy': 'monkey_baby',
-          'breath_heavy': 'animal_sniff', 'wood_creak': 'rope_creak', 'slip': 'whoosh', 'grunt': 'cartoon_thunk_g1', 'rewind': 'record_scratch',
+          'sniff': None, 'dog_sniff': None, 'dog_yelp': 'dog_bark', 'dog_whine': 'dog_bark', 'dog_pant': None, 'baby_whimper': None, 'baby_happy': None,
+          'breath_heavy': None, 'tree_fall': 'wood_crack', 'wood_creak': 'rope_creak', 'slip': 'whoosh', 'grunt': 'cartoon_thunk_g1', 'rewind': 'record_scratch',
           'music_sting_hope': None, 'music_sting_mystery': None, 'music_swell': None, 'silence': None}
 for _s in shots:
     out = []

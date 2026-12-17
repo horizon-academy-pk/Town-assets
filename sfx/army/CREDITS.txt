@@ -189,3 +189,4 @@ metal_click_g2: latch_opening_closing.ogg - Google Sound Library - CC BY 4.0 - h
 metal_click_g3: sliding_window_latching.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/household/sliding_window_latching.ogg
 knife_cut_g1: cutting_fruit.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/foley/cutting_fruit.ogg
 knife_cut_g2: knife_chop_on_wood.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/foley/knife_chop_on_wood.ogg
+gorilla_chest_1: synthesized chest-beat thumps (made in code for Leo & Friends long02)
