@@ -50,7 +50,7 @@ PLANTS = ['fern_02', 'nettle_plant', 'wild_rooibos_bush']   # full PH plants (de
 def _pool(keys):
     out = []
     for k in keys:
-        f = (f'{W.AS}/{k[1:]}' if os.path.exists(f'{W.AS}/{k[1:]}') else None) if k.startswith('@') else _find(k)
+        f = _repo(k[1:]) if k.startswith('@') else _find(k)
         if f and f not in out: out.append(f)
     return out or [f'{W.AS}/glb/lite/pine_sapling_medium.glb']
 
@@ -68,6 +68,23 @@ def _plant(path, xy, rz, h, name, lite, k):
     if not lite: W.place(path, (xy[0], xy[1], 0), rz, height=h, name=name, snow=False); return
     leaf = _m(f'jg_bush{k % 3}', ['#4a9a32', '#3a8a2a', '#5aaa3a'][k % 3], 0.8)   # animatic: leaf alpha is lost in WORKBENCH (black spikes) -> green blobs
     bpy.ops.mesh.primitive_ico_sphere_add(radius=h*0.45, subdivisions=1, location=(xy[0], xy[1], h*0.3)); o = _w(bpy.context.object); o.data.materials.append(leaf); o.scale.z = 0.7
+
+def leaf_alpha():
+    """the 4K pack stores PH leaf textures as JPG (alpha lost -> black cards round every leaf): cut the black back out"""
+    for m in bpy.data.materials:
+        n = m.name.lower()
+        if not m.use_nodes or not any(w in n for w in ('fern', 'nettle', 'rooibos', 'leaf', 'leaves', 'plant', 'bush')): continue
+        nt = m.node_tree; b = nt.nodes.get('Principled BSDF'); tx = next((x for x in nt.nodes if x.type == 'TEX_IMAGE' and x.image and 'diff' in x.image.name.lower()), None)
+        if not b or not tx or b.inputs['Alpha'].is_linked: continue
+        bw = nt.nodes.new('ShaderNodeRGBToBW'); gt = nt.nodes.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = 0.035
+        nt.links.new(tx.outputs['Color'], bw.inputs['Color']); nt.links.new(bw.outputs['Val'], gt.inputs[0]); nt.links.new(gt.outputs['Value'], b.inputs['Alpha'])
+        try: m.blend_method = 'HASHED'
+        except Exception: pass
+
+def _repo(rel):
+    for root in (W.AS, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')):
+        if os.path.exists(f'{root}/{rel}'): return f'{root}/{rel}'
+    return None
 
 def _simple_tree(xy, h, k):
     bark = _m('jg_bark_s', '#6a4a30', 0.9); leaf = _m(f'jg_leaf_s{k % 3}', ['#3f8f2a', '#4aa032', '#357a26'][k % 3], 0.8)
@@ -93,7 +110,8 @@ def vegetation(seed=21):
         y = rnd.uniform(-12, 350); x = rnd.choice([-1, 1])*rnd.uniform(15.5, 18.0)
         if RIVER[0]-12 < y < RIVER[1]+10 or (y > FORK_Y-4 and x > 0 and y < NET_XY[1]): continue
         _plant(plants[k % len(plants)], (x, y), rnd.uniform(0, 360), rnd.uniform(2.5, 4.5), f'jedge{k}', lite, k)
-    rocks = next((f'{W.AS}/glb/lite/{n}.glb' for n in ('rock_moss_set_01',) if os.path.exists(f'{W.AS}/glb/lite/{n}.glb')), None) or _find('rock_moss_set_01', 'mossy rock')
+    leaf_alpha()
+    rocks = _repo('glb/lite/rock_moss_set_01.glb') or _find('rock_moss_set_01', 'mossy rock')
     if rocks:
         for k in range(26):
             x = rnd.uniform(-90, 90); y = rnd.uniform(0, 460)
@@ -175,7 +193,7 @@ def ravine(water=None, rope=False, baby_net=True):
     for (sz, loc) in (((W_+2, 2, D), (0, r['y0']-1, -D/2)), ((W_+2, 2, D), (0, r['y1']+1, -D/2)), ((2, Hh, D), (r['x0']-1, (r['y0']+r['y1'])/2, -D/2)), ((2, Hh, D), (r['x1']+1, (r['y0']+r['y1'])/2, -D/2))):
         _w(_cube(sz, loc, cliff))
     W.plane((W_, Hh), (0, (r['y0']+r['y1'])/2, r['z']), _tex('jg_rfloor', 'rocky_trail', 0.1, '#8a7a5a', 0.95), 'rav_floor')
-    rk = next((f'{W.AS}/glb/lite/{n}.glb' for n in ('rock_moss_set_02',) if os.path.exists(f'{W.AS}/glb/lite/{n}.glb')), None) or _find('rock_moss_set_02', 'rock_moss_set_01', 'mossy rock')
+    rk = _repo('glb/lite/rock_moss_set_02.glb') or _find('rock_moss_set_02', 'rock_moss_set_01', 'mossy rock')
     if rk:
         W.place(rk, (ROCK_G[0], ROCK_G[1], r['z']), 30, height=3.2, name='grock', snow=False)
         for k, (x, y) in enumerate(((-16, 360), (15, 384), (-14, 386), (17, 358))): W.place(rk, (x, y, r['z']), k*70, height=4+k, name=f'rrock{k}', snow=False)
