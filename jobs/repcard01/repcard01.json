@@ -1,0 +1,1923 @@
+{
+ "title": "The Report Card",
+ "slug": "repcard01",
+ "fps": 24,
+ "size": [
+  450,
+  800
+ ],
+ "samples": 3,
+ "gpuSamples": 32,
+ "set": "pov_home",
+ "look": "pov_cold",
+ "cast": {
+  "leo": {
+   "avatar": "pov_kid",
+   "facekit": {
+    "iris": "#3a7ad0",
+    "freckles": true
+   }
+  },
+  "dad": {
+   "avatar": "pov_dad",
+   "facekit": {
+    "iris": "#5a3a20",
+    "brow": "#1a1410"
+   }
+  },
+  "mom": {
+   "avatar": "pov_mom",
+   "facekit": {
+    "iris": "#3a8a6a",
+    "lashes": true
+   }
+  }
+ },
+ "shots": [
+  {
+   "look": "pov_cold",
+   "allowFloor": true,
+   "noFix": true,
+   "sfx": [
+    "rain_window:0.6@0",
+    "thunder:0.4@0.4"
+   ],
+   "cam": {
+    "p0": [
+     6.0,
+     9.5,
+     7.6
+    ],
+    "p1": [
+     4.6,
+     7.6,
+     6.8
+    ],
+    "l0": [
+     -1.2,
+     -4.0,
+     3.4
+    ],
+    "l1": [
+     -1.0,
+     -4.2,
+     3.4
+    ],
+    "lens": 18,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -1.0,
+     "y": -4.4,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "read",
+       "sad"
+      ],
+      [
+       1.6,
+       "keep",
+       "worried"
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "prop": "paper",
+     "paperImg": "img/report.png",
+     "propShow": "always",
+     "look": [
+      -1.0,
+      -3.0000000000000004,
+      3.0
+     ]
+    },
+    {
+     "id": "mom",
+     "cast": "mom",
+     "x": 15.0,
+     "y": -5.4,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "pour",
+       "happy"
+      ]
+     ],
+     "prop": "jug",
+     "propShow": "always",
+     "bg": true
+    },
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": -18.5,
+     "y": -3.6,
+     "face": "bored",
+     "act": [
+      [
+       0,
+       "type",
+       "bored"
+      ]
+     ],
+     "sit": true,
+     "z": 0.55,
+     "rz": [
+      -18.5,
+      2.4
+     ],
+     "bg": true
+    }
+   ],
+   "props": [],
+   "dur": 2.632,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_cold",
+   "insert": true,
+   "props": [
+    {
+     "type": "picture",
+     "img": "img/report.png",
+     "x": -1.0,
+     "y": -1.9,
+     "z": 3.6,
+     "w": 1.5,
+     "h": 2.0,
+     "rz": 180,
+     "tilt": 72
+    }
+   ],
+   "cam": {
+    "p0": [
+     -1.0,
+     2.6,
+     5.9
+    ],
+    "p1": [
+     -1.0,
+     1.2,
+     5.0
+    ],
+    "l0": [
+     -1.0,
+     -1.9,
+     3.6
+    ],
+    "l1": [
+     -1.0,
+     -1.9,
+     3.5
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout",
+    "noFix": true
+   },
+   "sfx": [
+    "heartbeat:0.45@0.1",
+    "rain_window:0.3@0"
+   ],
+   "chars": [],
+   "dur": 1.2,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_cold",
+   "sfx": [
+    "rain_window:0.3@0"
+   ],
+   "cam": {
+    "p0": [
+     -0.4,
+     0.4,
+     4.9
+    ],
+    "p1": [
+     -0.5,
+     -0.4,
+     4.85
+    ],
+    "l0": [
+     -0.9,
+     -4.4,
+     4.6
+    ],
+    "l1": [
+     -0.9,
+     -4.4,
+     4.6
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "close",
+    "ease": "inout",
+    "noFix": true
+   },
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -1.0,
+     "y": -4.4,
+     "face": "teary",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": [
+         -1.0,
+         -3.0000000000000004,
+         2.6
+        ]
+       }
+      ],
+      [
+       0.7,
+       "sigh",
+       "teary",
+       {
+        "look": [
+         -1.0,
+         -3.0000000000000004,
+         2.6
+        ]
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "prop": "paper",
+     "paperImg": "img/report.png",
+     "propShow": "always",
+     "rz": "cam"
+    }
+   ],
+   "props": [],
+   "dur": 1.2,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_cold",
+   "sfx": [
+    "footsteps_concrete:0.35@0",
+    "rain_window:0.3@0"
+   ],
+   "cam": {
+    "p0": [
+     5.0,
+     4.6,
+     6.0
+    ],
+    "p1": [
+     4.0,
+     3.8,
+     5.7
+    ],
+    "l0": [
+     1.0,
+     -5.6,
+     3.6
+    ],
+    "l1": [
+     1.0,
+     -5.6,
+     3.6
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -1.0,
+     "y": -4.4,
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "keep",
+       "shocked",
+       {
+        "look": [
+         6.0,
+         -8.2,
+         4.6
+        ]
+       }
+      ],
+      [
+       0.35,
+       "post",
+       "panic",
+       {
+        "look": [
+         0.0,
+         -4.4,
+         1.6
+        ]
+       }
+      ],
+      [
+       0.9,
+       "keep",
+       "nervous",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "prop": "paper",
+     "paperImg": "img/report.png",
+     "propUntil": 0.7
+    },
+    {
+     "id": "mom",
+     "cast": "mom",
+     "x": 8.5,
+     "y": -8.4,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy"
+      ]
+     ],
+     "to": [
+      3.4,
+      -8.4
+     ],
+     "toDur": 1.2,
+     "pose": "walk",
+     "poseEnd": "idle",
+     "bg": true
+    }
+   ],
+   "props": [],
+   "dur": 1.2,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_cold",
+   "cam": {
+    "p0": [
+     2.6,
+     -2.6,
+     5.0
+    ],
+    "p1": [
+     2.9,
+     -3.2,
+     4.95
+    ],
+    "l0": [
+     3.4,
+     -8.4,
+     4.6
+    ],
+    "l1": [
+     3.4,
+     -8.4,
+     4.6
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "mom",
+     "cast": "mom",
+     "x": 3.4,
+     "y": -8.4,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "wave",
+       "happy",
+       {
+        "look": [
+         -1.0,
+         -4.4,
+         4.2
+        ]
+       }
+      ],
+      [
+       0.8,
+       "keep",
+       "love",
+       {
+        "look": [
+         -1.0,
+         -4.4,
+         4.2
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      2.0,
+      -2.0
+     ]
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -1.0,
+     "y": -4.4,
+     "face": "cringe",
+     "act": [
+      [
+       0.2,
+       "keep",
+       "cringe",
+       {
+        "look": [
+         3.4,
+         -8.4,
+         4.6
+        ]
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "bg": true
+    }
+   ],
+   "props": [],
+   "sfx": [
+    "rain_window:0.3@0"
+   ],
+   "dur": 1.2,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_cold",
+   "allowFloor": true,
+   "glasses": true,
+   "sfx": [
+    "spoon_bowl:0.35@0.3",
+    "kid_laugh:0.12@1.0",
+    "rain_window:0.3@0"
+   ],
+   "cam": {
+    "p0": [
+     -2.0,
+     19.5,
+     9.4
+    ],
+    "p1": [
+     -0.5,
+     18.0,
+     8.9
+    ],
+    "l0": [
+     0.0,
+     6.6,
+     3.2
+    ],
+    "l1": [
+     0.0,
+     6.6,
+     3.2
+    ],
+    "lens": 18,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "mom",
+     "cast": "mom",
+     "x": 0.0,
+     "y": 10.0,
+     "face": "laugh",
+     "act": [
+      [
+       0,
+       "laugh",
+       "laugh",
+       {
+        "look": [
+         4.6,
+         7.0,
+         4.4
+        ]
+       }
+      ],
+      [
+       1.4,
+       "keep",
+       "happy",
+       {
+        "look": [
+         4.6,
+         7.0,
+         4.4
+        ]
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      0.0,
+      4.0,
+      4.2
+     ],
+     "rz": [
+      0.0,
+      4.0
+     ]
+    },
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": 4.6,
+     "y": 7.0,
+     "face": "laugh",
+     "act": [
+      [
+       0.2,
+       "laugh",
+       "laugh",
+       {
+        "look": [
+         0.0,
+         10.0,
+         4.4
+        ]
+       }
+      ],
+      [
+       1.6,
+       "keep",
+       "happy",
+       {
+        "look": [
+         0.0,
+         10.0,
+         4.4
+        ]
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      -1.4000000000000004,
+      7.0,
+      4.2
+     ],
+     "rz": [
+      -1.4000000000000004,
+      7.0
+     ]
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -4.6,
+     "y": 7.0,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad",
+       {
+        "look": [
+         -2.4,
+         7.0,
+         2.8
+        ]
+       }
+      ],
+      [
+       1.5,
+       "slump",
+       "sad",
+       {
+        "look": [
+         -2.4,
+         7.0,
+         2.8
+        ]
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      1.4000000000000004,
+      7.0,
+      4.2
+     ],
+     "rz": [
+      1.4000000000000004,
+      7.0
+     ]
+    }
+   ],
+   "props": [],
+   "dur": 2.4,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_cold",
+   "glasses": true,
+   "cam": {
+    "p0": [
+     -0.6,
+     9.4,
+     4.7
+    ],
+    "p1": [
+     -1.1,
+     9.0,
+     4.6
+    ],
+    "l0": [
+     -4.6,
+     7.0,
+     4.4
+    ],
+    "l1": [
+     -4.6,
+     7.0,
+     4.4
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "close",
+    "ease": "inout",
+    "noFix": true
+   },
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -4.6,
+     "y": 7.0,
+     "face": "teary",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad",
+       {
+        "look": [
+         -2.4,
+         7.0,
+         2.8
+        ]
+       }
+      ],
+      [
+       0.8,
+       "sigh",
+       "teary",
+       {
+        "look": [
+         -2.4,
+         7.0,
+         2.8
+        ]
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      1.4000000000000004,
+      7.0,
+      4.2
+     ],
+     "rz": [
+      1.4000000000000004,
+      7.0
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    "rain_window:0.3@0"
+   ],
+   "dur": 1.2,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_cold",
+   "glasses": true,
+   "sfx": [
+    "heartbeat:0.55@0",
+    "rain_window:0.3@0"
+   ],
+   "cam": {
+    "p0": [
+     -1.4,
+     8.6,
+     4.6
+    ],
+    "p1": [
+     -2.0,
+     8.2,
+     4.6
+    ],
+    "l0": [
+     -4.6,
+     7.0,
+     4.75
+    ],
+    "l1": [
+     -4.6,
+     7.0,
+     4.75
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "close",
+    "ease": "inout",
+    "noFix": true
+   },
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -4.6,
+     "y": 7.0,
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": [
+         -2.4,
+         7.0,
+         2.8
+        ]
+       }
+      ],
+      [
+       0.6,
+       "keep",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      1.4000000000000004,
+      7.0,
+      4.2
+     ],
+     "rz": [
+      1.4000000000000004,
+      7.0
+     ]
+    }
+   ],
+   "props": [],
+   "dur": 1.2,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_cold",
+   "glasses": true,
+   "sfx": [
+    "cartoon_thunk:0.5@0.05",
+    "record_scratch:0.35@0.1",
+    "rain_window:0.3@0"
+   ],
+   "cam": {
+    "p0": [
+     -3.6,
+     0.8,
+     2.6
+    ],
+    "p1": [
+     -4.2,
+     1.6,
+     2.9
+    ],
+    "l0": [
+     -7.8,
+     7.0,
+     4.3
+    ],
+    "l1": [
+     -7.8,
+     7.0,
+     4.3
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -7.4,
+     "y": 7.0,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "present",
+       "determined",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       0.7,
+       "keep",
+       "nervous",
+       {
+        "look": [
+         4.6,
+         7.0,
+         4.4
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0.0,
+      4.0
+     ],
+     "prop": "paper",
+     "paperImg": "img/report.png",
+     "propUntil": 0.5
+    },
+    {
+     "id": "mom",
+     "cast": "mom",
+     "x": 0.0,
+     "y": 10.0,
+     "face": "surprised",
+     "act": [
+      [
+       0.3,
+       "keep",
+       "surprised",
+       {
+        "look": [
+         -7.4,
+         7.0,
+         4.6
+        ]
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      0.0,
+      4.0,
+      4.2
+     ],
+     "rz": [
+      0.0,
+      4.0
+     ],
+     "bg": true
+    },
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": 4.6,
+     "y": 7.0,
+     "face": "surprised",
+     "act": [
+      [
+       0.3,
+       "keep",
+       "surprised",
+       {
+        "look": [
+         -7.4,
+         7.0,
+         4.6
+        ]
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      -1.4000000000000004,
+      7.0,
+      4.2
+     ],
+     "rz": [
+      -1.4000000000000004,
+      7.0
+     ],
+     "bg": true
+    }
+   ],
+   "props": [
+    {
+     "type": "picture",
+     "img": "img/report.png",
+     "x": -1.6,
+     "y": 6.2,
+     "z": 2.84,
+     "w": 1.5,
+     "h": 2.0,
+     "rz": 0,
+     "tilt": 0
+    }
+   ],
+   "dur": 1.2,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_cold",
+   "insert": true,
+   "glasses": true,
+   "props": [
+    {
+     "type": "picture",
+     "img": "img/report.png",
+     "x": -1.6,
+     "y": 6.2,
+     "z": 2.84,
+     "w": 1.5,
+     "h": 2.0,
+     "rz": 0,
+     "tilt": 0
+    }
+   ],
+   "sfx": [
+    "heartbeat:0.4@0",
+    "rain_window:0.3@0"
+   ],
+   "cam": {
+    "p0": [
+     -1.6,
+     6.0,
+     8.6
+    ],
+    "p1": [
+     -1.6,
+     6.1,
+     6.6
+    ],
+    "l0": [
+     -1.6,
+     6.2,
+     2.84
+    ],
+    "l1": [
+     -1.6,
+     6.2,
+     2.84
+    ],
+    "lens": 30,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout",
+    "noFix": true,
+    "roll": [
+     0,
+     8
+    ]
+   },
+   "chars": [],
+   "dur": 1.2,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_cold",
+   "glasses": true,
+   "cam": {
+    "p0": [
+     0.8,
+     9.6,
+     4.8
+    ],
+    "p1": [
+     1.3,
+     9.2,
+     4.7
+    ],
+    "l0": [
+     4.6,
+     7.0,
+     4.5
+    ],
+    "l1": [
+     4.6,
+     7.0,
+     4.5
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "close",
+    "ease": "inout",
+    "noFix": true
+   },
+   "chars": [
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": 4.6,
+     "y": 7.0,
+     "face": "thinking",
+     "act": [
+      [
+       0,
+       "read",
+       "grumpy",
+       {
+        "look": [
+         4.6,
+         5.6,
+         3.2
+        ]
+       }
+      ],
+      [
+       0.75,
+       "keep",
+       "surprised",
+       {
+        "look": [
+         4.6,
+         5.6,
+         3.2
+        ]
+       }
+      ],
+      [
+       1.0,
+       "keep",
+       "happy",
+       {
+        "look": [
+         -4.6,
+         7.0,
+         4.4
+        ]
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      -1.4000000000000004,
+      7.0,
+      4.2
+     ],
+     "rz": [
+      -1.4000000000000004,
+      7.0
+     ],
+     "prop": "paper",
+     "paperImg": "img/report.png",
+     "propShow": "always"
+    }
+   ],
+   "props": [],
+   "sfx": [
+    "rain_window:0.3@0"
+   ],
+   "dur": 1.2,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_warm",
+   "insert": true,
+   "props": [
+    {
+     "type": "picture",
+     "img": "img/report_star.png",
+     "x": -1.0,
+     "y": -1.9,
+     "z": 3.6,
+     "w": 1.5,
+     "h": 2.0,
+     "rz": 180,
+     "tilt": 72
+    }
+   ],
+   "cam": {
+    "p0": [
+     -1.0,
+     2.2,
+     5.6
+    ],
+    "p1": [
+     -1.0,
+     1.0,
+     4.9
+    ],
+    "l0": [
+     -1.0,
+     -1.9,
+     3.5
+    ],
+    "l1": [
+     -1.0,
+     -1.9,
+     3.5
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout",
+    "noFix": true
+   },
+   "sfx": [
+    "pop:0.45@0.15",
+    "fanfare:0.2@0.3"
+   ],
+   "chars": [],
+   "dur": 1.2,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_warm",
+   "glasses": true,
+   "sfx": [
+    "kid_laugh:0.15@0.6"
+   ],
+   "cam": {
+    "p0": [
+     -11.0,
+     0.4,
+     5.6
+    ],
+    "p1": [
+     -10.2,
+     1.4,
+     5.4
+    ],
+    "l0": [
+     -5.6,
+     8.0,
+     4.0
+    ],
+    "l1": [
+     -5.6,
+     8.0,
+     4.0
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -7.4,
+     "y": 7.0,
+     "face": "teary",
+     "act": [
+      [
+       0,
+       "keep",
+       "teary",
+       {
+        "look": [
+         -4.4,
+         9.4,
+         4.6
+        ]
+       }
+      ],
+      [
+       0.6,
+       "hug",
+       "love",
+       {
+        "look": [
+         -4.4,
+         9.4,
+         4.6
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      -4.4,
+      9.4
+     ]
+    },
+    {
+     "id": "mom",
+     "cast": "mom",
+     "x": -2.2,
+     "y": 10.6,
+     "face": "love",
+     "act": [
+      [
+       0,
+       "keep",
+       "love"
+      ],
+      [
+       0.6,
+       "hug",
+       "love",
+       {
+        "look": [
+         -7.4,
+         7.0,
+         4.6
+        ]
+       }
+      ]
+     ],
+     "to": [
+      -4.4,
+      9.4
+     ],
+     "toDur": 0.6,
+     "pose": "walk",
+     "poseEnd": "idle",
+     "rz": [
+      -7.4,
+      7.0
+     ]
+    }
+   ],
+   "props": [],
+   "dur": 1.2,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_warm",
+   "cam": {
+    "p0": [
+     -4.6,
+     3.4,
+     4.8
+    ],
+    "p1": [
+     -5.0,
+     3.9,
+     4.75
+    ],
+    "l0": [
+     -7.4,
+     7.0,
+     4.6
+    ],
+    "l1": [
+     -7.4,
+     7.0,
+     4.6
+    ],
+    "lens": 28,
+    "dist": 1.0,
+    "size": "close",
+    "ease": "inout",
+    "noFix": true
+   },
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -7.4,
+     "y": 7.0,
+     "face": "teary",
+     "act": [
+      [
+       0,
+       "keep",
+       "teary",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       0.7,
+       "keep",
+       "joy",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "rz": "cam"
+    }
+   ],
+   "props": [],
+   "sfx": [],
+   "dur": 1.2,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_warm",
+   "drawingOnFridge": true,
+   "drawingImg": "img/report_star.png",
+   "allowFloor": true,
+   "sfx": [
+    "pop:0.35@1.2"
+   ],
+   "cam": {
+    "p0": [
+     14.6,
+     5.6,
+     6.0
+    ],
+    "p1": [
+     15.2,
+     4.8,
+     5.8
+    ],
+    "l0": [
+     19.2,
+     -1.6,
+     4.9
+    ],
+    "l1": [
+     19.2,
+     -1.6,
+     4.9
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": 18.2,
+     "y": -4.6,
+     "face": "proud",
+     "act": [
+      [
+       0,
+       "post",
+       "proud",
+       {
+        "look": [
+         19.9,
+         -2.6,
+         6.4
+        ]
+       }
+      ],
+      [
+       1.3,
+       "proud",
+       "proud",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "rz": [
+      19.9,
+      -2.0
+     ]
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 13.6,
+     "y": 0.6,
+     "face": "joy",
+     "act": [
+      [
+       0.4,
+       "clap",
+       "joy",
+       {
+        "look": [
+         19.9,
+         -2.5,
+         6.4
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      19.9,
+      -2.5
+     ],
+     "bg": true
+    }
+   ],
+   "props": [],
+   "dur": 2.4,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_warm",
+   "insert": true,
+   "drawingOnFridge": true,
+   "drawingImg": "img/report_star.png",
+   "cam": {
+    "p0": [
+     15.0,
+     2.4,
+     7.4
+    ],
+    "p1": [
+     15.6,
+     1.6,
+     7.1
+    ],
+    "l0": [
+     19.9,
+     -2.5,
+     6.4
+    ],
+    "l1": [
+     19.9,
+     -2.5,
+     6.4
+    ],
+    "lens": 30,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout",
+    "noFix": true
+   },
+   "chars": [],
+   "props": [],
+   "sfx": [],
+   "dur": 1.2,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_warm",
+   "glasses": true,
+   "sfx": [
+    "kid_laugh:0.3@1.4"
+   ],
+   "cam": {
+    "p0": [
+     -9.0,
+     21.0,
+     9.4
+    ],
+    "p1": [
+     7.0,
+     21.0,
+     9.4
+    ],
+    "l0": [
+     0.0,
+     7.0,
+     3.2
+    ],
+    "l1": [
+     0.0,
+     7.0,
+     3.2
+    ],
+    "lens": 18,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -4.6,
+     "y": 7.0,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "read",
+       "happy"
+      ],
+      [
+       1.6,
+       "laugh",
+       "laugh",
+       {
+        "look": [
+         4.6,
+         7.0,
+         4.4
+        ]
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      1.4000000000000004,
+      7.0,
+      4.2
+     ],
+     "rz": [
+      1.4000000000000004,
+      7.0
+     ]
+    },
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": 4.6,
+     "y": 7.0,
+     "face": "confused",
+     "act": [
+      [
+       0,
+       "scratch",
+       "confused"
+      ],
+      [
+       1.8,
+       "shrug",
+       "confused",
+       {
+        "look": [
+         -4.6,
+         7.0,
+         4.4
+        ]
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      -1.4000000000000004,
+      7.0,
+      4.2
+     ],
+     "rz": [
+      -1.4000000000000004,
+      7.0
+     ]
+    },
+    {
+     "id": "mom",
+     "cast": "mom",
+     "x": 0.0,
+     "y": 10.0,
+     "face": "laugh",
+     "act": [
+      [
+       0.4,
+       "laugh",
+       "laugh",
+       {
+        "look": [
+         4.6,
+         7.0,
+         4.4
+        ]
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      0.0,
+      4.0,
+      4.2
+     ],
+     "rz": [
+      0.0,
+      4.0
+     ],
+     "back": true
+    }
+   ],
+   "props": [],
+   "dur": 3.6,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_warm",
+   "punch": true,
+   "sfx": [
+    "whistle_fall:0.45@0.2",
+    "boing:0.35@1.0"
+   ],
+   "cam": {
+    "p0": [
+     0.8,
+     9.6,
+     4.8
+    ],
+    "p1": [
+     1.3,
+     9.2,
+     4.7
+    ],
+    "l0": [
+     4.6,
+     7.0,
+     4.5
+    ],
+    "l1": [
+     4.6,
+     7.0,
+     4.5
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "close",
+    "ease": "inout",
+    "noFix": true
+   },
+   "chars": [
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": 4.6,
+     "y": 7.0,
+     "face": "confused",
+     "act": [
+      [
+       0,
+       "scratch",
+       "confused",
+       {
+        "look": [
+         3.2,
+         7.0,
+         2.8
+        ]
+       }
+      ],
+      [
+       0.9,
+       "handshead",
+       "panic",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      -1.4000000000000004,
+      7.0,
+      4.2
+     ],
+     "rz": [
+      -1.4000000000000004,
+      7.0
+     ]
+    }
+   ],
+   "props": [],
+   "dur": 1.8,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_warm",
+   "sfx": [
+    "kid_laugh:0.45@0.1"
+   ],
+   "cam": {
+    "p0": [
+     -1.6,
+     2.6,
+     5.2
+    ],
+    "p1": [
+     -1.0,
+     3.2,
+     5.1
+    ],
+    "l0": [
+     -2.4,
+     8.6,
+     4.3
+    ],
+    "l1": [
+     -2.4,
+     8.6,
+     4.3
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -4.6,
+     "y": 7.0,
+     "face": "laugh",
+     "act": [
+      [
+       0,
+       "laugh",
+       "laugh",
+       {
+        "look": [
+         4.6,
+         7.0,
+         4.4
+        ]
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      1.4000000000000004,
+      7.0,
+      4.2
+     ],
+     "rz": [
+      1.4000000000000004,
+      7.0
+     ]
+    },
+    {
+     "id": "mom",
+     "cast": "mom",
+     "x": 0.0,
+     "y": 10.0,
+     "face": "laugh",
+     "act": [
+      [
+       0.2,
+       "laugh",
+       "laugh",
+       {
+        "look": [
+         4.6,
+         7.0,
+         4.4
+        ]
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      0.0,
+      4.0,
+      4.2
+     ],
+     "rz": [
+      0.0,
+      4.0
+     ]
+    }
+   ],
+   "props": [],
+   "dur": 1.2,
+   "line": "",
+   "caption": false
+  },
+  {
+   "look": "pov_warm",
+   "sfx": [
+    "crowd_cheer:0.08@0.4"
+   ],
+   "cam": {
+    "p0": [
+     -0.4,
+     9.6,
+     4.7
+    ],
+    "p1": [
+     -1.2,
+     8.9,
+     4.6
+    ],
+    "l0": [
+     -4.6,
+     7.0,
+     4.5
+    ],
+    "l1": [
+     -4.6,
+     7.0,
+     4.5
+    ],
+    "lens": 28,
+    "dist": 1.0,
+    "size": "close",
+    "ease": "inout",
+    "noFix": true
+   },
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -4.6,
+     "y": 7.0,
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "keep",
+       "joy",
+       {
+        "look": "cam"
+       }
+      ],
+      [
+       1.2,
+       "proud",
+       "proud",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "sit": true,
+     "z": 0.3,
+     "look": [
+      1.4000000000000004,
+      7.0,
+      4.2
+     ],
+     "rz": [
+      1.4000000000000004,
+      7.0
+     ]
+    }
+   ],
+   "props": [],
+   "dur": 3.7,
+   "line": "",
+   "caption": false
+  }
+ ],
+ "kind": "pov",
+ "musicFile": "song.mp3",
+ "musicStart": 0.0,
+ "musicVol": 0.8,
+ "sfxVol": 0.24,
+ "fadeOut": 1.4,
+ "lufs": -14,
+ "camPace": 1.0,
+ "povText": {
+  "lines": [
+   "POV: you finally show your parents",
+   "the report card you hid all week"
+  ],
+  "hot": [
+   "report",
+   "card"
+  ],
+  "hotAt": 12.232,
+  "y": 330
+ }
+}

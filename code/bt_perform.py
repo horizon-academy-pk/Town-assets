@@ -579,6 +579,19 @@ def hand_prop(av, kind, e=None):
         mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'RightHand'
         bpy.context.view_layer.update(); ob.matrix_world = mw
         return ob
+    if kind == 'paper' and e and e.get('paperImg'):   # Dec 17 repcard01: a sheet with a real image (report card), held up at chest height facing the lens
+        import bt_home
+        J = av['J']; h = J['RightHand']
+        bpy.ops.mesh.primitive_plane_add(size=1); ob = bpy.context.object; ob.name = av['arm'].name+'_paper'; ob.scale = (0.85, 1.1, 1)
+        ob.rotation_euler = (math.radians(90), 0, 0)
+        m = bpy.data.materials.new('paper_m'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; t = nt.nodes.new('ShaderNodeTexImage')
+        t.image = bpy.data.images.load(bt_home.rel(e['paperImg']), check_existing=True); nt.links.new(t.outputs[0], b.inputs['Base Color'])
+        nt.links.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 0.35; b.inputs['Roughness'].default_value = 0.85
+        ob.data.materials.append(m)
+        ob.location = Vector(h)+Vector((0.25, -0.35, 0.25)); bpy.context.view_layer.update()
+        mw = ob.matrix_world.copy(); ob.parent = av['arm']; ob.parent_type = 'BONE'; ob.parent_bone = 'RightHand'
+        bpy.context.view_layer.update(); ob.matrix_world = mw
+        return ob
     if kind != 'letter': return None
     J = av['J']; h = J['RightHand']
     me = bpy.data.meshes.new('heldletter'); w, t, ht = 0.95, 0.04, 0.62

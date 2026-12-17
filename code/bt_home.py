@@ -268,7 +268,7 @@ def pov_home(look='pov_cold', opts=None):
     _m(f'{SF}/old_wall_clock_8e920e.glb', (-14.0, -9.8, 9.0), 0, h=3.4, name='clock')
     for pr in opts.get('props', []):   # shot props this set draws itself
         if pr.get('type') == 'picture':
-            picture('pic', pr['img'], (pr['x'], pr['y'], pr['z']), pr.get('w', 2), pr.get('h', 1.5), pr.get('rz', 0))
+            picture('pic', pr['img'], (pr['x'], pr['y'], pr['z']), pr.get('w', 2), pr.get('h', 1.5), pr.get('rz', 0), tilt=pr.get('tilt', 90))   # tilt 0 = flat on a table (Dec 17)
         if pr.get('type') == 'phone':   # a phone in close-up with real screen content (img)
             k = 1.15; ob = bpy.data.objects.new('phone_ins', None); bpy.context.scene.collection.objects.link(ob)
             ph = _m(f'{SF}/apple_iphone_13_pro_max_4328de.glb', (0, 0, -0.6*k), 180, h=1.2*k, name='phone_m')   # real iPhone, screen toward -Y
@@ -292,10 +292,10 @@ def chair(xy, rz, wood):
     for sz, (dx, dy, z) in parts:
         o = _cube(sz, P(dx, dy, z), wood); o.rotation_euler = (0, 0, math.radians(rz)); o['world'] = 1
 
-def picture(name, img, loc, w, h, rz, col='#ffffff', show=True):
+def picture(name, img, loc, w, h, rz, col='#ffffff', show=True, tilt=90):
     """flat picture (kid's drawing / photo) on a wall or fridge door"""
     bpy.ops.mesh.primitive_plane_add(size=1, location=loc); o = bpy.context.object; o.scale = (w, h, 1)
-    o.rotation_euler = (math.radians(90), 0, math.radians(rz)); m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+    o.rotation_euler = (math.radians(tilt), 0, math.radians(rz)); m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Roughness'].default_value = 0.8
     if img:
         t = m.node_tree.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(rel(img), check_existing=True); m.node_tree.links.new(t.outputs[0], b.inputs['Base Color'])
