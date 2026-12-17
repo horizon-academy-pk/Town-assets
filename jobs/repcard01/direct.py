@@ -34,7 +34,7 @@ LEO_UP = (-7.4, 7.0)   # standing behind his chair
 shots = [
  # =============== COLD: the card nobody has seen ===============
  dict(k=(0, 4), look=cold, allowFloor=True, noFix=True, sfx=['rain_window:0.6@0', 'thunder:0.4@0.4'],   # 1 WIDE: rainy evening, Leo alone on the sofa, mom far in the kitchen, dad at his desk
-      cam=C((6.0, 9.5, 7.6), (4.6, 7.6, 6.8), (-1.2, -4.0, 3.4), (-1.0, -4.2, 3.4), 18, 'wide'),
+      cam=C((7.0, 11.0, 8.0), (5.0, 8.8, 7.0), (-1.2, -4.0, 3.4), (-1.0, -4.2, 3.6), 18, 'wide'),
       chars=[sofa_leo('sad', [[0, 'read', 'sad'], [1.6, 'keep', 'worried']], prop='paper', paperImg=CARD, propShow='always', look=[SOFA[0], SOFA[1]+1.4, 3.0]),
              P('mom', MOM[0], MOM[1], 'happy', [[0, 'pour', 'happy']], prop='jug', propShow='always', bg=True),
              P('dad', DAD[0], DAD[1], 'bored', [[0, 'type', 'bored']], sit=True, z=0.55, rz=[DAD[0], DAD[1]+6], bg=True)]),
@@ -44,7 +44,7 @@ shots = [
       cam=C((-0.4, 0.4, 4.9), (-0.5, -0.4, 4.85), (-0.9, -4.4, 4.6), None, 26, 'close', noFix=True),
       chars=[sofa_leo('teary', [[0, 'keep', 'worried', {'look': [SOFA[0], SOFA[1]+1.4, 2.6]}], [0.7, 'sigh', 'teary', {'look': [SOFA[0], SOFA[1]+1.4, 2.6]}]], prop='paper', paperImg=CARD, propShow='always', rz='cam')]),
  dict(k=(8, 10), look=cold, sfx=['footsteps_concrete:0.35@0'],   # 4 mom walks past behind him -> he stuffs the card under the cushion
-      cam=C((5.0, 4.6, 6.0), (4.0, 3.8, 5.7), (1.0, -5.6, 3.6), None, 20, 'wide'),
+      cam=C((7.5, -0.6, 5.8), (6.8, -1.0, 5.6), (1.6, -6.4, 3.8), None, 20, 'wide'),
       chars=[sofa_leo('shocked', [[0, 'keep', 'shocked', {'look': [6.0, -8.2, 4.6]}], [0.35, 'post', 'panic', {'look': [SOFA[0]+1.0, SOFA[1], 1.6]}], [0.9, 'keep', 'nervous', {'look': 'cam'}]], prop='paper', paperImg=CARD, propUntil=0.7),
              P('mom', 8.5, -8.4, 'happy', [[0, 'keep', 'happy']], to=[3.4, -8.4], toDur=1.2, pose='walk', poseEnd='idle', bg=True)]),
  dict(k=(10, 12), look=cold,   # 5 mom smiles at him ('hi sweetie'), Leo's fake smile
@@ -52,7 +52,7 @@ shots = [
       chars=[P('mom', 3.4, -8.4, 'happy', [[0, 'wave', 'happy', {'look': [SOFA[0], SOFA[1], 4.2]}], [0.8, 'keep', 'love', {'look': [SOFA[0], SOFA[1], 4.2]}]], rz=[2.0, -2.0]),
              sofa_leo('cringe', [[0.2, 'keep', 'cringe', {'look': [3.4, -8.4, 4.6]}]], bg=True)]),
  dict(k=(12, 16), look=cold, allowFloor=True, glasses=True, sfx=['spoon_bowl:0.35@0.3', 'kid_laugh:0.12@1.0'],   # 6 WIDE dinner: mom + dad laugh, Leo silent
-      cam=C((-2.0, 19.5, 9.4), (-0.5, 18.0, 8.9), (0.0, 6.6, 3.2), None, 18, 'wide'),
+      cam=C((7.0, 0.0, 8.8), (5.6, 0.6, 8.4), (-0.4, 7.4, 3.2), None, 18, 'wide'),
       chars=[seat('mom', 'laugh', [[0, 'laugh', 'laugh', {'look': lk('dad')}], [1.4, 'keep', 'happy', {'look': lk('dad')}]]),
              seat('dad', 'laugh', [[0.2, 'laugh', 'laugh', {'look': lk('mom')}], [1.6, 'keep', 'happy', {'look': lk('mom')}]]),
              seat('leo', 'sad', [[0, 'keep', 'sad', {'look': [-2.4, 7.0, 2.8]}], [1.5, 'slump', 'sad', {'look': [-2.4, 7.0, 2.8]}]])]),
@@ -78,9 +78,9 @@ shots = [
  dict(k=(26, 28), look=warm, insert=True, props=[{'type': 'picture', 'img': STAR, 'x': -1.0, 'y': -1.9, 'z': 3.6, 'w': 1.5, 'h': 2.0, 'rz': 180, 'tilt': 72}],   # 12 the red circle around the A: 'proud of you!'
       cam=C((-1.0, 2.2, 5.6), (-1.0, 1.0, 4.9), (-1.0, -1.9, 3.5), None, 24, 'insert', noFix=True), sfx=['pop:0.45@0.15', 'fanfare:0.2@0.3'], chars=[]),
  dict(k=(28, 30), look=warm, glasses=True, sfx=['kid_laugh:0.15@0.6'],   # 13 mom gets up and hugs him
-      cam=C((-11.0, 0.4, 5.6), (-10.2, 1.4, 5.4), (-5.6, 8.0, 4.0), None, 20, 'wide'),
-      chars=[P('leo', LEO_UP[0], LEO_UP[1], 'teary', [[0, 'keep', 'teary', {'look': [-4.4, 9.4, 4.6]}], [0.6, 'hug', 'love', {'look': [-4.4, 9.4, 4.6]}]], rz=[-4.4, 9.4]),
-             P('mom', -2.2, 10.6, 'love', [[0, 'keep', 'love'], [0.6, 'hug', 'love', {'look': [LEO_UP[0], LEO_UP[1], 4.6]}]], to=[-4.4, 9.4], toDur=0.6, pose='walk', poseEnd='idle', rz=[LEO_UP[0], LEO_UP[1]])]),
+      cam=C((-8.8, -0.6, 5.4), (-8.8, 0.6, 5.2), (-8.8, 7.3, 4.2), None, 20, 'wide'),
+      chars=[P('leo', LEO_UP[0], LEO_UP[1], 'teary', [[0, 'keep', 'teary', {'look': [-10.3, 8.4, 5.0]}], [0.6, 'hug', 'love', {'look': 'cam'}]], rz='3q:mom'),
+             P('mom', -11.2, 10.4, 'love', [[0, 'keep', 'love', {'look': [LEO_UP[0], LEO_UP[1], 4.6]}], [0.6, 'hug', 'love', {'look': [LEO_UP[0], LEO_UP[1], 4.4]}]], to=[-10.3, 8.4], toDur=0.6, pose='walk', poseEnd='idle', rz='3q:leo')]),
  dict(k=(30, 32), look=warm,   # 14 ECU Leo: tears -> the first smile
       cam=C((-4.6, 3.4, 4.8), (-5.0, 3.9, 4.75), (-7.4, 7.0, 4.6), None, 28, 'close', noFix=True),
       chars=[P('leo', LEO_UP[0], LEO_UP[1], 'teary', [[0, 'keep', 'teary', {'look': 'cam'}], [0.7, 'keep', 'joy', {'look': 'cam'}]], rz='cam')]),
@@ -91,7 +91,7 @@ shots = [
  dict(k=(36, 38), look=warm, insert=True, drawingOnFridge=True, drawingImg=STAR,   # 16 the card on the fridge in the sun
       cam=C((15.0, 2.4, 7.4), (15.6, 1.6, 7.1), (19.9, -2.5, 6.4), None, 30, 'insert', noFix=True), chars=[]),
  dict(k=(38, 44), look=warm, glasses=True, sfx=['kid_laugh:0.3@1.4'],   # 17 WIDE orbit: the three do maths together at one table
-      cam=C((-9.0, 21.0, 9.4), (7.0, 21.0, 9.4), (0.0, 7.0, 3.2), None, 18, 'wide'),
+      cam=C((9.0, -0.6, 9.4), (5.0, -1.4, 9.4), (0.0, 7.4, 3.2), None, 18, 'wide'),
       chars=[seat('leo', 'happy', [[0, 'read', 'happy'], [1.6, 'laugh', 'laugh', {'look': lk('dad')}]]),
              seat('dad', 'confused', [[0, 'scratch', 'confused'], [1.8, 'shrug', 'confused', {'look': lk('leo')}]]),
              seat('mom', 'laugh', [[0.4, 'laugh', 'laugh', {'look': lk('dad')}]], back=True)]),
@@ -99,11 +99,11 @@ shots = [
       cam=C((0.8, 9.6, 4.8), (1.3, 9.2, 4.7), (4.6, 7.0, 4.5), None, 26, 'close', noFix=True),
       chars=[seat('dad', 'confused', [[0, 'scratch', 'confused', {'look': [3.2, 7.0, 2.8]}], [0.9, 'handshead', 'panic', {'look': 'cam'}]])]),
  dict(k=(47, 49), look=warm, sfx=['kid_laugh:0.45@0.1'],   # 19 reverse: Leo + mom crack up
-      cam=C((-1.6, 2.6, 5.2), (-1.0, 3.2, 5.1), (-2.4, 8.6, 4.3), None, 22, 'med'),
+      cam=C((2.6, 1.0, 6.0), (2.0, 1.6, 5.8), (-2.3, 8.5, 4.2), None, 20, 'med'),
       chars=[seat('leo', 'laugh', [[0, 'laugh', 'laugh', {'look': lk('dad')}]]), seat('mom', 'laugh', [[0.2, 'laugh', 'laugh', {'look': lk('dad')}]])]),
  dict(k=(49, 53), look=warm, sfx=['crowd_cheer:0.08@0.4'],   # 20 END: Leo looks at us, proud grin (comment bait)
       cam=C((-0.4, 9.6, 4.7), (-1.2, 8.9, 4.6), (-4.6, 7.0, 4.5), None, 28, 'close', noFix=True),
-      chars=[seat('leo', 'joy', [[0, 'keep', 'joy', {'look': 'cam'}], [1.2, 'proud', 'proud', {'look': 'cam'}]])]),
+      chars=[seat('leo', 'joy', [[0, 'keep', 'joy', {'look': 'cam'}], [1.3, 'keep', 'wink', {'look': 'cam'}]])]),
 ]
 out, durs = [], []
 for s in shots:

@@ -28,7 +28,7 @@ for i, sh in enumerate(JS['shots']):
 lst.append(f"file '{last}'")
 open(f'{tmp}/list.txt', 'w').write('\n'.join(lst)); sf.write(f'{tmp}/a.wav', np.concatenate(audio), sr)
 out = os.path.join(WORK, 'preview.mp4')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/list.txt', '-i', f'{tmp}/a.wav', '-vf', 'fps=24,scale=' + ('640:360' if LAND else '270:480') + ',format=yuv420p',
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/list.txt', '-i', f'{tmp}/a.wav', '-vf', 'fps=24,scale=' + ('640:360' if LAND else '360:640') + ',format=yuv420p',
                 '-c:v', 'libx264', '-crf', '26', '-c:a', 'aac', '-b:a', '96k', '-shortest', out])
 print('preview', out)
 if '--sheets' in sys.argv:   # one sheet per shot: 8 moments, labelled with time + spoken word
