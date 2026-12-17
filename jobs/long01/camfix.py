@@ -56,3 +56,12 @@ _c = shots[17]['cam']; _c['p0'][0] = 3.4; _c['p1'][0] = 3.6; _c['p0'][2] = 3.2; 
 shots[19]['cam'] = C((14.5, BIN[1]+9.5, 5.6), (14.0, BIN[1]+8.6, 5.4), (8.0, BIN[1]+1.0, 2.2), None, 22, 'med')   # Sam's face + Leo on the ground, bin behind
 shots[46]['cam'] = C((9.2, -8.4, 5.4), (8.8, -8.1, 5.3), (2.0, -2.2, 4.3), None, 26, 'med')                 # over Leo's shoulder onto Grandpa's face
 shots[80]['cam'] = C((55.5, -62.5, 7.0), (56.2, -61.6, 6.8), (64.0, -47.7, 4.4), (64.0, -47.9, 4.4), 26, 'med')   # Leo's head was filling the frame
+# v2b review
+_c = shots[15]['cam']; _c['p1'][1] = max(_c['p1'][1], -14.0); _c['l1'][1] = max(_c['l1'][1], -12.0)
+shots[17]['cam'] = C((13.5, BIN[1]-8.0, 3.6), (13.2, BIN[1]-6.5, 3.6), (8.0, y17-6, 3.8), (9.0, BIN[1]+4, 3.6), 22, 'med', ease='linear'); shots[17]['noPace'] = True
+_c = shots[19]['cam']; _c['p0'][0] = 16.5; _c['p1'][0] = 16.0
+shots[46]['chars'] = [c for c in shots[46]['chars'] if c.get('id') != 'leo']   # Leo's point of view onto Grandpa
+shots[46]['cam'] = C((6.0, -6.3, 4.8), (5.5, -5.8, 4.7), (2.0, -2.2, 4.3), None, 28, 'med')
+shots[19]['cam'] = C((15.5, -44.5, 6.6), (14.8, -43.8, 6.3), (8.0, -36.4, 2.4), None, 22, 'med')
+shots[46]['cam'] = C((6.6, -6.9, 5.0), (6.1, -6.4, 4.9), (2.0, -2.2, 3.9), None, 26, 'med')
+shots[46]['cam'] = C((6.8, -7.1, 5.2), (6.3, -6.6, 5.1), (2.0, -2.2, 4.8), None, 22, 'med')
