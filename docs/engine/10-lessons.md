@@ -86,3 +86,13 @@
 - Emote actions inside VERB use `emote:<slug>` (scared, nervous, shy, victory_dance, celebrate, hype_dance, salute, dizzy, confused, high_five).
 - More emotes: Actions roblox-avatar input `emotes` (keywords).
 - Reference pacing (Baseplate, 1.7M views): ~270 wpm non-stop first-person narration, a cut every ~2 s, camera always moving, a new rule or danger every 15-25 s. See the skill, section 4b.
+
+## Dec 17 2026 - long02 'The Jungle Behind Our Town' (jungle mission, Baseplate-style retention)
+- New set `jungle` (code/bt_jungle.py): fence/town edge y<-20, trail on x 0 with blue-ribbon trees, FORK y 120 (red path -> net trap), RIVER y 240..270 (flat + round stones, `flood`), BIG_TREE (24,280) with `treeFall`/`treeDown`, RAVINE pit x -22..22 y 352..388 floor z -26 (`rope`, `babyNet`, `ravineWater`), `rain`, `decals` (flat PNG prints on the ground), ribbon tails flutter. Looks jungle_day / jungle_storm / jungle_dawn (+ bt_post grades).
+- Cameras below z 0 (pits): cam key `floorZ` (bt_orient + bt_render clamp the camera to floorZ+0.7 instead of 0.7). Presets ignore a character's z: for people on a log, a rope or a pit floor write explicit cams (direct.py FC() = camera in front of a character at any z).
+- bt_check: `contact: true` on a character = intended touching (hug, carrying a baby, hand on a head) -> no spacing/walk-through error; `crop: true` = head out of frame on purpose (nose close-up); story `pace: 'fast'` raises the syllable limit to 6.6/7.4 (the retention formula wants ~230-260 wpm).
+- Banners/pages on a back wall facing the camera need rz 180 (rz 0 showed them mirrored in s09/s12-15).
+- No `lie`/`crouch` pose exists: use sit + cower/reach.
+- Animals: Roblox body bundles via outfits.json `body` (Kong Gorilla Bundle, Monkey Toy Bundle) + cast `scale` (gorilla 2.0, baby 0.55, facekit false). Emotes gorilla_chest_beat / gorilla_chest_pound / roar / monkey / crawl downloaded. Dog = glb prop with `trot` (bt_render TROT: path + hop + sway).
+- ElevenLabs: the repo secret key (2nd account, free) needs Text-to-Speech permission AND free accounts can't use library voices (Valf) via API (402 paid_plan_required). Working route: the user generates ONE take on the website and uploads the mp3; bt_post --split matched all 87 lines (DP vs line lengths). Workflow eleven-tts.yml checks credits and stops before spending.
+- Smoke stills at 320x180 caught: cameras inside bodies (presets on walking chars), empty frames (presets at z 0 for pit/log shots), mirrored banners. Render the smoke sheet as a 16:9 grid (bt_render's sheet.jpg is a 9:16 layout).
