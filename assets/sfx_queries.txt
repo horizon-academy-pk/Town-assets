@@ -108,3 +108,23 @@ mus_epic7 | Kevin MacLeod Take a Chance | 240 | 1
 mus_win2 | Kevin MacLeod Winner Winner | 240 | 1
 mus_win3 | Kevin MacLeod Brightly Fancy | 240 | 1
 mus_win4 | Kevin MacLeod Happy Alley | 240 | 1
+gorilla_chest | gorilla chest beating | 6 | 2
+gorilla_roar | gorilla roar | 6 | 2
+dog_bark | dog bark | 3 | 2
+dog_whine | dog whine whimper | 4 | 2
+dog_pant | dog panting | 5 | 1
+jungle_ambience | jungle rainforest ambience birds | 20 | 2
+leaves_rustle | leaves rustling bushes | 5 | 2
+rope_snap | rope snap whip | 3 | 2
+rope_creak | rope creaking | 5 | 1
+tree_fall | tree falling crash timber | 8 | 2
+wood_crack | wood cracking breaking | 4 | 2
+zipper | zipper bag | 3 | 1
+paper_drop | book drop paper | 3 | 1
+pencil_scratch | pencil writing paper | 4 | 1
+tv_static | television news static | 5 | 1
+rain_heavy | heavy rain | 20 | 2
+monkey_baby | baby monkey chimpanzee | 4 | 2
+animal_sniff | dog sniffing | 4 | 1
+metal_click | metal click latch | 2 | 1
+knife_cut | rope cutting knife | 3 | 1
