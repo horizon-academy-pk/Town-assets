@@ -1,87 +1,89 @@
-1|Behind our town, there's a jungle nobody goes into. And on the very first tree, someone tied a blue ribbon.
-2|Three days ago, my grandpa walked right past that ribbon, with his old hat and his walking stick.
-3|He never came back out.
-4|Today, the search team gave up. So I climbed the fence and went in. Alone.
-5|Well... almost alone.
-7|This morning, the searchers came stumbling out of the trees, covered in mud from head to toe.
-8|One of them was shaking. "Something huge chased us out," he said. "We are NOT going back in there."
-9|Mom cried in the kitchen. Dad stared at the weather on TV and said one word. Storm.
-10|Tomorrow night, the river floods the whole valley. If Grandpa was still in there... he'd have one day. Maybe less.
-11|That's when Scout, Grandpa's dog, trotted up and dropped something at my feet. Grandpa's journal. Wet with dog drool.
-12|On the very last page, in Grandpa's shaky handwriting, were four rules.
-13|Rule one. Follow the blue ribbons. Never, ever the red ones.
-14|Rule two. Cross water only on the flat stones.
-15|Rule three. If you hear drumming... don't run. Stand still, and look at the ground.
-16|Rule four. Always carry rope. And whatever happens... don't let go.
-17|So I packed a rope, a flashlight, and Grandpa's old brass compass.
-18|The lid was rusted shut. Grandpa always said it only opens when you really, really need it.
-19|Inside the jungle, it got quiet. Way too quiet. Even the birds stopped singing.
-20|Blue ribbon. Then another. Then another. Like someone had drawn a line just for me.
-21|Scout put his nose to the ground and took off. Boot prints in the mud. Grandpa's boots.
-22|And right next to his boots... handprints.
-23|Huge ones. I put my hand inside one. It was bigger than my whole head.
-24|Then the trail split in two.
-25|On the left, a blue ribbon. On the right, a red one. And Grandpa's boot prints went... right.
-26|Grandpa broke his own rule? Why would he do that?
-27|I followed the prints. Scout didn't want to. He whined, sat down, and only came when I called him twice.
-28|Ten steps in, I found out exactly why the ribbons were red.
-29|Snap! A net shot up out of the leaves, so fast I didn't even see it.
-30|It grabbed my backpack instead of me. I was on my back in the dirt, staring at my bag swinging in the air.
-31|The red ribbons weren't warnings for us. They were the hunters' markers. Every red ribbon was a trap.
-32|And this net, right next to it, was torn wide open. Something big had already ripped one apart with its bare hands.
-33|I cut my backpack down and got back on the blue path, fast.
-34|Rule two came at the river.
-35|Some of the stones were round and shiny. Some were flat and dry.
-36|Scout jumped on a round one. It rolled right out from under him.
-37|I grabbed his collar just in time, half of me in the water, half of me holding a very wet, very sorry dog.
-38|Flat stones only. One. Two. Three. Four. Made it.
-39|On the other side, the branches were snapped. Way up high. Higher than any man could ever reach.
-40|And then I heard it.
-41|Boom. Boom. Boom-boom-boom-boom.
-42|Drumming. Deep, heavy drumming. And it was getting closer.
-43|Every single part of me wanted to turn around and run.
-44|But rule three. Don't run. Stand still. Look at the ground.
-45|The leaves in front of me slowly opened.
-46|A gorilla. A giant silverback gorilla. Bigger than our car.
-47|She walked right up to me. So close I could feel her warm breath moving my hair.
-48|I didn't move. I didn't look up. I didn't even breathe.
-49|Then she sniffed Grandpa's journal in my shaking hand...
-50|...turned around... and waited. Like she wanted me to follow.
-51|Was she going to eat me? Or was she showing me the way?
-52|I followed her. Scout stayed so close to my legs he kept stepping on my shoes.
-53|She led us to the edge of a deep, rocky ravine.
-54|And at the bottom, sitting on a rock, waving his hat at me... was Grandpa.
-55|"Leo?!" he shouted. "What on earth are you doing here?!"
-56|His ankle was wrapped in a torn shirt. He couldn't climb out.
-57|And next to him, tangled in a red net... was a baby gorilla.
-58|Three days ago, Grandpa heard it crying from the trail. That's why he followed the red ribbon. He climbed down to cut it free.
-59|But he slipped and hurt his foot. And the net was too thick for his little pocket knife.
-60|So he stayed. He gave the baby his food. His water. Even his jacket at night.
-61|And the mother? She stood guard at the top of that ravine. Every single night.
-62|The search team wasn't chased by a monster. They just got too close to her baby.
-63|She was never hunting Grandpa. She was protecting him.
-64|Then I felt it. One drop on my face. Then another.
-65|The storm wasn't coming tomorrow night. It was coming now.
-66|Rule four. I tied the rope to a tree, threw it over the edge, and climbed down.
-67|Grandpa pulled me into a hug. Then he pressed something into my hand. The old compass.
-68|"The lid," he said. "It's not just a compass. Open it now."
-69|This time, it opened. And inside, folded flat, was a tiny, sharp blade.
-70|I cut the net. String by string. As fast as I could.
-71|The last string snapped, and the baby jumped straight into my arms.
-72|And above us, the mother roared so loud the trees shook.
-73|Then I heard water. The river was pouring into the ravine.
-74|Grandpa held the rope. I held Grandpa. And whatever happened, I didn't let go.
-75|We pulled ourselves over the edge just as the water filled the ravine behind us.
-76|But the river we crossed this morning was gone. Now it was a roaring brown flood.
-77|No stones. No bridge. No way home.
-78|Then the mother gorilla walked to the biggest tree by the water.
-79|She pushed. And pushed. Until the whole tree cracked... and fell...
-80|...right across the flood. A bridge.
-81|We crossed it together. Grandpa, me, Scout, and a baby gorilla riding on my back.
-82|On the other side, I handed the baby back to its mom.
-83|She looked at me for a long time. Then she reached out and touched my head. Just once.
-84|And then they were gone.
-85|We walked out past the first blue ribbon just as the sun came up. Mom and Dad came running.
-86|Grandpa told everyone a funny story about getting lost. He never said one word about the gorillas. He just winked at me.
-87|The next morning, on our fence, there was a brand new blue ribbon. And right next to it... a giant, muddy handprint.
-88|If you heard the drumming in the jungle... would you run? Or would you stand still? Tell me in the comments.
+leo|Behind our town, there's a jungle nobody goes into. And on the very first tree, someone tied a blue ribbon.
+leo|Three days ago, my grandpa walked right past that ribbon, with his old hat and his walking stick.
+leo|He never came back out.
+leo|Today, the search team gave up. So I climbed the fence and went in. Alone.
+leo|Well... almost alone.
+leo|
+leo|This morning, the searchers came stumbling out of the trees, covered in mud from head to toe.
+leo|One of them was shaking. "Something huge chased us out," he said. "We are NOT going back in there."
+leo|Mom cried in the kitchen. Dad stared at the weather on TV and said one word. Storm.
+leo|Tomorrow night, the river floods the whole valley. If Grandpa was still in there... he'd have one day. Maybe less.
+leo|That's when Scout, Grandpa's dog, trotted up and dropped something at my feet. Grandpa's journal. Wet with dog drool.
+leo|On the very last page, in Grandpa's shaky handwriting, were four rules.
+leo|Rule one. Follow the blue ribbons. Never, ever the red ones.
+leo|Rule two. Cross water only on the flat stones.
+leo|Rule three. If you hear drumming... don't run. Stand still, and look at the ground.
+leo|Rule four. Always carry rope. And whatever happens... don't let go.
+leo|So I packed a rope, a flashlight, and Grandpa's old brass compass.
+leo|The lid was rusted shut. Grandpa always said it only opens when you really, really need it.
+leo|Inside the jungle, it got quiet. Way too quiet. Even the birds stopped singing.
+leo|Blue ribbon. Then another. Then another. Like someone had drawn a line just for me.
+leo|Scout put his nose to the ground and took off. Boot prints in the mud. Grandpa's boots.
+leo|And right next to his boots... handprints.
+leo|Huge ones. I put my hand inside one. It was bigger than my whole head.
+leo|Then the trail split in two.
+leo|On the left, a blue ribbon. On the right, a red one. And Grandpa's boot prints went... right.
+leo|Grandpa broke his own rule? Why would he do that?
+leo|I followed the prints. Scout didn't want to. He whined, sat down, and only came when I called him twice.
+leo|Ten steps in, I found out exactly why the ribbons were red.
+leo|Snap! A net shot up out of the leaves, so fast I didn't even see it.
+leo|It grabbed my backpack instead of me. I was on my back in the dirt, staring at my bag swinging in the air.
+leo|The red ribbons weren't warnings for us. They were the hunters' markers. Every red ribbon was a trap.
+leo|And this net, right next to it, was torn wide open. Something big had already ripped one apart with its bare hands.
+leo|I cut my backpack down and got back on the blue path, fast.
+leo|Rule two came at the river.
+leo|Some of the stones were round and shiny. Some were flat and dry.
+leo|Scout jumped on a round one. It rolled right out from under him.
+leo|I grabbed his collar just in time, half of me in the water, half of me holding a very wet, very sorry dog.
+leo|Flat stones only. One. Two. Three. Four. Made it.
+leo|On the other side, the branches were snapped. Way up high. Higher than any man could ever reach.
+leo|And then I heard it.
+leo|Boom. Boom. Boom-boom-boom-boom.
+leo|Drumming. Deep, heavy drumming. And it was getting closer.
+leo|Every single part of me wanted to turn around and run.
+leo|But rule three. Don't run. Stand still. Look at the ground.
+leo|The leaves in front of me slowly opened.
+leo|A gorilla. A giant silverback gorilla. Bigger than our car.
+leo|She walked right up to me. So close I could feel her warm breath moving my hair.
+leo|I didn't move. I didn't look up. I didn't even breathe.
+leo|Then she sniffed Grandpa's journal in my shaking hand...
+leo|...turned around... and waited. Like she wanted me to follow.
+leo|Was she going to eat me? Or was she showing me the way?
+leo|I followed her. Scout stayed so close to my legs he kept stepping on my shoes.
+leo|She led us to the edge of a deep, rocky ravine.
+leo|And at the bottom, sitting on a rock, waving his hat at me... was Grandpa.
+leo|"Leo?!" he shouted. "What on earth are you doing here?!"
+leo|His ankle was wrapped in a torn shirt. He couldn't climb out.
+leo|And next to him, tangled in a red net... was a baby gorilla.
+leo|Three days ago, Grandpa heard it crying from the trail. That's why he followed the red ribbon. He climbed down to cut it free.
+leo|But he slipped and hurt his foot. And the net was too thick for his little pocket knife.
+leo|So he stayed. He gave the baby his food. His water. Even his jacket at night.
+leo|And the mother? She stood guard at the top of that ravine. Every single night.
+leo|The search team wasn't chased by a monster. They just got too close to her baby.
+leo|She was never hunting Grandpa. She was protecting him.
+leo|Then I felt it. One drop on my face. Then another.
+leo|The storm wasn't coming tomorrow night. It was coming now.
+leo|Rule four. I tied the rope to a tree, threw it over the edge, and climbed down.
+leo|Grandpa pulled me into a hug. Then he pressed something into my hand. The old compass.
+leo|"The lid," he said. "It's not just a compass. Open it now."
+leo|This time, it opened. And inside, folded flat, was a tiny, sharp blade.
+leo|I cut the net. String by string. As fast as I could.
+leo|The last string snapped, and the baby jumped straight into my arms.
+leo|And above us, the mother roared so loud the trees shook.
+leo|Then I heard water. The river was pouring into the ravine.
+leo|Grandpa held the rope. I held Grandpa. And whatever happened, I didn't let go.
+leo|We pulled ourselves over the edge just as the water filled the ravine behind us.
+leo|But the river we crossed this morning was gone. Now it was a roaring brown flood.
+leo|No stones. No bridge. No way home.
+leo|Then the mother gorilla walked to the biggest tree by the water.
+leo|She pushed. And pushed. Until the whole tree cracked... and fell...
+leo|...right across the flood. A bridge.
+leo|We crossed it together. Grandpa, me, Scout, and a baby gorilla riding on my back.
+leo|On the other side, I handed the baby back to its mom.
+leo|She looked at me for a long time. Then she reached out and touched my head. Just once.
+leo|And then they were gone.
+leo|We walked out past the first blue ribbon just as the sun came up. Mom and Dad came running.
+leo|Grandpa told everyone a funny story about getting lost. He never said one word about the gorillas. He just winked at me.
+leo|The next morning, on our fence, there was a brand new blue ribbon. And right next to it... a giant, muddy handprint.
+leo|If you heard the drumming in the jungle... would you run? Or would you stand still? Tell me in the comments.
+leo|

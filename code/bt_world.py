@@ -4,7 +4,7 @@ import bpy, math, os, random, json
 from mathutils import Vector
 from bt_lib import AS, mat, hexc, _cube, _cyl
 M = 3.4   # units per metre
-WORLDS = ('school_track', 'pov_lunch', 'pov_home', 'pov_living', 'elm_street', 'frozen_lake', 'max_room', 'toon_street', 'rail_station', 'rail_tunnel', 'tiny_sink')
+WORLDS = ('school_track', 'pov_lunch', 'pov_home', 'pov_living', 'elm_street', 'frozen_lake', 'max_room', 'toon_street', 'rail_station', 'rail_tunnel', 'tiny_sink', 'jungle')
 SF = f'{AS}/4k/models/sf'; PH = f'{AS}/4k/models/ph'; TX = f'{AS}/4k/tex'
 _CACHE = {}
 
@@ -324,7 +324,7 @@ def max_room(look='winter_night', opts=None):
 
 def winter_lights(look):
     """moonlit night: cool sun + soft sky; warm practicals come from the sets"""
-    if look.startswith(('toon', 'tiny', 'pov')): return   # bt_toon / bt_tiny light their own sets
+    if look.startswith(('toon', 'tiny', 'pov', 'jungle')): return   # bt_toon / bt_tiny light their own sets
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(55), 0, math.radians(-35))); s = bpy.context.object; s.data.energy = 0.75 if 'night' in look else 3.5
     s.data.color = (0.72, 0.8, 1.0) if 'night' in look else (1, 0.96, 0.9); s.data.angle = 0.03
     if look.startswith('rail'): s.data.energy = 0.35 if 'night' in look else 2.5   # army night sets: moon only as a soft rim, lamps carry the light
@@ -335,6 +335,8 @@ def winter_lights(look):
 
 def build(name, look='winter_night', opts=None):
     _CACHE.clear()   # setup() opened a new .blend: old materials/collections are gone
+    if name == 'jungle':   # Long #2 'The Jungle Behind Our Town' (bt_jungle, Dec 17 2026)
+        import bt_jungle; bt_jungle.jungle(look, opts); return
     if name == 'school_track':   # Long #1 'The Slowest Kid': running track / Sports Day stadium (bt_track, Dec 16 2026)
         import bt_track; bt_track.school_track(look, opts); return
     if name == 'pov_lunch':   # POV 'Change of Seat' school cafeteria (bt_school, Dec 16 2026)

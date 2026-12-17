@@ -55,6 +55,9 @@ def obstacles(set_name):
                 r = (d[4][1]/2 if isinstance(d[4], tuple) else max(1.2, d[4]*0.55)); hgt = (4.0 if isinstance(d[4], tuple) else d[4])
                 ob.append(('set dressing', d[1], d[2], r, hgt))
         except Exception: pass
+    elif set_name == 'jungle':   # Dec 17 Long #2 (bt_jungle): ribbon trees on the path, big tree, stepping stones are walkable
+        for (x, y) in ((7, 4), (-8, 34), (-8, 64), (-8, 94), (-8.5, 126), (9, 126), (34, 157), (-8, 190), (-8, 222), (-8, 300), (-8, 330)): ob.append(('ribbon tree', x, y, 1.6, 50))
+        ob.append(('big tree', 24, 280, 2.6, 58))
     elif set_name in (None, 'hollowmere'):
         if set_name == 'hollowmere':
             for (x, y) in ((-5.2, -40), (5.2, -20), (-5.2, 24), (5.2, 32), (-5.2, 80), (5.2, 96), (-5.2, 120)):
@@ -72,6 +75,9 @@ def cam_forbidden(set_name, p):
     if set_name == 'school_track':
         if -110 < x < 110 and -104 < y < -72.5 and z < 1.9+11.1*max(0, -74-y)/30+1.2: return 'inside the grandstand steps (front wall y -72.5)'
         if z < 42 and not (abs(x) < 168 and -122 < y < 132): return 'outside the school ground (trees/fence/school)'
+    if set_name == 'jungle':
+        if -23 < x < 23 and 351 < y < 389 and z < 0 and not (-21 < x < 21 and 353 < y < 387): return 'inside the ravine wall'
+        if not (abs(x) < 150 and -200 < y < 520): return 'outside the jungle set'
     if set_name == 'hollowmere' and abs(x) > 9: return 'inside a facade (|x| > 9)'
     if set_name in ('office', 'bar', 'warehouse') and not (abs(x) < 14 and y > -24 and z < 13): return 'outside the interior'
     return None

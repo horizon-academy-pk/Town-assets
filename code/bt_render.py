@@ -111,7 +111,7 @@ def shot(idx):
     elif WSET: bt_world.build(SET, look, sh); bt_world.winter_lights(look)
     elif SET: city(look, SET, sh.get('fog'))
     else: ground(sh.get('ground', 'asphalt' if look in ('horror', 'night') else 'sand'))
-    if SET in ('school_track', 'elm_street', 'pov_home', 'pov_living') and (sh.get('banners') or sh.get('batons') or sh.get('medalBox')):
+    if SET in ('school_track', 'elm_street', 'pov_home', 'pov_living', 'jungle') and (sh.get('banners') or sh.get('batons') or sh.get('medalBox')):
         import bt_track; bt_track.world_props(sh)   # Dec 16 Long #1 props (also in NOSET acting previews)
     if not WSET and not NOSET: lights(look)
     MOVERS = []   # props that drive: (obj, start, end, dur, t0)
@@ -383,6 +383,8 @@ def shot(idx):
             import bt_home; bt_home.frame(t, sh)
         if SET in ('school_track', 'elm_street', 'pov_home'):   # Dec 16 Long #1: baton drop, tipping bins, medal box lid, scoreboard flash
             import bt_track; bt_track.frame(t, sh)
+        if SET == 'jungle' and not NOSET:   # Dec 17 Long #2: ribbons, trap net, falling tree, ravine water, rain
+            import bt_jungle; bt_jungle.frame(t, sh)
         if SET == 'pov_lunch':   # rain/dust + the juice squirt (the squirt also shows in NOSET previews)
             import bt_school
             if NOSET: bt_school.frame_fx(t, sh)
