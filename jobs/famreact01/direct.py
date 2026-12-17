@@ -59,10 +59,10 @@ shots = [
       chars=[P('mia', MIA, 'troll', [[0, 'selfie', 'troll', {'look': 'cam'}], [0.8, 'keep', 'smug', {'look': 'cam'}]], prop='phone', propShow='always', rz=[MIA[0], MIA[1]+6])]),
  # ---- the whole house ----
  dict(k=(21, 22), allowFloor=True, noFix=True, sfx=['crowd_cheer:0.0@0'],   # 11 WIDE: mom on the floor, dad facepalm, grandpa winks, Mia selfie, Leo in the middle
-      cam=C((2.4, 14.5, 11.5), (2.0, 13.2, 10.8), (1.4, -1.8, 2.2), None, 16, 'wide'),
+      cam=C((-12.0, 8.0, 7.8), (-11.2, 7.2, 7.4), (2.0, -2.2, 2.6), None, 18, 'wide'),
       chars=[P('leo', LEO, 'cringe', [[0, 'keep', 'cringe']], prop='paper', paperImg=CARD, propShow='always', rz='cam'),
-             P('mom', MOM, 'ko', [[0, 'fall', 'ko']], poseEnd='fall'), P('dad', DAD, 'deadpan', [[0, 'facepalm', 'deadpan']], rz=[DAD[0], DAD[1]+6]),
-             P('grandpa', GPA, 'wink', [[0, 'keep', 'wink']], sit=True, z=0.3, rz='cam'), P('mia', MIA, 'troll', [[0, 'selfie', 'troll']], prop='phone', propShow='always', rz=[MIA[0], MIA[1]+6])]),
+             P('mom', MOM, 'ko', [[0, 'fall', 'ko']], poseEnd='fall', rz=[MOM[0], MOM[1]+6]), P('dad', DAD, 'deadpan', [[0, 'facepalm', 'deadpan']], rz='cam'),
+             P('grandpa', GPA, 'wink', [[0, 'keep', 'wink']], sit=True, z=0.3, rz='cam'), P('mia', MIA, 'troll', [[0, 'selfie', 'troll']], prop='phone', propShow='always', rz='cam')]),
  dict(k=(22, 24.9), sfx=['crickets:0.4@0.3'],   # 12 END: Leo's deadpan close-up, then a slow look at us (comment bait)
       cam=C((LEO[0]+0.6, LEO[1]-5.0, 4.7), (LEO[0]+0.5, LEO[1]-4.2, 4.6), (LEO[0], LEO[1], 4.5), None, 26, 'close', noFix=True),
       chars=[P('leo', LEO, 'deadpan', [[0, 'keep', 'deadpan', {'look': [-6, -1, 4.4]}], [0.9, 'keep', 'cringe', {'look': 'cam'}]], prop='paper', paperImg=CARD, propShow='always', rz='cam')]),
