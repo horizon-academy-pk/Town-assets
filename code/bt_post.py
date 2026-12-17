@@ -436,7 +436,7 @@ def final():
     for d in D:T.append(T[-1]+d)
     DUR=T[-1];fps=S.get('fps',12);FR=os.path.join(W,opt('--frames','fr'));pat=opt('--pattern','s%02d_%04d.jpg' if os.environ.get('BT_EXT')=='jpg' else 's%02d_%04d.png')
     mix(D,T,DUR)
-    if '--music-only' in A:print('mix.wav',DUR);return
+    if '--music-only' in A:ass(D,T,DUR);print('mix.wav + cap.ass',DUR);return   # Dec 17: animatics need the captions too
     ass(D,T,DUR);lst=open(f'{W}/vl.txt','w')
     for i,d in enumerate(D):
         n=round(d*fps);g=GRADE.get(SH[i].get('look',S.get('look','day')),'null')

@@ -9,7 +9,7 @@ shots[6]['cam'] = C((9.5, -46.0, 5.4), (8.5, -47.5, 5.2), (4.0, -58.0, 3.4), (3.
 # living-room practice: Leo faces the window (north), Grandpa behind him; 3/4 from the north-east shows Leo's face AND the hand-behind
 for _i in (35, 36):
     for _c in shots[_i]['chars']: _c['rz'] = [-1.0, 12.0]
-shots[35]['cam'] = C((6.5, 4.5, 4.9), (5.8, 4.0, 4.7), (-1.0, -1.0, 3.5), None, 22, 'wide')
+shots[35]['cam'] = C((9.0, 7.0, 5.6), (8.2, 6.2, 5.3), (-1.0, -1.2, 3.4), None, 20, 'wide')
 shots[36]['cam'] = C((7.5, 2.0, 5.2), (5.0, 6.0, 5.0), (-1.0, -1.2, 3.4), (-1.0, -0.8, 3.4), 22, 'wide')
 # handoffs seen FROM BEHIND (user: 'peeche se khilari aata, aage Leo pehle hi daudne lagta'): camera trails the giver, Leo starts ahead
 def BEHIND(i, giver, recv, side=3.2, h=5.4, back=7.0):
@@ -17,9 +17,9 @@ def BEHIND(i, giver, recv, side=3.2, h=5.4, back=7.0):
     gx0, gy0, *_ = _O.travel(g, 0.0); rx0, ry0, *_ = _O.travel(r, 0.0); rx1, ry1, *_ = _O.travel(r, Dd)
     dx, dy = rx0-gx0, ry0-gy0; L_ = math.hypot(dx, dy) or 1; dx, dy = dx/L_, dy/L_; nx, ny = dy, -dx   # outward (right of the runner)
     sh['cam'] = C((gx0-dx*back+nx*side, gy0-dy*back+ny*side, h), (rx1-dx*(back+5)+nx*side, ry1-dy*(back+5)+ny*side, h),
-                  (rx0, ry0, 3.4), (rx1+dx*4, ry1+dy*4, 3.4), 24, 'med', ease='linear')
+                  ((rx0+gx0)/2+dx*2, (ry0+gy0)/2+dy*2, 3.0), (rx1+dx*2, ry1+dy*2, 3.0), 24, 'med', ease='linear')
     sh['noPace'] = True
-BEHIND(41, 'jake', 'leo', side=4.6); BEHIND(64, 'jake', 'leo', side=4.6)
+BEHIND(41, 'jake', 'leo', side=3.0, h=10.0, back=8.0); BEHIND(64, 'jake', 'leo', side=3.0, h=10.0, back=8.0)
 # race: 7B pulls ahead, seen beside Ash with 7B's runner in frame
 _c = TRK(A, 30, 11.5, DURS[57], side=-12.0, h=4.5, ahead=8, lens=22, size='wide', lead=5); _c.pop('_trk', None); _c.pop('noPace', None); shots[57]['cam'] = _c; shots[57]['noPace'] = True
 # photo finish: side-on at the line, a little high so both heads read
