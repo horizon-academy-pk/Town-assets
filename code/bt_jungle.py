@@ -45,24 +45,34 @@ def _tex(name, tex, scale, tint, rough=0.9):
 def _w(o): o['world'] = 1; return o
 
 # ---------------- vegetation ----------------
-TREES = ['jungle tree', 'tropical palm', 'palm tree', 'mango tree', 'island_tree_01', 'island_tree_02', 'tree_small_02']
-PLANTS = ['banana plant', 'jungle plants', 'tropical fern', 'fern_02', 'nettle_plant', 'wild_rooibos_bush']
+TREES = ['@glb/lite/island_tree_01.glb', '@glb/lite/island_tree_02.glb', '@glb/lite/mango_tree.glb', '@glb/lite/tree_small_02.glb', 'jungle tree', 'tropical palm']   # @ = repo path (decimated: full PH trees used 6+ GB)
+PLANTS = ['banana plant', 'tropical fern', 'fern_02', 'nettle_plant', 'wild_rooibos_bush']   # full PH plants (decimated ones lost their leaf alpha: black spikes)
 def _pool(keys):
     out = []
     for k in keys:
-        f = _find(k)
+        f = (f'{W.AS}/{k[1:]}' if os.path.exists(f'{W.AS}/{k[1:]}') else None) if k.startswith('@') else _find(k)
         if f and f not in out: out.append(f)
     return out or [f'{W.AS}/glb/lite/pine_sapling_medium.glb']
 
 def _clear(x, y):
     """True where nothing may grow: the paths, the river, the ravine, the town side"""
     if y < FENCE_Y+6: return False
-    if abs(x) < 9 and -24 < y < 360: return False                                   # main trail (+ margin)
+    if abs(x) < 15 and -24 < y < 360: return False                                  # main trail + camera lanes on both sides
     if FORK_Y-4 < y < NET_XY[1]+14 and abs(x-(0+(y-FORK_Y)*0.62)) < 10: return False  # red path
     if math.hypot(x-NET_XY[0], y-NET_XY[1]) < 16: return False                       # trap glade
     if RIVER[0]-14 < y < RIVER[1]+12: return False                                    # river + banks
     if RAV['x0']-12 < x < RAV['x1']+12 and RAV['y0']-12 < y < RAV['y1']+12: return False
     return True
+
+def _plant(path, xy, rz, h, name, lite, k):
+    if not lite: W.place(path, (xy[0], xy[1], 0), rz, height=h, name=name, snow=False); return
+    leaf = _m(f'jg_bush{k % 3}', ['#4a9a32', '#3a8a2a', '#5aaa3a'][k % 3], 0.8)   # animatic: leaf alpha is lost in WORKBENCH (black spikes) -> green blobs
+    bpy.ops.mesh.primitive_ico_sphere_add(radius=h*0.45, subdivisions=1, location=(xy[0], xy[1], h*0.3)); o = _w(bpy.context.object); o.data.materials.append(leaf); o.scale.z = 0.7
+
+def _simple_tree(xy, h, k):
+    bark = _m('jg_bark_s', '#6a4a30', 0.9); leaf = _m(f'jg_leaf_s{k % 3}', ['#3f8f2a', '#4aa032', '#357a26'][k % 3], 0.8)
+    bpy.ops.mesh.primitive_cylinder_add(radius=1.2, depth=h, vertices=8, location=(xy[0], xy[1], h/2)); _w(bpy.context.object).data.materials.append(bark)
+    bpy.ops.mesh.primitive_ico_sphere_add(radius=h*0.2, subdivisions=1, location=(xy[0], xy[1], h)); c = _w(bpy.context.object); c.data.materials.append(leaf); c.scale.z = 0.6
 
 def vegetation(seed=21):
     rnd = random.Random(seed); trees = _pool(TREES); plants = _pool(PLANTS); n = 0
@@ -71,16 +81,19 @@ def vegetation(seed=21):
     for k in range(NT):   # canopy trees, dense near the path so every shot has leaves around the kids
         x = rnd.choice([-1, 1])*(12+abs(rnd.gauss(0, 30))); y = rnd.uniform(-10, 470)
         if abs(x) > 150 or not _clear(x, y): continue
-        W.place(trees[k % len(trees)], (x, y, 0), rnd.uniform(0, 360), height=rnd.uniform(34, 62), name=f'jtree{k}', snow=False); n += 1
+        hh = rnd.uniform(34, 62)
+        if lite: _simple_tree((x, y), hh, k)   # animatic: coded stand-in trees (real leafy trees = 40 s/frame on CPU WORKBENCH)
+        else: W.place(trees[k % len(trees)], (x, y, 0), rnd.uniform(0, 360), height=hh, name=f'jtree{k}', snow=False)
+        n += 1
     for k in range(NP):   # undergrowth: ferns, banana leaves, bushes
         x = rnd.uniform(-120, 120); y = rnd.uniform(-14, 470)
         if not _clear(x, y): continue
-        W.place(plants[k % len(plants)], (x, y, 0), rnd.uniform(0, 360), height=rnd.uniform(4.5, 11), name=f'jplant{k}', snow=False)
+        _plant(plants[k % len(plants)], (x, y), rnd.uniform(0, 360), rnd.uniform(3.5, 8), f'jplant{k}', lite, k)
     for k in range(NE):    # path-side plants hug the trail edge (|x| 5.5..8) so the path reads as cut through
-        y = rnd.uniform(-12, 350); x = rnd.choice([-1, 1])*rnd.uniform(5.6, 8.0)
+        y = rnd.uniform(-12, 350); x = rnd.choice([-1, 1])*rnd.uniform(15.5, 18.0)
         if RIVER[0]-12 < y < RIVER[1]+10 or (y > FORK_Y-4 and x > 0 and y < NET_XY[1]): continue
-        W.place(plants[k % len(plants)], (x, y, 0), rnd.uniform(0, 360), height=rnd.uniform(3.5, 7), name=f'jedge{k}', snow=False)
-    rocks = _find('rock_moss_set_01', 'mossy rock')
+        _plant(plants[k % len(plants)], (x, y), rnd.uniform(0, 360), rnd.uniform(2.5, 4.5), f'jedge{k}', lite, k)
+    rocks = next((f'{W.AS}/glb/lite/{n}.glb' for n in ('rock_moss_set_01',) if os.path.exists(f'{W.AS}/glb/lite/{n}.glb')), None) or _find('rock_moss_set_01', 'mossy rock')
     if rocks:
         for k in range(26):
             x = rnd.uniform(-90, 90); y = rnd.uniform(0, 460)
@@ -162,7 +175,7 @@ def ravine(water=None, rope=False, baby_net=True):
     for (sz, loc) in (((W_+2, 2, D), (0, r['y0']-1, -D/2)), ((W_+2, 2, D), (0, r['y1']+1, -D/2)), ((2, Hh, D), (r['x0']-1, (r['y0']+r['y1'])/2, -D/2)), ((2, Hh, D), (r['x1']+1, (r['y0']+r['y1'])/2, -D/2))):
         _w(_cube(sz, loc, cliff))
     W.plane((W_, Hh), (0, (r['y0']+r['y1'])/2, r['z']), _tex('jg_rfloor', 'rocky_trail', 0.1, '#8a7a5a', 0.95), 'rav_floor')
-    rk = _find('rock_moss_set_02', 'rock_moss_set_01', 'mossy rock')
+    rk = next((f'{W.AS}/glb/lite/{n}.glb' for n in ('rock_moss_set_02',) if os.path.exists(f'{W.AS}/glb/lite/{n}.glb')), None) or _find('rock_moss_set_02', 'rock_moss_set_01', 'mossy rock')
     if rk:
         W.place(rk, (ROCK_G[0], ROCK_G[1], r['z']), 30, height=3.2, name='grock', snow=False)
         for k, (x, y) in enumerate(((-16, 360), (15, 384), (-14, 386), (17, 358))): W.place(rk, (x, y, r['z']), k*70, height=4+k, name=f'rrock{k}', snow=False)
@@ -250,7 +263,8 @@ def lights(look):
 
 def jungle(look='jungle_day', opts=None):
     opts = opts or {}; STATE.clear(); STATE['opts'] = opts
-    ground(); fence(); vegetation()
+    ground(); fence()
+    if not os.environ.get('BT_NOVEG'): vegetation()
     if opts.get('ribbons', True): ribbons()
     river(bool(opts.get('flood')))
     big_tree(opts.get('treeFall'), bool(opts.get('treeDown')))
