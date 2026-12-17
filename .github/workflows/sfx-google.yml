@@ -11,7 +11,7 @@ jobs:
         run: |
           sudo apt-get -qq update >/dev/null; sudo apt-get -qq install -y ffmpeg >/dev/null
           mkdir -p /tmp/g sfx/army; : > /tmp/urls
-          for cat in cartoon animals weapons impacts human_voices household foley sports_and_recreation alarms_and_sirens transportation; do
+          for cat in cartoon animals weapons impacts human_voices household foley sports_and_recreation alarms_and_sirens transportation nature weather water wood ambiences; do
             curl -sL "https://developers.google.com/assistant/tools/sound-library/$cat" | grep -oE 'https://actions\.google\.com/sounds/v1/[a-z_]+/[a-z0-9_]+\.ogg' >> /tmp/urls || true
           done
           sort -u /tmp/urls -o /tmp/urls; echo "::notice::$(wc -l < /tmp/urls) sounds listed"
@@ -35,6 +35,23 @@ jobs:
           rimshot|rimshot|drum_hit
           pop|pop
           whistle_fall|falling|bomb_drop
+          gorilla_chest|gorilla|chest_beat|drum_hit
+          gorilla_roar|gorilla|lion_roar|roar|growl
+          dog_whine|dog_whine|dog_whimper|whimper
+          dog_pant|dog_pant|panting
+          jungle_ambience|jungle|rainforest|tropical|forest_birds|birds
+          leaves_rustle|leaves|rustle|bush
+          rope_snap|rope|whip|snap
+          tree_fall|tree_fall|tree_crash|timber|falling_tree
+          wood_crack|wood_crack|wood_break|branch_break|crack
+          zipper|zipper|zip
+          paper_drop|book_drop|paper|book
+          tv_static|static|tv_
+          rain_heavy|heavy_rain|rain
+          monkey_baby|monkey|chimp|ape
+          animal_sniff|sniff
+          metal_click|click|latch
+          knife_cut|knife|cut|slice
           M
           n=0
           while IFS='|' read -r name rest; do
