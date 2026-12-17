@@ -22,18 +22,21 @@ jobs:
       - env: {XI: "${{ secrets.ELEVENLABS_API_KEY }}", JOB: "${{ inputs.job }}", VOICE: "${{ inputs.voice }}", MODEL: "${{ inputs.model }}", CHECK: "${{ inputs.check_only }}"}
         run: |
           python3 - <<'PY'
-          import os, json, base64, urllib.request, sys, subprocess
+          import os, json, base64, urllib.request, urllib.error, sys, subprocess
           K = os.environ['XI'].strip(); J = f"jobs/{os.environ['JOB']}"
           def call(url, body=None):
               h = {'xi-api-key': K, 'Content-Type': 'application/json'}
               r = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers=h, method='POST' if body else 'GET')
               with urllib.request.urlopen(r, timeout=600) as f: return json.loads(f.read())
-          s = call('https://api.elevenlabs.io/v1/user/subscription')
-          left = s['character_limit']-s['character_count']
-          print('tier', s.get('tier'), 'used', s['character_count'], 'limit', s['character_limit'], 'left', left)
+          left = None
+          try:
+              s = call('https://api.elevenlabs.io/v1/user/subscription'); left = s['character_limit']-s['character_count']
+              print('tier', s.get('tier'), 'used', s['character_count'], 'limit', s['character_limit'], 'left', left)
+          except urllib.error.HTTPError as e: print('subscription check failed', e.code, e.read()[:300])
+          print('key length', len(K))
           txt = open(f'{J}/el_prompt.txt').read().strip(); print('script chars', len(txt))
           if os.environ['CHECK'] == 'true': sys.exit(0)
-          if left < len(txt)+50: print('::error::not enough credits for the whole script - nothing generated'); sys.exit(1)
+          if left is not None and left < len(txt)+50: print('::error::not enough credits for the whole script - nothing generated'); sys.exit(1)
           paras = txt.split('\n\n'); chunks = ['']
           for p in paras:
               if len(chunks[-1])+len(p)+2 > 4500: chunks.append('')
@@ -47,7 +50,6 @@ jobs:
           json.dump(al, open(f'{J}/el_align.json', 'w'))
           open(f'{J}/el_list.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
           subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{J}/el_list.txt', '-c', 'copy', f'{J}/el.mp3'], check=True)
-          s = call('https://api.elevenlabs.io/v1/user/subscription'); print('left after', s['character_limit']-s['character_count'])
           PY
       - name: Save
         if: inputs.check_only != 'true'
