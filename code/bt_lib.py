@@ -296,6 +296,33 @@ def cycles_gpu(s, js):
     for k, v in (js.get('bounces') or {}).items(): setattr(c, k+'_bounces' if k != 'max' else 'max_bounces', v)   # water/glass stories need more (tiny01: black blotches in the tap stream)
     c.volume_step_rate = 4; c.volume_max_steps = 96; c.use_fast_gi = False
     s.render.use_persistent_data = True
+_WBC = {}
+def wb_colors():
+    """WORKBENCH animatic: give every material its real colour (Principled base colour, or the mean of the
+    image feeding it) and make that image the active node, so the preview is not a grey clay world."""
+    import numpy as np
+    w = bpy.context.scene.world
+    if w: w.color = (0.42, 0.62, 0.9)   # sky blue instead of grey
+    for m in bpy.data.materials:
+        if not m.use_nodes or not m.node_tree: continue
+        nt = m.node_tree; bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if not bsdf: continue
+        inp = bsdf.inputs['Base Color']; col = None
+        if inp.is_linked:
+            src = inp.links[0].from_node; seen = 0
+            while src and src.type != 'TEX_IMAGE' and seen < 6:
+                ins = [i for i in src.inputs if i.is_linked]; src = ins[0].links[0].from_node if ins else None; seen += 1
+            if src is not None and src.type == 'TEX_IMAGE' and src.image:
+                nt.nodes.active = src; im = src.image
+                if im.name not in _WBC:
+                    try:
+                        w, h = im.size; px = np.empty(w*h*4, np.float32); im.pixels.foreach_get(px) if w*h <= 4096*4096 else None
+                        _WBC[im.name] = tuple(px.reshape(-1, 4)[::97, :3].mean(0)) + (1,) if w*h <= 4096*4096 else None
+                    except Exception: _WBC[im.name] = None
+                col = _WBC[im.name]
+            elif src is not None and src.type == 'RGB': col = tuple(src.outputs[0].default_value)
+        else: col = tuple(inp.default_value)
+        if col: m.diffuse_color = col
 def render_setup(js):
     s = bpy.context.scene
     if GPU: cycles_gpu(s, js)

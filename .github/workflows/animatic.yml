@@ -1,0 +1,100 @@
+name: animatic (fast low-res WORKBENCH preview on free CPU runners)
+# Free for this public repo, no queue. Renders every STEP-th frame of every shot with the full set,
+# split over PARTS parallel runners, then publishes all frames as one pre-release zip:
+#   release animatic-<job>-<run id> / frames.zip  (frames named sNN_FFFF.jpg like bt_render)
+# Assemble locally: python3 code/bt_preview.py jobs/<job>/<job>.json <frames dir>
+on:
+  workflow_dispatch:
+    inputs:
+      job: {description: 'job slug (jobs/<job>/<job>.json)', required: true}
+      parts: {description: 'parallel runners (max 20)', default: '20'}
+      step: {description: 'render every Nth frame', default: '3'}
+      size: {description: 'WxH', default: '640x360'}
+      shots: {description: 'optional comma list of shots (empty = all)', default: ''}
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: jobs/${{ inputs.job }}}
+      - id: p
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          job = "${{ inputs.job }}"; n = int("${{ inputs.parts }}"); step = int("${{ inputs.step }}")
+          durs = json.load(open(f"jobs/{job}/durs.json")); want = "${{ inputs.shots }}".strip()
+          shots = [int(x) for x in want.split(',')] if want else list(range(len(durs)))
+          fps = json.load(open(f"jobs/{job}/{job}.json")).get('fps', 24)
+          cost = {i: 150 + durs[i]*fps/step*20 for i in shots}     # ~150 s setup + ~20 s/frame
+          n = max(1, min(n, len(shots), 20)); bins = [[0, []] for _ in range(n)]
+          for i in sorted(shots, key=lambda i: -cost[i]):
+              b = min(bins, key=lambda b: b[0]); b[0] += cost[i]; b[1].append(i)
+          print("matrix=" + json.dumps({"include": [{"k": k, "shots": ",".join(map(str, sorted(b[1])))} for k, b in enumerate(bins)]}))
+          EOF
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Paths like the dev workspace
+        run: sudo mkdir -p /home/claude && sudo chown -R "$USER" /home/claude
+      - uses: actions/checkout@v4
+        with:
+          path: town
+          sparse-checkout: |
+            code
+            rigs
+            faces
+            avatars
+            fonts
+            anims
+            assets
+            jobs/${{ inputs.job }}
+      - run: mv town /home/claude/town-assets
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Libraries
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1 libgl1-mesa-dri libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
+          pip install -q bpy==5.3.1 numpy scipy soundfile pillow
+      - name: Dev assets (4K pack subset)
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p /home/claude/assets && cd /home/claude/assets
+          for p in 00 01 02 03; do gh release download dev-assets -R "$GITHUB_REPOSITORY" -p "dev-assets.tar.part$p" -O - 2>/dev/null || true; done | tar -x
+          for d in rigs faces avatars fonts anims; do ln -sfn /home/claude/town-assets/$d /home/claude/assets/$d; done
+          ls /home/claude/assets
+      - name: Render
+        working-directory: /home/claude/town-assets
+        env:
+          BT_ENGINE: WORKBENCH
+          BT_STEP: ${{ inputs.step }}
+          BT_SIZE: ${{ inputs.size }}
+          BT_SCAN: '0'
+          BT_EXT: jpg
+          OUT: /home/claude/out
+        run: |
+          python code/bt_render.py jobs/${{ inputs.job }}/${{ inputs.job }}.json --shots ${{ matrix.shots }} > /tmp/r.log 2>&1 || { tail -30 /tmp/r.log; exit 1; }
+          grep -c Saved /tmp/r.log; ls /home/claude/out | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: 'fr-${{ matrix.k }}', path: /home/claude/out, retention-days: 3}
+  collect:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: art, pattern: 'fr-*', merge-multiple: true}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          ls art | wc -l
+          (cd art && zip -q -0 ../frames.zip *.jpg)
+          tag="animatic-${{ inputs.job }}-${{ github.run_id }}"
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --prerelease -t "$tag" -n "animatic frames" frames.zip

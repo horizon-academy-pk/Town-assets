@@ -242,6 +242,7 @@ def shot(idx):
     for o in lamps[sh.get('maxLamps', 24 if GPU else 6):]: bpy.data.objects.remove(o)   # EEVEE cost grows with every light (Cycles copes with many)
     n = max(1, round(D*FPS))
     STEP = int(os.environ.get('BT_STEP', '1'))   # acting preview: every STEP-th frame
+    if os.environ.get('BT_ENGINE') == 'WORKBENCH': bt_lib.wb_colors()   # Dec 17: real colours in the animatic
     frames = [int(n*0.6)] if STILL else [f for f in range(n) if f % PART[1] == PART[0] and f % STEP == 0]; T0 = time.time(); done = 0
     def cam_pose(f):
         """camera position, look point and roll at (possibly fractional) frame f: preset/path/orbit + ease + handheld + shake + whips"""
