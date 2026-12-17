@@ -1,0 +1,6040 @@
+{
+ "title": "The Jungle Behind Our Town",
+ "slug": "long02",
+ "aspect": "16:9",
+ "fps": 24,
+ "size": [
+  450,
+  800
+ ],
+ "samples": 3,
+ "gpuSamples": 16,
+ "capStyle": "ref",
+ "capY": 900,
+ "voiceFx": "natural",
+ "tempo": 1.12,
+ "pitch": 0,
+ "pad": 0.2,
+ "rim": true,
+ "lufs": -14,
+ "musicVol": 0.2,
+ "pace": "fast",
+ "sfxVol": 0.5,
+ "cast": {
+  "leo": {
+   "avatar": "pov_kid",
+   "facekit": {
+    "iris": "#3a7ad0",
+    "freckles": true
+   }
+  },
+  "grandpa": {
+   "avatar": "pov_grandpa",
+   "facekit": {
+    "iris": "#5a4a3a"
+   }
+  },
+  "mom": {
+   "avatar": "pov_mom",
+   "facekit": {
+    "iris": "#3a7ad0",
+    "lashes": true
+   }
+  },
+  "dad": {
+   "avatar": "pov_dad",
+   "facekit": {
+    "iris": "#3a2a1a"
+   }
+  },
+  "r1": {
+   "avatar": "ranger",
+   "facekit": {
+    "iris": "#3a2a1a"
+   }
+  },
+  "r2": {
+   "avatar": "police",
+   "facekit": {
+    "iris": "#2a3a5a"
+   }
+  },
+  "r3": {
+   "avatar": "coach",
+   "facekit": {
+    "iris": "#3a2a1a"
+   }
+  },
+  "gorilla": {
+   "avatar": "gorilla",
+   "facekit": false,
+   "scale": 2.0
+  },
+  "baby": {
+   "avatar": "gorilla",
+   "facekit": false,
+   "scale": 0.55
+  }
+ },
+ "shots": [
+  {
+   "line": "Behind our town, there's a jungle nobody goes into. And on the very first tree, someone tied a blue ribbon.",
+   "chars": [],
+   "cam": {
+    "p0": [
+     0,
+     -58.0,
+     7
+    ],
+    "p1": [
+     2,
+     -34.0,
+     9
+    ],
+    "l0": [
+     7.0,
+     4.0,
+     12
+    ],
+    "l1": [
+     7.0,
+     4.0,
+     8
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "far",
+    "ease": "inout"
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "chapter": "The Jungle",
+   "sfx": [
+    "jungle_birds:0.5@0",
+    "wind_leaves:0.3@0"
+   ],
+   "pad": 0.5,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Three days ago, my grandpa walked right past that ribbon, with his old hat and his walking stick.",
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": 0,
+     "y": -26.0,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ]
+     ],
+     "to": [
+      0,
+      22
+     ],
+     "toAt": 0.0,
+     "toDur": 5.44,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    }
+   ],
+   "cam": {
+    "p0": [
+     -6,
+     -42.0,
+     3.2
+    ],
+    "p1": [
+     -4,
+     -37.0,
+     3.4
+    ],
+    "l0": [
+     0,
+     5,
+     3.6
+    ],
+    "l1": [
+     0,
+     18,
+     3.6
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "footsteps_gravel:0.3@0.2"
+   ],
+   "allowFloor": true,
+   "pad": 0.3,
+   "grade": "flashback",
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "He never came back out.",
+   "chars": [],
+   "cam": {
+    "p0": [
+     -4,
+     -38.0,
+     6.5
+    ],
+    "p1": [
+     -4,
+     -37.0,
+     6.5
+    ],
+    "l0": [
+     0,
+     22,
+     4
+    ],
+    "l1": [
+     0,
+     22,
+     4
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout",
+    "still": true
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "crickets:0.3@0"
+   ],
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Today, the search team gave up. So I climbed the fence and went in. Alone.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": -34.0,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ]
+     ],
+     "to": [
+      0,
+      -12.0
+     ],
+     "toAt": 0.0,
+     "toDur": 3.98,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    }
+   ],
+   "cam": {
+    "preset": "WIDE_LOW_HERO",
+    "at": "leo",
+    "yaw": 180
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "footsteps_gravel:0.4@0.3"
+   ],
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Well... almost alone.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": -12.0,
+     "face": "smug",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ],
+      [
+       0.5,
+       "keep",
+       "smug",
+       {
+        "look": [
+         0,
+         -26.0,
+         1
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      -26.0
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     5,
+     -4.0,
+     4
+    ],
+    "p1": [
+     4,
+     -7.0,
+     3.6
+    ],
+    "l0": [
+     0,
+     -18.0,
+     2
+    ],
+    "l1": [
+     0,
+     -18.0,
+     2
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "props": [
+    {
+     "type": "model",
+     "path": "4k/models/sf/shiba_faef9f.glb",
+     "x": 0,
+     "y": -32.0,
+     "z": 0.0,
+     "rz": 90,
+     "height": 2.6,
+     "name": "scout",
+     "snow": false,
+     "trot": true,
+     "to": [
+      1.5,
+      -16.0
+     ],
+     "toDur": 1.1,
+     "toAt": 0.0
+    }
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "dog_bark:0.5@0.1"
+   ],
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "",
+   "chars": [],
+   "cam": {
+    "p0": [
+     0,
+     -10.0,
+     30
+    ],
+    "p1": [
+     0,
+     20.0,
+     40
+    ],
+    "l0": [
+     0,
+     120,
+     0
+    ],
+    "l1": [
+     0,
+     120,
+     0
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "far",
+    "ease": "inout"
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "dur": 1.8,
+   "overlays": [
+    {
+     "type": "title",
+     "text": "THE JUNGLE BEHIND OUR TOWN",
+     "t": 0.1,
+     "dur": 1.6,
+     "y": 0.42,
+     "size": 120
+    }
+   ],
+   "sfx": [
+    "drum_hit:0.6@0.1"
+   ],
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "This morning, the searchers came stumbling out of the trees, covered in mud from head to toe.",
+   "chars": [
+    {
+     "id": "r1",
+     "cast": "r1",
+     "x": -3,
+     "y": -4.0,
+     "face": "tired",
+     "act": [
+      [
+       0,
+       "keep",
+       "tired"
+      ]
+     ],
+     "to": [
+      -3,
+      -28.0
+     ],
+     "toAt": 0.0,
+     "toDur": 4.71,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    },
+    {
+     "id": "r2",
+     "cast": "r2",
+     "x": 2,
+     "y": -6.0,
+     "face": "tired",
+     "act": [
+      [
+       0,
+       "keep",
+       "tired"
+      ]
+     ],
+     "to": [
+      2,
+      -30.0
+     ],
+     "toAt": 0.0,
+     "toDur": 4.71,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    },
+    {
+     "id": "r3",
+     "cast": "r3",
+     "x": 6,
+     "y": -3.0,
+     "face": "tired",
+     "act": [
+      [
+       0,
+       "keep",
+       "tired"
+      ]
+     ],
+     "to": [
+      6,
+      -27.0
+     ],
+     "toAt": 0.0,
+     "toDur": 4.71,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    }
+   ],
+   "cam": {
+    "p0": [
+     -10,
+     -60.0,
+     3.0
+    ],
+    "p1": [
+     -8,
+     -54.0,
+     3.0
+    ],
+    "l0": [
+     2,
+     -24.0,
+     3.6
+    ],
+    "l1": [
+     2,
+     -28.0,
+     3.6
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "chapter": "The Journal",
+   "sfx": [
+    "footsteps_gravel:0.4@0"
+   ],
+   "allowFloor": true,
+   "pad": 0.5,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "One of them was shaking. \"Something huge chased us out,\" he said. \"We are NOT going back in there.\"",
+   "chars": [
+    {
+     "id": "r1",
+     "cast": "r1",
+     "x": -2,
+     "y": -46.0,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "tremble",
+       "scared"
+      ],
+      [
+       "w:huge",
+       "point",
+       "terrified",
+       {
+        "look": [
+         0,
+         40,
+         8
+        ]
+       }
+      ],
+      [
+       "w:NOT",
+       "shake",
+       "scared"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    },
+    {
+     "id": "r2",
+     "cast": "r2",
+     "x": 3,
+     "y": -47.0,
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried"
+      ]
+     ],
+     "bg": true
+    }
+   ],
+   "cam": {
+    "preset": "LOW_WIDE_CLOSE",
+    "at": "r1",
+    "yaw": 0
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "focus": "r1",
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Mom cried in the kitchen. Dad stared at the weather on TV and said one word. Storm.",
+   "chars": [
+    {
+     "id": "mom",
+     "cast": "mom",
+     "x": 15,
+     "y": -5.4,
+     "face": "cry",
+     "act": [
+      [
+       0,
+       "cry",
+       "cry"
+      ]
+     ],
+     "rz": [
+      15,
+      -12
+     ]
+    },
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": -8.5,
+     "y": -4,
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": [
+         -9,
+         -9.8,
+         7
+        ]
+       }
+      ],
+      [
+       "w:Storm",
+       "keep",
+       "shocked"
+      ]
+     ],
+     "rz": [
+      -9,
+      -9.8
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     2,
+     14,
+     9
+    ],
+    "p1": [
+     0,
+     10,
+     8.5
+    ],
+    "l0": [
+     3,
+     -6,
+     5
+    ],
+    "l1": [
+     3,
+     -6,
+     5
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "set": "pov_home",
+   "look": "pov_warm",
+   "banners": [
+    [
+     -9,
+     -9.6,
+     7.5,
+     8,
+     4.5,
+     0,
+     "img/tv_storm.png"
+    ]
+   ],
+   "sfx": [
+    "tv_static:0.15@0",
+    "thunder_distant:0.4@2.4"
+   ],
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Tomorrow night, the river floods the whole valley. If Grandpa was still in there... he'd have one day. Maybe less.",
+   "chars": [
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": -8.5,
+     "y": -4,
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": [
+         -9,
+         -9.8,
+         7
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      -9,
+      -9.8
+     ],
+     "bg": true
+    }
+   ],
+   "cam": {
+    "p0": [
+     -8,
+     -1,
+     7.4
+    ],
+    "p1": [
+     -8.6,
+     -4.5,
+     7.4
+    ],
+    "l0": [
+     -9,
+     -9.6,
+     7.4
+    ],
+    "l1": [
+     -9,
+     -9.6,
+     7.4
+    ],
+    "lens": 30,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout",
+    "insert": true
+   },
+   "set": "pov_home",
+   "look": "pov_warm",
+   "banners": [
+    [
+     -9,
+     -9.6,
+     7.5,
+     8,
+     4.5,
+     0,
+     "img/tv_storm.png"
+    ]
+   ],
+   "sfx": [
+    "heartbeat:0.4@0.5"
+   ],
+   "pad": 0.25,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "That's when Scout, Grandpa's dog, trotted up and dropped something at my feet. Grandpa's journal. Wet with dog drool.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 4,
+     "y": 2,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad",
+       {
+        "look": [
+         4,
+         -1,
+         0.5
+        ]
+       }
+      ],
+      [
+       "w:dropped",
+       "keep",
+       "surprised",
+       {
+        "look": [
+         4,
+         -1,
+         0.5
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      4,
+      -2
+     ],
+     "prop": "letter",
+     "propAt": 99
+    }
+   ],
+   "cam": {
+    "p0": [
+     7,
+     -6,
+     2.2
+    ],
+    "p1": [
+     6.5,
+     -4.5,
+     2.0
+    ],
+    "l0": [
+     4.2,
+     -0.5,
+     1.2
+    ],
+    "l1": [
+     4,
+     0.5,
+     2.6
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
+   },
+   "props": [
+    {
+     "type": "model",
+     "path": "4k/models/sf/shiba_faef9f.glb",
+     "x": 4.5,
+     "y": -9,
+     "z": 0.0,
+     "rz": 90,
+     "height": 2.6,
+     "name": "scout",
+     "snow": false,
+     "trot": true,
+     "to": [
+      4.2,
+      -1.6
+     ],
+     "toDur": 1.4,
+     "toAt": 0.0
+    }
+   ],
+   "set": "pov_home",
+   "look": "pov_warm",
+   "sfx": [
+    "dog_pant:0.4@0.2",
+    "paper_drop:0.5@1.6"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "On the very last page, in Grandpa's shaky handwriting, were four rules.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 4,
+     "y": 2,
+     "face": "curious",
+     "act": [
+      [
+       0,
+       "read",
+       "curious"
+      ]
+     ],
+     "rz": [
+      4,
+      -4
+     ],
+     "prop": "letter"
+    }
+   ],
+   "cam": {
+    "preset": "WIDE_ROOM",
+    "at": "leo",
+    "yaw": 200
+   },
+   "set": "pov_home",
+   "look": "pov_warm",
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Rule one. Follow the blue ribbons. Never, ever the red ones.",
+   "chars": [],
+   "cam": {
+    "p0": [
+     0,
+     -1.0,
+     7.0
+    ],
+    "p1": [
+     0,
+     -0.2,
+     6.9
+    ],
+    "l0": [
+     0,
+     -9.6,
+     6.8
+    ],
+    "l1": [
+     0,
+     -9.6,
+     6.8
+    ],
+    "lens": 30,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout",
+    "insert": true
+   },
+   "set": "pov_home",
+   "look": "pov_warm",
+   "banners": [
+    [
+     0,
+     -9.6,
+     6.8,
+     4.6,
+     5.75,
+     0,
+     "img/journal_r1.png"
+    ]
+   ],
+   "sfx": [
+    "pencil_scratch:0.25@0.2"
+   ],
+   "pad": 0.25,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Rule two. Cross water only on the flat stones.",
+   "chars": [],
+   "cam": {
+    "p0": [
+     0,
+     -1.0,
+     7.0
+    ],
+    "p1": [
+     0,
+     -0.2,
+     6.9
+    ],
+    "l0": [
+     0,
+     -9.6,
+     6.8
+    ],
+    "l1": [
+     0,
+     -9.6,
+     6.8
+    ],
+    "lens": 30,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout",
+    "insert": true
+   },
+   "set": "pov_home",
+   "look": "pov_warm",
+   "banners": [
+    [
+     0,
+     -9.6,
+     6.8,
+     4.6,
+     5.75,
+     0,
+     "img/journal_r2.png"
+    ]
+   ],
+   "sfx": [
+    "pencil_scratch:0.25@0.2"
+   ],
+   "pad": 0.25,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Rule three. If you hear drumming... don't run. Stand still, and look at the ground.",
+   "chars": [],
+   "cam": {
+    "p0": [
+     0,
+     -1.0,
+     7.0
+    ],
+    "p1": [
+     0,
+     -0.2,
+     6.9
+    ],
+    "l0": [
+     0,
+     -9.6,
+     6.8
+    ],
+    "l1": [
+     0,
+     -9.6,
+     6.8
+    ],
+    "lens": 30,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout",
+    "insert": true
+   },
+   "set": "pov_home",
+   "look": "pov_warm",
+   "banners": [
+    [
+     0,
+     -9.6,
+     6.8,
+     4.6,
+     5.75,
+     0,
+     "img/journal_r3.png"
+    ]
+   ],
+   "sfx": [
+    "pencil_scratch:0.25@0.2",
+    "drum_hit:0.35@1.0"
+   ],
+   "pad": 0.25,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Rule four. Always carry rope. And whatever happens... don't let go.",
+   "chars": [],
+   "cam": {
+    "p0": [
+     0,
+     -1.0,
+     7.0
+    ],
+    "p1": [
+     0,
+     -0.2,
+     6.9
+    ],
+    "l0": [
+     0,
+     -9.6,
+     6.8
+    ],
+    "l1": [
+     0,
+     -9.6,
+     6.8
+    ],
+    "lens": 30,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout",
+    "insert": true
+   },
+   "set": "pov_home",
+   "look": "pov_warm",
+   "banners": [
+    [
+     0,
+     -9.6,
+     6.8,
+     4.6,
+     5.75,
+     0,
+     "img/journal_r4.png"
+    ]
+   ],
+   "sfx": [
+    "pencil_scratch:0.25@0.2"
+   ],
+   "pad": 0.25,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "So I packed a rope, a flashlight, and Grandpa's old brass compass.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -2,
+     "y": 3,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ],
+      [
+       "w:packed",
+       "reach",
+       "determined"
+      ],
+      [
+       "w:compass",
+       "hold",
+       "curious"
+      ]
+     ],
+     "rz": [
+      -2,
+      -4
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "WIDE_GROUP_DOLLY",
+    "at": "leo",
+    "yaw": 180
+   },
+   "set": "pov_home",
+   "look": "pov_warm",
+   "sfx": [
+    "zipper:0.5@1.6"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "The lid was rusted shut. Grandpa always said it only opens when you really, really need it.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -2,
+     "y": 3,
+     "face": "confused",
+     "act": [
+      [
+       0,
+       "hold",
+       "confused"
+      ],
+      [
+       "w:shut",
+       "shake",
+       "grumpy"
+      ]
+     ],
+     "rz": "cam",
+     "look": [
+      -2,
+      0,
+      3.6
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "PUSH_ZOOM",
+    "at": "leo",
+    "yaw": 10
+   },
+   "set": "pov_home",
+   "look": "pov_warm",
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Inside the jungle, it got quiet. Way too quiet. Even the birds stopped singing.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 1,
+     "y": 18,
+     "face": "nervous",
+     "act": [
+      [
+       0,
+       "lookaround",
+       "nervous"
+      ]
+     ],
+     "to": [
+      1,
+      30
+     ],
+     "toAt": 0.0,
+     "toDur": 4.27,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    }
+   ],
+   "cam": {
+    "preset": "EXTREME_WIDE",
+    "at": "leo",
+    "yaw": 180
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "chapter": "Blue and Red",
+   "sfx": [
+    "jungle_birds:0.4@0",
+    "birds_flutter:0.4@1.5"
+   ],
+   "pad": 0.5,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Blue ribbon. Then another. Then another. Like someone had drawn a line just for me.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 1,
+     "y": 26,
+     "face": "curious",
+     "act": [
+      [
+       0,
+       "keep",
+       "curious"
+      ]
+     ],
+     "to": [
+      1,
+      66
+     ],
+     "toAt": 0.0,
+     "toDur": 4.32,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    }
+   ],
+   "cam": {
+    "p0": [
+     13,
+     24,
+     4
+    ],
+    "p1": [
+     13,
+     64,
+     4
+    ],
+    "l0": [
+     1,
+     32,
+     4
+    ],
+    "l1": [
+     1,
+     72,
+     4
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "linear"
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "footsteps_gravel:0.35@0"
+   ],
+   "pad": 0.3,
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Scout put his nose to the ground and took off. Boot prints in the mud. Grandpa's boots.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 1,
+     "y": 70,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ]
+     ],
+     "to": [
+      1,
+      84
+     ],
+     "toAt": 0.0,
+     "toDur": 4.26,
+     "ease": "linear",
+     "pose": "run",
+     "poseEnd": "idle"
+    }
+   ],
+   "cam": {
+    "p0": [
+     6,
+     66,
+     2.2
+    ],
+    "p1": [
+     6,
+     82,
+     2.0
+    ],
+    "l0": [
+     1,
+     74,
+     0.5
+    ],
+    "l1": [
+     1,
+     88,
+     1
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "linear"
+   },
+   "props": [
+    {
+     "type": "model",
+     "path": "4k/models/sf/shiba_faef9f.glb",
+     "x": 1,
+     "y": 72,
+     "z": 0.0,
+     "rz": 90,
+     "height": 2.6,
+     "name": "scout",
+     "snow": false,
+     "trot": true,
+     "to": [
+      1,
+      92
+     ],
+     "toDur": 4.26,
+     "toAt": 0.0
+    }
+   ],
+   "decals": [
+    [
+     0.5,
+     80.0,
+     "img/bootprint.png",
+     0.9,
+     1.8,
+     0
+    ],
+    [
+     1.3,
+     83.2,
+     "img/bootprint.png",
+     0.9,
+     1.8,
+     0
+    ],
+    [
+     0.5,
+     86.4,
+     "img/bootprint.png",
+     0.9,
+     1.8,
+     0
+    ],
+    [
+     1.3,
+     89.6,
+     "img/bootprint.png",
+     0.9,
+     1.8,
+     0
+    ],
+    [
+     0.5,
+     92.8,
+     "img/bootprint.png",
+     0.9,
+     1.8,
+     0
+    ],
+    [
+     1.3,
+     96.0,
+     "img/bootprint.png",
+     0.9,
+     1.8,
+     0
+    ]
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "dog_sniff:0.5@0"
+   ],
+   "pad": 0.2,
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "And right next to his boots... handprints.",
+   "chars": [],
+   "cam": {
+    "p0": [
+     2.1,
+     87.0,
+     3.0
+    ],
+    "p1": [
+     3.1,
+     90.0,
+     5.0
+    ],
+    "l0": [
+     3.6,
+     92.0,
+     0
+    ],
+    "l1": [
+     3.6,
+     92.0,
+     0
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout",
+    "insert": true
+   },
+   "decals": [
+    [
+     3.6,
+     92.0,
+     "img/handprint.png",
+     2.6,
+     3.1,
+     10
+    ],
+    [
+     0.6,
+     92.5,
+     "img/bootprint.png",
+     0.9,
+     1.8,
+     0
+    ]
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "heartbeat:0.35@0.3"
+   ],
+   "pad": 0.25,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Huge ones. I put my hand inside one. It was bigger than my whole head.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 1.4,
+     "y": 92.0,
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "reach",
+       "shocked",
+       {
+        "look": [
+         3.6,
+         92.0,
+         0
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      3.6,
+      92.0
+     ],
+     "crouch": true
+    }
+   ],
+   "cam": {
+    "p0": [
+     6.6,
+     88.0,
+     4
+    ],
+    "p1": [
+     6.1,
+     89.0,
+     3.4
+    ],
+    "l0": [
+     3.0,
+     92.0,
+     0.6
+    ],
+    "l1": [
+     3.0,
+     92.0,
+     0.6
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
+   },
+   "decals": [
+    [
+     3.6,
+     92.0,
+     "img/handprint.png",
+     2.6,
+     3.1,
+     10
+    ]
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Then the trail split in two.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 1,
+     "y": 112.0,
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": [
+         0,
+         140.0,
+         4
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      140.0
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "CRANE_UP_REVEAL",
+    "at": "leo",
+    "yaw": 180
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "wind_leaves:0.3@0"
+   ],
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "On the left, a blue ribbon. On the right, a red one. And Grandpa's boot prints went... right.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0.5,
+     "y": 117.0,
+     "face": "confused",
+     "act": [
+      [
+       0,
+       "keep",
+       "confused",
+       {
+        "look": [
+         -8.5,
+         126.0,
+         7
+        ]
+       }
+      ],
+      [
+       "w:right",
+       "keep",
+       "worried",
+       {
+        "look": [
+         9,
+         126.0,
+         7
+        ]
+       }
+      ],
+      [
+       "w:went",
+       "keep",
+       "shocked",
+       {
+        "look": [
+         12,
+         136.0,
+         0
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      130.0
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     0.5,
+     104.0,
+     6
+    ],
+    "p1": [
+     0.5,
+     109.0,
+     6
+    ],
+    "l0": [
+     0,
+     126.0,
+     5
+    ],
+    "l1": [
+     0,
+     126.0,
+     5
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "decals": [
+    [
+     4.0,
+     122.0,
+     "img/bootprint.png",
+     0.9,
+     1.8,
+     -32
+    ],
+    [
+     6.6,
+     126.2,
+     "img/bootprint.png",
+     0.9,
+     1.8,
+     -32
+    ],
+    [
+     9.2,
+     130.4,
+     "img/bootprint.png",
+     0.9,
+     1.8,
+     -32
+    ],
+    [
+     11.8,
+     134.6,
+     "img/bootprint.png",
+     0.9,
+     1.8,
+     -32
+    ]
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Grandpa broke his own rule? Why would he do that?",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0.5,
+     "y": 117.0,
+     "face": "confused",
+     "act": [
+      [
+       0,
+       "scratch",
+       "confused"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    }
+   ],
+   "cam": {
+    "preset": "LOW_WIDE_CLOSE",
+    "at": "leo",
+    "yaw": 0
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "focus": "leo",
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "I followed the prints. Scout didn't want to. He whined, sat down, and only came when I called him twice.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 2,
+     "y": 122.0,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ],
+      [
+       "w:called",
+       "beckon",
+       "grumpy",
+       {
+        "look": [
+         0,
+         118.0,
+         1
+        ]
+       }
+      ]
+     ],
+     "to": [
+      12,
+      138.0
+     ],
+     "toAt": 0.0,
+     "toDur": 5.5,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    }
+   ],
+   "cam": {
+    "p0": [
+     -6,
+     110.0,
+     4
+    ],
+    "p1": [
+     -4,
+     114.0,
+     4.5
+    ],
+    "l0": [
+     6,
+     130.0,
+     3
+    ],
+    "l1": [
+     6,
+     130.0,
+     3
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "props": [
+    {
+     "type": "model",
+     "path": "4k/models/sf/shiba_faef9f.glb",
+     "x": -1,
+     "y": 119.0,
+     "z": 0.0,
+     "rz": 0,
+     "height": 2.6,
+     "name": "scout",
+     "snow": false,
+     "trot": true,
+     "to": [
+      8,
+      134.0
+     ],
+     "toDur": 2.9,
+     "toAt": 2.6
+    }
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "dog_whine:0.5@0.5"
+   ],
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Ten steps in, I found out exactly why the ribbons were red.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 14,
+     "y": 142.0,
+     "face": "nervous",
+     "act": [
+      [
+       0,
+       "keep",
+       "nervous"
+      ]
+     ],
+     "to": [
+      19,
+      151.0
+     ],
+     "toAt": 0.0,
+     "toDur": 3.34,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    }
+   ],
+   "cam": {
+    "preset": "PUSH_ZOOM",
+    "at": "leo",
+    "yaw": 200
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "netTrap": true,
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Snap! A net shot up out of the leaves, so fast I didn't even see it.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 21,
+     "y": 154.0,
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "keep",
+       "nervous"
+      ],
+      [
+       0.35,
+       "flinch",
+       "terrified"
+      ],
+      [
+       0.8,
+       "cower",
+       "shocked"
+      ]
+     ],
+     "rz": [
+      26.0,
+      160.0
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     10,
+     146.0,
+     5
+    ],
+    "p1": [
+     11,
+     148.0,
+     5.5
+    ],
+    "l0": [
+     25.0,
+     157.0,
+     4
+    ],
+    "l1": [
+     26.0,
+     160.0,
+     7
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "netUp": [
+    0.35
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "net_snap:0.9@0.3",
+    "whoosh:0.5@0.32"
+   ],
+   "shake": [
+    0.4
+   ],
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "It grabbed my backpack instead of me. I was on my back in the dirt, staring at my bag swinging in the air.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 21,
+     "y": 154.0,
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "keep",
+       "shocked",
+       {
+        "look": [
+         26.0,
+         160.0,
+         9
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      26.0,
+      160.0
+     ],
+     "lie": true
+    }
+   ],
+   "cam": {
+    "p0": [
+     19,
+     149.0,
+     1.2
+    ],
+    "p1": [
+     19.5,
+     150.0,
+     1.4
+    ],
+    "l0": [
+     26.0,
+     160.0,
+     9.5
+    ],
+    "l1": [
+     26.0,
+     160.0,
+     9.5
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "netUp": [
+    -1
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "rope_creak:0.4@0.2"
+   ],
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "The red ribbons weren't warnings for us. They were the hunters' markers. Every red ribbon was a trap.",
+   "chars": [],
+   "cam": {
+    "p0": [
+     29.0,
+     170.0,
+     9
+    ],
+    "p1": [
+     31.0,
+     168.0,
+     9
+    ],
+    "l0": [
+     34.0,
+     157.0,
+     7.2
+    ],
+    "l1": [
+     34.0,
+     157.0,
+     7.2
+    ],
+    "lens": 30,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout",
+    "insert": true
+   },
+   "netUp": [
+    -1
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "pad": 0.25,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "And this net, right next to it, was torn wide open. Something big had already ripped one apart with its bare hands.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 23.0,
+     "y": 168.0,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared",
+       {
+        "look": [
+         28.0,
+         172.0,
+         1
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      28.0,
+      172.0
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     32.0,
+     176.0,
+     4.5
+    ],
+    "p1": [
+     31.0,
+     174.0,
+     3.5
+    ],
+    "l0": [
+     28.0,
+     172.0,
+     0.8
+    ],
+    "l1": [
+     28.0,
+     172.0,
+     0.8
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
+   },
+   "netUp": [
+    -1
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "props": [],
+   "decals": [],
+   "sfx": [
+    "heartbeat:0.4@0.4"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "I cut my backpack down and got back on the blue path, fast.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 4,
+     "y": 128.0,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ]
+     ],
+     "to": [
+      0.8,
+      150.0
+     ],
+     "toAt": 0.0,
+     "toDur": 3.35,
+     "ease": "linear",
+     "pose": "run",
+     "poseEnd": "idle"
+    }
+   ],
+   "cam": {
+    "p0": [
+     3,
+     120.0,
+     7
+    ],
+    "p1": [
+     1.5,
+     140.0,
+     6
+    ],
+    "l0": [
+     1.5,
+     132.0,
+     3
+    ],
+    "l1": [
+     0.8,
+     154.0,
+     3
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "linear"
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "chapter": "The Drumming",
+   "pad": 0.5,
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Rule two came at the river.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 231.0,
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": [
+         0,
+         270.0,
+         1
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      270.0
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "EXTREME_WIDE",
+    "at": "leo",
+    "yaw": 180
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "river:0.6@0"
+   ],
+   "pad": 0.45,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Some of the stones were round and shiny. Some were flat and dry.",
+   "chars": [],
+   "cam": {
+    "p0": [
+     7,
+     234.0,
+     4
+    ],
+    "p1": [
+     7,
+     244.0,
+     3
+    ],
+    "l0": [
+     0,
+     246.0,
+     0.5
+    ],
+    "l1": [
+     0,
+     254.0,
+     0.5
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout",
+    "insert": true
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "river:0.6@0"
+   ],
+   "pad": 0.25,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Scout jumped on a round one. It rolled right out from under him.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 234.0,
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": [
+         -4.2,
+         245.5,
+         0.6
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      240.0
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     6,
+     242.0,
+     3
+    ],
+    "p1": [
+     5,
+     240.5,
+     2.8
+    ],
+    "l0": [
+     -3,
+     245.0,
+     0.8
+    ],
+    "l1": [
+     -3,
+     245.0,
+     0.8
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
+   },
+   "props": [
+    {
+     "type": "model",
+     "path": "4k/models/sf/shiba_faef9f.glb",
+     "x": -1,
+     "y": 236.0,
+     "z": 0.0,
+     "rz": 70,
+     "height": 2.6,
+     "name": "scout",
+     "snow": false,
+     "trot": true,
+     "to": [
+      -4.2,
+      245.5
+     ],
+     "toDur": 0.9,
+     "toAt": 0.0
+    }
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "river:0.6@0",
+    "splash:0.7@1.1",
+    "dog_yelp:0.6@1.0"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "I grabbed his collar just in time, half of me in the water, half of me holding a very wet, very sorry dog.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -1.6,
+     "y": 243.0,
+     "face": "panic",
+     "act": [
+      [
+       0,
+       "reach",
+       "panic",
+       {
+        "look": [
+         -4.2,
+         245.5,
+         0.4
+        ]
+       }
+      ],
+      [
+       1.2,
+       "hold",
+       "determined"
+      ]
+     ],
+     "rz": [
+      -4.2,
+      245.5
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     -8,
+     241.0,
+     2.0
+    ],
+    "p1": [
+     -7,
+     242.0,
+     2.4
+    ],
+    "l0": [
+     -3,
+     244.5,
+     1.5
+    ],
+    "l1": [
+     -3,
+     244.5,
+     1.5
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
+   },
+   "props": [
+    {
+     "type": "model",
+     "path": "4k/models/sf/shiba_faef9f.glb",
+     "x": -4.2,
+     "y": 245.5,
+     "z": -0.8,
+     "rz": 90,
+     "height": 2.6,
+     "name": "scout",
+     "snow": false,
+     "trot": true
+    }
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "river:0.6@0",
+    "splash:0.5@0.2"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Flat stones only. One. Two. Three. Four. Made it.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 242.0,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ]
+     ],
+     "to": [
+      0,
+      274.0
+     ],
+     "toAt": 0.0,
+     "toDur": 2.19,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle",
+     "hop": true
+    }
+   ],
+   "cam": {
+    "p0": [
+     -10,
+     248.0,
+     3
+    ],
+    "p1": [
+     -10,
+     268.0,
+     3
+    ],
+    "l0": [
+     0,
+     246.0,
+     2.5
+    ],
+    "l1": [
+     0,
+     272.0,
+     2.5
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "linear"
+   },
+   "props": [
+    {
+     "type": "model",
+     "path": "4k/models/sf/shiba_faef9f.glb",
+     "x": 0,
+     "y": 239.0,
+     "z": 0.0,
+     "rz": 90,
+     "height": 2.6,
+     "name": "scout",
+     "snow": false,
+     "trot": true,
+     "to": [
+      0,
+      272.0
+     ],
+     "toDur": 2.19,
+     "toAt": 0.0
+    }
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "river:0.6@0",
+    "splash:0.2@0.6",
+    "splash:0.2@1.3",
+    "splash:0.2@2.0"
+   ],
+   "pad": 0.3,
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "On the other side, the branches were snapped. Way up high. Higher than any man could ever reach.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 279.0,
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "keep",
+       "shocked",
+       {
+        "look": [
+         5,
+         288.0,
+         16
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      5,
+      288.0
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "LOW_WIDE_CLOSE",
+    "at": "leo",
+    "yaw": 200
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "banners": [],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "And then I heard it.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 282.0,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    }
+   ],
+   "cam": {
+    "preset": "PUSH_ZOOM",
+    "at": "leo",
+    "yaw": 0
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "silence:1@0"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Boom. Boom. Boom-boom-boom-boom.",
+   "chars": [],
+   "cam": {
+    "p0": [
+     0,
+     286.0,
+     5
+    ],
+    "p1": [
+     0,
+     290.0,
+     5.5
+    ],
+    "l0": [
+     0,
+     330.0,
+     10
+    ],
+    "l1": [
+     0,
+     330.0,
+     10
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout",
+    "shake": [
+     0.3,
+     0.9,
+     1.5
+    ]
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "chest_drum:0.9@0.0"
+   ],
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Drumming. Deep, heavy drumming. And it was getting closer.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 282.0,
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "tremble",
+       "terrified"
+      ]
+     ],
+     "rz": [
+      0,
+      330.0
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "HERO_OTS_TRACK",
+    "at": "leo"
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "chest_drum:0.9@0.2"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Every single part of me wanted to turn around and run.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 282.0,
+     "face": "panic",
+     "act": [
+      [
+       0,
+       "keep",
+       "panic"
+      ],
+      [
+       0.6,
+       "flinch",
+       "panic"
+      ]
+     ],
+     "rz": [
+      0,
+      330.0
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     1.5,
+     281.0,
+     0.8
+    ],
+    "p1": [
+     1.3,
+     281.6,
+     0.8
+    ],
+    "l0": [
+     0,
+     282.0,
+     0.4
+    ],
+    "l1": [
+     0,
+     282.0,
+     0.4
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout"
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "heartbeat:0.7@0"
+   ],
+   "pad": 0.25,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "But rule three. Don't run. Stand still. Look at the ground.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 282.0,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared",
+       {
+        "look": [
+         0,
+         284.0,
+         0
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      330.0
+     ],
+     "look": [
+      0,
+      284.0,
+      0
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "ECU_REVEAL",
+    "at": "leo",
+    "yaw": 0
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "heartbeat:0.6@0"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "The leaves in front of me slowly opened.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 282.0,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared",
+       {
+        "look": [
+         0,
+         284.0,
+         0
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      330.0
+     ],
+     "bg": true
+    },
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": 2,
+     "y": 310.0,
+     "face": "neutral",
+     "act": [
+      [
+       0,
+       "keep",
+       "neutral"
+      ]
+     ],
+     "to": [
+      0,
+      296.0
+     ],
+     "toAt": 0.0,
+     "toDur": 2.36,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    }
+   ],
+   "cam": {
+    "p0": [
+     -6,
+     272.0,
+     5
+    ],
+    "p1": [
+     -5,
+     274.0,
+     5
+    ],
+    "l0": [
+     1,
+     300.0,
+     7
+    ],
+    "l1": [
+     1,
+     300.0,
+     7
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "leaves_rustle:0.7@0",
+    "heavy_steps:0.6@0.8"
+   ],
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "A gorilla. A giant silverback gorilla. Bigger than our car.",
+   "chars": [
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": 0,
+     "y": 296.0,
+     "face": "neutral",
+     "act": [
+      [
+       0,
+       "emote:gorilla_chest_beat",
+       "neutral"
+      ]
+     ],
+     "rz": [
+      0,
+      282.0
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "LOW_POWER_ORBIT",
+    "at": "gorilla",
+    "yaw": 180
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "chest_drum:1.0@0.1",
+    "roar:0.5@1.4"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "She walked right up to me. So close I could feel her warm breath moving my hair.",
+   "chars": [
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": 0,
+     "y": 296.0,
+     "face": "neutral",
+     "act": [
+      [
+       0,
+       "keep",
+       "neutral"
+      ]
+     ],
+     "to": [
+      0.4,
+      285.5
+     ],
+     "toAt": 0.0,
+     "toDur": 2.4,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 282.0,
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "tremble",
+       "terrified",
+       {
+        "look": [
+         0,
+         284.0,
+         0
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      330.0
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     7,
+     281.0,
+     6
+    ],
+    "p1": [
+     6,
+     282.0,
+     5.6
+    ],
+    "l0": [
+     0.2,
+     283.5,
+     5
+    ],
+    "l1": [
+     0.2,
+     283.5,
+     5
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "heavy_steps:0.6@0",
+    "breath_heavy:0.7@2.0"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "I didn't move. I didn't look up. I didn't even breathe.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 282.0,
+     "face": "terrified",
+     "act": [
+      [
+       0,
+       "keep",
+       "terrified",
+       {
+        "look": [
+         0,
+         284.0,
+         0
+        ]
+       }
+      ],
+      [
+       "w:breathe",
+       "keep",
+       "scared"
+      ]
+     ],
+     "rz": [
+      0,
+      330.0
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "ECU_REVEAL",
+    "at": "leo",
+    "yaw": 20
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "breath_heavy:0.8@0.3"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Then she sniffed Grandpa's journal in my shaking hand...",
+   "chars": [
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": 0.4,
+     "y": 285.5,
+     "face": "neutral",
+     "act": [
+      [
+       0,
+       "keep",
+       "neutral"
+      ]
+     ],
+     "rz": [
+      0,
+      282.0
+     ]
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 282.0,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "hold",
+       "scared"
+      ]
+     ],
+     "rz": [
+      0,
+      330.0
+     ],
+     "prop": "letter"
+    }
+   ],
+   "cam": {
+    "p0": [
+     -3.5,
+     282.6,
+     4.2
+    ],
+    "p1": [
+     -3.0,
+     283.0,
+     4.0
+    ],
+    "l0": [
+     0,
+     283.0,
+     3.6
+    ],
+    "l1": [
+     0,
+     283.0,
+     3.6
+    ],
+    "lens": 28,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout"
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "sniff:0.8@0.3"
+   ],
+   "pad": 0.25,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "...turned around... and waited. Like she wanted me to follow.",
+   "chars": [
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": 0.4,
+     "y": 285.5,
+     "face": "neutral",
+     "act": [
+      [
+       0,
+       "keep",
+       "neutral"
+      ],
+      [
+       2.0,
+       "keep",
+       "neutral",
+       {
+        "look": [
+         0,
+         282.0,
+         4
+        ]
+       }
+      ]
+     ],
+     "to": [
+      2,
+      300.0
+     ],
+     "toAt": 0.0,
+     "toDur": 1.8,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 282.0,
+     "face": "confused",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared"
+      ],
+      [
+       1.6,
+       "keep",
+       "confused",
+       {
+        "look": [
+         2,
+         300.0,
+         6
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      330.0
+     ],
+     "bg": true
+    }
+   ],
+   "cam": {
+    "preset": "FAR_LONG_LENS",
+    "at": "gorilla",
+    "yaw": 200
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "pad": 0.45,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Was she going to eat me? Or was she showing me the way?",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 282.0,
+     "face": "nervous",
+     "act": [
+      [
+       0,
+       "keep",
+       "nervous",
+       {
+        "look": [
+         -1.5,
+         281.0,
+         0.5
+        ]
+       }
+      ],
+      [
+       1.4,
+       "shrug",
+       "worried",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      310.0
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": "leo",
+    "yaw": 170
+   },
+   "props": [
+    {
+     "type": "model",
+     "path": "4k/models/sf/shiba_faef9f.glb",
+     "x": -1.6,
+     "y": 281.0,
+     "z": 0.0,
+     "rz": 30,
+     "height": 2.6,
+     "name": "scout",
+     "snow": false,
+     "trot": true
+    }
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "gulp:0.6@1.0"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "I followed her. Scout stayed so close to my legs he kept stepping on my shoes.",
+   "chars": [
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": 1,
+     "y": 310.0,
+     "face": "neutral",
+     "act": [
+      [
+       0,
+       "keep",
+       "neutral"
+      ]
+     ],
+     "to": [
+      1,
+      330
+     ],
+     "toAt": 0.0,
+     "toDur": 4.47,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0,
+     "y": 298.0,
+     "face": "nervous",
+     "act": [
+      [
+       0,
+       "keep",
+       "nervous"
+      ]
+     ],
+     "to": [
+      0,
+      318
+     ],
+     "toAt": 0.0,
+     "toDur": 4.47,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    }
+   ],
+   "cam": {
+    "p0": [
+     13,
+     300.0,
+     4.5
+    ],
+    "p1": [
+     13,
+     316,
+     4.5
+    ],
+    "l0": [
+     0,
+     306.0,
+     4
+    ],
+    "l1": [
+     0,
+     326,
+     4
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "linear"
+   },
+   "props": [
+    {
+     "type": "model",
+     "path": "4k/models/sf/shiba_faef9f.glb",
+     "x": 0.9,
+     "y": 296.0,
+     "z": 0.0,
+     "rz": 90,
+     "height": 2.6,
+     "name": "scout",
+     "snow": false,
+     "trot": true,
+     "to": [
+      0.9,
+      316
+     ],
+     "toDur": 4.47,
+     "toAt": 0.0
+    }
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "chapter": "The Ravine",
+   "sfx": [
+    "footsteps_gravel:0.35@0",
+    "heavy_steps:0.4@0.5"
+   ],
+   "pad": 0.5,
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "She led us to the edge of a deep, rocky ravine.",
+   "chars": [
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": 7,
+     "y": 347.0,
+     "face": "neutral",
+     "act": [
+      [
+       0,
+       "keep",
+       "neutral",
+       {
+        "look": [
+         0,
+         370,
+         -26.0
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      370
+     ]
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0.0,
+     "y": 348.5,
+     "face": "nervous",
+     "act": [
+      [
+       0,
+       "keep",
+       "nervous",
+       {
+        "look": [
+         0,
+         370,
+         -26.0
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      370
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "EXTREME_WIDE",
+    "at": "leo",
+    "yaw": 200
+   },
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "allowFloor": true,
+   "sfx": [
+    "wind_leaves:0.4@0"
+   ],
+   "pad": 0.45,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "And at the bottom, sitting on a rock, waving his hat at me... was Grandpa.",
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -4.6,
+     "y": 376.5,
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "wave",
+       "joy",
+       {
+        "look": [
+         0,
+         348.5,
+         5
+        ]
+       }
+      ]
+     ],
+     "z": -24.4,
+     "sit": true,
+     "rz": [
+      0,
+      348.5
+     ]
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0.0,
+     "y": 348.5,
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "keep",
+       "shocked",
+       {
+        "look": [
+         -4.6,
+         376.5,
+         -26.0
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      -4.6,
+      376.5
+     ],
+     "bg": true
+    }
+   ],
+   "cam": {
+    "p0": [
+     0,
+     346.5,
+     10
+    ],
+    "p1": [
+     0.5,
+     349.5,
+     8
+    ],
+    "l0": [
+     -4.6,
+     376.5,
+     -23.0
+    ],
+    "l1": [
+     -4.6,
+     376.5,
+     -23.0
+    ],
+    "lens": 30,
+    "dist": 1.0,
+    "size": "far",
+    "ease": "inout"
+   },
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "music_sting_hope:0.6@0.5"
+   ],
+   "allowFloor": true,
+   "pad": 0.45,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "\"Leo?!\" he shouted. \"What on earth are you doing here?!\"",
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -4.6,
+     "y": 376.5,
+     "face": "excited",
+     "act": [
+      [
+       0,
+       "armsup",
+       "excited",
+       {
+        "look": [
+         0,
+         348.5,
+         5
+        ]
+       }
+      ]
+     ],
+     "z": -24.4,
+     "sit": true,
+     "rz": [
+      0,
+      348.5
+     ],
+     "look": [
+      0,
+      348.5,
+      5
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     -2.6,
+     366.5,
+     -20.5
+    ],
+    "p1": [
+     -3.1,
+     368.5,
+     -21.0
+    ],
+    "l0": [
+     -4.6,
+     376.5,
+     -21.0
+    ],
+    "l1": [
+     -4.6,
+     376.5,
+     -21.0
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
+   },
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "focus": "grandpa",
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "His ankle was wrapped in a torn shirt. He couldn't climb out.",
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -4.6,
+     "y": 376.5,
+     "face": "hurt",
+     "act": [
+      [
+       0,
+       "keep",
+       "hurt",
+       {
+        "look": [
+         -3.3999999999999995,
+         375.0,
+         -26.0
+        ]
+       }
+      ]
+     ],
+     "z": -24.4,
+     "sit": true,
+     "rz": [
+      0,
+      348.5
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     -1.6,
+     372.5,
+     -23.8
+    ],
+    "p1": [
+     -2.0,
+     373.1,
+     -24.0
+    ],
+    "l0": [
+     -3.8,
+     375.5,
+     -25.2
+    ],
+    "l1": [
+     -3.8,
+     375.5,
+     -25.2
+    ],
+    "lens": 28,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout"
+   },
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "grunt:0.4@0.6"
+   ],
+   "pad": 0.25,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "And next to him, tangled in a red net... was a baby gorilla.",
+   "chars": [
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 5.0,
+     "y": 379.0,
+     "face": "neutral",
+     "act": [
+      [
+       0,
+       "keep",
+       "neutral"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      5.0,
+      369.0
+     ],
+     "sit": true
+    }
+   ],
+   "cam": {
+    "preset": "PUSH_ZOOM",
+    "at": "baby",
+    "yaw": 0
+   },
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "allowFloor": true,
+   "sfx": [
+    "baby_whimper:0.6@0.4"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Three days ago, Grandpa heard it crying from the trail. That's why he followed the red ribbon. He climbed down to cut it free.",
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -6,
+     "y": 353.5,
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried"
+      ]
+     ],
+     "to": [
+      -5,
+      358.0
+     ],
+     "toAt": 0.0,
+     "toDur": 6.71,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle",
+     "z": -14.0
+    }
+   ],
+   "cam": {
+    "p0": [
+     10,
+     364.0,
+     -10.0
+    ],
+    "p1": [
+     9,
+     362.0,
+     -12.0
+    ],
+    "l0": [
+     -5,
+     355.0,
+     -14.0
+    ],
+    "l1": [
+     -5,
+     355.0,
+     -14.0
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "baby_whimper:0.4@0.2"
+   ],
+   "allowFloor": true,
+   "pad": 0.3,
+   "grade": "flashback",
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "But he slipped and hurt his foot. And the net was too thick for his little pocket knife.",
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": 2.6,
+     "y": 379.0,
+     "face": "grumpy",
+     "act": [
+      [
+       0,
+       "reach",
+       "determined"
+      ],
+      [
+       "w:slipped",
+       "flinch",
+       "hurt"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      5.0,
+      379.0
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "grandpa",
+    "yaw": 60
+   },
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "slip:0.5@0.8"
+   ],
+   "pad": 0.2,
+   "grade": "flashback",
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "So he stayed. He gave the baby his food. His water. Even his jacket at night.",
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": 2.0,
+     "y": 378.2,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "present",
+       "happy",
+       {
+        "look": [
+         5.0,
+         379.0,
+         -24.5
+        ]
+       }
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      5.0,
+      379.0
+     ],
+     "sit": true
+    },
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 5.0,
+     "y": 379.0,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      2.6,
+      379.0
+     ],
+     "sit": true
+    }
+   ],
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": "grandpa",
+    "yaw": 80
+   },
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "pad": 0.2,
+   "grade": "flashback",
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "And the mother? She stood guard at the top of that ravine. Every single night.",
+   "chars": [
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": -9,
+     "y": 347.0,
+     "face": "neutral",
+     "act": [
+      [
+       0,
+       "keep",
+       "neutral",
+       {
+        "look": [
+         5.0,
+         379.0,
+         -26.0
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      5.0,
+      379.0
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "FAR_LONG_LENS",
+    "at": "gorilla",
+    "yaw": 180
+   },
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_dawn",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "pad": 0.45,
+   "grade": "flashback",
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "The search team wasn't chased by a monster. They just got too close to her baby.",
+   "chars": [
+    {
+     "id": "r1",
+     "cast": "r1",
+     "x": 0,
+     "y": -46.0,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "point",
+       "terrified",
+       {
+        "look": [
+         0,
+         40,
+         8
+        ]
+       }
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    }
+   ],
+   "cam": {
+    "preset": "LOW_WIDE_CLOSE",
+    "at": "r1",
+    "yaw": 0
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "rewind:0.5@0"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "She was never hunting Grandpa. She was protecting him.",
+   "chars": [
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": 7,
+     "y": 347.0,
+     "face": "neutral",
+     "act": [
+      [
+       0,
+       "keep",
+       "neutral",
+       {
+        "look": [
+         5.0,
+         379.0,
+         -26.0
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      370
+     ]
+    },
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -4.6,
+     "y": 376.5,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm",
+       {
+        "look": [
+         7,
+         347.0,
+         10
+        ]
+       }
+      ]
+     ],
+     "z": -24.4,
+     "sit": true,
+     "rz": [
+      0,
+      348.5
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     -18,
+     372,
+     6
+    ],
+    "p1": [
+     -16,
+     370,
+     4
+    ],
+    "l0": [
+     0,
+     366,
+     -18.0
+    ],
+    "l1": [
+     0,
+     366,
+     -18.0
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Then I felt it. One drop on my face. Then another.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0.0,
+     "y": 348.5,
+     "face": "surprised",
+     "act": [
+      [
+       0,
+       "keep",
+       "surprised",
+       {
+        "look": [
+         0,
+         348.5,
+         30
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      370
+     ],
+     "look": [
+      0,
+      348.5,
+      30
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "LOW_WIDE_CLOSE",
+    "at": "leo",
+    "yaw": 0
+   },
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "sfx": [
+    "rain_light:0.5@0.3",
+    "thunder_distant:0.5@1.0"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "The storm wasn't coming tomorrow night. It was coming now.",
+   "chars": [],
+   "cam": {
+    "p0": [
+     0,
+     300,
+     8
+    ],
+    "p1": [
+     0,
+     290,
+     18
+    ],
+    "l0": [
+     0,
+     380,
+     30
+    ],
+    "l1": [
+     0,
+     380,
+     30
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "far",
+    "ease": "inout"
+   },
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "sfx": [
+    "thunder:0.8@0.2",
+    "rain_heavy:0.6@0"
+   ],
+   "pad": 0.45,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Rule four. I tied the rope to a tree, threw it over the edge, and climbed down.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 7.5,
+     "y": 350.0,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "reach",
+       "determined"
+      ],
+      [
+       "w:threw",
+       "present",
+       "determined",
+       {
+        "look": [
+         6,
+         370,
+         -26.0
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      6,
+      370
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "ARC_MEDIUM",
+    "at": "leo",
+    "yaw": 160
+   },
+   "rope": true,
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "sfx": [
+    "rain_heavy:0.5@0",
+    "rope_whoosh:0.6@1.6"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Grandpa pulled me into a hug. Then he pressed something into my hand. The old compass.",
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -3.1,
+     "y": 374.5,
+     "face": "love",
+     "act": [
+      [
+       0,
+       "hug",
+       "love"
+      ],
+      [
+       "w:pressed",
+       "present",
+       "determined",
+       {
+        "look": [
+         -3.0999999999999996,
+         371.9,
+         -22.2
+        ]
+       }
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -3.0999999999999996,
+      371.9
+     ],
+     "contact": true
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -3.1,
+     "y": 371.9,
+     "face": "teary",
+     "act": [
+      [
+       0,
+       "hug",
+       "teary"
+      ],
+      [
+       "w:pressed",
+       "reach",
+       "curious"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -3.0999999999999996,
+      374.5
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": "leo",
+    "yaw": 90
+   },
+   "rope": true,
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "\"The lid,\" he said. \"It's not just a compass. Open it now.\"",
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -3.1,
+     "y": 374.5,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "point",
+       "determined",
+       {
+        "look": [
+         -3.0999999999999996,
+         371.9,
+         -22.4
+        ]
+       }
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -3.0999999999999996,
+      371.9
+     ],
+     "look": "cam"
+    }
+   ],
+   "cam": {
+    "preset": "LOW_WIDE_CLOSE",
+    "at": "grandpa",
+    "yaw": 40
+   },
+   "rope": true,
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "focus": "grandpa",
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "This time, it opened. And inside, folded flat, was a tiny, sharp blade.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -3.1,
+     "y": 371.9,
+     "face": "awe",
+     "act": [
+      [
+       0,
+       "hold",
+       "curious"
+      ],
+      [
+       "w:opened",
+       "keep",
+       "awe"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -3.0999999999999996,
+      374.5
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     -1.2,
+     368.9,
+     -21.6
+    ],
+    "p1": [
+     -1.8,
+     369.7,
+     -22.0
+    ],
+    "l0": [
+     -3.1,
+     372.5,
+     -22.4
+    ],
+    "l1": [
+     -3.1,
+     372.5,
+     -22.4
+    ],
+    "lens": 30,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout"
+   },
+   "rope": true,
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "allowFloor": true,
+   "sfx": [
+    "click:0.8@0.6",
+    "shing:0.5@0.7"
+   ],
+   "pad": 0.25,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "I cut the net. String by string. As fast as I could.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 2.4,
+     "y": 377.8,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "reach",
+       "determined",
+       {
+        "look": [
+         5.0,
+         379.0,
+         -25.0
+        ]
+       }
+      ],
+      [
+       1.0,
+       "reach",
+       "determined"
+      ],
+      [
+       2.0,
+       "reach",
+       "determined"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      5.0,
+      379.0
+     ],
+     "crouch": true
+    },
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 5.0,
+     "y": 379.0,
+     "face": "scared",
+     "act": [
+      [
+       0,
+       "keep",
+       "scared"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      2.4,
+      379.0
+     ],
+     "sit": true
+    }
+   ],
+   "cam": {
+    "preset": "MEDIUM_PUSH",
+    "at": "leo",
+    "yaw": 70
+   },
+   "rope": true,
+   "babyNet": true,
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "sfx": [
+    "rope_cut:0.6@0.6",
+    "rope_cut:0.6@1.6",
+    "rope_cut:0.6@2.6"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "The last string snapped, and the baby jumped straight into my arms.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 3.0,
+     "y": 377.8,
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "keep",
+       "surprised"
+      ],
+      [
+       0.5,
+       "hug",
+       "joy"
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      5.0,
+      379.0
+     ]
+    },
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 5.0,
+     "y": 379.0,
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "jump",
+       "joy"
+      ]
+     ],
+     "to": [
+      4.0,
+      378.0
+     ],
+     "toAt": 0.0,
+     "toDur": 0.4,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle",
+     "z": -26.0,
+     "contact": true
+    }
+   ],
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": "leo",
+    "yaw": 60
+   },
+   "rope": true,
+   "babyNet": false,
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "sfx": [
+    "rope_snap:0.6@0.2",
+    "baby_happy:0.6@0.6"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "And above us, the mother roared so loud the trees shook.",
+   "chars": [
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": 0,
+     "y": 348.5,
+     "face": "angry",
+     "act": [
+      [
+       0,
+       "emote:roar",
+       "angry"
+      ]
+     ],
+     "rz": [
+      0,
+      370
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "LOW_POWER_ORBIT",
+    "at": "gorilla",
+    "yaw": 0
+   },
+   "rope": true,
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "sfx": [
+    "roar:1.0@0.2",
+    "thunder:0.5@1.0"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Then I heard water. The river was pouring into the ravine.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 3.0,
+     "y": 377.8,
+     "face": "panic",
+     "act": [
+      [
+       0,
+       "keep",
+       "panic",
+       {
+        "look": [
+         -20,
+         352,
+         -22.0
+        ]
+       }
+      ]
+     ],
+     "z": -26.0,
+     "rz": [
+      -20,
+      352
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     14,
+     384,
+     -16.0
+    ],
+    "p1": [
+     12,
+     382,
+     -14.0
+    ],
+    "l0": [
+     -4,
+     368,
+     -26.0
+    ],
+    "l1": [
+     -4,
+     368,
+     -26.0
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "rope": true,
+   "ravineWater": [
+    0.2,
+    3.5,
+    -26.5,
+    -23.0
+   ],
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "sfx": [
+    "water_rush:0.8@0"
+   ],
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Grandpa held the rope. I held Grandpa. And whatever happened, I didn't let go.",
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": 6.4,
+     "y": 354.2,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "hold",
+       "determined"
+      ]
+     ],
+     "z": -14.0,
+     "rz": [
+      6.4,
+      349.2
+     ]
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 6.4,
+     "y": 354.2,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "hold",
+       "determined"
+      ]
+     ],
+     "z": -19.0,
+     "rz": [
+      6.4,
+      349.2
+     ],
+     "contact": true
+    }
+   ],
+   "cam": {
+    "p0": [
+     12.4,
+     362.2,
+     -16.0
+    ],
+    "p1": [
+     11.4,
+     361.2,
+     -11.0
+    ],
+    "l0": [
+     6.4,
+     354.2,
+     -16.0
+    ],
+    "l1": [
+     6.4,
+     354.2,
+     -11.0
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "rope": true,
+   "ravineWater": [
+    0,
+    4,
+    -23.0,
+    -17.0
+   ],
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "allowFloor": true,
+   "chapter": "The Bridge",
+   "sfx": [
+    "rain_heavy:0.5@0",
+    "water_rush:0.6@0",
+    "rope_creak:0.5@0.5"
+   ],
+   "pad": 0.5,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "We pulled ourselves over the edge just as the water filled the ravine behind us.",
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": 4.4,
+     "y": 349.0,
+     "face": "tired",
+     "act": [
+      [
+       0,
+       "keep",
+       "tired"
+      ]
+     ],
+     "lie": true
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 7.9,
+     "y": 348.0,
+     "face": "tired",
+     "act": [
+      [
+       0,
+       "keep",
+       "relieved"
+      ]
+     ],
+     "lie": true
+    }
+   ],
+   "cam": {
+    "p0": [
+     16.4,
+     340.0,
+     6
+    ],
+    "p1": [
+     14.4,
+     342.0,
+     9
+    ],
+    "l0": [
+     6.4,
+     350.0,
+     0
+    ],
+    "l1": [
+     6.4,
+     350.0,
+     0
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "rope": true,
+   "ravineWater": [
+    0,
+    1,
+    -17.0,
+    -4.0
+   ],
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "sfx": [
+    "water_rush:0.7@0"
+   ],
+   "allowFloor": true,
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "But the river we crossed this morning was gone. Now it was a roaring brown flood.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 2,
+     "y": 282.0,
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "keep",
+       "shocked",
+       {
+        "look": [
+         0,
+         255.0,
+         2
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      240.0
+     ]
+    },
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -2.5,
+     "y": 283.0,
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried",
+       {
+        "look": [
+         0,
+         255.0,
+         2
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      240.0
+     ],
+     "bg": true
+    }
+   ],
+   "cam": {
+    "preset": "HERO_OTS_TRACK",
+    "at": "leo"
+   },
+   "flood": true,
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "sfx": [
+    "flood:0.9@0"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "No stones. No bridge. No way home.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 2,
+     "y": 282.0,
+     "face": "sad",
+     "act": [
+      [
+       0,
+       "keep",
+       "sad"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    },
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -2.5,
+     "y": 283.0,
+     "face": "worried",
+     "act": [
+      [
+       0,
+       "keep",
+       "worried"
+      ]
+     ],
+     "rz": "cam"
+    }
+   ],
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": "leo",
+    "yaw": 0
+   },
+   "flood": true,
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "allowFloor": true,
+   "sfx": [
+    "flood:0.7@0"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Then the mother gorilla walked to the biggest tree by the water.",
+   "chars": [
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": 16.0,
+     "y": 286.0,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ]
+     ],
+     "to": [
+      22.5,
+      283.8
+     ],
+     "toAt": 0.0,
+     "toDur": 4.14,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    }
+   ],
+   "cam": {
+    "preset": "WIDE_REVERSE",
+    "at": "gorilla",
+    "yaw": 150
+   },
+   "flood": true,
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "sfx": [
+    "heavy_steps:0.6@0.2"
+   ],
+   "allowFloor": true,
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "She pushed. And pushed. Until the whole tree cracked... and fell...",
+   "chars": [
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": 22.5,
+     "y": 283.8,
+     "face": "angry",
+     "act": [
+      [
+       0,
+       "present",
+       "angry"
+      ],
+      [
+       1.0,
+       "present",
+       "angry"
+      ],
+      [
+       2.0,
+       "emote:roar",
+       "angry"
+      ]
+     ],
+     "rz": [
+      24.0,
+      280.0
+     ]
+    }
+   ],
+   "cam": {
+    "p0": [
+     -6.0,
+     272.0,
+     8
+    ],
+    "p1": [
+     -10.0,
+     266.0,
+     12
+    ],
+    "l0": [
+     24.0,
+     270.0,
+     20
+    ],
+    "l1": [
+     24.0,
+     260.0,
+     8
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "far",
+    "ease": "inout"
+   },
+   "treeFall": [
+    1.6,
+    1.6
+   ],
+   "flood": true,
+   "set": "jungle",
+   "look": "jungle_storm",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": true,
+   "sfx": [
+    "wood_crack:0.9@1.0",
+    "tree_fall:1.0@1.6",
+    "big_splash:0.9@3.2"
+   ],
+   "shake": [
+    3.2
+   ],
+   "pad": 0.45,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "...right across the flood. A bridge.",
+   "chars": [],
+   "cam": {
+    "p0": [
+     -16.0,
+     210.0,
+     20
+    ],
+    "p1": [
+     -6.0,
+     214.0,
+     24
+    ],
+    "l0": [
+     24.0,
+     255.0,
+     2
+    ],
+    "l1": [
+     24.0,
+     255.0,
+     2
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "far",
+    "ease": "inout"
+   },
+   "treeDown": true,
+   "flood": true,
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "rain": false,
+   "sfx": [
+    "flood:0.6@0",
+    "music_sting_hope:0.6@0.2"
+   ],
+   "pad": 0.45,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "We crossed it together. Grandpa, me, Scout, and a baby gorilla riding on my back.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 24.5,
+     "y": 271.0,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ]
+     ],
+     "to": [
+      24.5,
+      236.0
+     ],
+     "toAt": 0.0,
+     "toDur": 4.88,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle",
+     "z": 4.2
+    },
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": 24.5,
+     "y": 275.5,
+     "face": "determined",
+     "act": [
+      [
+       0,
+       "keep",
+       "determined"
+      ]
+     ],
+     "to": [
+      24.5,
+      240.5
+     ],
+     "toAt": 0.0,
+     "toDur": 4.88,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle",
+     "z": 4.2,
+     "contact": true
+    }
+   ],
+   "cam": {
+    "preset": "LOW_TRACK_SIDE",
+    "at": "leo",
+    "yaw": 270
+   },
+   "treeDown": true,
+   "flood": true,
+   "set": "jungle",
+   "look": "jungle_dawn",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "props": [
+    {
+     "type": "model",
+     "path": "4k/models/sf/shiba_faef9f.glb",
+     "x": 24.5,
+     "y": 271.0,
+     "z": 4.2,
+     "rz": -90,
+     "height": 2.6,
+     "name": "scout",
+     "snow": false,
+     "trot": true,
+     "to": [
+      24.5,
+      235.0
+     ],
+     "toDur": 4.88,
+     "toAt": 0.0
+    }
+   ],
+   "sfx": [
+    "flood:0.5@0",
+    "wood_creak:0.4@0.5"
+   ],
+   "allowFloor": true,
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "On the other side, I handed the baby back to its mom.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 25.0,
+     "y": 226.0,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "present",
+       "happy",
+       {
+        "look": [
+         28.0,
+         226.0,
+         5
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      28.0,
+      226.0
+     ],
+     "contact": true
+    },
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": 29.4,
+     "y": 226.0,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "reach",
+       "calm"
+      ]
+     ],
+     "rz": [
+      25.0,
+      226.0
+     ],
+     "contact": true
+    },
+    {
+     "id": "baby",
+     "cast": "baby",
+     "x": 26.6,
+     "y": 226.0,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "jump",
+       "joy"
+      ]
+     ],
+     "rz": [
+      29.0,
+      226.0
+     ],
+     "contact": true
+    }
+   ],
+   "cam": {
+    "preset": "TWO_SHOT_ORBIT",
+    "at": "leo",
+    "yaw": 0
+   },
+   "treeDown": true,
+   "flood": true,
+   "set": "jungle",
+   "look": "jungle_dawn",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "She looked at me for a long time. Then she reached out and touched my head. Just once.",
+   "chars": [
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": 27.4,
+     "y": 226.0,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm",
+       {
+        "look": [
+         25.0,
+         226.0,
+         4.5
+        ]
+       }
+      ],
+      [
+       "w:touched",
+       "reach",
+       "love"
+      ]
+     ],
+     "rz": [
+      25.0,
+      226.0
+     ],
+     "contact": true
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 25.0,
+     "y": 226.0,
+     "face": "teary",
+     "act": [
+      [
+       0,
+       "keep",
+       "teary",
+       {
+        "look": [
+         27.4,
+         226.0,
+         9
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      27.4,
+      226.0
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "ECU_REVEAL",
+    "at": "leo",
+    "yaw": 300
+   },
+   "treeDown": true,
+   "flood": true,
+   "set": "jungle",
+   "look": "jungle_dawn",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "sfx": [
+    "music_swell:0.5@0"
+   ],
+   "pad": 0.2,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "And then they were gone.",
+   "chars": [
+    {
+     "id": "gorilla",
+     "cast": "gorilla",
+     "x": 29.0,
+     "y": 226.0,
+     "face": "calm",
+     "act": [
+      [
+       0,
+       "keep",
+       "calm"
+      ]
+     ],
+     "to": [
+      54.0,
+      210.0
+     ],
+     "toAt": 0.0,
+     "toDur": 1.4,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 25.0,
+     "y": 226.0,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "wave",
+       "happy",
+       {
+        "look": [
+         54.0,
+         210.0,
+         4
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      54.0,
+      210.0
+     ],
+     "bg": true
+    }
+   ],
+   "cam": {
+    "preset": "FAR_LONG_LENS",
+    "at": "leo",
+    "yaw": 200
+   },
+   "treeDown": true,
+   "flood": true,
+   "set": "jungle",
+   "look": "jungle_dawn",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "pad": 0.45,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "We walked out past the first blue ribbon just as the sun came up. Mom and Dad came running.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 0.5,
+     "y": -2.0,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy"
+      ]
+     ],
+     "to": [
+      0.5,
+      -24.0
+     ],
+     "toAt": 0.0,
+     "toDur": 4.74,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    },
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -2.5,
+     "y": 0.0,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy"
+      ]
+     ],
+     "to": [
+      -2.5,
+      -22.0
+     ],
+     "toAt": 0.0,
+     "toDur": 4.74,
+     "ease": "linear",
+     "pose": "walk",
+     "poseEnd": "idle"
+    },
+    {
+     "id": "mom",
+     "cast": "mom",
+     "x": -3,
+     "y": -50.0,
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "keep",
+       "joy"
+      ]
+     ],
+     "to": [
+      -2,
+      -30.0
+     ],
+     "toAt": 0.0,
+     "toDur": 4.74,
+     "ease": "linear",
+     "pose": "run",
+     "poseEnd": "idle"
+    },
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": 3,
+     "y": -52.0,
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "keep",
+       "joy"
+      ]
+     ],
+     "to": [
+      2,
+      -31.0
+     ],
+     "toAt": 0.0,
+     "toDur": 4.74,
+     "ease": "linear",
+     "pose": "run",
+     "poseEnd": "idle"
+    }
+   ],
+   "cam": {
+    "p0": [
+     14,
+     -60.0,
+     6
+    ],
+    "p1": [
+     10,
+     -52.0,
+     5
+    ],
+    "l0": [
+     0,
+     -24.0,
+     4
+    ],
+    "l1": [
+     0,
+     -24.0,
+     4
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "set": "jungle",
+   "look": "jungle_dawn",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "chapter": "Home",
+   "sfx": [
+    "birds_morning:0.5@0"
+   ],
+   "pad": 0.5,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "Grandpa told everyone a funny story about getting lost. He never said one word about the gorillas. He just winked at me.",
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -1.5,
+     "y": -32.0,
+     "face": "laugh",
+     "act": [
+      [
+       0,
+       "talk",
+       "laugh"
+      ],
+      [
+       "w:winked",
+       "keep",
+       "smug",
+       {
+        "look": [
+         2,
+         -33.0,
+         4
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      2,
+      -44.0
+     ]
+    },
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 2,
+     "y": -33.0,
+     "face": "giggle",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy"
+      ],
+      [
+       "w:winked",
+       "keep",
+       "giggle",
+       {
+        "look": [
+         -1.5,
+         -32.0,
+         5
+        ]
+       }
+      ]
+     ],
+     "rz": [
+      -1.5,
+      -32.0
+     ]
+    },
+    {
+     "id": "mom",
+     "cast": "mom",
+     "x": -1,
+     "y": -37.0,
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "laugh",
+       "joy"
+      ]
+     ],
+     "rz": [
+      -1.5,
+      -32.0
+     ],
+     "bg": true
+    },
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": 3.5,
+     "y": -37.0,
+     "face": "laugh",
+     "act": [
+      [
+       0,
+       "laugh",
+       "laugh"
+      ]
+     ],
+     "rz": [
+      -1.5,
+      -32.0
+     ],
+     "bg": true
+    }
+   ],
+   "cam": {
+    "p0": [
+     4,
+     -50.0,
+     6
+    ],
+    "p1": [
+     2.5,
+     -44.0,
+     5
+    ],
+    "l0": [
+     0.5,
+     -33.0,
+     4.3
+    ],
+    "l1": [
+     0.5,
+     -33.0,
+     4.3
+    ],
+    "lens": 24,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "set": "jungle",
+   "look": "jungle_dawn",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "pad": 0.3,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "The next morning, on our fence, there was a brand new blue ribbon. And right next to it... a giant, muddy handprint.",
+   "chars": [],
+   "cam": {
+    "p0": [
+     2.0,
+     -28.0,
+     5
+    ],
+    "p1": [
+     4.0,
+     -26.0,
+     4
+    ],
+    "l0": [
+     6.5,
+     -19.8,
+     2.5
+    ],
+    "l1": [
+     6.5,
+     -19.8,
+     2.5
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "insert",
+    "ease": "inout",
+    "insert": true
+   },
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "banners": [
+    [
+     6.5,
+     -19.65,
+     2.4,
+     2.0,
+     2.4,
+     180,
+     "img/handprint.png"
+    ]
+   ],
+   "sfx": [
+    "music_sting_mystery:0.6@0.8"
+   ],
+   "pad": 0.25,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "If you heard the drumming in the jungle... would you run? Or would you stand still? Tell me in the comments.",
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": 1,
+     "y": -26.0,
+     "face": "happy",
+     "act": [
+      [
+       0,
+       "keep",
+       "happy",
+       {
+        "look": [
+         0,
+         60,
+         8
+        ]
+       }
+      ],
+      [
+       2.5,
+       "keep",
+       "excited",
+       {
+        "look": "cam"
+       }
+      ]
+     ],
+     "rz": [
+      0,
+      60
+     ]
+    }
+   ],
+   "cam": {
+    "preset": "PULL_BACK_REVEAL",
+    "at": "leo",
+    "yaw": 180
+   },
+   "props": [
+    {
+     "type": "model",
+     "path": "4k/models/sf/shiba_faef9f.glb",
+     "x": -1.5,
+     "y": -26.0,
+     "z": 0.0,
+     "rz": 90,
+     "height": 2.6,
+     "name": "scout",
+     "snow": false,
+     "trot": true
+    }
+   ],
+   "set": "jungle",
+   "look": "jungle_day",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "pad": 0.45,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  },
+  {
+   "line": "",
+   "chars": [],
+   "cam": {
+    "p0": [
+     0,
+     -50.0,
+     14
+    ],
+    "p1": [
+     0,
+     -80.0,
+     30
+    ],
+    "l0": [
+     0,
+     120,
+     10
+    ],
+    "l1": [
+     0,
+     120,
+     10
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "far",
+    "ease": "inout"
+   },
+   "set": "jungle",
+   "look": "jungle_dawn",
+   "hdr": "kloofendal_48d_partly_cloudy_puresky",
+   "dur": 3.0,
+   "overlays": [
+    {
+     "type": "title",
+     "text": "LEO & FRIENDS",
+     "t": 0.2,
+     "dur": 2.7,
+     "y": 0.42,
+     "size": 130
+    }
+   ],
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
+  }
+ ],
+ "music": "none",
+ "musicChanges": [
+  {
+   "shot": 0,
+   "music": "file:sfx/army/mus_fun2_1.mp3"
+  },
+  {
+   "shot": 18,
+   "music": "file:sfx/army/mus_fun2_1.mp3"
+  },
+  {
+   "shot": 32,
+   "music": "file:sfx/army/mus_epic3_1.mp3"
+  },
+  {
+   "shot": 51,
+   "music": "file:sfx/army/mus_warm2_1.mp3"
+  },
+  {
+   "shot": 73,
+   "music": "file:sfx/army/mus_epic6_1.mp3"
+  },
+  {
+   "shot": 84,
+   "music": "file:sfx/army/mus_warm_1.mp3"
+  }
+ ]
+}

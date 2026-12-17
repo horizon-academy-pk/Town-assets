@@ -253,7 +253,7 @@ def jungle(look='jungle_day', opts=None):
     river(bool(opts.get('flood')))
     big_tree(opts.get('treeFall'), bool(opts.get('treeDown')))
     ravine(opts.get('ravineWater'), bool(opts.get('rope')), opts.get('babyNet', True))
-    nu = opts.get('netUp')
+    nu = opts.get('netUp'); nu = nu[0] if isinstance(nu, list) else nu
     if nu is not None or opts.get('netTorn') or opts.get('netTrap'):
         o = net_obj((NET_XY[0], NET_XY[1], 0), 'trapnet', torn=bool(opts.get('netTorn')), up=nu is not None)
         STATE['net'] = (o, nu)

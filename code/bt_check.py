@@ -169,6 +169,7 @@ def check(js, durs, only=None):
                     if 'crowd' in (sa['e']['kind'], sb['e']['kind']) and sa['e']['kind'] == sb['e']['kind']: lim = 2.5
                     else: lim = 3.2 if (sa['pose'] in SPREAD or sb['pose'] in SPREAD) else 2.8
                     if 'snowman' in (sa['e']['kind'], sb['e']['kind']): lim = 3.6
+                    if sa['e'].get('contact') or sb['e'].get('contact'): lim = 0.0   # Dec 17: hugs, carrying, a hand on a head (intended contact)
                     dd = math.hypot(sa['x']-sb['x'], sa['y']-sb['y'])
                     if dd < lim: M('ERROR', f"{sa['e'].get('id')} and {sb['e'].get('id')} only {dd:.1f} apart (need {lim}) at u={u:.2f}")
                     pa, pb = sa.get('pr'), sb.get('pr')
@@ -179,7 +180,7 @@ def check(js, durs, only=None):
         for e in A:                          # walk paths through other people
             if e.get('to') and e['kind'] != 'crowd':
                 for o2 in A:
-                    if o2 is e or o2.get('to') or o2['kind'] == 'crowd': continue
+                    if o2 is e or o2.get('to') or o2['kind'] == 'crowd' or e.get('contact') or o2.get('contact'): continue
                     pts = [(e.get('x', 0), e.get('y', 0))] + [tuple(v[:2]) for v in e.get('via', [])] + [tuple(e['to'][:2])]   # Dec 16: curved walks
                     if min(seg_dist(pts[j], pts[j+1], (o2.get('x', 0), o2.get('y', 0))) for j in range(len(pts)-1)) < 2.6:
                         M('ERROR', f"{e.get('id')} walks through {o2.get('id')}")
@@ -275,7 +276,8 @@ def direction(js, durs, rep):
         P0, L0 = O.cam_at(cam, 0.0); P1, L1 = O.cam_at(cam, 1.0); d = (math.dist(P0, L0)+math.dist(P1, L1))/2
         if cam.get('_pace', 1) < 0.999: M(i, 'FIXED', f"camera move slowed to {cam['_pace']*100:.0f}% (pace rule: the viewer must read the shot)")
         sps = _syl(s.get('line', ''))/max(0.5, D)
-        if sps > 4.6: M(i, 'ERROR' if sps > 5.2 else 'WARN', f'line too fast ({sps:.1f} syllables/s, keep <= 4.3): slower voice (tempo 1.0), fewer words or more pad')
+        fast = js.get('pace') == 'fast'   # Dec 17 retention formula: ~230-260 wpm non-stop narration is wanted
+        if sps > (6.6 if fast else 4.6): M(i, 'ERROR' if sps > (7.4 if fast else 5.2) else 'WARN', f'line too fast ({sps:.1f} syllables/s, keep <= 4.3): slower voice (tempo 1.0), fewer words or more pad')
         if cam.get('whipIn') or cam.get('whipOut'): whips.append(t0)
         # 1) establishing shot for every NEW place (who is where)
         if loc != prev_loc and loc not in seen_loc and not s.get('insert'):
