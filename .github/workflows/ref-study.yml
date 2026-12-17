@@ -1,0 +1,41 @@
+name: ref-study (reference video -> cuts, frames, subtitles, audio stats for pacing study)
+on:
+  workflow_dispatch:
+    inputs:
+      url: {description: 'video url', required: true}
+permissions:
+  contents: write
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg >/dev/null
+          pip install -q -U yt-dlp
+      - name: Download (480p + auto subtitles)
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          mkdir -p out && cd out
+          yt-dlp -f 'bv*[height<=480]+ba/b[height<=480]' --merge-output-format mp4 -o ref.mp4 \
+                 --write-auto-subs --write-subs --sub-langs 'en.*' --sub-format json3 --write-info-json "$URL" \
+            || yt-dlp --extractor-args 'youtube:player_client=web_safari,tv' -f 'bv*[height<=480]+ba/b[height<=480]' --merge-output-format mp4 -o ref.mp4 \
+                 --write-auto-subs --sub-langs 'en.*' --sub-format json3 --write-info-json "$URL"
+          ls -la
+      - name: Analyse
+        run: |
+          cd out
+          ffprobe -v error -show_entries format=duration -of csv=p=0 ref.mp4 > duration.txt
+          ffmpeg -hide_banner -i ref.mp4 -vf "scale=320:-2,select='gt(scene,0.30)',metadata=print:file=cuts.txt" -an -f null - 2>/dev/null || true
+          ffmpeg -hide_banner -i ref.mp4 -af silencedetect=noise=-35dB:d=0.3 -vn -f null - 2> silence.txt || true
+          mkdir -p f && ffmpeg -v error -i ref.mp4 -vf "fps=1/2,scale=426:-2" -q:v 4 f/t_%04d.jpg
+          ffmpeg -v error -i ref.mp4 -vn -ac 1 -ar 16000 -b:a 48k audio.mp3
+          rm -f ref.mp4.part; zip -q -r study.zip f cuts.txt silence.txt duration.txt *.json3 *.info.json audio.mp3 2>/dev/null || zip -q -r study.zip f cuts.txt silence.txt duration.txt audio.mp3
+          ls -la
+      - uses: actions/upload-artifact@v4   # private study material: short-lived artifact (deleted after download), never a public release
+        with:
+          name: study
+          path: out/study.zip
+          retention-days: 1
