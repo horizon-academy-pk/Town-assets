@@ -20,7 +20,8 @@ jobs:
       matrix: ${{ steps.p.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: jobs/${{ inputs.job }}}
+        with:
+          sparse-checkout: jobs/${{ inputs.job }}
       - id: p
         run: |
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
@@ -65,7 +66,8 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1 libgl1-mesa-dri libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
           pip install -q bpy==5.3.1 numpy scipy soundfile pillow
       - name: Dev assets (4K pack subset)
-        env: {GH_TOKEN: '${{ github.token }}'}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /home/claude/assets && cd /home/claude/assets
           for p in 00 01 02 03; do gh release download dev-assets -R "$GITHUB_REPOSITORY" -p "dev-assets.tar.part$p" -O - 2>/dev/null || true; done | tar -x
@@ -84,7 +86,10 @@ jobs:
           python code/bt_render.py jobs/${{ inputs.job }}/${{ inputs.job }}.json --shots ${{ matrix.shots }} > /tmp/r.log 2>&1 || { tail -30 /tmp/r.log; exit 1; }
           grep -c Saved /tmp/r.log; ls /home/claude/out | wc -l
       - uses: actions/upload-artifact@v4
-        with: {name: 'fr-${{ matrix.k }}', path: /home/claude/out, retention-days: 3}
+        with:
+          name: fr-${{ matrix.k }}
+          path: /home/claude/out
+          retention-days: 3
   collect:
     needs: render
     if: always()
@@ -92,7 +97,8 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: {path: art, pattern: 'fr-*', merge-multiple: true}
-      - env: {GH_TOKEN: '${{ github.token }}'}
+      - env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           ls art | wc -l
           (cd art && zip -q -0 ../frames.zip *.jpg)
