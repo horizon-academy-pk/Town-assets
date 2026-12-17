@@ -66,15 +66,17 @@ def _clear(x, y):
 
 def vegetation(seed=21):
     rnd = random.Random(seed); trees = _pool(TREES); plants = _pool(PLANTS); n = 0
-    for k in range(260):   # canopy trees, dense near the path so every shot has leaves around the kids
+    lite = os.environ.get('BT_ENGINE') == 'WORKBENCH'   # animatic on free CPU runners: a lighter jungle (millions of leaf polys made 1 min/frame)
+    NT, NP, NE = (90, 140, 40) if lite else (260, 520, 70)
+    for k in range(NT):   # canopy trees, dense near the path so every shot has leaves around the kids
         x = rnd.choice([-1, 1])*(12+abs(rnd.gauss(0, 30))); y = rnd.uniform(-10, 470)
         if abs(x) > 150 or not _clear(x, y): continue
         W.place(trees[k % len(trees)], (x, y, 0), rnd.uniform(0, 360), height=rnd.uniform(34, 62), name=f'jtree{k}', snow=False); n += 1
-    for k in range(520):   # undergrowth: ferns, banana leaves, bushes
+    for k in range(NP):   # undergrowth: ferns, banana leaves, bushes
         x = rnd.uniform(-120, 120); y = rnd.uniform(-14, 470)
         if not _clear(x, y): continue
         W.place(plants[k % len(plants)], (x, y, 0), rnd.uniform(0, 360), height=rnd.uniform(4.5, 11), name=f'jplant{k}', snow=False)
-    for k in range(70):    # path-side plants hug the trail edge (|x| 5.5..8) so the path reads as cut through
+    for k in range(NE):    # path-side plants hug the trail edge (|x| 5.5..8) so the path reads as cut through
         y = rnd.uniform(-12, 350); x = rnd.choice([-1, 1])*rnd.uniform(5.6, 8.0)
         if RIVER[0]-12 < y < RIVER[1]+10 or (y > FORK_Y-4 and x > 0 and y < NET_XY[1]): continue
         W.place(plants[k % len(plants)], (x, y, 0), rnd.uniform(0, 360), height=rnd.uniform(3.5, 7), name=f'jedge{k}', snow=False)
