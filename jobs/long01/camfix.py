@@ -50,3 +50,9 @@ shots[55]['cam'] = C((46.0, -62.0, 3.4), (45.0, -61.0, 3.6), (31.0, -50.0, 3.0),
 shots[77]['cam'] = C((69.0, -63.0, 5.4), (68.0, -62.0, 5.2), (57.0, -54.5, 4.0), None, 24, 'med')
 # Blake walks up: over Leo's shoulder onto Blake's face
 shots[80]['cam'] = C((57.5, -59.5, 5.8), (58.2, -58.6, 5.6), (64.0, -47.7, 4.4), (64.0, -47.9, 4.4), 26, 'med')
+# animatic v2 review fixes
+_c = shots[15]['cam']; _c['p0'][0] = 15.5; _c['p1'][0] = 15.5; _c['p0'][2] = _c['p1'][2] = 4.2          # was passing through a blue mailbox at x 13
+_c = shots[17]['cam']; _c['p0'][0] = 3.4; _c['p1'][0] = 3.6; _c['p0'][2] = 3.2; _c['p1'][2] = 3.4          # the bin no longer fills half the frame
+shots[19]['cam'] = C((14.5, BIN[1]+9.5, 5.6), (14.0, BIN[1]+8.6, 5.4), (8.0, BIN[1]+1.0, 2.2), None, 22, 'med')   # Sam's face + Leo on the ground, bin behind
+shots[46]['cam'] = C((9.2, -8.4, 5.4), (8.8, -8.1, 5.3), (2.0, -2.2, 4.3), None, 26, 'med')                 # over Leo's shoulder onto Grandpa's face
+shots[80]['cam'] = C((55.5, -62.5, 7.0), (56.2, -61.6, 6.8), (64.0, -47.7, 4.4), (64.0, -47.9, 4.4), 26, 'med')   # Leo's head was filling the frame
