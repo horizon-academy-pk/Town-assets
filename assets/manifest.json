@@ -1074,6 +1074,38 @@
    {
     "q": "hurdle",
     "limit": 2
+   },
+   {
+    "q": "electric guitar",
+    "limit": 2
+   },
+   {
+    "q": "roller skates",
+    "limit": 2
+   },
+   {
+    "q": "boombox",
+    "limit": 1
+   },
+   {
+    "q": "cassette tape",
+    "limit": 1
+   },
+   {
+    "q": "guitar amplifier",
+    "limit": 1
+   },
+   {
+    "q": "microphone stand",
+    "limit": 1
+   },
+   {
+    "q": "neon sign",
+    "limit": 2
+   },
+   {
+    "q": "disco ball",
+    "limit": 1
    }
   ],
   "uids": []
