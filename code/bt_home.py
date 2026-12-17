@@ -138,6 +138,8 @@ def lights(look):
 
 def frame(t, opts=None):
     """per frame: rain fall, dust drift, router LEDs"""
+    sp = PROPS.get('studio_prop')
+    if sp is not None and sp.get('spin'): sp.rotation_euler.z = math.radians(sp['spin0']+sp['spin']*min(1.0, t/max(0.5, (opts or {}).get('dur', 2.0))))
     for o, z0, ph in STATE.get('rain', []):
         o.location.z = 22-((22-z0)+t*28+ph*24) % 24
     for o, p0, ph in STATE.get('dust', []):
@@ -171,6 +173,30 @@ HOME = {'sofa': (-1, -5.6), 'router': (-9.6, -7.0, 2.65), 'socket': (-10.6, -9.7
         'fridge': (22.2, -2.5), 'desk': (-18.5, -1.0), 'dad': (-18.5, -3.6), 'table': (0, 7)}
 SF = '4k/models/sf'
 PROPS = {}   # name -> object (cards deck, glasses, laptop ...), for shots to move/hide
+
+def studio(xy, model, h=3.0, rz=0, l=None, col=(0.78, 0.78, 0.8), spin=0):
+    """seamless cyclorama (floor curving up into a back wall) + big soft area light, with one model standing in the middle.
+    Put it far from the set (e.g. x 80) so nothing else shows; the camera looks from -Y toward +Y."""
+    import bmesh
+    x, y = xy; me = bpy.data.meshes.new('cyc'); bm = bmesh.new(); W_, R = 30.0, 6.0
+    prof = [(-20.0, 0.0)] + [(R*math.sin(a), R-R*math.cos(a)) for a in [i*math.pi/2/10 for i in range(11)]] + [(R, 24.0)]
+    for side in (-W_/2, W_/2):
+        for (py, pz) in prof: bm.verts.new((x+side, y+py, pz))
+    bm.verts.ensure_lookup_table(); n = len(prof)
+    for i in range(n-1): bm.faces.new((bm.verts[i], bm.verts[i+1], bm.verts[n+i+1], bm.verts[n+i]))
+    bm.to_mesh(me); bm.free(); ob = bpy.data.objects.new('cyc', me); bpy.context.scene.collection.objects.link(ob)
+    for f in ob.data.polygons: f.use_smooth = True
+    m = bpy.data.materials.new('cyc_m'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = 0.9; ob.data.materials.append(m); m.diffuse_color = (*col, 1)
+    ld = bpy.data.lights.new('cyc_key', 'AREA'); ld.energy = 6000; ld.size = 14; lo = bpy.data.objects.new('cyc_key', ld)
+    lo.location = (x-3, y-6, 18); lo.rotation_euler = (math.radians(35), 0, math.radians(-10)); bpy.context.scene.collection.objects.link(lo)
+    ld2 = bpy.data.lights.new('cyc_fill', 'AREA'); ld2.energy = 1500; ld2.size = 10; lo2 = bpy.data.objects.new('cyc_fill', ld2)
+    lo2.location = (x+8, y-8, 7); lo2.rotation_euler = (math.radians(70), 0, math.radians(45)); bpy.context.scene.collection.objects.link(lo2)
+    if model:
+        o = _m(model, (x, y, 0), rz, h=h, l=l, name='studio_prop')
+        if o and spin:   # slow turntable: degrees over the whole shot, driven by the frame hook
+            o['spin'] = spin; o['spin0'] = rz
+    return ob
 
 def _m(path, loc, rz, h=None, l=None, name='p'):
     import os
@@ -269,6 +295,8 @@ def pov_home(look='pov_cold', opts=None):
     for pr in opts.get('props', []):   # shot props this set draws itself
         if pr.get('type') == 'picture':
             picture('pic', pr['img'], (pr['x'], pr['y'], pr['z']), pr.get('w', 2), pr.get('h', 1.5), pr.get('rz', 0), tilt=pr.get('tilt', 90))   # tilt 0 = flat on a table (Dec 17)
+        if pr.get('type') == 'studio':   # Dec 17 (YourNoobDude ref): product shot - the key prop alone on a light-grey seamless sweep, soft top light
+            studio((pr['x'], pr['y']), pr.get('model'), pr.get('h', 3.0), pr.get('rz', 0), pr.get('l'), pr.get('col', (0.78, 0.78, 0.8)), pr.get('spin', 0))
         if pr.get('type') == 'phone':   # a phone in close-up with real screen content (img)
             k = 1.15; ob = bpy.data.objects.new('phone_ins', None); bpy.context.scene.collection.objects.link(ob)
             ph = _m(f'{SF}/apple_iphone_13_pro_max_4328de.glb', (0, 0, -0.6*k), 180, h=1.2*k, name='phone_m')   # real iPhone, screen toward -Y

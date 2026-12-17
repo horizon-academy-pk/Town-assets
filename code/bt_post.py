@@ -409,7 +409,8 @@ def overlays(im,ov,t,sh=None,D=1.0):
 def prep(i,FR,pat,fps,n):
     """freeze-frame callout + white flash done on the frames themselves (keeps shot timing). returns (dir, pattern)."""
     sh=SH[i];fz=sh.get('freeze');fl=[f['t'] for f in sh.get('fx',[]) if f['type']=='flash'];ov=sh.get('overlays',[])
-    if not fz and not fl and not ov:return FR,pat
+    fin=sh.get('flashIn');fout=sh.get('flashOut')   # Dec 17 (YourNoobDude ref): white-flash transition for a jump in time/mind (flashback in/out)
+    if not fz and not fl and not ov and not fin and not fout:return FR,pat
     from PIL import Image,ImageDraw,ImageFont
     d=os.path.join(W,'pf',f'{i:02d}');os.makedirs(d,exist_ok=True);src=lambda k:os.path.join(FR,pat%(i,k)) if pat.count('%')==2 else os.path.join(FR,pat%k)
     ks=sorted(int(x.split('_')[-1][:4]) for x in os.listdir(FR) if x.startswith(f's{i:02d}_'));last=ks[-1] if ks else 0
@@ -429,6 +430,12 @@ def prep(i,FR,pat,fps,n):
         for t in fl:
             q=k-round(t*fps)
             if 0<=q<3:im=Image.blend(im,Image.new('RGB',im.size,(255,255,255)),[0.85,0.5,0.2][q])
+        a_=0.0;tt=k/fps;dd=n/fps
+        if fout and tt>dd-0.24:a_=max(a_,min(1,(tt-(dd-0.24))/0.18)**1.6)
+        if fin and tt<0.34:a_=max(a_,1.0 if tt<0.06 else max(0,1-(tt-0.06)/0.28)**1.4)
+        if a_>0:
+            from PIL import ImageEnhance
+            im=ImageEnhance.Brightness(im).enhance(1+0.6*a_);im=Image.blend(im,Image.new('RGB',im.size,(255,255,255)),a_)
         if ov:im=overlays(im,ov,k/fps,sh,n/fps)
         im.save(os.path.join(d,f'{k:04d}.png'))
     return d,'%04d.png'
