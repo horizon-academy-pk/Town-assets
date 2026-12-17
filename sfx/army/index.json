@@ -998,5 +998,53 @@
   "url": "https://commons.wikimedia.org/wiki/File:Crusade_(ISRC_USUAN1100884).mp3",
   "dur": 198.71,
   "query": "Kevin MacLeod Crusade"
+ },
+ "card_shuffle_1": {
+  "title": "File:Shuffle pattern.ogg",
+  "license": "Public domain",
+  "artist": "Kakofonous",
+  "url": "https://commons.wikimedia.org/wiki/File:Shuffle_pattern.ogg",
+  "dur": 3.0,
+  "query": "playing cards shuffle"
+ },
+ "mus_epic_1": {
+  "title": "File:SCORE Audio.ogg",
+  "license": "Public domain",
+  "artist": "Dwight D. Eisenhower, President of the United States",
+  "url": "https://commons.wikimedia.org/wiki/File:SCORE_Audio.ogg",
+  "dur": 29.97,
+  "query": "Kevin MacLeod Rocket"
+ },
+ "dog_bark_1": {
+  "title": "File:BigSoundBank 2954",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-2954.html",
+  "dur": 3.0,
+  "query": "dog bark"
+ },
+ "dog_bark_2": {
+  "title": "File:BigSoundBank 0112",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0112.html",
+  "dur": 3.0,
+  "query": "dog bark"
+ },
+ "rope_creak_1": {
+  "title": "File:BigSoundBank 3426",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-3426.html",
+  "dur": 5.0,
+  "query": "rope creaking"
+ },
+ "pencil_scratch_1": {
+  "title": "File:BigSoundBank 0221",
+  "license": "BigSoundBank royalty-free",
+  "artist": "Joseph Sardin (bigsoundbank.com)",
+  "url": "https://bigsoundbank.com/sound-0221.html",
+  "dur": 4.0,
+  "query": "pencil writing paper"
  }
 }

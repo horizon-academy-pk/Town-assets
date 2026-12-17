@@ -11,6 +11,7 @@ binocular_zoom_1: "BigSoundBank 0688" by Joseph Sardin (bigsoundbank.com) - BigS
 birds_forest_1: "BigSoundBank 0136" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0136.html
 birds_forest_2: "BigSoundBank 0136" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0136.html
 camera_shutter_1: "Holga shuttersound.ogg" by Doitashimashite at Dutch Wikipedia - Public domain - https://commons.wikimedia.org/wiki/File:Holga_shuttersound.ogg
+card_shuffle_1: "Shuffle pattern.ogg" by Kakofonous - Public domain - https://commons.wikimedia.org/wiki/File:Shuffle_pattern.ogg
 cartoon_gulp_1: "Swallowing gulp.ogg" by gregoryweir - Public domain - https://commons.wikimedia.org/wiki/File:Swallowing_gulp.ogg
 cave_ambience_1: "BigSoundBank 2136" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-2136.html
 cave_ambience_2: "BigSoundBank 2135" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-2135.html
@@ -19,6 +20,8 @@ church_bell_2: "BigSoundBank 3446" by Joseph Sardin (bigsoundbank.com) - BigSoun
 clock_tick_1: "Alarm clock ticking.ogg" by ezwa - Public domain - https://commons.wikimedia.org/wiki/File:Alarm_clock_ticking.ogg
 crowd_cheer_1: "Ohhh ahhh.ogg" by starlite - Public domain - https://commons.wikimedia.org/wiki/File:Ohhh_ahhh.ogg
 crowd_cheer_2: "Slow starting applause.ogg" by stephan - Public domain - https://commons.wikimedia.org/wiki/File:Slow_starting_applause.ogg
+dog_bark_1: "BigSoundBank 2954" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-2954.html
+dog_bark_2: "BigSoundBank 0112" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0112.html
 door_slam_1: "BigSoundBank 1501" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1501.html
 door_slam_2: "BigSoundBank 0103" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0103.html
 explosion_1: "Explosion 10.ogg" by tcpp - Public domain - https://commons.wikimedia.org/wiki/File:Explosion_10.ogg
@@ -62,12 +65,14 @@ morse_1: "Psalm 23 1 Morse Code.wav" by HamRadioOperator73 - CC0 - https://commo
 mus_epic3_1: "Volatile Reaction (ISRC USUAN1400039).mp3" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Volatile_Reaction_(ISRC_USUAN1400039).mp3
 mus_epic5_1: "Undaunted (ISRC USUAN1400025).mp3" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Undaunted_(ISRC_USUAN1400025).mp3
 mus_epic6_1: "Crusade (ISRC USUAN1100884).mp3" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Crusade_(ISRC_USUAN1100884).mp3
+mus_epic_1: "SCORE Audio.ogg" by Dwight D. Eisenhower, President of the United States - Public domain - https://commons.wikimedia.org/wiki/File:SCORE_Audio.ogg
 mus_fun2_1: "Sneaky Snitch by Kevin MacLeod.ogg" by Kevin MacLeod - CC BY 4.0 - https://commons.wikimedia.org/wiki/File:Sneaky_Snitch_by_Kevin_MacLeod.ogg
 mus_fun3_1: "Kevin MacLeod - Fluffing a Duck.ogg" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Fluffing_a_Duck.ogg
 mus_fun_1: "Kevin MacLeod - Carefree.ogg" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Carefree.ogg
 mus_warm2_1: "Touching Moments Three - Deeper (ISRC USUAN1100038).mp3" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Touching_Moments_Three_-_Deeper_(ISRC_USUAN1100038).mp3
 mus_warm_1: "Heartwarming (ISRC USUAN1100207).mp3" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Heartwarming_(ISRC_USUAN1100207).mp3
 parachute_1: "Guy Byam - D-Day parachute drop.flac" by Guy Byam - Public domain - https://commons.wikimedia.org/wiki/File:Guy_Byam_-_D-Day_parachute_drop.flac
+pencil_scratch_1: "BigSoundBank 0221" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0221.html
 phone_buzz_1: "BigSoundBank 1035" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1035.html
 pigeon_coo_1: "Dove cooing.ogg" by mary905 - Public domain - https://commons.wikimedia.org/wiki/File:Dove_cooing.ogg
 pigeon_coo_2: "Sunday in the city street noise2.ogg" by cori - Public domain - https://commons.wikimedia.org/wiki/File:Sunday_in_the_city_street_noise2.ogg
@@ -96,6 +101,7 @@ rimshot_1: "Kevin MacLeod assorted rimshots - Bah-dum.wav" by Kevin MacLeod - CC
 rimshot_2: "Kevin MacLeod assorted rimshots - Bdum-bheh.wav" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_assorted_rimshots_-_Bdum-bheh.wav
 river_1: "Shallow small river with stony riverbed.ogg" by stephan - Public domain - https://commons.wikimedia.org/wiki/File:Shallow_small_river_with_stony_riverbed.ogg
 river_2: "Brook sound.ogg" by TwoWings - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Brook_sound.ogg
+rope_creak_1: "BigSoundBank 3426" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-3426.html
 running_steps_1: "BigSoundBank 1318" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1318.html
 running_steps_2: "BigSoundBank 0514" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0514.html
 slide_whistle_1: "Jazz Flute Cm7.ogg" by Serolillo - CC BY 2.5 - https://commons.wikimedia.org/wiki/File:Jazz_Flute_Cm7.ogg
