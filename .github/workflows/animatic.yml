@@ -64,7 +64,7 @@ jobs:
       - name: Libraries
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1 libgl1-mesa-dri libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
-          pip install -q bpy==5.3.1 numpy scipy soundfile pillow
+          pip install -q bpy==5.3.1 numpy scipy soundfile pillow lz4 zstandard
       - name: Dev assets (4K pack subset)
         env:
           GH_TOKEN: ${{ github.token }}
