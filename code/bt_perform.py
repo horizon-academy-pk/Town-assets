@@ -285,6 +285,7 @@ class Performer:
         self.ch = ch; self.av = ch['av']; self.e = e; self.env = env; self.faces = faces; self.sk = style_key
         self.pl = bt_act.plan(e, sh, W, dur, ids, seed=seed)
         rnd = random.Random(seed*13+7); self.ph = rnd.uniform(0, 6); self.spd = rnd.uniform(0.85, 1.15)
+        if sh.get('calm'): self.spd *= 0.55   # Dec 17: narrated long videos - slow, quiet idle (no busy default movement)
         self.idle = bt_avatar.emote(e.get('idleAnim', 'toy_idle'))   # neutral stance; life comes from the additive layer
         self.walk = {}; self.amt = e.get('amt', 1.0)
         self.look = Vector((0, 0, 0)); self.fc = ch.get('face')

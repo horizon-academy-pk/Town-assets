@@ -637,7 +637,7 @@ def extend(sh, D):
     sh['cam'].pop('_trk', None)
     for c in sh['chars']: c.pop('_lane', None); c.pop('_stop', None)
 if DURS and len(DURS) == len(shots):
-    for i, sh in enumerate(shots): extend(sh, DURS[i]); fill(sh, DURS[i])
+    for i, sh in enumerate(shots): extend(sh, DURS[i])   # Dec 17: no fill() - gestures come from the narration words (autoAct), idle otherwise
 else:
     for sh in shots: extend(sh, 99); sh['cam'].pop('_trk', None)
 
@@ -676,6 +676,7 @@ for _i, _w in SUBJ.items():
     if _e: _e['focus'] = True
 
 exec(open(f'{D}/camfix.py').read()) if os.path.exists(f'{D}/camfix.py') else None
+for sh in shots: sh.update(autoAct=True, calm=True, hero='leo')
 json.dump(story, open(f'{D}/long01.json', 'w'), indent=1)
 open(f'{D}/lines.gen.txt', 'w').write('\n'.join(lines)+'\n')
 print(len(shots), 'shots')

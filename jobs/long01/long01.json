@@ -200,16 +200,6 @@
        0,
        "keep",
        "determined"
-      ],
-      [
-       2.0,
-       "keep",
-       "proud"
-      ],
-      [
-       4.0,
-       "keep",
-       "determined"
       ]
      ],
      "to": [
@@ -251,16 +241,6 @@
      "act": [
       [
        0,
-       "keep",
-       "determined"
-      ],
-      [
-       2.0,
-       "keep",
-       "proud"
-      ],
-      [
-       4.0,
        "keep",
        "determined"
       ]
@@ -327,11 +307,6 @@
          3.5
         ]
        }
-      ],
-      [
-       3.2,
-       "keep",
-       "happy"
       ]
      ],
      "z": 1.857,
@@ -379,11 +354,6 @@
          3.5
         ]
        }
-      ],
-      [
-       3.0,
-       "keep",
-       "joy"
       ]
      ],
      "z": 1.857,
@@ -429,11 +399,6 @@
          3.5
         ]
        }
-      ],
-      [
-       3.1,
-       "keep",
-       "happy"
       ]
      ],
      "z": 1.857,
@@ -478,16 +443,6 @@
          3.5
         ]
        }
-      ],
-      [
-       3.4,
-       "keep",
-       "bored"
-      ],
-      [
-       1.0,
-       "nod",
-       "deadpan"
       ]
      ],
      "z": 3.714,
@@ -3644,7 +3599,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.9
+   "pad": 1.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "The slowest kid in the whole school.",
@@ -3700,11 +3658,6 @@
        0,
        "keep",
        "angry"
-      ],
-      [
-       0.9,
-       "keep",
-       "furious"
       ]
      ],
      "to": [
@@ -3768,7 +3721,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Ten days ago, nobody wanted me on the team.",
@@ -3860,7 +3816,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.9
+   "pad": 0.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Every year at Sports Day, I finished last.",
@@ -3883,16 +3842,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -3924,16 +3873,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.2,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -3965,16 +3904,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.4,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4006,16 +3935,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.6,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4047,16 +3966,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.8,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4088,16 +3997,6 @@
          4.6
         ]
        }
-      ],
-      [
-       3.0,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4129,16 +4028,6 @@
          4.6
         ]
        }
-      ],
-      [
-       3.2,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4162,16 +4051,6 @@
       [
        0,
        "keep",
-       "happy"
-      ],
-      [
-       2.0,
-       "keep",
-       "joy"
-      ],
-      [
-       1.0,
-       "nod",
        "happy"
       ]
      ],
@@ -4197,16 +4076,6 @@
       [
        0,
        "keep",
-       "smug"
-      ],
-      [
-       2.0,
-       "keep",
-       "troll"
-      ],
-      [
-       1.0,
-       "nod",
        "smug"
       ]
      ],
@@ -4269,7 +4138,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.9
+   "pad": 1.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Coach made Jake captain. He had to pick three runners.",
@@ -4292,16 +4164,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4333,16 +4195,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.2,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4374,16 +4226,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.4,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4415,16 +4257,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.6,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4456,16 +4288,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.8,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4497,16 +4319,6 @@
          4.6
         ]
        }
-      ],
-      [
-       3.0,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4538,16 +4350,6 @@
          4.6
         ]
        }
-      ],
-      [
-       3.2,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4591,11 +4393,6 @@
          4.4
         ]
        }
-      ],
-      [
-       3.4,
-       "keep",
-       "joy"
       ]
      ],
      "prop": "clipboard",
@@ -4622,11 +4419,6 @@
        0.6,
        "fistpump",
        "proud"
-      ],
-      [
-       2.6,
-       "keep",
-       "determined"
       ]
      ],
      "bg": false,
@@ -4672,7 +4464,10 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Jake picked fast. Ash. Then Mia.",
@@ -4695,16 +4490,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4736,16 +4521,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.2,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4777,16 +4552,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.4,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4818,11 +4583,6 @@
          4.6
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4854,11 +4614,6 @@
          4.6
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "rz": [
@@ -4994,16 +4749,6 @@
        0,
        "keep",
        "happy"
-      ],
-      [
-       2.0,
-       "keep",
-       "joy"
-      ],
-      [
-       1.0,
-       "nod",
-       "happy"
       ]
      ],
      "prop": "clipboard",
@@ -5054,7 +4799,10 @@
     "footsteps_gravel:0.3@1.2"
    ],
    "vpitch": 3.0,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Then there was one spot left. And one kid. Me.",
@@ -5089,11 +4837,6 @@
          4.6
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "sad"
       ]
      ],
      "rz": [
@@ -5112,11 +4855,6 @@
        0,
        "cross",
        "smug"
-      ],
-      [
-       2.0,
-       "keep",
-       "troll"
       ]
      ],
      "bg": true
@@ -5131,16 +4869,6 @@
       [
        0,
        "keep",
-       "happy"
-      ],
-      [
-       2.0,
-       "keep",
-       "joy"
-      ],
-      [
-       1.0,
-       "nod",
        "happy"
       ]
      ],
@@ -5157,11 +4885,6 @@
        0,
        "cross",
        "smug"
-      ],
-      [
-       2.0,
-       "keep",
-       "troll"
       ]
      ],
      "rz": [
@@ -5185,11 +4908,6 @@
        0,
        "talk",
        "happy"
-      ],
-      [
-       2.0,
-       "keep",
-       "joy"
       ]
      ],
      "bg": true
@@ -5205,11 +4923,6 @@
        0,
        "laugh",
        "laugh"
-      ],
-      [
-       2.0,
-       "keep",
-       "joy"
       ]
      ],
      "bg": true
@@ -5224,16 +4937,6 @@
       [
        0,
        "keep",
-       "bored"
-      ],
-      [
-       2.0,
-       "keep",
-       "deadpan"
-      ],
-      [
-       1.0,
-       "nod",
        "bored"
       ]
      ],
@@ -5257,16 +4960,6 @@
          4.4
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "nervous"
-      ],
-      [
-       1.0,
-       "nod",
-       "worried"
       ]
      ],
      "bg": true
@@ -5306,7 +4999,10 @@
     "crickets:0.25@0.3"
    ],
    "pad": 0.4,
-   "vpitch": 3.0
+   "vpitch": 3.0,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Jake asked if they could just run with three.",
@@ -5390,7 +5086,10 @@
     "record_scratch:0.3@0.1"
    ],
    "vpitch": 3.0,
-   "pad": 0.6
+   "pad": 0.6,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "",
@@ -5413,11 +5112,6 @@
          4.4
         ]
        }
-      ],
-      [
-       0.9,
-       "keep",
-       "joy"
       ]
      ],
      "rz": [
@@ -5443,11 +5137,6 @@
          4.4
         ]
        }
-      ],
-      [
-       0.9,
-       "keep",
-       "happy"
       ]
      ],
      "rz": [
@@ -5473,11 +5162,6 @@
          1.0
         ]
        }
-      ],
-      [
-       0.85,
-       "nod",
-       "hurt"
       ]
      ],
      "rz": [
@@ -5519,7 +5203,10 @@
    "sfx": [
     "kid_laugh:0.5@0.0"
    ],
-   "vpitch": 3.0
+   "vpitch": 3.0,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Coach said no. Four runners. I was on Jake's team.",
@@ -5554,11 +5241,6 @@
          4.0
         ]
        }
-      ],
-      [
-       3.0,
-       "keep",
-       "proud"
       ]
      ],
      "prop": "clipboard",
@@ -5606,7 +5288,10 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "vpitch": 3.0,
    "pad": 0.85,
-   "noPace": true
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Jake said, great. Then we already lost.",
@@ -5651,16 +5336,6 @@
          4.4
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "teary"
-      ],
-      [
-       1.0,
-       "nod",
-       "sad"
       ]
      ],
      "rz": [
@@ -5679,7 +5354,10 @@
    "look": "pov_sun",
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "vpitch": 3.0,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "I didn't say a word. I just wanted to disappear.",
@@ -5746,7 +5424,10 @@
     "heartbeat:0.25@0.2"
    ],
    "vpitch": 3.0,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Sports Day was in ten days.",
@@ -5769,11 +5450,6 @@
          6
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "sad"
       ]
      ],
      "rz": [
@@ -5828,7 +5504,10 @@
     "clock_tick:0.35@0"
    ],
    "vpitch": 3.0,
-   "pad": 1.0
+   "pad": 1.0,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Day one. Six in the morning.",
@@ -5844,11 +5523,6 @@
        0,
        "keep",
        "determined"
-      ],
-      [
-       2.0,
-       "keep",
-       "proud"
       ]
      ],
      "to": [
@@ -5870,11 +5544,6 @@
        0,
        "keep",
        "excited"
-      ],
-      [
-       2.0,
-       "keep",
-       "joy"
       ]
      ],
      "to": [
@@ -5947,7 +5616,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.9
+   "pad": 1.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "My best friend Sam showed up as my coach.",
@@ -5970,11 +5642,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "determined"
       ]
      ],
      "to": [
@@ -6060,7 +5727,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Sam had a bike, a whistle, and zero plan.",
@@ -6076,11 +5746,6 @@
        0,
        "keep",
        "tired"
-      ],
-      [
-       2.0,
-       "keep",
-       "determined"
       ]
      ],
      "to": [
@@ -6170,7 +5835,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "He kept yelling faster. I got slower.",
@@ -6283,7 +5951,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.6
+   "pad": 0.6,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "I looked back at Sam, and forgot to look forward.",
@@ -6318,11 +5989,6 @@
          4.4
         ]
        }
-      ],
-      [
-       2.5,
-       "keep",
-       "joy"
       ]
      ],
      "to": [
@@ -6351,11 +6017,6 @@
          4.4
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "joy"
       ]
      ],
      "to": [
@@ -6370,24 +6031,24 @@
    ],
    "cam": {
     "p0": [
-     13.5,
-     -45.4,
-     3.6
+     -1.0,
+     -46.4,
+     4.2
     ],
     "p1": [
-     13.2,
-     -43.9,
-     3.6
+     -0.5,
+     -45.4,
+     4.2
     ],
     "l0": [
-     8.0,
-     -29.42,
-     3.8
+     7.5,
+     -29.4,
+     3.5
     ],
     "l1": [
-     9.0,
-     -33.4,
-     3.6
+     8.5,
+     -32.4,
+     3.2
     ],
     "lens": 22,
     "dist": 1.0,
@@ -6415,7 +6076,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "",
@@ -6544,7 +6208,10 @@
     "boing:0.5@0.4",
     "body_fall:0.5@0.5"
    ],
-   "vpitch": 3.0
+   "vpitch": 3.0,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Sam's new rule. Eyes on the road.",
@@ -6575,8 +6242,8 @@
     {
      "id": "sam",
      "cast": "sam",
-     "x": 6.2,
-     "y": -36.4,
+     "x": 13.0,
+     "y": -32.5,
      "face": "deadpan",
      "act": [
       [
@@ -6585,7 +6252,7 @@
        "deadpan",
        {
         "look": [
-         10,
+         10.0,
          -36.0,
          0.5
         ]
@@ -6597,37 +6264,41 @@
        "deadpan",
        {
         "look": [
-         10,
-         -49.4,
-         1
+         10.0,
+         -50.0,
+         1.0
         ]
        }
       ]
      ],
      "ride": "#2e86de",
-     "focus": true
+     "focus": true,
+     "rz": [
+      10.0,
+      -36.0
+     ]
     }
    ],
    "cam": {
     "p0": [
-     15.5,
-     -44.5,
-     6.6
-    ],
-    "p1": [
-     14.8,
-     -43.8,
+     2.0,
+     -31.0,
      6.3
     ],
+    "p1": [
+     2.6,
+     -31.6,
+     6.0
+    ],
     "l0": [
-     8.0,
-     -36.4,
-     2.4
+     11.2,
+     -34.5,
+     3.3
     ],
     "l1": [
-     8.0,
-     -36.4,
-     2.4
+     11.2,
+     -34.5,
+     3.3
     ],
     "lens": 22,
     "dist": 1.0,
@@ -6655,7 +6326,10 @@
    ],
    "vpitch": 3.0,
    "pad": 0.85,
-   "noPace": true
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Day two. I tripped over my own shoelace.",
@@ -6703,11 +6377,6 @@
        0,
        "keep",
        "excited"
-      ],
-      [
-       2.0,
-       "keep",
-       "joy"
       ]
      ],
      "to": [
@@ -6772,7 +6441,10 @@
    ],
    "pad": 0.6,
    "vpitch": 3.0,
-   "noPace": true
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Sam said that wasn't even a real obstacle.",
@@ -6857,7 +6529,10 @@
     "crickets:0.3@1.4"
    ],
    "vpitch": 3.0,
-   "pad": 0.6
+   "pad": 0.6,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Day four. I was still slow. But now I had fans.",
@@ -6873,11 +6548,6 @@
        0,
        "keep",
        "tired"
-      ],
-      [
-       2.0,
-       "keep",
-       "determined"
       ]
      ],
      "to": [
@@ -6906,11 +6576,6 @@
          4.4
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "joy"
       ]
      ],
      "rz": [
@@ -6936,16 +6601,6 @@
          4.4
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "joy"
-      ],
-      [
-       1.0,
-       "nod",
-       "happy"
       ]
      ],
      "sit": true,
@@ -7021,7 +6676,10 @@
     "running_steps:0.25@0"
    ],
    "vpitch": 3.0,
-   "pad": 1.8
+   "pad": 1.8,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "My mom made me a banner.",
@@ -7094,11 +6752,6 @@
          8
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "shocked"
       ]
      ],
      "rz": [
@@ -7142,7 +6795,10 @@
     "fanfare:0.25@0.9"
    ],
    "vpitch": 3.0,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "It was bigger than our house.",
@@ -7203,7 +6859,10 @@
     "crickets:0.3@0.2"
    ],
    "vpitch": 3.0,
-   "pad": 0.6
+   "pad": 0.6,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "And on the porch, someone was watching every step.",
@@ -7238,16 +6897,6 @@
          4.4
         ]
        }
-      ],
-      [
-       3.4,
-       "keep",
-       "determined"
-      ],
-      [
-       1.0,
-       "nod",
-       "proud"
       ]
      ],
      "sit": true,
@@ -7293,7 +6942,10 @@
     "clock_tick:0.15@0"
    ],
    "vpitch": 3.0,
-   "pad": 1.9
+   "pad": 1.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Grandpa said I ran just like he used to.",
@@ -7309,11 +6961,6 @@
        0,
        "talk",
        "happy"
-      ],
-      [
-       2.0,
-       "keep",
-       "joy"
       ]
      ],
      "sit": true,
@@ -7344,16 +6991,6 @@
       [
        1.0,
        "keep",
-       "curious"
-      ],
-      [
-       3.0,
-       "keep",
-       "surprised"
-      ],
-      [
-       1.0,
-       "nod",
        "curious"
       ]
      ],
@@ -7400,7 +7037,10 @@
    "look": "pov_warm",
    "chapter": "Grandpa's Secret",
    "vpitch": 3.0,
-   "pad": 1.8
+   "pad": 1.8,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Slow?",
@@ -7416,11 +7056,6 @@
        0,
        "keep",
        "happy"
-      ],
-      [
-       0.84,
-       "keep",
-       "joy"
       ]
      ],
      "sit": true,
@@ -7446,11 +7081,6 @@
        0,
        "shrug",
        "grumpy"
-      ],
-      [
-       0.84,
-       "keep",
-       "angry"
       ]
      ],
      "sit": true,
@@ -7497,7 +7127,10 @@
    "look": "pov_warm",
    "dur": 1.4,
    "vpitch": 3.0,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "The slowest on his whole team.",
@@ -7513,11 +7146,6 @@
        0,
        "laugh",
        "laugh"
-      ],
-      [
-       0.9,
-       "keep",
-       "joy"
       ]
      ],
      "sit": true,
@@ -7543,11 +7171,6 @@
       [
        0.3,
        "keep",
-       "surprised"
-      ],
-      [
-       1.0,
-       "nod",
        "surprised"
       ]
      ],
@@ -7596,7 +7219,10 @@
     "kid_laugh:0.1@0.2"
    ],
    "vpitch": 3.0,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Then Grandpa opened an old box. Inside was a gold medal.",
@@ -7619,16 +7245,6 @@
          2.2
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "determined"
-      ],
-      [
-       4.0,
-       "keep",
-       "proud"
       ]
      ],
      "sit": true,
@@ -7681,7 +7297,10 @@
     "fanfare:0.2@1.5"
    ],
    "vpitch": 3.0,
-   "pad": 1.0
+   "pad": 1.0,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "He won? But he was the slowest!",
@@ -7697,11 +7316,6 @@
        0,
        "present",
        "proud"
-      ],
-      [
-       0.9,
-       "keep",
-       "determined"
       ]
      ],
      "sit": true,
@@ -7793,7 +7407,10 @@
     true
    ],
    "vpitch": 3.0,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "His team had three fast kids. And him.",
@@ -7898,7 +7515,10 @@
     true
    ],
    "vpitch": 3.0,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Every other team dropped the baton. His team never did.",
@@ -7972,7 +7592,10 @@
    ],
    "vpitch": 3.0,
    "pad": 0.85,
-   "noPace": true
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Races aren't won by legs, he said. They're won by hands.",
@@ -8020,7 +7643,10 @@
     "heartbeat:0.15@0"
    ],
    "vpitch": 3.0,
-   "pad": 0.9
+   "pad": 0.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Fast kids lose relays all the time. They drop the baton.",
@@ -8055,11 +7681,6 @@
          1
         ]
        }
-      ],
-      [
-       2.6,
-       "keep",
-       "curious"
       ]
      ],
      "rz": "cam"
@@ -8082,16 +7703,6 @@
          1
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "surprised"
-      ],
-      [
-       1.0,
-       "nod",
-       "curious"
       ]
      ],
      "rz": [
@@ -8147,7 +7758,10 @@
     "clang_wobble:0.3@1.4"
    ],
    "vpitch": 3.0,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Never look back. Open your hand. Trust the one behind you.",
@@ -8260,7 +7874,10 @@
    "set": "pov_home",
    "look": "pov_warm",
    "vpitch": 3.0,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "So we practised the handoff. Again. And again. With my eyes closed.",
@@ -8291,11 +7908,6 @@
        2.4,
        "reach",
        "happy"
-      ],
-      [
-       4.4,
-       "keep",
-       "joy"
       ]
      ],
      "rz": [
@@ -8347,11 +7959,6 @@
          3
         ]
        }
-      ],
-      [
-       4.3,
-       "keep",
-       "determined"
       ]
      ],
      "rz": [
@@ -8394,7 +8001,10 @@
     "clock_tick:0.2@0"
    ],
    "vpitch": 3.0,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Day nine. The last practice.",
@@ -8410,11 +8020,6 @@
        0,
        "keep",
        "determined"
-      ],
-      [
-       2.0,
-       "keep",
-       "proud"
       ]
      ],
      "to": [
@@ -8470,16 +8075,6 @@
          4.4
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
-       "neutral"
       ]
      ],
      "bg": true
@@ -8495,11 +8090,6 @@
        0,
        "hips",
        "tired"
-      ],
-      [
-       2.0,
-       "keep",
-       "determined"
       ]
      ],
      "bg": true
@@ -8514,16 +8104,6 @@
       [
        0,
        "keep",
-       "neutral"
-      ],
-      [
-       2.0,
-       "keep",
-       "calm"
-      ],
-      [
-       1.0,
-       "nod",
        "neutral"
       ]
      ],
@@ -8575,7 +8155,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.9
+   "pad": 1.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Jake's team dropped the baton once.",
@@ -8706,7 +8289,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Twice.",
@@ -8838,7 +8424,10 @@
     "crowd_ooh:0.2@1.2"
    ],
    "vpitch": 3.0,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Jake could not believe it.",
@@ -8890,7 +8479,10 @@
     "sad_trombone:0.25@1.1"
    ],
    "vpitch": 3.0,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Then the baton reached me. Clean. Perfect. Gone.",
@@ -8911,11 +8503,6 @@
        0.8999999999999999,
        "reach",
        "determined"
-      ],
-      [
-       2.9,
-       "keep",
-       "proud"
       ]
      ],
      "to": [
@@ -9015,7 +8602,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "For the first time, Jake didn't laugh.",
@@ -9050,11 +8640,6 @@
          4.4
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "thinking"
       ]
      ],
      "rz": [
@@ -9094,7 +8679,10 @@
    "look": "pov_warm",
    "hdr": "kloppenheim_06_puresky",
    "vpitch": 3.0,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "What's harder? Being fast, or being trusted? Tell me below.",
@@ -9108,16 +8696,6 @@
      "act": [
       [
        0,
-       "keep",
-       "happy"
-      ],
-      [
-       2.0,
-       "keep",
-       "joy"
-      ],
-      [
-       4.0,
        "keep",
        "happy"
       ]
@@ -9155,21 +8733,6 @@
       [
        0,
        "keep",
-       "thinking"
-      ],
-      [
-       2.0,
-       "keep",
-       "curious"
-      ],
-      [
-       4.0,
-       "keep",
-       "thinking"
-      ],
-      [
-       1.0,
-       "nod",
        "thinking"
       ]
      ],
@@ -9217,7 +8780,10 @@
     }
    ],
    "vpitch": 3.0,
-   "pad": 1.9
+   "pad": 1.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "The night before Sports Day, I couldn't sleep.",
@@ -9280,7 +8846,10 @@
     "clock_tick:0.3@0"
    ],
    "pad": 0.6,
-   "vpitch": 3.0
+   "vpitch": 3.0,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "What if I let them down?",
@@ -9303,11 +8872,6 @@
          4.6
         ]
        }
-      ],
-      [
-       0.92,
-       "nod",
-       "sad"
       ]
      ],
      "rz": [
@@ -9336,11 +8900,6 @@
          4.4
         ]
        }
-      ],
-      [
-       0.9,
-       "keep",
-       "neutral"
       ]
      ],
      "to": [
@@ -9387,7 +8946,10 @@
    "night": true,
    "vpitch": 3.0,
    "pad": 0.85,
-   "noPace": true
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Grandpa said, nobody remembers who was fastest. They remember who they could count on.",
@@ -9422,11 +8984,6 @@
          4.4
         ]
        }
-      ],
-      [
-       3.6,
-       "keep",
-       "determined"
       ]
      ],
      "rz": [
@@ -9467,7 +9024,10 @@
    "night": true,
    "pad": 0.8,
    "vpitch": 3.0,
-   "noPace": true
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Sports Day.",
@@ -14338,11 +13898,6 @@
          3.5
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "deadpan"
       ]
      ],
      "z": 3.714,
@@ -14396,7 +13951,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.9
+   "pad": 1.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "The whole town came to watch.",
@@ -15917,11 +15475,6 @@
          3.5
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "deadpan"
       ]
      ],
      "z": 3.714,
@@ -15973,7 +15526,10 @@
     "applause:0.3@0.6"
    ],
    "vpitch": 3.0,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "And my mom brought the banner. Again.",
@@ -15996,11 +15552,6 @@
          3.5
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "joy"
       ]
      ],
      "z": 1.857,
@@ -16127,11 +15678,6 @@
        {
         "look": "cam"
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "deadpan"
       ]
      ],
      "z": 3.714,
@@ -16178,7 +15724,10 @@
     "cartoon_gulp:0.35@1.2"
    ],
    "vpitch": 3.0,
-   "pad": 0.6
+   "pad": 0.6,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "And there they were. Class Seven B. Undefeated for three years.",
@@ -16199,11 +15748,6 @@
        1.4,
        "keep",
        "smug"
-      ],
-      [
-       3.4,
-       "keep",
-       "troll"
       ]
      ],
      "to": [
@@ -16230,11 +15774,6 @@
        1.5999999999999999,
        "cross",
        "smug"
-      ],
-      [
-       3.6,
-       "keep",
-       "troll"
       ]
      ],
      "to": [
@@ -16261,11 +15800,6 @@
        1.7999999999999998,
        "keep",
        "smug"
-      ],
-      [
-       3.8,
-       "keep",
-       "troll"
       ]
      ],
      "to": [
@@ -16292,11 +15826,6 @@
        2.0,
        "cross",
        "smug"
-      ],
-      [
-       4.0,
-       "keep",
-       "troll"
       ]
      ],
      "to": [
@@ -16345,7 +15874,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Their captain, Blake, called me their mascot.",
@@ -16405,11 +15937,6 @@
        0.8,
        "laugh",
        "laugh"
-      ],
-      [
-       0.9,
-       "keep",
-       "joy"
       ]
      ],
      "rz": [
@@ -16441,11 +15968,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "troll"
       ]
      ],
      "rz": [
@@ -16477,11 +15999,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "troll"
       ]
      ],
      "rz": [
@@ -16513,16 +16030,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "worried"
-      ],
-      [
-       1.0,
-       "nod",
-       "nervous"
       ]
      ],
      "rz": [
@@ -16554,16 +16061,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "worried"
-      ],
-      [
-       1.0,
-       "nod",
-       "nervous"
       ]
      ],
      "rz": [
@@ -16595,16 +16092,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "worried"
-      ],
-      [
-       1.0,
-       "nod",
-       "nervous"
       ]
      ],
      "rz": [
@@ -16636,16 +16123,6 @@
          4.6
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "worried"
-      ],
-      [
-       1.0,
-       "nod",
-       "nervous"
       ]
      ],
      "rz": [
@@ -16695,7 +16172,10 @@
     "kid_laugh:0.2@1.2"
    ],
    "vpitch": 3.0,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Then Jake said I was our anchor.",
@@ -16718,11 +16198,6 @@
          4.4
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "surprised"
       ]
      ],
      "rz": [
@@ -16798,11 +16273,6 @@
          4.6
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "nervous"
       ]
      ],
      "rz": [
@@ -16834,11 +16304,6 @@
          4.6
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "nervous"
       ]
      ],
      "rz": [
@@ -16867,7 +16332,10 @@
     "record_scratch:0.25@0"
    ],
    "vpitch": 3.0,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Me? The anchor runs last. Everyone would see me lose.",
@@ -16902,11 +16370,6 @@
          4.4
         ]
        }
-      ],
-      [
-       3.0,
-       "keep",
-       "scared"
       ]
      ],
      "rz": [
@@ -16954,7 +16417,10 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "vpitch": 3.0,
    "pad": 0.85,
-   "noPace": true
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Jake said, you never drop it. That's why.",
@@ -17072,7 +16538,10 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "vpitch": 3.0,
    "pad": 0.85,
-   "noPace": true
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "On your marks. Get set.",
@@ -17173,11 +16642,6 @@
          3
         ]
        }
-      ],
-      [
-       0.9,
-       "keep",
-       "proud"
       ]
      ],
      "rz": [
@@ -17222,7 +16686,10 @@
     "heartbeat:0.45@0.3"
    ],
    "pad": 0.5,
-   "vpitch": 3.0
+   "vpitch": 3.0,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "",
@@ -17238,11 +16705,6 @@
        0,
        "keep",
        "determined"
-      ],
-      [
-       0.9,
-       "keep",
-       "proud"
       ]
      ],
      "to": [
@@ -17274,11 +16736,6 @@
        0,
        "keep",
        "determined"
-      ],
-      [
-       0.9,
-       "keep",
-       "proud"
       ]
      ],
      "to": [
@@ -17321,11 +16778,6 @@
          3
         ]
        }
-      ],
-      [
-       0.9,
-       "keep",
-       "joy"
       ]
      ],
      "rz": [
@@ -18273,7 +17725,10 @@
     "running_steps:0.4@0.1"
    ],
    "vpitch": 3.0,
-   "noPace": true
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Seven B flew ahead. Of course they did.",
@@ -18289,11 +17744,6 @@
        0,
        "keep",
        "determined"
-      ],
-      [
-       2.0,
-       "keep",
-       "proud"
       ]
      ],
      "to": [
@@ -18333,11 +17783,6 @@
        0,
        "keep",
        "smug"
-      ],
-      [
-       2.0,
-       "keep",
-       "troll"
       ]
      ],
      "to": [
@@ -18404,7 +17849,10 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.9
+   "pad": 1.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Ash to Mia. Clean.",
@@ -18526,7 +17974,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Then Seven B's runner looked back.",
@@ -18656,7 +18107,10 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "And their baton hit the track.",
@@ -18752,7 +18206,10 @@
     "crowd_gasp:0.5@0.45"
    ],
    "vpitch": 3.0,
-   "pad": 1.0
+   "pad": 1.0,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Mia to Jake. Seven B was still ahead. But closer.",
@@ -18768,11 +18225,6 @@
        0,
        "keep",
        "determined"
-      ],
-      [
-       2.0,
-       "keep",
-       "proud"
       ]
      ],
      "to": [
@@ -18816,11 +18268,6 @@
        0,
        "keep",
        "worried"
-      ],
-      [
-       2.0,
-       "keep",
-       "nervous"
       ]
      ],
      "to": [
@@ -18888,7 +18335,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "I stood in the zone. The whole school was screaming.",
@@ -18923,11 +18373,6 @@
          4.4
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "determined"
       ]
      ],
      "rz": [
@@ -18953,16 +18398,6 @@
          4.4
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "troll"
-      ],
-      [
-       1.0,
-       "nod",
-       "smug"
       ]
      ],
      "rz": [
@@ -18987,7 +18422,10 @@
     "heartbeat:0.4@0.8"
    ],
    "vpitch": 3.0,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "I heard Jake behind me. Open your hand!",
@@ -19008,11 +18446,6 @@
        0.2,
        "keep",
        "excited"
-      ],
-      [
-       2.2,
-       "keep",
-       "joy"
       ]
      ],
      "to": [
@@ -19072,7 +18505,10 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.9
+   "pad": 0.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "I didn't look back. I trusted the hand behind me.",
@@ -19194,7 +18630,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "And I ran.",
@@ -19210,11 +18649,6 @@
        0,
        "keep",
        "determined"
-      ],
-      [
-       0.9,
-       "keep",
-       "proud"
       ]
      ],
      "to": [
@@ -19246,11 +18680,6 @@
        0,
        "keep",
        "angry"
-      ],
-      [
-       0.9,
-       "keep",
-       "furious"
       ]
      ],
      "to": [
@@ -19311,7 +18740,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "The slowest kid in school was in front.",
@@ -19327,11 +18759,6 @@
        0,
        "keep",
        "determined"
-      ],
-      [
-       2.0,
-       "keep",
-       "proud"
       ]
      ],
      "to": [
@@ -19371,11 +18798,6 @@
        0,
        "keep",
        "angry"
-      ],
-      [
-       2.0,
-       "keep",
-       "furious"
       ]
      ],
      "to": [
@@ -19692,7 +19114,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "My legs were burning.",
@@ -19771,7 +19196,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.9
+   "pad": 0.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "But Seven B's anchor was the fastest kid in school.",
@@ -19831,11 +19259,6 @@
        0,
        "keep",
        "determined"
-      ],
-      [
-       2.0,
-       "keep",
-       "proud"
       ]
      ],
      "to": [
@@ -19903,7 +19326,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Sam was screaming my name.",
@@ -20017,11 +19443,6 @@
          3.5
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "angry"
       ]
      ],
      "z": 1.857,
@@ -20073,7 +19494,10 @@
     "crowd_cheer:0.5@0"
    ],
    "vpitch": 3.0,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Grandpa whispered, don't look back.",
@@ -20150,7 +19574,10 @@
     "heartbeat:0.6@0"
    ],
    "vpitch": 3.0,
-   "pad": 0.9
+   "pad": 0.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Ten meters. Five.",
@@ -20166,11 +19593,6 @@
        0,
        "keep",
        "determined"
-      ],
-      [
-       0.9,
-       "keep",
-       "proud"
       ]
      ],
      "to": [
@@ -20202,11 +19624,6 @@
        0,
        "keep",
        "furious"
-      ],
-      [
-       0.9,
-       "keep",
-       "angry"
       ]
      ],
      "to": [
@@ -20265,7 +19682,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "We hit the line together.",
@@ -20281,11 +19701,6 @@
        0,
        "keep",
        "determined"
-      ],
-      [
-       0.9,
-       "keep",
-       "proud"
       ]
      ],
      "to": [
@@ -20317,11 +19732,6 @@
        0,
        "keep",
        "furious"
-      ],
-      [
-       0.9,
-       "keep",
-       "angry"
       ]
      ],
      "to": [
@@ -20396,7 +19806,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Nobody breathed.",
@@ -21704,7 +21117,10 @@
     "heartbeat:0.6@0"
    ],
    "vpitch": 3.0,
-   "pad": 1.8
+   "pad": 1.8,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Then the scoreboard flashed.",
@@ -21748,7 +21164,10 @@
     "img/board_7a.png"
    ],
    "vpitch": 3.0,
-   "pad": 1.9
+   "pad": 1.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Seven A. By one hand.",
@@ -21789,7 +21208,10 @@
     "fanfare:0.5@0.1"
    ],
    "vpitch": 3.0,
-   "pad": 1.0
+   "pad": 1.0,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Sam went crazy.",
@@ -23155,11 +22577,6 @@
        0,
        "cheer",
        "joy"
-      ],
-      [
-       0.9,
-       "keep",
-       "happy"
       ]
      ],
      "z": 1.857,
@@ -23188,11 +22605,6 @@
        0,
        "armsup",
        "joy"
-      ],
-      [
-       0.9,
-       "keep",
-       "happy"
       ]
      ],
      "z": 1.857,
@@ -23269,11 +22681,6 @@
          3.5
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "deadpan"
       ]
      ],
      "z": 3.714,
@@ -23325,7 +22732,10 @@
     "applause:0.6@0.2"
    ],
    "vpitch": 3.0,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Jake said, told you. You never drop it.",
@@ -23421,11 +22831,6 @@
        0,
        "cheer",
        "joy"
-      ],
-      [
-       2.0,
-       "keep",
-       "happy"
       ]
      ],
      "to": [
@@ -23448,11 +22853,6 @@
        0,
        "fistpump",
        "joy"
-      ],
-      [
-       2.0,
-       "keep",
-       "happy"
       ]
      ],
      "to": [
@@ -23500,7 +22900,10 @@
     "crowd_cheer:0.5@0"
    ],
    "vpitch": 3.0,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "In the stands, Grandpa held up his medal from nineteen seventy one.",
@@ -23535,11 +22938,6 @@
          6
         ]
        }
-      ],
-      [
-       2.8,
-       "keep",
-       "determined"
       ]
      ],
      "z": 1.857,
@@ -23566,11 +22964,6 @@
        1.2,
        "jump",
        "excited"
-      ],
-      [
-       3.2,
-       "keep",
-       "joy"
       ]
      ],
      "z": 1.857,
@@ -23596,11 +22989,6 @@
        1.1,
        "cheer",
        "excited"
-      ],
-      [
-       3.1,
-       "keep",
-       "joy"
       ]
      ],
      "z": 1.857,
@@ -23629,7 +23017,10 @@
     "fanfare:0.3@0.8"
    ],
    "vpitch": 3.0,
-   "pad": 0.85
+   "pad": 0.85,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "And Mom kept yelling, that's my son!",
@@ -23787,11 +23178,6 @@
          3.5
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "deadpan"
       ]
      ],
      "z": 3.714,
@@ -24143,7 +23529,10 @@
     "kid_laugh:0.2@0.8"
    ],
    "vpitch": 3.0,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Blake came over. Nice hands, anchor.",
@@ -24207,16 +23596,6 @@
          4.4
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "curious"
-      ],
-      [
-       1.0,
-       "nod",
-       "surprised"
       ]
      ],
      "rz": [
@@ -24260,7 +23639,10 @@
    "hdr": "kloofendal_48d_partly_cloudy_puresky",
    "vpitch": 3.0,
    "pad": 0.85,
-   "noPace": true
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Thanks, I said. Nice running, captain.",
@@ -24379,7 +23761,10 @@
    ],
    "vpitch": 3.0,
    "pad": 0.85,
-   "noPace": true
+   "noPace": true,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "I'm still the slowest kid on the team.",
@@ -24394,16 +23779,6 @@
       [
        0,
        "cheer",
-       "joy"
-      ],
-      [
-       2.0,
-       "keep",
-       "happy"
-      ],
-      [
-       4.0,
-       "keep",
        "joy"
       ]
      ],
@@ -24429,16 +23804,6 @@
          4.4
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "determined"
-      ],
-      [
-       4.0,
-       "keep",
-       "proud"
       ]
      ],
      "rz": "cam"
@@ -24453,16 +23818,6 @@
       [
        0.2,
        "cheer",
-       "joy"
-      ],
-      [
-       2.2,
-       "keep",
-       "happy"
-      ],
-      [
-       4.2,
-       "keep",
        "joy"
       ]
      ],
@@ -24479,16 +23834,6 @@
        0.1,
        "fistpump",
        "laugh"
-      ],
-      [
-       2.1,
-       "keep",
-       "joy"
-      ],
-      [
-       4.1,
-       "keep",
-       "happy"
       ]
      ],
      "rz": "cam"
@@ -24503,16 +23848,6 @@
       [
        0,
        "clap",
-       "proud"
-      ],
-      [
-       2.0,
-       "keep",
-       "determined"
-      ],
-      [
-       4.0,
-       "keep",
        "proud"
       ]
      ],
@@ -25038,7 +24373,10 @@
     "crowd_cheer:0.4@0"
    ],
    "vpitch": 3.0,
-   "pad": 1.4
+   "pad": 1.4,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "I'm just the one everybody trusts.",
@@ -25053,16 +24391,6 @@
       [
        0,
        "cheer",
-       "joy"
-      ],
-      [
-       2.0,
-       "keep",
-       "happy"
-      ],
-      [
-       4.0,
-       "keep",
        "joy"
       ]
      ],
@@ -25088,16 +24416,6 @@
          4.4
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "determined"
-      ],
-      [
-       4.0,
-       "keep",
-       "proud"
       ]
      ],
      "rz": "cam"
@@ -25112,16 +24430,6 @@
       [
        0.2,
        "cheer",
-       "joy"
-      ],
-      [
-       2.2,
-       "keep",
-       "happy"
-      ],
-      [
-       4.2,
-       "keep",
        "joy"
       ]
      ],
@@ -25138,16 +24446,6 @@
        0.1,
        "fistpump",
        "laugh"
-      ],
-      [
-       2.1,
-       "keep",
-       "joy"
-      ],
-      [
-       4.1,
-       "keep",
-       "happy"
       ]
      ],
      "rz": "cam"
@@ -25162,16 +24460,6 @@
       [
        0,
        "clap",
-       "proud"
-      ],
-      [
-       2.0,
-       "keep",
-       "determined"
-      ],
-      [
-       4.0,
-       "keep",
        "proud"
       ]
      ],
@@ -28155,11 +27443,6 @@
          3.5
         ]
        }
-      ],
-      [
-       3.0,
-       "keep",
-       "joy"
       ]
      ],
      "z": 1.857,
@@ -28206,11 +27489,6 @@
          3.5
         ]
        }
-      ],
-      [
-       3.1,
-       "keep",
-       "happy"
       ]
      ],
      "z": 1.857,
@@ -28255,11 +27533,6 @@
          3.5
         ]
        }
-      ],
-      [
-       1.0,
-       "nod",
-       "deadpan"
       ]
      ],
      "z": 3.714,
@@ -28290,7 +27563,10 @@
     "crowd_cheer:0.4@0"
    ],
    "vpitch": 3.0,
-   "pad": 1.9
+   "pad": 1.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   },
   {
    "line": "Were you ever picked last? Tell me your story in the comments.",
@@ -28305,16 +27581,6 @@
       [
        0,
        "cheer",
-       "joy"
-      ],
-      [
-       2.0,
-       "keep",
-       "happy"
-      ],
-      [
-       4.0,
-       "keep",
        "joy"
       ]
      ],
@@ -28340,16 +27606,6 @@
          4.4
         ]
        }
-      ],
-      [
-       2.0,
-       "keep",
-       "determined"
-      ],
-      [
-       4.0,
-       "keep",
-       "proud"
       ]
      ],
      "rz": "cam"
@@ -28364,16 +27620,6 @@
       [
        0.2,
        "cheer",
-       "joy"
-      ],
-      [
-       2.2,
-       "keep",
-       "happy"
-      ],
-      [
-       4.2,
-       "keep",
        "joy"
       ]
      ],
@@ -28390,16 +27636,6 @@
        0.1,
        "fistpump",
        "laugh"
-      ],
-      [
-       2.1,
-       "keep",
-       "joy"
-      ],
-      [
-       4.1,
-       "keep",
-       "happy"
       ]
      ],
      "rz": "cam"
@@ -28414,16 +27650,6 @@
       [
        0,
        "clap",
-       "proud"
-      ],
-      [
-       2.0,
-       "keep",
-       "determined"
-      ],
-      [
-       4.0,
-       "keep",
        "proud"
       ]
      ],
@@ -31378,7 +30604,10 @@
    ],
    "vpitch": 3.0,
    "noPace": true,
-   "pad": 1.9
+   "pad": 1.9,
+   "autoAct": true,
+   "calm": true,
+   "hero": "leo"
   }
  ],
  "music": "none",

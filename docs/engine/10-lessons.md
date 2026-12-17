@@ -78,3 +78,11 @@
   (9) ElevenLabs: one generation per speaker (8 voices, ~3.4k credits for 3k chars); split each file by a DP over silence gaps against the Kokoro line lengths (exact line match). Kid voices = young adult voices + vpitch 1.2-1.5.
   (10) Music: user rejected his own Flow tracks; Kevin MacLeod (CC BY) from Wikimedia via sfx-commons (`mus_*` queries) worked: Carefree / Touching Moments Three / Volatile Reaction / Undaunted.
   (11) User: don't stop to wait for him mid-work; small glitches are fine if the scene reads; keep costs low.
+
+## Dec 17 2026 - acting follows the narration (long01 v2 feedback: 'gestures voice over ke mutabiq nahi, bekaar default movement')
+- Shot keys `autoAct: true`, `calm: true`, `hero: '<id>'` (set them on every shot of a narrated video).
+  - `autoAct`: bt_act.VERB turns action words of the line into gestures for the character the sentence is about. 'Jake laughed' -> Jake laughs on 'laughed'. 'I sighed' -> the hero sighs. 'he/she' carries the last named character. Negations ('didn't laugh') are skipped. An explicit `act` beat within 0.6 s of the same word wins.
+  - `calm`: no random weight shifts, the idle loop runs at 55% speed, and the 'beat every 3.4 s' lint is off. No `fill()` filler beats in direct.py.
+- Emote actions inside VERB use `emote:<slug>` (scared, nervous, shy, victory_dance, celebrate, hype_dance, salute, dizzy, confused, high_five).
+- More emotes: Actions roblox-avatar input `emotes` (keywords).
+- Reference pacing (Baseplate, 1.7M views): ~270 wpm non-stop first-person narration, a cut every ~2 s, camera always moving, a new rule or danger every 15-25 s. See the skill, section 4b.

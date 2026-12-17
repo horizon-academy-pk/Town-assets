@@ -121,6 +121,57 @@ def quoted(line, W):
 NAMES = {'max': ['max', 'max\'s'], 'lily': ['lily'], 'twina': ['twins', 'twin'], 'twinb': ['twins', 'twin'], 'rose': ['rose', 'lady'],
          'henry': ['henry', 'mailman', 'he', 'his'], 'henryg': ['henry', 'mailman']}
 
+# ---------------- Dec 17 auto-acting from the narration (user: 'gestures voice over ke mutabiq nahi, bekaar default movement') ----
+# A word in the narration that names an action becomes a gesture of the character the sentence is about
+# ("Jake laughed" -> Jake laughs on 'laughed'; "I sighed" -> the hero sighs). Words that name no action add nothing.
+VERB = {   # word stem -> (action, face)
+    'laugh': ('laugh', 'laugh'), 'giggl': ('laugh', 'giggle'), 'cry': ('cry', 'cry'), 'cried': ('cry', 'cry'), 'sob': ('cry', 'cry'),
+    'sigh': ('sigh', 'sad'), 'shrug': ('shrug', 'confused'), 'point': ('point', None), 'picked': ('point', 'smug'), 'chose': ('point', None),
+    'wave': ('wave', 'happy'), 'waved': ('wave', 'happy'), 'cheer': ('cheer', 'excited'), 'scream': ('cheer', 'excited'), 'yell': ('point', 'angry'),
+    'shout': ('point', 'angry'), 'clap': ('clap', 'happy'), 'jump': ('jump', 'excited'), 'hug': ('hug', 'love'), 'nod': ('nod', None),
+    'agree': ('nod', 'happy'), 'shook': ('shake', None), 'refus': ('shake', 'grumpy'), 'think': ('think', 'thinking'), 'wonder': ('think', 'thinking'),
+    'facepalm': ('facepalm', 'grumpy'), 'groan': ('facepalm', 'grumpy'), 'gasp': ('gasp', 'shocked'), 'shock': ('gasp', 'shocked'),
+    'froze': ('stop', 'shocked'), 'scared': ('emote:scared', 'scared'), 'afraid': ('emote:scared', 'scared'), 'terrif': ('cower', 'terrified'),
+    'nervous': ('emote:nervous', 'nervous'), 'shy': ('emote:shy', 'shy'), 'embarrass': ('emote:shy', 'embarrassed'),
+    'proud': ('proud', 'proud'), 'won': ('emote:victory_dance', 'joy'), 'win': ('fistpump', 'excited'), 'celebrat': ('emote:celebrate', 'joy'),
+    'dance': ('emote:hype_dance', 'excited'), 'salut': ('emote:salute', 'proud'), 'bow': ('nod', 'happy'), 'tremb': ('tremble', 'scared'),
+    'shiver': ('shiver', 'cold'), 'whisper': ('hush', 'sneaky'), 'sneak': ('sneak', 'sneaky'), 'peek': ('peek', 'curious'), 'look': ('lookaround', 'curious'),
+    'search': ('lookaround', 'curious'), 'read': ('read', None), 'held': ('hold', None), 'hold': ('hold', None), 'gave': ('present', 'happy'),
+    'handed': ('present', 'happy'), 'show': ('present', 'happy'), 'reach': ('reach', None), 'grab': ('reach', None),
+    'angry': ('cross', 'angry'), 'mad': ('cross', 'angry'), 'furious': ('shake', 'furious'), 'sad': ('slump', 'sad'), 'tired': ('slump', 'tired'),
+    'bored': ('cross', 'bored'), 'smil': ('keep', 'happy'), 'grin': ('keep', 'smug'), 'frown': ('keep', 'grumpy'), 'stare': ('keep', 'shocked'),
+    'dizzy': ('emote:dizzy', 'dizzy'), 'fell': ('fall', 'dizzy'), 'tripped': ('fall', 'dizzy'), 'confus': ('emote:confused', 'confused'),
+    'surpris': ('gasp', 'surprised'), 'disappear': ('slump', 'sad'), 'beg': ('present', 'sad'), 'stop': ('stop', 'shocked'), 'high-five': ('emote:high_five', 'joy'),
+}
+HERO_WORDS = ('i', "i'm", "i'd", "i'll", 'me', 'my', 'myself', 'we', 'us')
+NOT_VERB = {'look', 'looked'}   # 'looked at' stays a gaze change, not a gesture, unless it is 'looked around'
+STEMS = {'giggl', 'refus', 'terrif', 'embarrass', 'celebrat', 'salut', 'tremb', 'smil', 'confus', 'surpris'}
+NEG = {"didn't", 'not', 'never', "don't", "couldn't", "wasn't", "won't", "can't", 'no', "wouldn't", 'without'}
+def _verb(w):
+    for k in sorted(VERB, key=len, reverse=True):
+        if w == k: return VERB[k]
+        if k in STEMS and w.startswith(k): return VERB[k]
+        if w in (k+'s', k+'es', k+'ed', k+'d', k+'ing', k+k[-1]+'ed', k+k[-1]+'ing') and k not in ('mad', 'sad', 'won', 'held', 'gave', 'fell', 'shook', 'froze', 'cried'): return VERB[k]
+    return None
+def auto_beats(e, sh, W, line):
+    """beats for e from the verbs of the narration whose subject is e (the last character named in the same sentence)"""
+    hero = sh.get('hero', 'leo'); me = (e.get('id') or '').lower(); cast = (e.get('cast') or me).lower()
+    keys = set(NAMES.get(me, [me])) | set(NAMES.get(cast, [cast])) | {me, cast}
+    sents = re.split(r'(?<=[.!?])\s+', line); idx = 0; out = []; last = None
+    for snt in sents:
+        n = len(WORD.findall(snt)); subj = None
+        for w in W[idx:idx+n]:
+            ww = w[0]
+            if ww in HERO_WORDS: subj = hero; continue
+            if ww in keys: subj = last = me; continue
+            if ww in ('he', 'she'): subj = last; continue
+            if ww in ('his', 'her', 'they', 'him'): continue
+            if any(ww in NAMES.get(c, [c]) for c in NAMES) or ww in ('grandpa', 'mom', 'dad', 'coach', 'sam', 'jake', 'mia', 'ash', 'blake'): subj = last = '?' + ww; continue
+            v = _verb(ww); prev = W[W.index(w)-1][0] if W.index(w) > 0 else ''
+            if v and subj == me and ww not in NOT_VERB and prev not in NEG: out.append((w[1], v[0], v[1], {}))
+        idx += n
+    return out
+
 def plan(e, sh, W, dur, ids, seed=0):
     """-> dict(beats=[(t, action, face, opts)], faces=[(t, expr)], looks=[(t, target)], talk=[(t0,t1)], blinks=[t])"""
     rnd = random.Random(seed)
@@ -131,6 +182,12 @@ def plan(e, sh, W, dur, ids, seed=0):
         t = when(b[0], W, dur); a = b[1] if len(b) > 1 else 'idle'; f = b[2] if len(b) > 2 else None; o = b[3] if len(b) > 3 else {}
         if a and a.startswith('emote:'): o = dict(o, slug=a[6:]); a = 'emote'
         beats.append((max(0.0, min(dur, t)), a or 'keep', f, o))
+    if sh.get('autoAct') and not e.get('noAuto') and not e.get('bg'):
+        have = [b[0] for b in beats[1:]]
+        for t, a, f, o in auto_beats(e, sh, W, sh.get('line', '')):
+            if any(abs(t-h) < 0.6 for h in have): continue   # an explicit beat on that word wins
+            if a.startswith('emote:'): o = dict(o, slug=a[6:]); a = 'emote'
+            beats.append((max(0.0, min(dur, t-0.08)), a, f, o)); have.append(t)
     beats.sort(key=lambda b: b[0])
     # faces
     f0 = e.get('face') or ACTIONS.get(first, ('', None))[1] or 'neutral'; faces = [(0.0, f0)]
@@ -168,6 +225,7 @@ def plan(e, sh, W, dur, ids, seed=0):
         while t-prev > 3.2:
             prev += 2.4+rnd.random()*0.6; micro.append(prev)
         prev = max(prev, t)
+    if sh.get('calm'): micro = []   # Dec 17: narrated long videos - no filler movement, idle breathing only
     for t in micro:
         if e.get('to') and t < e.get('toAt', 0)+e.get('toDur', 2): continue   # walking is already motion
         beats.append((t, '_shift', None, {}))
@@ -193,6 +251,7 @@ def lint(e, pl, dur, visible=True):
     """acting check for bt_check: -> list of problems (strings)"""
     if not visible: return []
     probs = []
+    if e.get('_calm'): return probs
     ev = sorted([b[0] for b in pl['beats'] if b[1] != '_shift'] + [f[0] for f in pl['faces']])
     real = [b for b in pl['beats'] if b[1] not in ('_shift',)]
     if dur > 1.6 and len(real) < 2 and not e.get('to'): probs.append('only one action for the whole shot (add an act beat on a word)')

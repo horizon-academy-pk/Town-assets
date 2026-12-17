@@ -228,7 +228,7 @@ def check(js, durs, only=None):
             spec = js.get('cast', {}).get(c.get('cast', c.get('id')), {})
             if not spec.get('avatar') or c.get('emote'): continue
             for b in bt_act.unresolved(c, W): M('ERROR', f"{c.get('id')}: act '{b}' not found in the line/actions")
-            for pr in bt_act.lint(c, bt_act.plan(c, sh, W, D, ids, seed=i*31+k), D, visible=c.get('id') in seen):
+            for pr in bt_act.lint(dict(c, _calm=sh.get('calm')), bt_act.plan(c, sh, W, D, ids, seed=i*31+k), D, visible=c.get('id') in seen):
                 M('ERROR', f"{c.get('id')}: acting - {pr}")
         nerr += sum(1 for lv, _ in msgs if lv == 'ERROR')
         rep.append((i, sh.get('line', '')[:48], msgs)); frames.append((i, SET, ob, snaps, msgs))
