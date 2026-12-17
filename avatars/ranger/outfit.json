@@ -1,0 +1,36 @@
+{
+ "items": [
+  [
+   "short brown hair@41",
+   80554973119970,
+   41,
+   "Short Brown Hair"
+  ]
+ ],
+ "definition": {
+  "assets": [
+   {
+    "id": 80554973119970
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#E8C4A0",
+   "torsoColor": "#e8792a",
+   "leftArmColor": "#E8C4A0",
+   "rightArmColor": "#E8C4A0",
+   "leftLegColor": "#4a5a3a",
+   "rightLegColor": "#4a5a3a"
+  },
+  "scales": {
+   "height": 1.0,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}

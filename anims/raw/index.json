@@ -1246,5 +1246,93 @@
    124737787515623
   ],
   "kw": "hide"
+ },
+ "monkey": {
+  "emote": 3716636630,
+  "name": "Monkey",
+  "anims": [
+   10714388352
+  ],
+  "kw": "monkey"
+ },
+ "gorilla": {
+  "emote": 136885191602083,
+  "name": "gorilla",
+  "anims": [
+   134366105262350
+  ],
+  "kw": "gorilla"
+ },
+ "gorilla_chest_pound": {
+  "emote": 133069464376193,
+  "name": "\ud83e\udd8d Gorilla Chest Pound",
+  "anims": [
+   118961091405882
+  ],
+  "kw": "chest beat"
+ },
+ "gorilla_chest_banging": {
+  "emote": 132511889122611,
+  "name": "Gorilla Chest Banging",
+  "anims": [
+   121293721684779
+  ],
+  "kw": "chest beat"
+ },
+ "gorilla_chest_beat": {
+  "emote": 95778350157127,
+  "name": "Gorilla Chest Beat",
+  "anims": [
+   99583767901240
+  ],
+  "kw": "chest beat"
+ },
+ "roar": {
+  "emote": 77838866524193,
+  "name": "Roar",
+  "anims": [
+   120334600234666
+  ],
+  "kw": "roar"
+ },
+ "godzilla_roar": {
+  "emote": 86737011164847,
+  "name": "GODZILLA ROAR",
+  "anims": [
+   75767173951160
+  ],
+  "kw": "roar"
+ },
+ "hunter_s_roar": {
+  "emote": 140633954545288,
+  "name": "Hunter's Roar",
+  "anims": [
+   104942406150605
+  ],
+  "kw": "roar"
+ },
+ "creepy_crawl": {
+  "emote": 90347028154387,
+  "name": "Creepy Crawl",
+  "anims": [
+   119402454163424
+  ],
+  "kw": "crawl"
+ },
+ "low_crawl": {
+  "emote": 108626498920593,
+  "name": "Low Crawl",
+  "anims": [
+   132646845827726
+  ],
+  "kw": "crawl"
+ },
+ "spider_crawl": {
+  "emote": 71030475836153,
+  "name": "Spider Crawl",
+  "anims": [
+   89356423918695
+  ],
+  "kw": "crawl"
  }
 }

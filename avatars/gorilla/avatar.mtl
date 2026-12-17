@@ -1,0 +1,16 @@
+newmtl Player1Mtl
+Material Color
+Ka 0.227451 0.207843 0.196078
+Kd 0.227451 0.207843 0.196078
+Ks 0.0196232 0.0179316 0.0169166 
+
+d 1
+
+Ns 255
+
+map_Ka 1DAY-d917f1e7115504d25b443a08849a75f6.png
+map_Kd 1DAY-d917f1e7115504d25b443a08849a75f6.png
+map_d 1DAY-d917f1e7115504d25b443a08849a75f6.png
+
+rbx_alphamode overlay
+

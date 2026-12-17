@@ -1,0 +1,47 @@
+{
+ "items": [],
+ "definition": {
+  "assets": [
+   {
+    "id": 132910909767304
+   },
+   {
+    "id": 106548808151511
+   },
+   {
+    "id": 119495519784518
+   },
+   {
+    "id": 80358805263434
+   },
+   {
+    "id": 80553220272918
+   },
+   {
+    "id": 14618207727
+   },
+   {
+    "id": 122112556781140
+   }
+  ],
+  "bodyColors": {
+   "headColor": "#3a3532",
+   "torsoColor": "#3a3532",
+   "leftArmColor": "#3a3532",
+   "rightArmColor": "#3a3532",
+   "leftLegColor": "#3a3532",
+   "rightLegColor": "#3a3532"
+  },
+  "scales": {
+   "height": 1.05,
+   "width": 1.0,
+   "head": 1.0,
+   "depth": 1.0,
+   "proportion": 0,
+   "bodyType": 0
+  },
+  "playerAvatarType": {
+   "playerAvatarType": "R15"
+  }
+ }
+}
