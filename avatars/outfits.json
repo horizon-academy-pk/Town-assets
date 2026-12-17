@@ -984,7 +984,7 @@
   },
   "items": [
    "black long rocker hair@41",
-   "black leather jacket shirt@11",
+   "leather jacket@11",
    "black ripped jeans@12",
    "black sunglasses@42"
   ]
@@ -1009,8 +1009,8 @@
   },
   "items": [
    "blonde big curly 80s hair@41",
-   "neon pink 80s crop top shirt@11",
-   "white shorts with knee socks pants@12",
+   "pink crop top@11",
+   "white shorts@12",
    "pink heart sunglasses@42"
   ]
  }
