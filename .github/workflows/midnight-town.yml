@@ -1,0 +1,92 @@
+name: Midnight 01 - Town Blender L40S
+on:
+  push:
+    branches: [town-midnight-gpu-01]
+    paths: ['.github/workflows/midnight-town.yml','jobs/midnight01/midnight01.json']
+permissions:
+  contents: read
+concurrency:
+  group: town-modal-midnight01
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: assets
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: horizon-academy-pk/Town-modal-render
+          ref: 31abd297cedeba3b2abe4c0af41c3d423c0e7d04
+          path: adapter
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check Modal credentials
+        env:
+          TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          if [[ -z "$TOKEN_ID" || -z "$TOKEN_SECRET" ]]; then
+            echo '::error::Add MODAL_TOKEN_ID and MODAL_TOKEN_SECRET to this private repository.'
+            exit 1
+          fi
+      - run: python -m pip install 'modal==1.7.0' pillow numpy scipy soundfile
+      - name: Stage story and run scene check
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          JOB: midnight01
+          MODE: auto
+          SHOTS: ''
+          INCLUDE_PACK: 'true'
+        run: |
+          base64 -d assets/jobs/midnight01/audio.b64 > assets/jobs/midnight01/midnight.mp3
+          pack_args=()
+          if [[ "$INCLUDE_PACK" == true ]]; then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+            pack="$RUNNER_TEMP/pack.bin"
+            modal volume get --force town-4k /pack.bin "$pack"
+            test -s "$pack"
+            pack_args=(--pack "$pack")
+          fi
+          set -o pipefail
+          trap 'df -h / | tail -1 | sed "s/^/::warning::disk /"' ERR
+          # auto = quality gate: GPU stills first, final only when the scan is clean
+          if [[ "$MODE" == auto ]]; then
+            python adapter/prepare.py assets "$RUNNER_TEMP/gate-bundle" "$JOB" stills --shots "$SHOTS" "${pack_args[@]}" > /tmp/prep.log 2>&1 || { tail -4 /tmp/prep.log | sed "s/^/::error::stills /"; exit 1; }
+            python adapter/prepare.py assets "$RUNNER_TEMP/town-bundle" "$JOB" final --shots "$SHOTS" "${pack_args[@]}" > /tmp/prep.log 2>&1 || { tail -4 /tmp/prep.log | sed "s/^/::error::final /"; exit 1; }
+          else
+            python adapter/prepare.py assets "$RUNNER_TEMP/town-bundle" "$JOB" "$MODE" --shots "$SHOTS" "${pack_args[@]}"
+          fi
+      - name: Run on Modal GPU
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          MODE: auto
+          TOWN_GPU: L40S
+        run: |
+          if [[ "$MODE" == auto ]]; then
+            python adapter/launch.py stills output/gate --bundle "$RUNNER_TEMP/gate-bundle"
+            sc=$(find output/gate -name scan.txt | head -1); head -1 "$sc"
+            if ! head -1 "$sc" | grep -q '^0 unresolved'; then
+              echo "::error::QUALITY GATE: $(head -1 "$sc") - final not started, fix the shots in scan.txt"; exit 1
+            fi
+            echo "::notice::QUALITY GATE passed: $(head -1 "$sc")"
+            python adapter/launch.py final output --bundle "$RUNNER_TEMP/town-bundle"
+          else
+            python adapter/launch.py "$MODE" output --bundle "$RUNNER_TEMP/town-bundle"
+          fi
+      - name: Save output and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: town-modal-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/
+          retention-days: 7
+          if-no-files-found: ignore
