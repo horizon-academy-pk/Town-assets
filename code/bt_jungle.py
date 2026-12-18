@@ -295,7 +295,31 @@ def jungle(look='jungle_day', opts=None):
     if opts.get('rain'): rain_streaks()
     lights(look)
 
+def _clear_cam():
+    """v2 final review: leaves, rocks and tree crowns right in front of the lens filled whole shots (green/grey/black frames).
+    Hide any set piece whose bounding sphere comes within 3.5 units of the camera, or that sits between the camera and the
+    point it looks at within the first 40% of that distance (ground planes, walls and the path stay)."""
+    import mathutils
+    c = bpy.context.scene.camera
+    if not c: return
+    if 'clr' not in STATE:
+        bpy.context.view_layer.update(); L = []
+        for o in bpy.data.objects:
+            if o.type not in ('MESH', 'EMPTY') or not o.get('world') and not o.name.startswith(('jtree', 'jplant', 'jedge', 'jrock', 'rrock', 'rplant', 'bigtree', 'root')): continue
+            if o.name.startswith(('jg_', 'rav_floor', 'river', 'bank', 'jfence', 'jhouse', 'decal', 'flatstone', 'roundstone', 'foam', 'rope', 'trapnet', 'rav_net', 'grock', 'rain_')): continue
+            lc = sum((mathutils.Vector(v) for v in o.bound_box), mathutils.Vector())/8
+            bb = [o.matrix_world @ mathutils.Vector(v) for v in o.bound_box]; ctr = o.matrix_world @ lc; r = max((v-ctr).length for v in bb)
+            if r > 40: continue
+            L.append((o, lc, r))
+        STATE['clr'] = L
+    M = c.matrix_world; p = M.translation; fwd = (M.to_3x3() @ mathutils.Vector((0, 0, -1))).normalized()
+    for o, lc, r in STATE['clr']:
+        ctr = o.matrix_world @ lc; d = ctr-p; along = d.dot(fwd); off = (d-fwd*along).length
+        hide = d.length-r < 3.5 or (0 < along < 14 and off < r*0.9+0.8)
+        if o.hide_render != hide: o.hide_render = hide; o.hide_viewport = hide
+
 def frame(t, sh, cam=None):
+    _clear_cam()
     """ribbon tails flutter, trap net snaps up, the big tree falls, the ravine fills, rain falls in front of the camera"""
     for k, p in enumerate(STATE.get('tails', [])):
         p.rotation_euler.y = math.radians((-12 if k % 2 == 0 else 14)+math.sin(t*5.5+k)*10)

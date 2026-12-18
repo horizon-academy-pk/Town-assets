@@ -83,7 +83,7 @@ S(N(), [P('r1', (-2, FY-26), 'scared', [[0, 'tremble', 'scared'], ['w:huge', 'po
 S(N(), [P('mom', (15, -5.4), 'cry', [[0, 'cry', 'cry']], rz=[15, -12]), P('dad', (-8.5, -4), 'worried', [[0, 'keep', 'worried', {'look': [-9, -9.8, 7]}], ['w:Storm', 'keep', 'shocked']], rz=[-9, -9.8])],
   C((2, 14, 9), (0, 10, 8.5), (3, -6, 5), None, 20, 'wide'), **HM, banners=[[-9, -9.6, 7.5, 8, 4.5, 0, IMG+'/tv_storm.png']], sfx=['tv_static:0.15@0', 'thunder_distant:0.4@2.4'])   # 8 mom cries, dad + TV
 S(N(), [P('dad', (-8.5, -4), 'worried', [[0, 'keep', 'worried', {'look': [-9, -9.8, 7]}]], rz=[-9, -9.8], bg=True)],
-  C((-8, -1, 7.4), (-8.6, -4.5, 7.4), (-9, -9.6, 7.4), None, 30, 'insert', insert=True), **HM, banners=[[-9, -9.6, 7.5, 8, 4.5, 0, IMG+'/tv_storm.png']],
+  C((-8.6, 2.5, 7.4), (-8.8, 0.5, 7.4), (-9, -9.6, 7.4), None, 26, 'insert', insert=True), **HM, banners=[[-9, -9.6, 7.5, 8, 4.5, 0, IMG+'/tv_storm.png']],
   sfx=['heartbeat:0.4@0.5'])                                                                                                            # 9 insert TV: FLOOD WARNING
 S(N(), [P('leo', (4, 2), 'sad', [[0, 'keep', 'sad', {'look': [4, -1, 0.5]}], ['w:dropped', 'keep', 'surprised', {'look': [4, -1, 0.5]}]], rz=[4, -2], prop='letter', propAt=99)],
   C((7, -6, 2.2), (6.5, -4.5, 2.0), (4.2, -0.5, 1.2), (4, 0.5, 2.6), 22, 'med'), props=[dog((4.5, -9), 90, to=(4.2, -1.6), dur=1.4)], **HM, sfx=['dog_pant:0.4@0.2', 'paper_drop:0.5@1.6'])   # 10 Scout drops the journal
@@ -275,21 +275,21 @@ FC(29, 'leo', 20, 10, -1.5, 22, 0.9, 'wide', 1.5)
 FC(36, 'leo', 40, 9, 0.0, 24)
 FC(42, 'leo', 10, 8, -2.6, 28, 0.9, 'med', -3.4)        # low on his feet
 FC(48, 'leo', -35, 8, 0.2, 28, 0.9)
-FC(55, 'grandpa', 25, 8, 0.3, 26)
+FC(55, 'grandpa', 25, 12, 1.0, 24)
 FC(56, 'baby', 10, 7, 0.6, 28, 0.8)
-FC(58, 'grandpa', 30, 9, 0.2, 26)
+FC(58, 'grandpa', 30, 12, 1.0, 24)
 FC(59, 'grandpa', -50, 10, 0.6, 24, 0.85, 'wide')
 FC(63, 'leo', 10, 7, -0.6, 24, 0.85, 'med', 2.0)
-FC(65, 'leo', 30, 10, 0.4, 24)
+FC(65, 'leo', -30, 12, 1.2, 24)
 FC(66, 'leo', 70, 15, 2.0, 22, 0.9, 'wide')
-FC(67, 'grandpa', 20, 7.5, 0.2, 26)
-FC(69, 'leo', 45, 9, 1.2, 24, 0.9)
-FC(70, 'leo', 55, 9, 0.6, 24, 0.9)
+FC(67, 'grandpa', -20, 11, 1.0, 24)
+FC(69, 'leo', -45, 11, 1.5, 24, 0.9)
+FC(70, 'leo', -55, 11, 1.2, 24, 0.9)
 FC(71, 'gorilla', 0, 26, -6.0, 22, 0.9, 'wide', 0.0)
 FC(74, 'leo', 30, 13, 2.0, 22, 0.9, 'wide')
 FC(80, 'leo', 75, 14, 0.5, 22, 1.0, 'wide')
 shots[78]['cam'] = C((-12, 224, 7), (-16, 220, 9), (22, 274, 15), (22, 262, 6), 26, 'far')
-shots[68]['cam']['floorZ'] = RZ
+FC(68, 'leo', 40, 7, 1.0, 26, 0.9, 'med', -1.4)   # on the compass in his hands, face in frame
 FC(63, 'leo', 15, 7, 1.0, 24, 0.85, 'med', 0.6)
 shots[79]['cam'] = C((-40, 300, 26), (-30, 306, 30), (22, 255, 2), None, 22, 'far')
 for _i in (8, 9, 12, 13, 14, 15):
@@ -359,11 +359,11 @@ shots[17]['cam'] = C((3, 12, 6), (2, 10, 5.6), (-2, 3, 4.6), None, 24, 'med')   
 # 5) mom crying in the kitchen: her own clear shot (dad + TV in the next one)
 for _c in shots[8]['chars']:
     if _c['id'] == 'mom': _c['rz'] = [6, 4]
-FC(8, 'mom', 15, 12, 0.6, 24, 0.9, 'med')
+FC(8, 'mom', 25, 16, 1.4, 22, 0.92, 'wide')
 # 6) 16:9 = step back: medium/close cameras 1.45x further from the subject, every preset 1.4x (whole bodies + the place)
 for _i, _s in enumerate(shots):
     _c = _s['cam']
-    if _s.get('insert') or _c.get('size') == 'insert': continue
+    if _s.get('insert') or _c.get('size') == 'insert' or _s.get('set') == 'pov_home': continue   # indoors: stepping back put the lens through the walls (grey/black frames in the final)
     if 'preset' in _c: _c['scale'] = max(_c.get('scale', 1.0), 1.4); continue
     k = {'close': 1.6, 'med': 1.45, 'wide': 1.15}.get(_c.get('size'), 1.0)
     if _c.get('floorZ') is not None: k = 1.0   # inside the ravine: walls are close (FC distances already set)
@@ -373,6 +373,13 @@ for _i, _s in enumerate(shots):
         if _c.get('floorZ') is not None: _c[a][2] = max(_c[a][2], _c['floorZ']+1.5)
     _c['lens'] = min(_c.get('lens', 24), 24)
 
+for _i in (81, 82, 83):   # the fallen crown lands at y ~222 x 24: hand the baby back well clear of it (v1 final: whole frames of leaves)
+    for _c in shots[_i]['chars']:
+        _c['x'] = round(_c['x']-16, 2); _c['y'] = round(_c['y']-6, 2)
+        if isinstance(_c.get('rz'), list): _c['rz'] = [_c['rz'][0]-16, _c['rz'][1]-6]
+        if _c.get('to'): _c['to'] = [_c['to'][0]-16, _c['to'][1]-6]
+        for _a in _c.get('act', []):
+            if len(_a) > 3 and isinstance(_a[3], dict) and isinstance(_a[3].get('look'), list): _a[3]['look'] = [_a[3]['look'][0]-16, _a[3]['look'][1]-6, _a[3]['look'][2]]
 for _i in (1, 6, 11, 16, 26, 37, 53, 57, 74, 77, 80): shots[_i]['allowFloor'] = True   # establishing / looking down into the ravine / over the flood: the ground IS the subject
 for _c in shots[81]['chars']: _c['contact'] = True                      # handing the baby back
 
