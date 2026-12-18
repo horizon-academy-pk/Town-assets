@@ -216,6 +216,8 @@ PH = '4k/models/ph'
 
 def pov_home(look='pov_cold', opts=None):
     opts = opts or {}; warm = look == 'pov_warm'; STATE.clear(); STATE['look'] = look; PROPS.clear()
+    midnight = opts.get('midnightMix', False)
+    if midnight: HOME['table'] = (15, 15)
     wall = W.pbr('pov_wall', 'painted_plaster_wall', 0.12, '#e8c9a0' if warm else '#b4bfcc')
     accent = W.pbr('pov_wall2', 'painted_plaster_wall', 0.12, '#5f9c8c' if warm else '#56707c')
     floor = W.pbr('pov_floor', 'wood_floor', 0.08)
@@ -239,7 +241,8 @@ def pov_home(look='pov_cold', opts=None):
     for x in (-11.2, 11.2):
         for k in range(5):
             o = _cube((0.7, 0.5, 13.5), (x+(k-2)*0.62, -9.4+0.18*(k % 2), 7.6), cur); o['world'] = 1
-    if warm: _sky('#5aa8ff', '#ffb85a', 1.5)
+    if midnight: _sky('#070d36', '#343780', 0.68)
+    elif warm: _sky('#5aa8ff', '#ffb85a', 1.5)
     else: _sky('#7d8a9c', '#aab4c0', 1.1)
     for k, (x, y) in enumerate(((-32, -40), (-12, -48), (14, -46), (30, -44), (44, -38))):
         W.place(f'{W.AS}/glb/lite/pine_sapling_medium.glb', (x, y, -2), k*50, height=26+k*3, name=f'tree{k}', snow=False)
@@ -308,7 +311,18 @@ def pov_home(look='pov_cold', opts=None):
             t.image = bpy.data.images.load(rel(pr['img']), check_existing=True); nt.links.new(t.outputs[0], b.inputs['Base Color']); nt.links.new(t.outputs[0], b.inputs['Emission Color'])
             b.inputs['Emission Strength'].default_value = 1.4; sc.data.materials.append(m); sc.parent = ob
             ob.location = (pr['x'], pr['y'], pr['z']); ob.rotation_euler = (math.radians(-pr.get('tilt', 50)), 0, math.radians(pr.get('rz', 0)))
-    lights_home(look)
+    if midnight:
+        # Blue window bounce, warm soft key, coloured rim on the dance break.
+        party = opts.get('beatDrop', False)
+        for loc,col,energy,radius in [
+            ((0,-7,9),(.22,.41,1),3800,4),
+            ((0,7,10),(1,.77,.58),3150,5),
+            ((-10,0,7),(1,.09,.36) if party else (1,.53,.28),2900 if party else 1650,3),
+            ((11,0,8),(.12,.68,1) if party else (.45,.62,1),3000 if party else 1600,3)]:
+            bpy.ops.object.light_add(type='POINT', location=loc)
+            lamp=bpy.context.object.data
+            lamp.energy=energy; lamp.color=col; lamp.shadow_soft_size=radius
+    else: lights_home(look)
     if warm: dust()
 
 def chair(xy, rz, wood):
