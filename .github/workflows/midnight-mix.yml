@@ -1,0 +1,26 @@
+name: Midnight Mix on Modal
+on:
+  push:
+    branches: [pov-midnight-mix-01]
+    paths: ['jobs/midnight_mix/render.py']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: jobs/midnight_mix
+          persist-credentials: false
+      - run: pip install modal==1.7.0
+      - run: cd jobs/midnight_mix && python render.py
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Midnight-Mix
+          path: jobs/midnight_mix/Midnight_Mix.mp4
+          retention-days: 3
