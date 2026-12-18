@@ -1,0 +1,49 @@
+name: Canyon Sirens
+on:
+  push:
+    branches: [render/canyon-sirens-824]
+    paths: ['canyon/sirens.cpp']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: canyon
+          persist-credentials: false
+      - run: |
+          set -eo pipefail
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          g++ -std=c++17 -O3 -ffast-math canyon/sirens.cpp -o render
+          i=${{ matrix.part }}
+          ./render $((824*i/20)) $((824*(i+1)/20)) 1440 | ffmpeg -loglevel error -f rawvideo -pix_fmt rgb24 -s 1440x2560 -r 30 -i - -vf scale=720:1280:flags=lanczos -pix_fmt yuv420p -c:v libx264 -crf 15 -preset fast part$(printf %02d $i).mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shot-${{ matrix.part }}
+          path: part*.mp4
+          retention-days: 2
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shot-*
+          merge-multiple: true
+      - run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          for f in part*.mp4; do echo "file '$f'"; done > list
+          ffmpeg -loglevel error -f concat -i list -c copy Canyon.mp4
+          test "$(ffprobe -v error -select_streams v -show_entries stream=nb_frames -of csv=p=0 Canyon.mp4)" = 824
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Canyon
+          path: Canyon.mp4
