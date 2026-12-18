@@ -943,15 +943,36 @@
     }
    ],
    "cam": {
-    "preset": "WIDE_ROOM",
-    "at": "leo",
-    "yaw": 200
+    "p0": [
+     10,
+     14,
+     8
+    ],
+    "p1": [
+     9,
+     12.5,
+     7.6
+    ],
+    "l0": [
+     4,
+     2,
+     4.4
+    ],
+    "l1": [
+     4,
+     2,
+     4.4
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
    },
    "set": "pov_home",
    "look": "pov_warm",
    "sfx": [],
    "allowFloor": true,
-   "pad": 0.2,
+   "pad": 0.3,
    "autoAct": true,
    "calm": true,
    "hero": "leo"

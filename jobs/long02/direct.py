@@ -355,6 +355,7 @@ shots[64]['chars'] = [P('leo', EDGE, 'worried', [[0, 'keep', 'worried', {'look':
 shots[64]['cam'] = C((10, EDGE[1]-16, 6), (12, EDGE[1]-22, 14), (0, EDGE[1], 6), (0, 380, 20), 22, 'far')
 shots[86]['chars'] = [P('leo', (FT[0]-3.5, FY-4.5), 'awe', [[0, 'keep', 'curious', {'look': [FT[0]-0.5, FY+0.2, 2.5]}], ['w:handprint', 'reach', 'awe']], rz=[FT[0]-0.5, FY+0.2])]
 shots[86]['cam'] = C((FT[0]-11, FY-12, 5.5), (FT[0]-9, FY-10, 5), (FT[0]-1.5, FY, 3.0), None, 24, 'med'); shots[86].pop('insert', None)
+shots[11]['cam'] = C((10, 14, 8), (9, 12.5, 7.6), (4, 2, 4.4), None, 22, 'wide')   # v2 final: the WIDE_ROOM preset sat inside a wall (grey frames)
 shots[17]['cam'] = C((3, 12, 6), (2, 10, 5.6), (-2, 3, 4.6), None, 24, 'med')     # lid rusted shut (v1: camera was inside the wall)
 # 5) mom crying in the kitchen: her own clear shot (dad + TV in the next one)
 for _c in shots[8]['chars']:

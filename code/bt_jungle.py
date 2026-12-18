@@ -307,8 +307,12 @@ def _clear_cam():
         for o in bpy.data.objects:
             if o.type not in ('MESH', 'EMPTY') or not o.get('world') and not o.name.startswith(('jtree', 'jplant', 'jedge', 'jrock', 'rrock', 'rplant', 'bigtree', 'root')): continue
             if o.name.startswith(('jg_', 'rav_floor', 'river', 'bank', 'jfence', 'jhouse', 'decal', 'flatstone', 'roundstone', 'foam', 'rope', 'trapnet', 'rav_net', 'grock', 'rain_')): continue
-            lc = sum((mathutils.Vector(v) for v in o.bound_box), mathutils.Vector())/8
-            bb = [o.matrix_world @ mathutils.Vector(v) for v in o.bound_box]; ctr = o.matrix_world @ lc; r = max((v-ctr).length for v in bb)
+            if o.type == 'EMPTY' and o.instance_type == 'COLLECTION' and o.instance_collection:   # placed glb models (W.place): size from the instanced meshes
+                pts = [ob.matrix_world @ mathutils.Vector(v) for ob in o.instance_collection.all_objects if ob.type == 'MESH' for v in ob.bound_box]
+                if not pts: continue
+            else: pts = [mathutils.Vector(v) for v in o.bound_box]
+            lc = sum(pts, mathutils.Vector())/len(pts)
+            bb = [o.matrix_world @ v for v in pts]; ctr = o.matrix_world @ lc; r = max((v-ctr).length for v in bb)
             if r > 40: continue
             L.append((o, lc, r))
         STATE['clr'] = L
@@ -316,6 +320,11 @@ def _clear_cam():
     for o, lc, r in STATE['clr']:
         ctr = o.matrix_world @ lc; d = ctr-p; along = d.dot(fwd); off = (d-fwd*along).length
         hide = d.length-r < 3.5 or (0 < along < 14 and off < r*0.9+0.8)
+        if o.name.startswith(('jtree', 'bigtree')) is False and o.name.startswith('jtree') or o.name.startswith('jtree'):   # a trunk in front of the lens (top-down test: trunk base inside a narrow cone, first 20 units)
+            f2 = mathutils.Vector((fwd.x, fwd.y)); 
+            if f2.length > 0.2:
+                f2.normalize(); b = mathutils.Vector((o.location.x-p.x, o.location.y-p.y)); al = b.dot(f2); lat = abs(b.x*f2.y-b.y*f2.x)
+                hide = hide or (0 < al < 20 and lat < 3.0+al*0.22)
         if o.hide_render != hide: o.hide_render = hide; o.hide_viewport = hide
 
 def frame(t, sh, cam=None):
