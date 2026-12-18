@@ -31,7 +31,7 @@ def cam(xy,d=8,h=5,z=3.55,x=-1.6,l=22):
 def dance(name,xy,slug,face='joy',speed=1):
  return av(name,xy,[[0,'dance',face,dict(slug=slug,speed=speed)]])
 G=(-1.0,-.6)
-add(0,2,'Leo',C((-13,19,9),(-10,15,6),(-2.6,1.2,3),None,21,'wide'),[av('leo',LEO,[[0,'read','sneaky'],[.55,'present','smug']],prop='phone',propShow='always')],['pop:0.22@0.46'])
+add(0,2,'Leo',C((-12,17,8),(-9,14,6),(-2.6,1.2,3),None,21,'wide'),[av('leo',LEO,[[0,'read','sneaky'],[.55,'present','smug']],prop='phone',propShow='always')],['pop:0.22@0.46'])
 add(2,4,'Leo',dict(ecu(LEO,d=6.4),whipOut=W_OUT),[av('leo',LEO,[[0,'hush','wink'],[.62,'nod','happy']])])
 add(4,6,'Mom',dict(ecu(MOM,d=6.6)),[av('mom',MOM,[[0,'gasp','shocked'],[.43,'shake','angry']])],['whoosh:0.25@0'])
 add(6,8,'Mom',cam(MOM,10.7,4,3.2,2),[av('mom',MOM,[[0,'point','angry'],[.6,'cross','grumpy']])])
@@ -46,13 +46,14 @@ add(22,24,'Grandpa',cam(G,9,3.2,3.55,2.1),[av('grandpa',G,[[0,'phoneup','excited
 add(24,28,'Grandpa',cam(G,11,3.6,2.9,-3,21),[dance('grandpa',G,'electro_shuffle')],['whoosh:0.3@0'])
 add(28,32,'Grandpa',cam(G,10,5,3,3.3,20),[dance('grandpa',G,'hype_dance','laugh')])
 add(32,35,'Mom & Dad',C((-2,11,4),(2,10,4.6),(0,-1,3),None,18,'wide'),[dance('mom',(-2.25,-1),'floss_dance'),dance('dad',(2.25,-1),'fist_pump_house_jack_dance')])
-add(35,38,'Party time',C((2,15,7),(-2,14,6),(0,0,2.8),None,18,'wide'),[dance('grandpa',(0,2),'late_night_shuffle'),dance('mia',(-4.1,-1),'victory_dance'),dance('dad',(4.1,-1),'robot_dance')])
+add(35,38,'Party time',C((2,16,6),(-2,15,5),(0,0,2.8),None,18,'wide'),[dance('grandpa',(0,1),'late_night_shuffle'),dance('mia',(-4.1,-1),'victory_dance'),dance('dad',(4.1,-1),'robot_dance')])
 add(38,40,'Leo',ecu(LEO,d=6.2),[av('leo',LEO,[[0,'gasp','shocked'],[.5,'keep','deadpan']])],['crickets:0.25@0.2'])
 out, durs = [], []
 for s in shots:
     k0, k1 = s.pop('k'); t0 = 0.0 if k0 == 0 else B(k0); d = round(B(k1)-t0, 3)
     s.setdefault('props', []); s['sfx'] = [x for x in s.get('sfx', []) if ':0.0@' not in x]
     s['dur'] = d; s['line'] = ''; s['caption'] = False; s.setdefault('look', 'pov_warm')
+    s['midnightMix'] = True; s['beatDrop'] = 24 <= k0 < 38
     out.append(s); durs.append(d)
 durs[-1] = round(20-sum(durs[:-1]), 3); out[-1]['dur'] = durs[-1]   # end exactly with the sound
 story = {'title': 'One Beat at Midnight', 'slug': 'midnight01', 'fps': 24, 'size': [450, 800], 'samples': 3, 'gpuSamples': 32,
