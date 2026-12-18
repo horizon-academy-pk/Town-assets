@@ -52,13 +52,13 @@
    "label": "Leo",
    "cam": {
     "p0": [
-     -13,
-     19,
-     9
+     -12,
+     17,
+     8
     ],
     "p1": [
-     -10,
-     15,
+     -9,
+     14,
      6
     ],
     "l0": [
@@ -109,7 +109,9 @@
    "dur": 1.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": false
   },
   {
    "label": "Leo",
@@ -174,7 +176,9 @@
    "dur": 1.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": false
   },
   {
    "label": "Mom",
@@ -236,7 +240,9 @@
    "dur": 1.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": false
   },
   {
    "label": "Mom",
@@ -295,7 +301,9 @@
    "dur": 1.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": false
   },
   {
    "label": "Dad",
@@ -355,7 +363,9 @@
    "dur": 1.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": false
   },
   {
    "label": "Dad",
@@ -413,7 +423,9 @@
    "dur": 1.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": false
   },
   {
    "label": "Mia",
@@ -473,7 +485,9 @@
    "dur": 1.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": false
   },
   {
    "label": "Mia",
@@ -536,7 +550,9 @@
    "dur": 1.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": false
   },
   {
    "label": "Grandpa",
@@ -597,7 +613,9 @@
    "dur": 1.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": false
   },
   {
    "label": "Grandpa",
@@ -659,7 +677,9 @@
    "dur": 1.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": false
   },
   {
    "label": "Grandpa",
@@ -720,7 +740,9 @@
    "dur": 1.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": false
   },
   {
    "label": "Grandpa",
@@ -783,7 +805,9 @@
    "dur": 1.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": false
   },
   {
    "label": "Grandpa",
@@ -843,7 +867,9 @@
    "dur": 2.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": true
   },
   {
    "label": "Grandpa",
@@ -901,7 +927,9 @@
    "dur": 2.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": true
   },
   {
    "label": "Mom & Dad",
@@ -979,20 +1007,22 @@
    "dur": 1.5,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": true
   },
   {
    "label": "Party time",
    "cam": {
     "p0": [
      2,
-     15,
-     7
+     16,
+     6
     ],
     "p1": [
      -2,
-     14,
-     6
+     15,
+     5
     ],
     "l0": [
      0,
@@ -1014,7 +1044,7 @@
      "id": "grandpa",
      "cast": "grandpa",
      "x": 0,
-     "y": 2,
+     "y": 1,
      "face": "joy",
      "act": [
       [
@@ -1077,7 +1107,9 @@
    "dur": 1.5,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": true
   },
   {
    "label": "Leo",
@@ -1139,7 +1171,9 @@
    "dur": 1.0,
    "line": "",
    "caption": false,
-   "look": "pov_warm"
+   "look": "pov_warm",
+   "midnightMix": true,
+   "beatDrop": false
   }
  ],
  "kind": "pov",
