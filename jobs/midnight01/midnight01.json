@@ -1,0 +1,1162 @@
+{
+ "title": "One Beat at Midnight",
+ "slug": "midnight01",
+ "fps": 24,
+ "size": [
+  450,
+  800
+ ],
+ "samples": 3,
+ "gpuSamples": 32,
+ "set": "pov_home",
+ "look": "pov_warm",
+ "cast": {
+  "leo": {
+   "avatar": "pov_kid",
+   "facekit": {
+    "iris": "#3a7ad0",
+    "freckles": true
+   }
+  },
+  "mom": {
+   "avatar": "pov_mom",
+   "facekit": {
+    "iris": "#3a8a6a",
+    "lashes": true
+   }
+  },
+  "dad": {
+   "avatar": "pov_dad",
+   "facekit": {
+    "iris": "#5a3a20",
+    "brow": "#1a1410"
+   }
+  },
+  "grandpa": {
+   "avatar": "pov_grandpa",
+   "facekit": {
+    "iris": "#5a4a3a"
+   }
+  },
+  "mia": {
+   "avatar": "pov_sister",
+   "facekit": {
+    "iris": "#6a4a2a",
+    "lashes": true,
+    "freckles": true
+   }
+  }
+ },
+ "shots": [
+  {
+   "label": "Leo",
+   "cam": {
+    "p0": [
+     -13,
+     19,
+     9
+    ],
+    "p1": [
+     -10,
+     15,
+     6
+    ],
+    "l0": [
+     -2.6,
+     1.2,
+     3
+    ],
+    "l1": [
+     -2.6,
+     1.2,
+     3
+    ],
+    "lens": 21,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -2.6,
+     "y": 1.2,
+     "face": "sneaky",
+     "act": [
+      [
+       0,
+       "read",
+       "sneaky"
+      ],
+      [
+       0.55,
+       "present",
+       "smug"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam",
+     "prop": "phone",
+     "propShow": "always"
+    }
+   ],
+   "sfx": [
+    "pop:0.22@0.46"
+   ],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Leo",
+   "cam": {
+    "p0": [
+     -2.6,
+     7.6000000000000005,
+     4.7
+    ],
+    "p1": [
+     -2.6,
+     6.448,
+     4.65
+    ],
+    "l0": [
+     -2.6,
+     1.2,
+     4.5
+    ],
+    "l1": [
+     -2.6,
+     1.2,
+     4.5
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "close",
+    "ease": "inout",
+    "noFix": true,
+    "whipOut": {
+     "deg": 70,
+     "dur": 0.22,
+     "dir": 1
+    }
+   },
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -2.6,
+     "y": 1.2,
+     "face": "wink",
+     "act": [
+      [
+       0,
+       "hush",
+       "wink"
+      ],
+      [
+       0.62,
+       "nod",
+       "happy"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    }
+   ],
+   "sfx": [],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Mom",
+   "cam": {
+    "p0": [
+     -6.0,
+     5.3999999999999995,
+     4.7
+    ],
+    "p1": [
+     -6.0,
+     4.211999999999999,
+     4.65
+    ],
+    "l0": [
+     -6.0,
+     -1.2,
+     4.5
+    ],
+    "l1": [
+     -6.0,
+     -1.2,
+     4.5
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "close",
+    "ease": "inout",
+    "noFix": true
+   },
+   "chars": [
+    {
+     "id": "mom",
+     "cast": "mom",
+     "x": -6.0,
+     "y": -1.2,
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "gasp",
+       "shocked"
+      ],
+      [
+       0.43,
+       "shake",
+       "angry"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    }
+   ],
+   "sfx": [
+    "whoosh:0.25@0"
+   ],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Mom",
+   "cam": {
+    "p0": [
+     -4.0,
+     9.5,
+     4
+    ],
+    "p1": [
+     -6.8,
+     7.894999999999999,
+     3.6
+    ],
+    "l0": [
+     -6.0,
+     -1.2,
+     3.2
+    ],
+    "l1": [
+     -6.0,
+     -1.2,
+     3.2
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "mom",
+     "cast": "mom",
+     "x": -6.0,
+     "y": -1.2,
+     "face": "angry",
+     "act": [
+      [
+       0,
+       "point",
+       "angry"
+      ],
+      [
+       0.6,
+       "cross",
+       "grumpy"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    }
+   ],
+   "sfx": [],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Dad",
+   "cam": {
+    "p0": [
+     5.6,
+     5.3,
+     4.7
+    ],
+    "p1": [
+     5.6,
+     4.1659999999999995,
+     4.65
+    ],
+    "l0": [
+     5.6,
+     -1.0,
+     4.5
+    ],
+    "l1": [
+     5.6,
+     -1.0,
+     4.5
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "close",
+    "ease": "inout",
+    "noFix": true
+   },
+   "chars": [
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": 5.6,
+     "y": -1.0,
+     "face": "thinking",
+     "act": [
+      [
+       0,
+       "think",
+       "thinking"
+      ],
+      [
+       0.52,
+       "nod",
+       "smug"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    }
+   ],
+   "sfx": [],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Dad",
+   "cam": {
+    "p0": [
+     3.5999999999999996,
+     10.0,
+     3.8
+    ],
+    "p1": [
+     6.3999999999999995,
+     8.35,
+     3.4
+    ],
+    "l0": [
+     5.6,
+     -1.0,
+     3
+    ],
+    "l1": [
+     5.6,
+     -1.0,
+     3
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": 5.6,
+     "y": -1.0,
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "dance",
+       "joy",
+       {
+        "slug": "robot_dance",
+        "speed": 1.15
+       }
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    }
+   ],
+   "sfx": [],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Mia",
+   "cam": {
+    "p0": [
+     8.0,
+     4.799999999999999,
+     5
+    ],
+    "p1": [
+     10.24,
+     3.569999999999999,
+     4.6
+    ],
+    "l0": [
+     9.6,
+     -3.4,
+     3.8
+    ],
+    "l1": [
+     9.6,
+     -3.4,
+     3.8
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "mia",
+     "cast": "mia",
+     "x": 9.6,
+     "y": -3.4,
+     "face": "laugh",
+     "act": [
+      [
+       0,
+       "laugh",
+       "laugh"
+      ],
+      [
+       0.58,
+       "selfie",
+       "wink"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam",
+     "prop": "phone"
+    }
+   ],
+   "sfx": [],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Mia",
+   "cam": {
+    "p0": [
+     11.4,
+     3.6,
+     5
+    ],
+    "p1": [
+     8.879999999999999,
+     2.5500000000000003,
+     4.6
+    ],
+    "l0": [
+     9.6,
+     -3.4,
+     4.12
+    ],
+    "l1": [
+     9.6,
+     -3.4,
+     4.12
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "mia",
+     "cast": "mia",
+     "x": 9.6,
+     "y": -3.4,
+     "face": "troll",
+     "act": [
+      [
+       0,
+       "selfie",
+       "troll"
+      ],
+      [
+       0.5,
+       "selfie",
+       "smug"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam",
+     "prop": "phone",
+     "propShow": "always"
+    }
+   ],
+   "sfx": [
+    "camera_shutter:0.35@0.48"
+   ],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Grandpa",
+   "cam": {
+    "p0": [
+     -2.6,
+     6.6,
+     4.4
+    ],
+    "p1": [
+     -0.3599999999999999,
+     4.949999999999999,
+     4.0
+    ],
+    "l0": [
+     -1.0,
+     -4.4,
+     3.15
+    ],
+    "l1": [
+     -1.0,
+     -4.4,
+     3.15
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -1.0,
+     "y": -4.4,
+     "face": "grumpy",
+     "act": [
+      [
+       0,
+       "cross",
+       "grumpy"
+      ],
+      [
+       0.52,
+       "think",
+       "thinking"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam",
+     "sit": true,
+     "z": 0.3
+    }
+   ],
+   "sfx": [],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Grandpa",
+   "cam": {
+    "p0": [
+     -1.0,
+     2.8,
+     4.05
+    ],
+    "p1": [
+     -1.0,
+     1.5039999999999996,
+     4.0
+    ],
+    "l0": [
+     -1.0,
+     -4.4,
+     3.85
+    ],
+    "l1": [
+     -1.0,
+     -4.4,
+     3.85
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "close",
+    "ease": "inout",
+    "noFix": true
+   },
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -1.0,
+     "y": -4.4,
+     "face": "confused",
+     "act": [
+      [
+       0,
+       "shake",
+       "confused"
+      ],
+      [
+       0.55,
+       "keep",
+       "smug"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam",
+     "sit": true,
+     "z": 0.3
+    }
+   ],
+   "sfx": [],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Grandpa",
+   "cam": {
+    "p0": [
+     -2.6,
+     7.4,
+     5.1
+    ],
+    "p1": [
+     -0.3599999999999999,
+     6.2,
+     4.699999999999999
+    ],
+    "l0": [
+     -1.0,
+     -0.6,
+     3.7
+    ],
+    "l1": [
+     -1.0,
+     -0.6,
+     3.7
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -1.0,
+     "y": -0.6,
+     "face": "thinking",
+     "act": [
+      [
+       0,
+       "read",
+       "thinking"
+      ],
+      [
+       0.58,
+       "present",
+       "wink"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam",
+     "prop": "phone",
+     "propShow": "always"
+    }
+   ],
+   "sfx": [],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Grandpa",
+   "cam": {
+    "p0": [
+     1.1,
+     8.4,
+     3.2
+    ],
+    "p1": [
+     -1.84,
+     7.05,
+     2.8000000000000003
+    ],
+    "l0": [
+     -1.0,
+     -0.6,
+     3.55
+    ],
+    "l1": [
+     -1.0,
+     -0.6,
+     3.55
+    ],
+    "lens": 22,
+    "dist": 1.0,
+    "size": "med",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -1.0,
+     "y": -0.6,
+     "face": "excited",
+     "act": [
+      [
+       0,
+       "phoneup",
+       "excited"
+      ],
+      [
+       0.52,
+       "cheer",
+       "joy"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam",
+     "prop": "phone",
+     "propShow": "always"
+    }
+   ],
+   "sfx": [
+    "pop:0.3@0"
+   ],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Grandpa",
+   "cam": {
+    "p0": [
+     -4.0,
+     10.4,
+     3.6
+    ],
+    "p1": [
+     0.20000000000000018,
+     8.75,
+     3.2
+    ],
+    "l0": [
+     -1.0,
+     -0.6,
+     2.9
+    ],
+    "l1": [
+     -1.0,
+     -0.6,
+     2.9
+    ],
+    "lens": 21,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -1.0,
+     "y": -0.6,
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "dance",
+       "joy",
+       {
+        "slug": "electro_shuffle",
+        "speed": 1
+       }
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    }
+   ],
+   "sfx": [
+    "whoosh:0.3@0"
+   ],
+   "allowFloor": true,
+   "props": [],
+   "dur": 2.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Grandpa",
+   "cam": {
+    "p0": [
+     2.3,
+     9.4,
+     5
+    ],
+    "p1": [
+     -2.3200000000000003,
+     7.9,
+     4.6
+    ],
+    "l0": [
+     -1.0,
+     -0.6,
+     3
+    ],
+    "l1": [
+     -1.0,
+     -0.6,
+     3
+    ],
+    "lens": 20,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": -1.0,
+     "y": -0.6,
+     "face": "laugh",
+     "act": [
+      [
+       0,
+       "dance",
+       "laugh",
+       {
+        "slug": "hype_dance",
+        "speed": 1
+       }
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    }
+   ],
+   "sfx": [],
+   "allowFloor": true,
+   "props": [],
+   "dur": 2.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Mom & Dad",
+   "cam": {
+    "p0": [
+     -2,
+     11,
+     4
+    ],
+    "p1": [
+     2,
+     10,
+     4.6
+    ],
+    "l0": [
+     0,
+     -1,
+     3
+    ],
+    "l1": [
+     0,
+     -1,
+     3
+    ],
+    "lens": 18,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "mom",
+     "cast": "mom",
+     "x": -2.25,
+     "y": -1,
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "dance",
+       "joy",
+       {
+        "slug": "floss_dance",
+        "speed": 1
+       }
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    },
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": 2.25,
+     "y": -1,
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "dance",
+       "joy",
+       {
+        "slug": "fist_pump_house_jack_dance",
+        "speed": 1
+       }
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    }
+   ],
+   "sfx": [],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.5,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Party time",
+   "cam": {
+    "p0": [
+     2,
+     15,
+     7
+    ],
+    "p1": [
+     -2,
+     14,
+     6
+    ],
+    "l0": [
+     0,
+     0,
+     2.8
+    ],
+    "l1": [
+     0,
+     0,
+     2.8
+    ],
+    "lens": 18,
+    "dist": 1.0,
+    "size": "wide",
+    "ease": "inout"
+   },
+   "chars": [
+    {
+     "id": "grandpa",
+     "cast": "grandpa",
+     "x": 0,
+     "y": 2,
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "dance",
+       "joy",
+       {
+        "slug": "late_night_shuffle",
+        "speed": 1
+       }
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    },
+    {
+     "id": "mia",
+     "cast": "mia",
+     "x": -4.1,
+     "y": -1,
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "dance",
+       "joy",
+       {
+        "slug": "victory_dance",
+        "speed": 1
+       }
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    },
+    {
+     "id": "dad",
+     "cast": "dad",
+     "x": 4.1,
+     "y": -1,
+     "face": "joy",
+     "act": [
+      [
+       0,
+       "dance",
+       "joy",
+       {
+        "slug": "robot_dance",
+        "speed": 1
+       }
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    }
+   ],
+   "sfx": [],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.5,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  },
+  {
+   "label": "Leo",
+   "cam": {
+    "p0": [
+     -2.6,
+     7.4,
+     4.7
+    ],
+    "p1": [
+     -2.6,
+     6.284,
+     4.65
+    ],
+    "l0": [
+     -2.6,
+     1.2,
+     4.5
+    ],
+    "l1": [
+     -2.6,
+     1.2,
+     4.5
+    ],
+    "lens": 26,
+    "dist": 1.0,
+    "size": "close",
+    "ease": "inout",
+    "noFix": true
+   },
+   "chars": [
+    {
+     "id": "leo",
+     "cast": "leo",
+     "x": -2.6,
+     "y": 1.2,
+     "face": "shocked",
+     "act": [
+      [
+       0,
+       "gasp",
+       "shocked"
+      ],
+      [
+       0.5,
+       "keep",
+       "deadpan"
+      ]
+     ],
+     "rz": "cam",
+     "look": "cam"
+    }
+   ],
+   "sfx": [
+    "crickets:0.25@0.2"
+   ],
+   "allowFloor": true,
+   "props": [],
+   "dur": 1.0,
+   "line": "",
+   "caption": false,
+   "look": "pov_warm"
+  }
+ ],
+ "kind": "pov",
+ "musicFile": "midnight.mp3",
+ "musicStart": 0.0,
+ "musicVol": 0.8,
+ "sfxVol": 0.3,
+ "fadeOut": 0.3,
+ "lufs": -14,
+ "camPace": 1.0,
+ "povText": {
+  "lines": [
+   "POV: One beat",
+   "at midnight"
+  ],
+  "hot": [],
+  "hotAt": 99,
+  "y": 300
+ }
+}
