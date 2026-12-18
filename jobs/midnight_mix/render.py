@@ -12,7 +12,7 @@ def render(files):
  Path("fr").mkdir(exist_ok=True)
  sp.run(["python","song.py"],check=True)
  sp.run(["node","run.cjs"],check=True)
- sp.run("ffmpeg -loglevel error -framerate 24 -i fr/%04d.jpg -i mix.wav -vcodec libx264 -pix_fmt yuv420p -preset fast -crf 16 -acodec aac -b:a 192k -movflags +faststart Midnight_Mix.mp4".split(),check=True)
+ sp.run("ffmpeg -loglevel error -framerate 24 -i fr/%04d.jpg -i mix.wav -vcodec libx264 -pix_fmt yuv420p -preset fast -crf 18 -acodec aac -b:a 192k -movflags +faststart Midnight_Mix.mp4".split(),check=True)
  return Path('Midnight_Mix.mp4').read_bytes()
 if __name__=='__main__':
  with modal.enable_output(),app.run():
