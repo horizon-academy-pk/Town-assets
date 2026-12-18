@@ -124,7 +124,9 @@ def process(f):
   if last:title(last,y+106,105,G)
  if t<20.22 or t>112.61:im=im.point([int(v*min(1,(t-19.99)/.22,(113-t)/.39)) for v in range(256)]*3)
  im.save('treated/%04d.jpg'%f,quality=98,subsampling=0)
-with Pool(4) as p:p.map(process,range(600,3390))
+if __name__!='__main__':raise SystemExit
+import multiprocessing
+with multiprocessing.get_context('fork').Pool(4) as p:p.map(process,range(600,3390))
 S=48000
 m=np.zeros((113*S,2));rng=np.random.default_rng(6)
 def put(t,a,p=0):
