@@ -1,0 +1,44 @@
+name: Resolve continuation
+on:
+  push:
+    branches: [resolve-documentary-final-v1]
+    paths: [jobs/resolvefinal/finish.py]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            jobs/resolvefinal
+            sfx/army
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50378906232
+          pattern: movie-*
+          merge-multiple: true
+          path: raw
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core python3-numpy python3-pil python3-scipy
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/BarlowCondensed-Bold.ttf" -o type.ttf || cp /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf type.ttf
+      - run: |
+          /usr/bin/python3 jobs/resolvefinal/finish.py
+          ffmpeg -loglevel error -framerate 30 -start_number 600 -i treated/%04d.jpg -ss 20 -i Score.wav -vf 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p' -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:v libx264 -crf 15 -preset fast -c:a aac -b:a 224k -movflags +faststart Continuation.mp4
+          ffprobe -v error -show_entries stream=codec_name,duration,width,height,nb_frames Continuation.mp4
+          ffmpeg -v error -xerror -i Continuation.mp4 -vf 'fps=1/4,scale=160:-2,tile=6x4' -frames:v 1 review.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolve-continuation
+          path: |
+            Continuation.mp4
+            Score.wav
+            review.jpg
+          retention-days: 21
+          compression-level: 0
