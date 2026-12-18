@@ -1,0 +1,48 @@
+name: One Lie Up - 20 Blender CPU shots
+on:
+  push:
+    branches: [one-lie-up-cpu-01]
+    paths: [.github/workflows/one-lie.yml, jobs/onelie/scene.py]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shot: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            jobs/onelie
+            code
+            anims
+            avatars/pov_kid
+            avatars/pov_sister
+            avatars/pov_dad
+            avatars/pov_grandpa
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Blender and animation libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
+          pip install -q bpy==5.3.0 numpy scipy pillow lz4 zstandard
+      - name: Render 72 frames in Cycles CPU
+        working-directory: jobs/onelie
+        run: |
+          python -u scene.py ${{ matrix.shot }} > render.log 2>&1 || { tail -40 render.log; exit 1; }
+          tail -6 render.log
+          test "$(ls fr/*.jpg | wc -l)" -eq 72
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.shot }}
+          path: jobs/onelie/fr/*.jpg
+          retention-days: 2
+          compression-level: 0
