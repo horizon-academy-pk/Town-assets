@@ -1,0 +1,130 @@
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js"}}</script><script type=module>
+import * as T from 'three'
+import {RoundedBoxGeometry as R} from './three/examples/jsm/geometries/RoundedBoxGeometry.js'
+const W=720,H=1280, {sin,cos,PI:P,abs,pow}=Math,S=new T.Scene(),cam=new T.PerspectiveCamera(43,W/H,.05,65),r=new T.WebGLRenderer({antialias:true}),out=document.createElement('canvas'),ctx=out.getContext('2d')
+out.width=W;out.height=H;r.setSize(W,H);S.background=new T.Color(0x1b1747)
+function obj(p,o,x,y,z){p.add(o);o.position.set(x,y,z);return o}
+const g=(p,x=0,y=0,z=0)=>obj(p,new T.Group(),x,y,z),mats={},geo={}
+function mesh(p,shape,c,x,y,z){return obj(p,new T.Mesh(shape,typeof c=='object'?c:mats[c]??=new T.MeshStandardMaterial({color:c})),x,y,z)}
+function box(p,c,x,y,z,a,b,d,k=0){let id=[a,b,d,k];return mesh(p,geo[id]??=k?new R(a,b,d,1,k):new T.BoxGeometry(a,b,d),c,x,y,z)}
+function ball(p,c,x,y,z,a,b=a,d=a){let o=mesh(p,geo.ball??=new T.SphereGeometry(1,20,14),c,x,y,z);o.scale.set(a,b,d);return o}
+const lit=color=>new T.MeshBasicMaterial({color}),gold=lit('#ffcb49'),cyan=lit('#4fffff'),pink=lit('#ff408c'),white='#fffbef',dark='#19142a',skin='#ffbb80'
+function tex(n){let a=document.createElement('canvas');a.width=a.height=n;let map=new T.CanvasTexture(a);map.colorSpace=T.SRGBColorSpace;return [a.getContext('2d'),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false})]}
+let [sh,mat]=tex(128),gr=sh.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#100724cc');gr.addColorStop(1,'#10072400');sh.fillStyle=gr;sh.fillRect(0,0,128,128)
+function shadow(p,x,y,z,w,d){mesh(p,new T.PlaneGeometry(w,d),mat,x,y,z).rotation.x=-P/2}
+let fill=obj(S,new T.HemisphereLight(0xffedff,0xffb7c4,1.85),0,6,0),key=obj(S,new T.DirectionalLight(0xffe4c6,2.05),4,7,4),rim=obj(S,new T.DirectionalLight(0x68dfff,3.5),-4,4,-4),disco=obj(S,new T.PointLight(0xff2266,0,14,1.4),4,4,2)
+for(let i=-11;i<=11;i++)box(S,i%2?'#986455':'#a57160',0,-.11,i*.74,24,.22,.73)
+box(S,'#3b386f',0,4,-6,26,10,.3)
+for(let x of [-9,9])box(S,'#473566',x,4,0,.2,10,20)
+for(let i=-2;i<=2;i++){
+let x=i*3.5;box(S,'#241f54',x,4.6,-5.7,3.44,6.8,.21);box(S,'#433b88',x,5,-5.58,3.2,5.6,.08)
+for(let j=0;j<3;j++){let h=2+sin(i*21+j*5)*1.25;box(S,'#1a214a',x+j-1,2+h/2,-5.45,.95,h,.1);for(let k=0;k<h*3-1;k++)box(S,k%3?gold:cyan,x+j-1+.18*cos(k*7),2.24+k*.33,-5.37,.2,.12,.02)}
+box(S,'#211c41',x,5,-5.32,.1,6,.11);box(S,'#211c41',x,4,-5.32,3.4,.12,.11)
+}
+ball(S,lit('#fff7c2'),1.7,6,-5.25,.67)
+for(let i=0;i<39;i++)ball(S,i%2?pink:gold,(i-19)*.45,6.9-.65*cos(i*.42),-5,.075)
+box(S,'#884658',0,.68,-3.8,10,1.2,2,.19);box(S,'#cc5863',0,1.6,-4.56,10,2,.6,.25)
+for(let i=-2;i<=2;i++)box(S,'#ff815f',2*i,1.17,-3.58,1.98,.55,1.72,.18)
+for(let s of [-1,1]){
+box(S,'#ffbd36',s*3.6,1.99,-3.81,1.4,1.26,.5,.19).rotation.z=s*.2
+box(S,dark,s*5.7,2.4,-2.5,.12,4.8,.12);mesh(S,new T.CylinderGeometry(.6,.94,1,16),gold,s*5.7,4.6,-2.5)
+for(let j=0;j<6;j++)ball(S,'#209b80',s*6.6,2+j*.34,-2,.47,1,.35).rotation.z=sin(j*9)
+box(S,'#ffa950',s*6.6,.8,-2,1.3,1.6,1.3,.16)}
+box(S,'#15657a',0,.01,0,12,.04,6,.02);for(let z of [-2.7,2.7])box(S,'#5aadb0',0,.035,z,11.6,.01,.1)
+let cast=[]
+function actor(i,shirt,hair,jean){
+let root=g(S),body=g(root,0,1.56),head=g(body,0,2.04),arms=[],legs=[],[f,ft]=tex(512)
+shadow(root,0,.048,0,3.7,2)
+box(body,shirt,0,.78,0,1.84,1.66,.98,.095)
+box(body,dark,0,.09,0,1.76,.19,1,.04)
+box(body,white,0,.9,.5,.61,1.34,.04)
+box(body,skin,0,1.56,.51,.42,.19,.05,.04)
+box(body,'#e49632',0,.09,.52,.35,.17,.05)
+box(head,skin,0,.36,0,1.84,1.68,1.58,.31)
+mesh(head,new T.PlaneGeometry(1.63,1.41),ft,0,.32,.796)
+let girl=i==1||i==3
+if(girl)box(head,hair,0,.22,-.52,2.21,2.5,1.32,.35)
+if(i!=4){box(head,hair,0,1,0,2.02,.68,1.88,.27)
+for(let k=-3;k<=3;k++){let tuft=box(head,k%2?hair:[0xffc233,0xf2ac45,0x302338,0x994028][i],k*.275,1.15+.14*cos(4*k),.66,.48,.64+.26*cos(5*k),.69,.15);tuft.rotation.z=-.52+.36*sin(k*2)}
+}else{box(head,hair,0,.96,-.42,2.01,.59,1.06,.21);for(let s of [-1,1])box(head,hair,s*.22,.02,.86,.47,.17,.11,.06).rotation.z=-s*.19}
+for(let s of [-1,1]){
+box(head,hair,s*.88,.73,.05,.31,.87,1.38,.12)
+if(i==3)ball(head,hair,s*1.18,.67,-.3,.52,.79,.57)
+if(!i||i==4){box(head,white,s*1.04,.37,.06,.32,.97,.85,.15);box(head,i?pink:cyan,s*1.205,.38,.07,.042,.62,.5,.02);box(head,white,s*.85,1.33,-.1,.17,.54,.36,.07)}
+let a=g(body,s*1.34,1.32);arms.push(a)
+box(a,shirt,0,-.38,0,.84,1.39,.96,.09);box(a,white,0,-.92,0,.86,.16,.97,.045);box(a,skin,0,-1.32,0,.79,.65,.87,.12)
+let l=g(body,s*.47,0);legs.push(l);box(l,jean,0,-.67,0,.88,1.38,.91,.07);box(l,white,0,-1.33,.1,.91,.45,1.17,.09);box(l,shirt,0,-1.34,.1,.92,.13,1.18,.04)
+box(body,shirt,s*.57,.5,.514,.47,.4,.08,.035);box(body,white,s*.56,.62,.568,.43,.046,.028)
+}
+if(i==0||i==4)box(head,white,0,1.55,-.1,1.82,.14,.36,.06)
+if(i==3){let phone=g(arms[0],0,-1.49,.43);box(phone,'#b357ed',0,0,0,.68,.19,1.25,.09);for(let k=0;k<2;k++)ball(phone,dark,.17,-.091,.45-.22*k,.092)}
+cast.push({root,body,head,arms,legs,f,ft})
+}
+actor(0,'#2878ce','#ffda53','#243053');actor(1,'#ee4775','#ffd270','#532456');actor(2,'#292a49','#291d22','#20203a');actor(3,'#9b48e1','#632c23','#384090');actor(4,'#ff8326','#ecebf8','#414261')
+function face(i,mood,m,blink,b){
+let {f:c,ft}=cast[i];c.clearRect(0,0,512,512)
+function el(x,y,w,h,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,0,0,7);c.fill()}
+function line(x,y,a,b,u,v,w=14,col='#23132a'){c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(a,b,u,v);c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.stroke()}
+let happy=mood==1,angry=mood==2,shock=mood==3
+for(let s of [-1,1]){
+let x=256+s*134,y=205;el(x,304,53,22,'#f17c695c')
+if(i==0||i==3)for(let k=-1;k<2;k++)el(x+k*21,301+9*(k%2),5,6,'#b66343')
+if(blink||happy&&b%4<1.4)line(x-49,220,x,blink?235:143,x+49,220,17)
+else{let h=shock?84:68;el(x,y,61,h,'white');el(x-s*9,y,shock?31:45,shock?44:62,'#241829');el(x-s*9,y,shock?26:39,shock?39:55,i<2?'#2589cb':'#914b2a');el(x-s*9,y-8,29,43,'#17132b');el(x-12,y-29,15,17,'white');el(x+15,y+15,7,7,'white')}
+let q=angry?35:shock?-18:4;line(x-s*53,100+q,x,shock?21:65,x+s*52,88-q,20,i==4?'#fff':'#482431')
+}
+let y=i==4?389:358
+if(shock||angry){el(256,y,42+30*m,29+46*m,'#30152a');el(256,y+19+25*m,26+16*m,9+10*m,'#fa6269')}
+else{let h=18+94*m; c.beginPath();c.moveTo(158,y-13);c.quadraticCurveTo(256,y+18,354,y-13);c.bezierCurveTo(327,y+h,185,y+h,158,y-13);c.fillStyle='#30152a';c.fill();if(m>.32){line(182,y+3,256,y+21,330,y+3,18,'white');el(256,y+h*.57,39*m,14*m,'#ff687c')}}
+if(i==4&&b>=24){for(let s of [-1,1]){c.fillStyle='#1a1235';c.fillRect(154+s*122,127,204,143);line(190+s*122,226,224+s*122,192,263+s*122,154,16,'#59f3ff')}c.fillRect(20,135,470,29)}
+ft.map.needsUpdate=true
+}
+let desk=g(S,0,0,1.72),pads=[],records=[]
+box(desk,dark,0,1,0,4.55,2,1.45,.13)
+for(let s of [-1,1]){
+let disc=g(desk,s*1.31,2,0);records.push(disc)
+for(let [w,c,y] of [[.72,cyan,0],[.66,'#27223c',.04],[.27,pink,.08]])mesh(disc,new T.CylinderGeometry(w,w,.07,40),c,0,y,0)
+box(disc,white,.39,.09,0,.32,.02,.052)
+for(let j=0;j<14;j++){let p=box(desk,j%2?cyan:pink,s*(.08+.15*j),.94,.741,.093,1,.032);pads.push(p)}
+}
+for(let j=0;j<4;j++)for(let k=0;k<4;k++)box(desk,[pink,cyan,gold][(j+k)%3],(k-1.5)*.25,2,(j-1.5)*.28,.2,.1,.21,.02)
+let bits=[]
+for(let j=0;j<135;j++)bits.push(box(S,[pink,gold,cyan][j%3],6*sin(j*31),8,2*cos(j*18),.11,.23,.04))
+function label(t,y,size,color='white'){
+ctx.font='1000 '+size+'px "DejaVu Sans",sans-serif';ctx.textAlign='center';ctx.lineJoin='round';ctx.strokeStyle='#160e29';ctx.lineWidth=13;ctx.strokeText(t,360,y,667);ctx.fillStyle=color;ctx.fillText(t,360,y,667)}
+window.draw=b=>{
+let beat=cos(b*2*P),wave=sin(b*P),drop=b>=24,group=b>=32&&b<38,id=b<4?0:b<8?1:b<12?2:b<16?3:b<38?4:0
+desk.visible=b<4||b>=16&&b<38
+disco.intensity=drop?19+10*beat:0;disco.position.x=5*wave;rim.color.set(drop&&wave<0?0xff40d9:0x58cfff)
+bits.forEach((o,j)=>{o.visible=drop;o.position.y=9-((b-24)*(1+j%5*.18)+j*4.79)%10;o.rotation.set(j+b,j-b*2,b)})
+pads.forEach((a,j)=>a.scale.y=.23+1.22*abs(sin(b*3+j*3.62)))
+records.forEach(a=>a.rotation.y=b*5)
+cast.forEach(({root,body,head,legs,arms},i)=>{
+root.visible=group||id==i;if(!root.visible)return
+let dj=i==4||i==0&&b<4,dance=drop||i==2&&b>9||i==3||i==0&&b<4,ph=b+i*.44,v=sin(ph*P),w=cos(ph*2*P),mood=group?1:b>=38?3:i==1?2:i==2&&b<9?3:i==4&&b<22?2:dance?1:0
+root.position.set(group?[-2.84,2.95,-4.7,4.9,0][i]:0,.055,group&&i!=4?-.8:0)
+root.rotation.y=group?-root.position.x*.09:0
+body.position.x=dance?.23*v:0;body.position.y=1.56+(dance?.12*(1-w):.03*beat)
+body.rotation.set(dj?.12+.09*w:0,dance?.26*v:.14*wave,dance?-.12*v:0)
+head.rotation.set(.05+(dance?.21*w:.09*beat)-(i==1?.17:0),-.17*v,(i==4&&b>20&&b<24?.34:0)+.12*v)
+arms.forEach((a,j)=>{let s=j*2-1
+a.rotation.order='ZXY';a.rotation.z=s*(.16+(dance?.27*(1+s*v):0));a.rotation.x=dance?1.3+.91*s*v:.09
+if(dj){a.rotation.x=.95+.13*w;a.rotation.z=s*.06;if(drop&&j==1||i==4&&b>21&&b<24&&j==0)a.rotation.x=2.85+.28*w}
+if(i==1&&!group){a.rotation.x=j?1.65+.31*beat:.28;a.rotation.z=j?-.24:-.3}
+if(i==3&&!j){a.rotation.x=1.99+.08*w;a.rotation.z=.28}
+legs[j].rotation.z=s*.06-(dance?.16*v:0);legs[j].rotation.x=dance?.37*s*v:0
+})
+face(i,mood,.29+.68*abs(sin(b*6)),b%3.7<.11,b)
+})
+let [az,h,dist,tgt]=b<2?[.38-.19*b,6.7,7-b,3.38]:b<4?[-.3+.13*(b-2),5,6,3.75]:b<8?[.23-.08*(b-4),3,8-.8*(b-4),3.94]:b<12?[-.35+.15*(b-8),4.3,5+Math.min(4,(b-8)*1.8),3.55]:b<16?[.38-.15*(b-12),5.5,7.6-.34*(b-12),3.7]:b<20?[.23-.09*(b-16),6.4,9-.65*(b-16),3.32]:b<24?[0,4,5.3-.36*(b-20),3.97]:b<28?[-.48+.24*(b-24),6.5,9.5-.65*(b-24),3.1]:b<32?[.42-.22*(b-28),3.3+.65*(b-28),7.9,3.52]:group?[.18*sin(b),6,21.3+1.5*cos(b),3.15]:[0,4,5.2-.71*(b-38),4.04]
+if(group){cast.forEach(({root},i)=>{root.position.x*=.63;root.scale.setScalar(i==4?1:.8);if(i==0||i==1)root.position.z=2.63})}
+else cast.forEach(({root})=>root.scale.setScalar(1))
+dist+=.075*beat;cam.position.set(dist*sin(az),h,dist*cos(az));cam.lookAt(0,tgt,0);cam.rotateZ(.028*wave)
+r.render(S,cam);ctx.drawImage(r.domElement,0,0)
+let top=ctx.createLinearGradient(0,0,0,340);top.addColorStop(0,'#0d082bc9');top.addColorStop(1,'#0d082b00');ctx.fillStyle=top;ctx.fillRect(0,0,W,340)
+if(b<4){label('POV: ONE BEAT',143,69,'#ffdf46');label('AT MIDNIGHT',216,67)}
+else label(group?'THE WHOLE HOUSE':b>=38?'ME':b>=24?'DJ GRANDPA':['ME','MOM','DAD','MIA','GRANDPA'][id],155,66+4*beat,'#ffde42')
+let lines=['Just one beat','Then I sleep','Turn it down!','Turn it down!','Wait a minute…','I like that sound','Get my phone','Pass it round','Who said down?','Who said down?','Turn it…','UP!','Up, up, up!','Shake the floor','Up, up, up!','Give me more','One more beat','One more song','All night long','What have I done?']
+label(lines[Math.floor(b/2)],1093,54+3*beat,drop?'#72fffa':'white')
+return out.toDataURL('image/jpeg',.94)}
+</script>
