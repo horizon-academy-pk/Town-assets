@@ -1,0 +1,41 @@
+name: Walter - re-assemble final from rendered frames
+on:
+  push:
+    branches: [walter-assemble-01]
+    paths: ['jobs/walter/run_id.txt']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            jobs/walter
+            fonts
+            sfx/army
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - id: rid
+        run: echo "id=$(tr -dc 0-9 < jobs/walter/run_id.txt)" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 'walter-frames-*'
+          path: out
+          merge-multiple: true
+          run-id: ${{ steps.rid.outputs.id }}
+          github-token: ${{ github.token }}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          pip install pillow numpy
+          echo "frames: $(ls out | wc -l)"
+          ffmpeg -v error -y -framerate 30 -i out/%04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p picture.mp4
+          python jobs/walter/post.py picture.mp4 Walter_I_Walked_Final.mp4 --final
+        env:
+          BT_ASSETS: ${{ github.workspace }}
+          VO: jobs/walter/cloned_voice.mp3
+      - uses: actions/upload-artifact@v4
+        with: {name: Walter_I_Walked_Final_v2, path: Walter_I_Walked_Final.mp4, if-no-files-found: error, retention-days: 7}

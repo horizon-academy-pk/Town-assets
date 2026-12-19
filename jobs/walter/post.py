@@ -67,13 +67,13 @@ def overlay(t):
     for a, b, name in PHONES:
         if a <= t < b:
             u = min(1, (t-a)/.25, (b-t)/.2); e = u*u*(3-2*u)
-            ph = Image.open(f'{HERE}/screens/{name}.png').convert('RGBA'); pw = int(470*SC); phh = int(pw*ph.height/ph.width)
+            ph = Image.open(f'{HERE}/screens/{name}.png').convert('RGBA'); pw = int(330*SC); phh = int(pw*ph.height/ph.width)
             ph = ph.resize((pw, phh)); frame = Image.new('RGBA', (pw+int(36*SC), phh+int(36*SC)), (12, 12, 16, 255))
             m = Image.new('L', frame.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, *frame.size], int(52*SC), fill=255)
             frame.paste(ph, (int(18*SC), int(18*SC))); fr = Image.new('RGBA', frame.size, (0, 0, 0, 0)); fr.paste(frame, (0, 0), m)
             sh = Image.new('RGBA', (frame.width+80, frame.height+80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([40, 40, 40+frame.width, 40+frame.height], 60, fill=(0, 0, 0, 150))
             sh = sh.filter(ImageFilter.GaussianBlur(int(22*SC)+1))
-            x = (W-fr.width)//2; y = int(H*.11+(1-e)*H*.9)
+            x = int(W*.965)-fr.width+int((1-e)*W*.6); y = int(H*.665)-fr.height
             im.alpha_composite(sh, (x-40, y-20)); im.alpha_composite(fr, (x, y))
     for a, b, big, small in TITLES:
         if a <= t < b:
