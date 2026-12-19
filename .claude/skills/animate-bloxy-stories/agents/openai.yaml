@@ -1,0 +1,14 @@
+interface:
+  display_name: Bloxy Stories 3D — Director Mode V2
+  short_description: Direct original Town stories and review a full animated preview
+  default_prompt: Use $animate-bloxy-stories to direct a story with original Town
+    rigs, show the full animated preview, and wait for my approval before final rendering.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
