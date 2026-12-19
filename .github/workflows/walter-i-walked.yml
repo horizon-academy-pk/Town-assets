@@ -1,4 +1,4 @@
-name: Walter "I Walked" - full preview (20 CPU parts)
+name: Walter "I Walked" - FINAL 720x1280 (20 CPU parts)
 on:
   push:
     branches: [walter-i-walked-01]
@@ -10,12 +10,13 @@ concurrency:
   group: walter-i-walked-01
   cancel-in-progress: true
 env:
-  PREVIEW: '1'
+  PREVIEW: '0'
+  SAMPLES: '16'
 jobs:
   render:
     name: Frames part ${{ matrix.part }}
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 355
     strategy:
       fail-fast: false
       matrix:
@@ -70,9 +71,9 @@ jobs:
           pip install pillow numpy
           echo "frames: $(ls out | wc -l)"
           ffmpeg -v error -y -framerate 30 -i out/%04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p picture.mp4
-          python jobs/walter/post.py picture.mp4 Walter_I_Walked_Preview.mp4
+          python jobs/walter/post.py picture.mp4 Walter_I_Walked_Final.mp4 --final
         env:
           BT_ASSETS: ${{ github.workspace }}
           VO: jobs/walter/cloned_voice.mp3
       - uses: actions/upload-artifact@v4
-        with: {name: Walter_I_Walked_Preview, path: Walter_I_Walked_Preview.mp4, if-no-files-found: error, retention-days: 7}
+        with: {name: Walter_I_Walked_Final, path: Walter_I_Walked_Final.mp4, if-no-files-found: error, retention-days: 7}

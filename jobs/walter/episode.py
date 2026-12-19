@@ -139,8 +139,18 @@ def head(a):
 
 # ---------------------------------------------------------------- camera (scripts/sidewalk_camera.py motion law)
 def cam_move(t, i, eye0, eye1, aim0, aim1, lens=22, roll=0.0):
-    u = (t-CUTS[i])/max(1e-3, CUTS[i+1]-CUTS[i]); u = min(1, max(0, u)); u = .46*u+.54*ease(u)
-    eye = V(eye0).lerp(V(eye1), u); aim = V(aim0).lerp(V(aim1), u)
+    u = (t-CUTS[i])/max(1e-3, CUTS[i+1]-CUTS[i]); u = min(1, max(0, u))
+    style = i % 3
+    if style == 0: u = .3*u+.7*(1-(1-u)**3)          # fast push that keeps drifting
+    elif style == 1: u = .75*u+.25*ease(u)            # steady glide
+    else: u = .5*u+.5*u*u                             # slow start, accelerates into the cut
+    eye0, eye1, aim0, aim1 = V(eye0), V(eye1), V(aim0), V(aim1)
+    trav = (eye1-eye0).length; dist = max(.5, (aim0-eye0).length)
+    need = max(.9, dist*.22)
+    if trav < need:   # too little movement: add a dolly-in plus a small arc
+        fwd = (aim0-eye0).normalized(); side = fwd.cross(V((0, 0, 1))).normalized()
+        eye1 = eye1+fwd*(need-trav)*.8+side*(need-trav)*.45*(1 if i % 2 else -1)
+    eye = eye0.lerp(eye1, u); aim = aim0.lerp(aim1, u)
     CAM.location = eye; CAM.rotation_euler = (aim-eye).to_track_quat('-Z', 'Y').to_euler()
     CAM.rotation_euler.rotate_axis('Z', roll*(1-2*u)); CAM.data.lens = lens
     CAM.data.dof.focus_distance = (aim-eye).length
@@ -219,8 +229,10 @@ def setup(kind):
         base_scene(root/'sets'/'office.blend')
         S.view_settings.exposure = .7
         A['l'] = cast('l', 'top_man', [(0, 'type', 'calm'), (77.9, 'idle', 'surprised'), (78.6, 'gasp', 'starstruck'), (79.2, 'idle', 'determined')])
-        laptop = obj('Laptop'); box('2a2d35', (0, 0, 0), (2.4, 1.6, .08), laptop); lid = box('2a2d35', (0, .78, .78), (2.4, .08, 1.6), laptop)
-        screen('post_wide', laptop, (0, .72, .78), 2.2, 1.45, (pi/2, 0, pi))
+        box('5a3d2b', (0, 2.2, 1.45), (6.0, 2.6, 2.9), bev=.05, rough=.5)
+        laptop = obj('Laptop'); box('2a2d35', (0, 0, .04), (2.4, 1.6, .08), laptop); box('2a2d35', (0, -.8, .82), (2.4, .08, 1.6), laptop)
+        screen('post_wide', laptop, (0, -.75, .82), 2.2, 1.45, (pi/2, 0, pi))
+        cyl('eae6de', (2.0, 2.0, 3.2), .28, .6, rough=.3)
         PHONE = laptop
         FILL = light((0, 0, 3), (0, 1, 3), 300, 3, (1, .88, .74)); FILLK = .8
     elif kind == 'drive2':
@@ -228,6 +240,7 @@ def setup(kind):
         worldcol((.18, .34, .66), (.86, .74, .58), 1.0)
         for o in list(S.objects):
             if o.type == 'LIGHT': o.hide_render = True
+            if o.type == 'MESH' and o.name.startswith('car') and o.name[3:4].isdigit(): o.hide_render = True
         sun = obj('sun', b.data.lights.new('sun', 'SUN')); sun.data.energy = 4.2; sun.data.color = (1, .86, .68); sun.rotation_euler = (.75, .15, .9); S.view_settings.exposure = .5; sun.data.angle = .1
         SUV = glb(VEH/'suv.glb', 3.5, (2.6, -60, 0), pi)
         FILL = None
@@ -340,14 +353,14 @@ def frame(f):
         elif t >= 49.9: place(w, (x, stand_y, .3), -pi/2+.25, t)
         else: place(w, P, 0.0, t, 'walk' if t < 36.79 else 'walk', d)
         if t >= 43.35:
-            u = ease((t-43.35)/2.3); POLICE.location = (-2.2, stand_y-35+26*u, 0); POLICE.rotation_euler.z = 0
+            u = ease((t-43.35)/2.3); POLICE.location = (-2.2, stand_y-35+26*u, 0); POLICE.rotation_euler.z = pi
             r, bl = LIGHTS[0]; on = sin(t*17) > 0; r.data.energy = 900*on; bl.data.energy = 900*(not on)
         if t >= 46.88:
             u = ease((t-46.88)/2.2); oy = stand_y-7.5+4.6*u
             walking = t < 49.0
             place(o1, (-4.4, oy, .3), pi*.15 if not walking else 0.0, t, 'walk' if walking else 'idle', 4.6*u, look=head(w) if not walking else None)
         if t >= 53.98:
-            u = ease((t-53.98)/1.4); POLICE2.location = (1.8, stand_y-40+22*u, 0)
+            u = ease((t-53.98)/1.4); POLICE2.location = (1.8, stand_y-40+22*u, 0); POLICE2.rotation_euler.z = pi
             r, bl = LIGHTS[1]; on = sin(t*17+1) > 0; r.data.energy = 700*on; bl.data.energy = 700*(not on)
             hide(o2, False); hide(o3, False)
             place(o2, (-1.2, stand_y-12+3*u, .3), 0.0, t, 'walk', 3*u)
@@ -419,11 +432,12 @@ def frame(f):
         hp = hand(j)
         cam_move(t, i, (-.2, -14.0, 5.0), (-.6, -13.0, 5.1), (-1.2, -9.0, 4.4), (-1.2, -9.0, 4.6), 24)
     if k == 'office':
-        l = A['l']; place(l, (0, 4.0, 0), pi, t, sit=False)
-        PHONE.location = (0, 1.4, 3.3); PHONE.rotation_euler.z = 0
-        cam_move(t, i, (-3.2, -2.5, 4.6), (-2.4, -1.4, 4.8), (0, 2.6, 4.2), (0, 3.6, 4.9), 22, .03)
+        l = A['l']; place(l, (0, 4.4, 0), pi, t, look=(0, 2.0, 3.0) if t < 77.9 else None)
+        PHONE.location = (0, 2.3, 2.9)
+        if t < 78.3: cam_move(t, i, (1.4, 7.2, 8.6), (.9, 5.9, 7.2), (0, 2.0, 3.2), (0, 1.8, 3.6), 24, .04)
+        else: cam_move(t, i, (-2.4, -2.6, 5.6), (-1.5, -1.0, 5.2), (0, 4.4, 4.6), (0, 4.4, 4.9), 24, -.03)
     if k == 'drive2':
-        u = (t-CUTS[i]); SUV.location = (2.2, -40+u*14, 0); SUV.rotation_euler.z = 0
+        u = (t-CUTS[i]); SUV.location = (2.2, -40+u*14, 0); SUV.rotation_euler.z = pi
         cam_move(t, i, (-3.6, -50+u*14, 1.4), (-3.4, -44+u*14+2, 2.2), (2.2, -40+u*14, 2.2), (2.2, -40+u*14+1, 2.4), 20, .04)
     if k == 'day':
         w_, j, c, l = A['w'], A['j'], A['c'], A['l']
@@ -445,7 +459,7 @@ def frame(f):
         elif i == 39: cam_move(t, i, (-4.8, -23.5, 4.4), (-4.3, -23.0, 4.5), (-1.5, -18.5, 4.4), (-1.6, -18.5, 4.5), 24)
         elif i == 40: cam_move(t, i, (-3, -25, 3.4), (-14, -48, 22), (-.6, -18.5, 3.6), (0, -14, 3), 18, .04)
     if k == 'drive':
-        u = (t-CUTS[i]); POLICE.location = (2.4, -60+u*16, 0); POLICE.rotation_euler.z = 0
+        u = (t-CUTS[i]); POLICE.location = (2.4, -60+u*16, 0); POLICE.rotation_euler.z = pi
         for a in A.values(): hide(a)
         r, bl = LIGHTS[0]; r.data.energy = bl.data.energy = 0
         cam_move(t, i, (-4.2, -70+u*16, 1.6), (-3.8, -62+u*16+3, 2.6), (2.4, -61+u*16, 2.0), (2.4, -60+u*16+1, 2.5), 18, .04)
