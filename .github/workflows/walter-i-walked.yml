@@ -42,7 +42,7 @@ jobs:
           pip install bpy==5.3.0 pillow lz4 zstandard numpy
       - name: Render part
         run: |
-          python -u jobs/walter/episode.py ${{ matrix.part }} > log.txt 2>&1 || { grep -v "^Read\|^Info" log.txt | tail -25 | sed 's/^/::error::/'; exit 1; }
+          python -u jobs/walter/episode.py ${{ matrix.part }} > log.txt 2>&1 || { grep -v "^Read\|^Info" log.txt | grep -A3 -E 'Error|Traceback' | tail -12 | sed 's/^/::error::/'; exit 1; }
           echo "frames: $(ls out | wc -l)"; test $(ls out | wc -l) -gt 100
         env:
           BT_ASSETS: ${{ github.workspace }}
