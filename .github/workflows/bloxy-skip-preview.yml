@@ -1,0 +1,72 @@
+name: Bloxy Skip - full 120s preview
+on:
+  push:
+    branches: [bloxy-skip-preview-01]
+    paths: ['jobs/bloxy_skip_preview/**', '.github/workflows/bloxy-skip-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bloxy-skip-preview-01
+  cancel-in-progress: false
+jobs:
+  render:
+    name: Frames part ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            avatars
+            code
+            sets
+            hdr
+            anims
+            jobs/bloxy_skip_preview
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libxrender1 libxi6 libxkbcommon0 libgl1 libsm6 libegl1 libxxf86vm1 libxfixes3
+          pip install bpy==5.3.0 pillow scipy lz4 zstandard
+      - name: Render the assigned contiguous 180 frames
+        run: python -u jobs/bloxy_skip_preview/episode.py ${{ matrix.part }}
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skip-frames-${{ matrix.part }}
+          path: out/*.jpg
+          if-no-files-found: error
+          retention-days: 2
+  assemble:
+    runs-on: ubuntu-latest
+    needs: render
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: jobs/bloxy_skip_preview
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: skip-frames-*
+          path: out
+          merge-multiple: true
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+          python jobs/bloxy_skip_preview/assemble.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bloxy_Skip_Preview_v1
+          path: Bloxy_Skip_Preview_v1.mp4
+          if-no-files-found: error
+          retention-days: 7

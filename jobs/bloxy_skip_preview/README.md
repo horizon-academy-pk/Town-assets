@@ -1,0 +1,1 @@
+Preview only — 120 seconds, 360x640, 30 fps, 20 contiguous frame ranges. Original Town avatars; newly created low-detail sets with temporary espeak narration and original synthesized score. Final voice will be provided privately; no final dispatch is authorized. Source revision 3dcac03954ab6f49e159cc667a73382db64ec5c2.
