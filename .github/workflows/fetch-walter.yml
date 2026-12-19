@@ -1,0 +1,16 @@
+name: fetch walter video to branch
+on:
+  push:
+    branches: [fetch-walter]
+permissions: {actions: read, contents: write}
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: Walter_I_Walked_Final, run-id: 50466176672, github-token: "${{ github.token }}", path: out}
+      - run: |
+          ls -la out
+          git init -q v && cd v && git checkout -q -b walter-video
+          cp ../out/* . && git add . && git -c user.name=bot -c user.email=bot@x commit -qm "Walter final video"
+          git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} walter-video
