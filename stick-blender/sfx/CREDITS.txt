@@ -1,0 +1,9 @@
+dog_bark_1: "BigSoundBank 2954" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-2954.html
+footsteps_concrete_2: "BigSoundBank 0611" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0611.html
+water_splash_1: "Bathtub water splashes.ogg" by gradha - Public domain - https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg
+whoosh_3: "BigSoundBank 1796" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1796.html
+crickets_g1: crickets_with_distant_traffic.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/ambiences/crickets_with_distant_traffic.ogg
+punch_g2: punch_cloth_series.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/foley/punch_cloth_series.ogg
+whistle_fall_g2: falling_whistle.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/cartoon/falling_whistle.ogg
+metal_click_g1: latch_opening_closing.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/foley/latch_opening_closing.ogg
+glass: from Town-assets/sfx/glass.mp3
