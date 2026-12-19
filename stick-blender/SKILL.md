@@ -1,6 +1,7 @@
 ---
 name: stick-blender
 description: Make 9:16 stick figure comedy Shorts (ball-head toon stick people, night-house look) in REAL 3D Blender, rendered on GitHub Actions (Town-modal-render). Smooth glide walks, soft camera, real repo SFX. Use for stick figures / stick wali video / stick short.
+# DEPRECATED: user rejected this look, use stick-ink instead
 ---
 
 # Stick Figures in Blender (v2, replaces the 2D canvas version in stick-couple-2d)

@@ -1,0 +1,15 @@
+birds_forest_1: "BigSoundBank 0136" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0136.html
+mus_fun_1: "Kevin MacLeod - Carefree.ogg" by Kevin MacLeod - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Carefree.ogg
+pencil_scratch_1: "BigSoundBank 0221" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-0221.html
+tap_water_1: "BigSoundBank 1028" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1028.html
+water_splash_3: "Pouring water in mug in sink.ogg" by earthcalling - Public domain - https://commons.wikimedia.org/wiki/File:Pouring_water_in_mug_in_sink.ogg
+whoosh_1: "LL-Q1860 (eng)-Arlo Barnes-whoosh.wav" by Speaker: Arlo Barnes
+whoosh_4: "BigSoundBank 1795" by Joseph Sardin (bigsoundbank.com) - BigSoundBank royalty-free - https://bigsoundbank.com/sound-1795.html
+boing_g1: cartoon_boing.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg
+boing_g2: concussive_hit_guitar_boing.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/cartoon/concussive_hit_guitar_boing.ogg
+clang_wobble_g1: clang_and_wobble.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg
+punch_g1: punchline_drum.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/cartoon/punchline_drum.ogg
+pop_g1: pop.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/cartoon/pop.ogg
+whistle_fall_g2: falling_whistle.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/cartoon/falling_whistle.ogg
+gorilla_roar_g2: dog_growling.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/animals/dog_growling.ogg
+paper_drop_g1: drawing_on_paper_with_charcoal.ogg - Google Sound Library - CC BY 4.0 - https://actions.google.com/sounds/v1/foley/drawing_on_paper_with_charcoal.ogg
