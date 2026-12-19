@@ -33,7 +33,7 @@ jobs:
           pip install pillow numpy
           echo "frames: $(ls out | wc -l)"
           ffmpeg -v error -y -framerate 30 -i out/%04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p picture.mp4
-          python jobs/walter/post.py picture.mp4 Walter_I_Walked_Final.mp4 --final
+          python jobs/walter/post.py picture.mp4 Walter_I_Walked_Final.mp4 --final --photo jobs/walter/photo.jpg
         env:
           BT_ASSETS: ${{ github.workspace }}
           VO: jobs/walter/cloned_voice.mp3

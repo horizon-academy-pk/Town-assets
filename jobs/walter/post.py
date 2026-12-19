@@ -99,7 +99,7 @@ def endcard(t):
         p = Image.open(PHOTO).convert('RGB'); k = W*.94/p.width; p = p.resize((int(p.width*k), int(p.height*k)))
         z = 1+.03*(t-END3D)/ENDCARD; p = p.resize((int(p.width*z), int(p.height*z)))
         im.paste(p, ((W-p.width)//2, int(H*.30)))
-        outlined(d, (W//2, int(H*.30)+p.height+int(60*SC)), 'Photo: Pelham Police Department', font('Medium', 34), (220, 220, 220), 3)
+        outlined(d, (W//2, int(H*.30)+p.height+int(60*SC)), 'Photo: Pelham Police Dept. via Incredible Humans', font('Medium', 34), (220, 220, 220), 3)
     else:
         d.rectangle([int(W*.05), int(H*.30), int(W*.95), int(H*.58)], outline=(120, 120, 120), width=max(1, int(3*SC)))
         outlined(d, (W//2, int(H*.44)), '[ REAL PHOTO HERE ]', font('Bold', 50), (160, 160, 160), 2)
