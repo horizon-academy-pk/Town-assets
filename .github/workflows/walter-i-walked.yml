@@ -39,7 +39,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y libxrender1 libxi6 libxkbcommon0 libgl1 libsm6 libegl1 libxxf86vm1 libxfixes3
-          pip install bpy==5.3.0 pillow lz4 zstandard numpy
+          pip install bpy==5.3.0 pillow lz4 zstandard numpy scipy
       - name: Render part
         run: |
           python -u jobs/walter/episode.py ${{ matrix.part }} > log.txt 2>&1 || { grep -v "^Read\|^Info" log.txt | grep -A3 -E 'Error|Traceback' | tail -12 | sed 's/^/::error::/'; exit 1; }
