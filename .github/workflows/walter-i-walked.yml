@@ -41,7 +41,9 @@ jobs:
           sudo apt-get install -y libxrender1 libxi6 libxkbcommon0 libgl1 libsm6 libegl1 libxxf86vm1 libxfixes3
           pip install bpy==5.3.0 pillow lz4 zstandard numpy
       - name: Render part
-        run: python -u jobs/walter/episode.py ${{ matrix.part }} 2>&1 | grep -E "RENDERED|Error|Traceback|File \"|line [0-9]+" ; test $(ls out | wc -l) -gt 100
+        run: |
+          python -u jobs/walter/episode.py ${{ matrix.part }} > log.txt 2>&1 || { grep -v "^Read\|^Info" log.txt | tail -25 | sed 's/^/::error::/'; exit 1; }
+          echo "frames: $(ls out | wc -l)"; test $(ls out | wc -l) -gt 100
         env:
           BT_ASSETS: ${{ github.workspace }}
           OUT: out
