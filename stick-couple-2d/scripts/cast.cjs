@@ -1,0 +1,5 @@
+const {createCanvas,stage}=require('./stage.cjs')
+const c=createCanvas(1600,840),{walk,box}=stage(c)
+box(0,0,c.width,c.height,0,'white')
+for(let i=0;i<5;i++)walk(i,1,{cx:164+308*i,cy:407,face:{gx:[.48,.2,.34,-.42,-.31][i],tilt:[-.064,0,-.044,-.09,.07][i]}})
+require('fs').writeFileSync(process.argv[2]||'cast.png',c.toBuffer('image/png'))

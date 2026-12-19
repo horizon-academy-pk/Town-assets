@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stick Figure Shorts"
+  short_description: "Animate five stick characters with 3D action and sound"
+  default_prompt: "Use $animate-stick-shorts to make a new funny stick figure short."

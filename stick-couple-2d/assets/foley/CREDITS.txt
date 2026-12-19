@@ -1,0 +1,7 @@
+Downloaded from horizon-academy-pk/Town-assets, sfx/army. Original source records from CREDITS.txt
+bike_bell_1: "Bicycle-bell-3.wav" by Soundscape_Leuphana - CC0 - https://commons.wikimedia.org/wiki/File:Bicycle-bell-3.wav
+camera_shutter_1: "Holga shuttersound.ogg" by Doitashimashite at Dutch Wikipedia - Public domain - https://commons.wikimedia.org/wiki/File:Holga_shuttersound.ogg
+card_shuffle_1: "Shuffle pattern.ogg" by Kakofonous - Public domain - https://commons.wikimedia.org/wiki/File:Shuffle_pattern.ogg
+cartoon_gulp_1: "Swallowing gulp.ogg" by gregoryweir - Public domain - https://commons.wikimedia.org/wiki/File:Swallowing_gulp.ogg
+spoon_bowl_1: "Mixing spices.ogg" by hugh - Public domain - https://commons.wikimedia.org/wiki/File:Mixing_spices.ogg
+water_splash_2: "Emptying syringe in water slow.ogg" by ezwa - Public domain - https://commons.wikimedia.org/wiki/File:Emptying_syringe_in_water_slow.ogg

@@ -1,0 +1,12 @@
+{
+  "name": "animate-stick-shorts",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "cast": "node scripts/cast.cjs cast.png",
+    "sample": "node scripts/render.cjs scripts/cake-call.cjs Midnight_Call.mp4"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}
