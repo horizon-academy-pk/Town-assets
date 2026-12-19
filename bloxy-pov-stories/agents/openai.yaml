@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bloxy POV Stories"
+  short_description: "Direct two-minute Town mysteries with the POV song cast"
+  default_prompt: "Use $bloxy-pov-stories to direct an original two-minute story with Leo, the POV song camera style, a title and thumbnail, and a complete animated preview for approval."
